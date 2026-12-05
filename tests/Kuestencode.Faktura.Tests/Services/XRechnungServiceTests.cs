@@ -42,7 +42,8 @@ public class XRechnungServiceTests
         Address = "Speicherstadt 5",
         PostalCode = "20457",
         City = "Hamburg",
-        Country = "Deutschland"
+        Country = "Deutschland",
+        Email = "buchhaltung@nordlicht.de"
     };
 
     private static Invoice MakeValidInvoice(Customer? customer = null) => new()
@@ -228,5 +229,19 @@ public class XRechnungServiceTests
 
         isValid.Should().BeFalse();
         missingFields.Should().HaveCount(2);
+    }
+
+    [Fact]
+    public async Task ValidateForXRechnung_KundeOhneEmail_FehltElektronischeAdresse()
+    {
+        var customer = MakeValidCustomer();
+        customer.Email = " ";
+        SetupInvoice(MakeValidInvoice(customer));
+        _companyService.Setup(c => c.GetCompanyAsync()).ReturnsAsync(MakeValidCompany());
+
+        var (isValid, missingFields) = await _service.ValidateForXRechnungAsync(1);
+
+        isValid.Should().BeFalse();
+        missingFields.Should().ContainSingle(m => m.Contains("Kunden E-Mail") && m.Contains("BT-49"));
     }
 }

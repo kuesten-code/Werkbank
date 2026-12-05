@@ -59,7 +59,8 @@ public class XRechnungXmlTests
             Address = "Speicherstadt 5",
             PostalCode = "20457",
             City = "Hamburg",
-            Country = "Deutschland"
+            Country = "Deutschland",
+            Email = "buchhaltung@nordlicht.de"
         },
         Items = items.Length > 0
             ? items.ToList()
@@ -266,6 +267,27 @@ public class XRechnungXmlTests
         _company.AccountHolder = "Küstencode GbR";
         var withHolder = await GenerateAsync(MakeInvoice());
         withHolder.Descendants(Ram + "AccountName").Single().Value.Should().Be("Küstencode GbR");
+    }
+
+    [Fact]
+    public async Task Bankverbindung_MitBic_NurBicIdAlsZahlungsdienstleister()
+    {
+        _company.Bic = " GENODEF1BDS ";
+
+        var doc = await GenerateAsync(MakeInvoice());
+
+        var institution = doc.Descendants(Ram + "PayeeSpecifiedCreditorFinancialInstitution").Single();
+        institution.Elements().Select(e => e.Name).Should().Equal(Ram + "BICID");
+        institution.Element(Ram + "BICID")!.Value.Should().Be("GENODEF1BDS");
+    }
+
+    [Fact]
+    public async Task Bankverbindung_OhneBic_KeinZahlungsdienstleisterElement()
+    {
+        var doc = await GenerateAsync(MakeInvoice());
+
+        doc.Descendants(Ram + "PayeeSpecifiedCreditorFinancialInstitution").Should().BeEmpty();
+        doc.Descendants(Ram + "PayeePartyCreditorFinancialAccount").Should().ContainSingle();
     }
 
     [Fact]

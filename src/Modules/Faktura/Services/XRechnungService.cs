@@ -167,6 +167,9 @@ public class XRechnungService : IXRechnungService
                 if (string.IsNullOrWhiteSpace(invoice.Customer.City))
                     missingFields.Add("Kunden Stadt");
 
+                if (string.IsNullOrWhiteSpace(invoice.Customer.Email))
+                    missingFields.Add("Kunden E-Mail (Pflicht für BT-49 elektronische Adresse)");
+
                 if (string.IsNullOrWhiteSpace(invoice.Customer.Country))
                     missingFields.Add("Kunden Land");
                 else if (ResolveCountryCode(invoice.Customer.Country) == null)
@@ -486,9 +489,7 @@ public class XRechnungService : IXRechnungService
 
     private XElement BuildBuyerTradeParty(Customer customer)
     {
-        var hasEmail = !string.IsNullOrWhiteSpace(customer.Email);
-
-        var elements = new List<XElement?>
+        var elements = new List<XElement>
         {
             // BT-44: Buyer name (PFLICHT)
             new XElement(Ram + "Name", customer.Name),
@@ -501,20 +502,16 @@ public class XRechnungService : IXRechnungService
                 new XElement(Ram + "CountryID", ResolveCountryCode(customer.Country)!)
             ),
             
-            // BT-49: Buyer electronic address (optional, aber wenn vorhanden mit schemeID)
-            hasEmail
-                ? new XElement(Ram + "URIUniversalCommunication",
-                    new XElement(Ram + "URIID",
-                        new XAttribute("schemeID", "EM"),
-                        customer.Email!.Trim()
-                    )
+            // BT-49: Buyer electronic address (PFLICHT in XRechnung, PEPPOL-EN16931-R010)
+            new XElement(Ram + "URIUniversalCommunication",
+                new XElement(Ram + "URIID",
+                    new XAttribute("schemeID", "EM"),
+                    customer.Email!.Trim()
                 )
-                : null
+            )
         };
 
-        return new XElement(Ram + "BuyerTradeParty", 
-            elements.Where(e => e != null)
-        );
+        return new XElement(Ram + "BuyerTradeParty", elements);
     }
 
     private XElement BuildHeaderTradeSettlement(Invoice invoice, Company company)
@@ -543,9 +540,11 @@ public class XRechnungService : IXRechnungService
                         ? new XElement(Ram + "AccountName", company.AccountHolder)
                         : new XElement(Ram + "AccountName", company.OwnerFullName)
                 ),
-                new XElement(Ram + "PayeeSpecifiedCreditorFinancialInstitution",
-                    new XElement(Ram + "Name", company.BankName)
-                )
+                // BT-86: Das Schema erlaubt hier nur die BIC, einen Banknamen kennt EN 16931 nicht
+                !string.IsNullOrWhiteSpace(company.Bic)
+                    ? new XElement(Ram + "PayeeSpecifiedCreditorFinancialInstitution",
+                        new XElement(Ram + "BICID", company.Bic.Trim()))
+                    : null
             )
         };
 
