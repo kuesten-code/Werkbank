@@ -101,7 +101,7 @@ Finanzbuchhaltung mit Einnahmen-Überschuss-Rechnung (EÜR) und DATEV-Export.
 | Framework | .NET 9, Blazor Server |
 | UI | MudBlazor 8.0 (Material Design) |
 | Datenbank | PostgreSQL 16, Entity Framework Core 9 |
-| PDF | QuestPDF, iText7 (ZUGFeRD), ZUGFeRD-csharp (Recepta) |
+| PDF | QuestPDF (inkl. ZUGFeRD), ZUGFeRD-csharp (Recepta) |
 | E-Mail | MailKit, MimeKit |
 | Container | Docker, Docker Compose |
 

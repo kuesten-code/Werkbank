@@ -27,7 +27,7 @@ dotnet run
 - Kuestencode.Core
 - Kuestencode.Shared.UI
 - QuestPDF (PDF-Generierung)
-- iText7 (ZUGFeRD PDF)
+- QuestPDF DocumentOperation (ZUGFeRD PDF)
 - MailKit (E-Mail)
 - Entity Framework Core (PostgreSQL)
 - MudBlazor (UI)

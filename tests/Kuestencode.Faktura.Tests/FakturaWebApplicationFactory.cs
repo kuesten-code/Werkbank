@@ -17,6 +17,8 @@ public sealed class FakturaWebApplicationFactory : WebApplicationFactory<Program
 {
     private readonly string _dbName = $"faktura-tests-{Guid.NewGuid()}";
 
+    public FixedTimeProvider Clock { get; } = new(new DateTimeOffset(2026, 12, 15, 10, 0, 0, TimeSpan.Zero));
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Development");
@@ -52,6 +54,9 @@ public sealed class FakturaWebApplicationFactory : WebApplicationFactory<Program
 
             services.RemoveAll<IHostApiClient>();
             services.AddSingleton<IHostApiClient, FakeHostApiClient>();
+
+            services.RemoveAll<TimeProvider>();
+            services.AddSingleton<TimeProvider>(Clock);
         });
     }
 }

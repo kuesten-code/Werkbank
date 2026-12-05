@@ -264,6 +264,26 @@ public class InvoiceControllerReportingTests : IClassFixture<FakturaWebApplicati
     }
 
     [Fact]
+    public async Task Send_NormalPdfAbStichtag_GibtBadRequest()
+    {
+        var invoice = await SeedAsync(MakeInvoice("SND-0002"));
+        _factory.Clock.Now = new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        try
+        {
+            var response = await _client.PostAsJsonAsync(
+                $"/api/Invoice/{invoice.Id}/send",
+                new SendInvoiceRequest("a@b.de", Format: EmailAttachmentFormat.NormalPdf));
+
+            response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+            (await response.Content.ReadAsStringAsync()).Should().Contain("01.01.2027");
+        }
+        finally
+        {
+            _factory.Clock.Now = new DateTimeOffset(2026, 12, 15, 10, 0, 0, TimeSpan.Zero);
+        }
+    }
+
+    [Fact]
     public async Task Send_UnbekannteRechnung_GibtNotFound()
     {
         var response = await _client.PostAsJsonAsync("/api/Invoice/999999/send", new SendInvoiceRequest("a@b.de"));

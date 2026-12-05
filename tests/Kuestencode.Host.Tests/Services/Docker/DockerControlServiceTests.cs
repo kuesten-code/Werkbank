@@ -89,7 +89,7 @@ public class DockerControlServiceTests
 
         var act = async () => await service.GetStateAsync("host");
 
-        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*nicht erlaubt*");
+        await act.Should().ThrowAsync<DockerAccessDeniedException>().WithMessage("*nicht erlaubt*");
     }
 
     [Fact]

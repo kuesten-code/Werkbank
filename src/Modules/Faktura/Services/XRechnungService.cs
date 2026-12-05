@@ -4,9 +4,8 @@ using Kuestencode.Faktura.Models;
 using System.Globalization;
 using System.Text;
 using System.Xml.Linq;
-using iText.Kernel.Pdf;
-using iText.Kernel.Pdf.Filespec;
-using iText.Pdfa;
+using QuestPDF.Fluent;
+using Kuestencode.Faktura.Services.Pdf;
 
 namespace Kuestencode.Faktura.Services;
 
@@ -67,46 +66,26 @@ public class XRechnungService : IXRechnungService
     {
         try
         {
-            // Generiere normales PDF
             var basePdf = await _pdfGeneratorService.GenerateInvoicePdfAsync(invoiceId);
+            var xmlBytes = Encoding.UTF8.GetBytes(await GenerateXRechnungXmlAsync(invoiceId));
 
-            // Generiere XML
-            var xmlString = await GenerateXRechnungXmlAsync(invoiceId);
-            var xmlBytes = Encoding.UTF8.GetBytes(xmlString);
+            using var workspace = new PdfWorkspace();
+            var outputPath = workspace.PathFor("zugferd.pdf");
+            DocumentOperation
+                .LoadFile(workspace.Write("invoice.pdf", basePdf))
+                .AddAttachment(new DocumentOperation.DocumentAttachment
+                {
+                    FilePath = workspace.Write(FacturXMetadata.XRechnungFileName, xmlBytes),
+                    AttachmentName = FacturXMetadata.XRechnungFileName,
+                    MimeType = "text/xml",
+                    Relationship = DocumentOperation.DocumentAttachmentRelationship.Alternative
+                })
+                .ExtendMetadata(FacturXMetadata.Describe(
+                    FacturXMetadata.XRechnungFileName,
+                    FacturXMetadata.XRechnungConformanceLevel))
+                .Save(outputPath);
 
-            // Erstelle ZUGFeRD-PDF mit eingebettetem XML
-            using var outputStream = new MemoryStream();
-            using var inputStream = new MemoryStream(basePdf);
-
-            // Öffne PDF und füge XML als Attachment hinzu
-            using (var pdfReader = new PdfReader(inputStream))
-            using (var pdfWriter = new PdfWriter(outputStream))
-            using (var pdfDocument = new PdfDocument(pdfReader, pdfWriter))
-            {
-                // Erstelle File Specification für das eingebettete XML
-                var fileSpec = PdfFileSpec.CreateEmbeddedFileSpec(
-                    pdfDocument,
-                    xmlBytes,
-                    "factur-x.xml",  // ZUGFeRD/Factur-X Standard-Dateiname
-                    "factur-x.xml",
-                    new PdfName("text/xml"),
-                    null,
-                    new PdfName("Alternative")  // AFRelationship für PDF/A-3
-                );
-
-                // Füge das XML als Embedded File hinzu
-                pdfDocument.AddFileAttachment("factur-x.xml", fileSpec);
-
-                // Setze PDF/A-3 Metadata (optional, für volle Konformität)
-                // Setze PDF/A-3 / Associated Files (AF muss ein Array sein)
-                var catalog = pdfDocument.GetCatalog();
-                var afArray = new iText.Kernel.Pdf.PdfArray();
-                afArray.Add(fileSpec.GetPdfObject());
-                catalog.Put(new PdfName("AF"), afArray);
-
-            }
-
-            return outputStream.ToArray();
+            return File.ReadAllBytes(outputPath);
         }
         catch (Exception ex)
         {

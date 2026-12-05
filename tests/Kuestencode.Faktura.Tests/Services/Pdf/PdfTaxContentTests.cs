@@ -1,7 +1,4 @@
-using System.Text;
 using FluentAssertions;
-using iText.Kernel.Pdf;
-using iText.Kernel.Pdf.Canvas.Parser;
 using Kuestencode.Core.Enums;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
@@ -53,14 +50,7 @@ public class PdfTaxContentTests : IClassFixture<FakturaWebApplicationFactory>
     {
         using var scope = _factory.Services.CreateScope();
         var bytes = scope.ServiceProvider.GetRequiredService<IPdfGeneratorService>().GeneratePdfWithCompany(invoice, company);
-
-        using var pdf = new PdfDocument(new PdfReader(new MemoryStream(bytes)));
-        var text = new StringBuilder();
-        for (var page = 1; page <= pdf.GetNumberOfPages(); page++)
-        {
-            text.AppendLine(PdfTextExtractor.GetTextFromPage(pdf.GetPage(page)));
-        }
-        return text.ToString();
+        return TestPdf.Text(bytes);
     }
 
     [Theory]

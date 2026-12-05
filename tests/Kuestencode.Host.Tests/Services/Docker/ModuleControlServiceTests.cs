@@ -144,6 +144,31 @@ public class ModuleControlServiceTests
     }
 
     [Fact]
+    public async Task GetStatusAsync_ProxyGibtModulNichtFrei_GiltAlsNichtInstalliert()
+    {
+        SetStates(("saldo", "running"), ("locatio", "running"));
+        _docker.Setup(d => d.GetStateAsync("werkbank_faktura", It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new DockerAccessDeniedException("nicht erlaubt"));
+        var service = CreateService("Faktura", "Saldo", "Locatio");
+
+        var statuses = await service.GetStatusAsync();
+
+        statuses.Select(s => s.Module.Key).Should().BeEquivalentTo("Saldo", "Locatio");
+    }
+
+    [Fact]
+    public async Task GetStatusAsync_AndererDockerFehler_WirdWeitergereicht()
+    {
+        _docker.Setup(d => d.GetStateAsync("werkbank_faktura", It.IsAny<CancellationToken>()))
+            .ThrowsAsync(new InvalidOperationException("HTTP 500"));
+        var service = CreateService("Faktura");
+
+        var act = async () => await service.GetStatusAsync();
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("HTTP 500");
+    }
+
+    [Fact]
     public async Task StartAsync_SaldoMitFakturaUndRecepta_StartetContainer()
     {
         SetStates(("faktura", "running"), ("recepta", "running"), ("saldo", "exited"));

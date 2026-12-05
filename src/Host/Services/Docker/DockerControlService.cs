@@ -67,6 +67,14 @@ public class DockerControlService : IDockerControlService
             _ => $"HTTP {(int)response.StatusCode}: {await response.Content.ReadAsStringAsync(ct)}"
         };
 
-        throw new InvalidOperationException($"Docker-Steuerung für '{container}' fehlgeschlagen: {detail}");
+        var message = $"Docker-Steuerung für '{container}' fehlgeschlagen: {detail}";
+        throw response.StatusCode == HttpStatusCode.Forbidden
+            ? new DockerAccessDeniedException(message)
+            : new InvalidOperationException(message);
     }
 }
+
+/// <summary>
+/// Der Socket-Proxy hat den Container nicht freigegeben (Allowlist in der Compose-Datei).
+/// </summary>
+public class DockerAccessDeniedException(string message) : InvalidOperationException(message);

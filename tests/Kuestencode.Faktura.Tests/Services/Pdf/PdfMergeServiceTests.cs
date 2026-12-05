@@ -1,5 +1,4 @@
 using FluentAssertions;
-using iText.Kernel.Pdf;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Services.Pdf;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -11,24 +10,9 @@ public class PdfMergeServiceTests
 {
     private readonly PdfMergeService _service = new(NullLogger<PdfMergeService>.Instance);
 
-    private static byte[] CreatePdf(int pages)
-    {
-        using var stream = new MemoryStream();
-        using (var doc = new PdfDocument(new PdfWriter(stream)))
-        {
-            for (var i = 0; i < pages; i++)
-            {
-                doc.AddNewPage();
-            }
-        }
-        return stream.ToArray();
-    }
+    private static byte[] CreatePdf(int pages) => TestPdf.Create(pages);
 
-    private static int PageCount(byte[] pdf)
-    {
-        using var doc = new PdfDocument(new PdfReader(new MemoryStream(pdf)));
-        return doc.GetNumberOfPages();
-    }
+    private static int PageCount(byte[] pdf) => TestPdf.PageCount(pdf);
 
     private static InvoiceAttachment Attachment(byte[] data, bool frozen = false) => new()
     {
@@ -72,5 +56,15 @@ public class PdfMergeServiceTests
             [Attachment(CreatePdf(1), frozen: true), Attachment(CreatePdf(2))]);
 
         PageCount(result).Should().Be(3);
+    }
+
+    [Fact]
+    public void MergeForPrint_DefekterAnhang_GibtNurRechnungZurueck()
+    {
+        var invoice = CreatePdf(1);
+
+        var result = _service.MergeForPrint(invoice, [Attachment("kein pdf"u8.ToArray())]);
+
+        result.Should().BeSameAs(invoice);
     }
 }

@@ -2,6 +2,7 @@
 @using Kuestencode.Faktura.Services
 @using MudBlazor
 @inject IXRechnungService XRechnungService
+@inject TimeProvider Clock
 @inject ISnackbar Snackbar
 @inject ILogger<SendEmailDialog> Logger
 
@@ -53,13 +54,16 @@
             <MudRadioGroup @bind-Value="_selectedFormat" T="EmailAttachmentFormat">
                 <MudText Typo="Typo.subtitle2" Class="mb-2">Anhang-Format:</MudText>
 
-                <MudRadio Value="@EmailAttachmentFormat.NormalPdf" Color="Color.Primary">
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
-                        <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Size="Size.Small" />
-                        <MudText>Normal PDF</MudText>
-                    </MudStack>
-                    <MudText Typo="Typo.caption" Class="ml-6">Standard-Rechnung als PDF</MudText>
-                </MudRadio>
+                @if (_plainPdfAllowed)
+                {
+                    <MudRadio Value="@EmailAttachmentFormat.NormalPdf" Color="Color.Primary">
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Size="Size.Small" />
+                            <MudText>Normal PDF</MudText>
+                        </MudStack>
+                        <MudText Typo="Typo.caption" Class="ml-6">Standard-Rechnung als PDF – Versand nur noch bis 31.12.2026 möglich</MudText>
+                    </MudRadio>
+                }
 
                 <MudRadio Value="@EmailAttachmentFormat.ZugferdPdf"
                           Color="Color.Primary"
@@ -116,6 +120,13 @@
                             </MudListItem>
                         }
                     </MudList>
+                    @if (!_plainPdfAllowed)
+                    {
+                        <MudText Typo="Typo.caption" Class="mt-1">
+                            Seit dem 01.01.2027 werden Rechnungen nur noch als E-Rechnung versendet.
+                            Ohne vollständige Daten ist kein Versand möglich.
+                        </MudText>
+                    }
                     <MudText Typo="Typo.caption" Class="mt-1">
                         Bitte ergänzen Sie die Daten in den
                         <MudLink Href="/settings/company">Firmeneinstellungen</MudLink> oder
@@ -162,7 +173,7 @@
         <MudButton OnClick="Send"
                    Variant="Variant.Filled"
                    Color="Color.Primary"
-                   Disabled="@(_sending || !IsValidEmail(_recipientEmail))"
+                   Disabled="@(_sending || !IsValidEmail(_recipientEmail) || !CanSendSelectedFormat)"
                    StartIcon="@Icons.Material.Filled.Send">
             @if (_sending)
             {
@@ -196,7 +207,8 @@
     private string _bccEmails = string.Empty;
     private bool _includeClosing = true;
     private bool _sending = false;
-    private EmailAttachmentFormat _selectedFormat = EmailAttachmentFormat.NormalPdf;
+    private EmailAttachmentFormat _selectedFormat;
+    private bool _plainPdfAllowed;
     private bool _isXRechnungValid = false;
     private List<string> _validationErrors = new();
     private bool _hasAdditionalRecipients = false;
@@ -204,6 +216,8 @@
     protected override async Task OnInitializedAsync()
     {
         _recipientEmail = CustomerEmail ?? string.Empty;
+        _plainPdfAllowed = EInvoiceMandate.AllowsPlainPdf(Clock);
+        _selectedFormat = _plainPdfAllowed ? EmailAttachmentFormat.NormalPdf : EmailAttachmentFormat.ZugferdPdf;
 
         // Pre-fill CC/BCC from last send if available
         if (Invoice != null)
@@ -226,7 +240,7 @@
             _isXRechnungValid = isValid;
             _validationErrors = missingFields;
 
-            if (!_isXRechnungValid && _selectedFormat != EmailAttachmentFormat.NormalPdf)
+            if (!_isXRechnungValid && _plainPdfAllowed)
             {
                 _selectedFormat = EmailAttachmentFormat.NormalPdf;
             }
@@ -237,6 +251,9 @@
             _validationErrors = new List<string> { $"Validierungsfehler: {ex.Message}" };
         }
     }
+
+    private bool CanSendSelectedFormat =>
+        _selectedFormat == EmailAttachmentFormat.NormalPdf ? _plainPdfAllowed : _isXRechnungValid;
 
     private void Cancel()
     {
@@ -266,9 +283,9 @@
             return;
         }
 
-        if (_selectedFormat != EmailAttachmentFormat.NormalPdf && !_isXRechnungValid)
+        if (!CanSendSelectedFormat)
         {
-            Snackbar.Add("XRechnung-Formate erfordern vollständige Daten.", Severity.Warning);
+            Snackbar.Add("E-Rechnungsformate erfordern vollständige Daten.", Severity.Warning);
             return;
         }
 

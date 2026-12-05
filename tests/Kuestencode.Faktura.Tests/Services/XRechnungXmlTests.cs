@@ -1,8 +1,5 @@
 using System.Xml.Linq;
 using FluentAssertions;
-using iText.Kernel.Pdf;
-using iText.Layout;
-using iText.Layout.Element;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
@@ -412,11 +409,31 @@ public class XRechnungXmlTests
 
         var bytes = await _service.GenerateZugferdPdfAsync(1);
 
-        using var pdf = new PdfDocument(new PdfReader(new MemoryStream(bytes)));
-        var catalog = pdf.GetCatalog().GetPdfObject();
-        catalog.GetAsArray(PdfName.AF).Size().Should().Be(1);
-        var names = catalog.GetAsDictionary(PdfName.Names).GetAsDictionary(PdfName.EmbeddedFiles).GetAsArray(PdfName.Names);
-        names.GetAsString(0).ToUnicodeString().Should().Be("factur-x.xml");
+        var file = TestPdf.AssociatedFiles(bytes).Should().ContainSingle().Subject;
+        file.Name.Should().Be("xrechnung.xml");
+        file.Relationship.Should().Be("Alternative");
+        XDocument.Parse(System.Text.Encoding.UTF8.GetString(file.Content)).Root!.Name.Should().Be(Rsm + "CrossIndustryInvoice");
+    }
+
+    [Fact]
+    public async Task ZugferdPdf_KennzeichnetDokumentImXmpAlsXRechnungsProfil()
+    {
+        _invoiceService.Setup(s => s.GetByIdAsync(1, true, true)).ReturnsAsync(MakeInvoice());
+        _pdfGeneratorService.Setup(p => p.GenerateInvoicePdfAsync(1)).ReturnsAsync(CreateMinimalPdf());
+
+        var bytes = await _service.GenerateZugferdPdfAsync(1);
+
+        var xmp = XDocument.Parse(TestPdf.Xmp(bytes));
+        XNamespace fx = "urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#";
+        string Value(string name) =>
+            xmp.Descendants(fx + name).Select(e => e.Value)
+                .Concat(xmp.Descendants().Attributes(fx + name).Select(a => a.Value))
+                .Single();
+
+        Value("DocumentType").Should().Be("INVOICE");
+        Value("DocumentFileName").Should().Be("xrechnung.xml");
+        Value("ConformanceLevel").Should().Be("XRECHNUNG");
+        Value("Version").Should().Be("1.0");
     }
 
     [Fact]
@@ -429,15 +446,7 @@ public class XRechnungXmlTests
         await act.Should().ThrowAsync<IOException>();
     }
 
-    private static byte[] CreateMinimalPdf()
-    {
-        using var stream = new MemoryStream();
-        using (var document = new Document(new PdfDocument(new PdfWriter(stream))))
-        {
-            document.Add(new Paragraph("Rechnung"));
-        }
-        return stream.ToArray();
-    }
+    private static byte[] CreateMinimalPdf() => TestPdf.Create(1, QuestPDF.Infrastructure.PDFA_Conformance.PDFA_3B);
 
     // ─── Steuersätze, Rabatt, Abschläge, negative Positionen ──────────────────
 

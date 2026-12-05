@@ -11,7 +11,7 @@ public record ModuleStatus(ManagedModule Module, string ContainerName, Container
 
 public interface IModuleControlService
 {
-    /// <summary>Alle konfigurierten Module, deren Container tatsächlich existiert.</summary>
+    /// <summary>Alle konfigurierten Module, deren Container existiert und für den Socket-Proxy freigegeben ist.</summary>
     Task<List<ModuleStatus>> GetStatusAsync(CancellationToken ct = default);
     Task StartAsync(string moduleKey, CancellationToken ct = default);
     Task StopAsync(string moduleKey, CancellationToken ct = default);
@@ -49,7 +49,7 @@ public class ModuleControlService : IModuleControlService
         var tasks = ConfiguredModules().Select(async module =>
         {
             var containerName = ContainerNameFor(module);
-            var state = await _docker.GetStateAsync(containerName, ct);
+            var state = await GetStateIfAllowedAsync(containerName, ct);
             return state == null ? null : new ModuleStatus(module, containerName, state);
         });
 
@@ -114,6 +114,23 @@ public class ModuleControlService : IModuleControlService
                 requires,
                 _configuration[$"ModuleControl:StopHints:{child.Key}"]);
         });
+
+    /// <summary>
+    /// Das Host-Image bringt Standard-ServiceUrls für alle Module mit. Eine Installation mit weniger Modulen
+    /// (z. B. nur Saldo und Locatio) gibt im Socket-Proxy nur ihre eigenen Container frei; die übrigen sind dort
+    /// schlicht nicht installiert, statt die ganze Modulsteuerung mit einem Fehler abzubrechen.
+    /// </summary>
+    private async Task<ContainerState?> GetStateIfAllowedAsync(string containerName, CancellationToken ct)
+    {
+        try
+        {
+            return await _docker.GetStateAsync(containerName, ct);
+        }
+        catch (DockerAccessDeniedException)
+        {
+            return null;
+        }
+    }
 
     private string ContainerNameFor(ManagedModule module) => string.Format(_containerNamePattern, module.Key.ToLowerInvariant());
 

@@ -30,7 +30,7 @@ Eine modulare Business-Software-Suite für kleine und mittelständische Unterneh
 
 ### PDF & Dokumente (Modul: Faktura)
 - **QuestPDF** - Moderne PDF-Generierung
-- **iText7** - PDF-Verarbeitung
+- **QuestPDF DocumentOperation** - PDF-Nachbearbeitung (ZUGFeRD-Anhang, Zusammenführen)
 - **QRCoder** - QR-Code-Generierung
 
 ### E-Mail

@@ -1,6 +1,4 @@
-using System.IO;
-using iText.Kernel.Pdf;
-using iText.Kernel.Utils;
+using QuestPDF.Fluent;
 using Kuestencode.Faktura.Models;
 
 namespace Kuestencode.Faktura.Services.Pdf;
@@ -31,28 +29,16 @@ public class PdfMergeService : IPdfMergeService
 
         try
         {
-            using var outputStream = new MemoryStream();
-            using var writer = new PdfWriter(outputStream);
-            using var destPdf = new PdfDocument(writer);
-            var merger = new PdfMerger(destPdf);
-
-            using (var invoiceStream = new MemoryStream(invoicePdf))
-            using (var invoiceReader = new PdfReader(invoiceStream))
-            using (var invoiceDoc = new PdfDocument(invoiceReader))
+            using var workspace = new PdfWorkspace();
+            var operation = DocumentOperation.LoadFile(workspace.Write("invoice.pdf", invoicePdf));
+            for (var i = 0; i < pdfAttachments.Count; i++)
             {
-                merger.Merge(invoiceDoc, 1, invoiceDoc.GetNumberOfPages());
+                operation = operation.MergeFile(workspace.Write($"attachment-{i}.pdf", pdfAttachments[i].Data));
             }
 
-            foreach (var attachment in pdfAttachments)
-            {
-                using var attachmentStream = new MemoryStream(attachment.Data);
-                using var attachmentReader = new PdfReader(attachmentStream);
-                using var attachmentDoc = new PdfDocument(attachmentReader);
-                merger.Merge(attachmentDoc, 1, attachmentDoc.GetNumberOfPages());
-            }
-
-            destPdf.Close();
-            return outputStream.ToArray();
+            var outputPath = workspace.PathFor("merged.pdf");
+            operation.Save(outputPath);
+            return File.ReadAllBytes(outputPath);
         }
         catch (Exception ex)
         {

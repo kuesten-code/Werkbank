@@ -19,6 +19,7 @@ public class EmailServiceTests
     private readonly Mock<IEmailMessageBuilder> _messageBuilder = new();
     private readonly Mock<IEmailEngine> _emailEngine = new();
     private readonly Mock<IPdfGeneratorService> _pdfGeneratorService = new();
+    private readonly FixedTimeProvider _clock = new(new DateTimeOffset(2026, 12, 15, 10, 0, 0, TimeSpan.Zero));
     private readonly EmailService _service;
 
     public EmailServiceTests()
@@ -26,7 +27,7 @@ public class EmailServiceTests
         _pdfGeneratorService.Setup(p => p.FreezeSnapshotAsync(It.IsAny<int>())).Returns(Task.CompletedTask);
         _service = new EmailService(
             _invoiceRepository.Object, _hostApiClient.Object, _messageBuilder.Object, _emailEngine.Object,
-            _pdfGeneratorService.Object, NullLogger<EmailService>.Instance);
+            _pdfGeneratorService.Object, _clock, NullLogger<EmailService>.Instance);
     }
 
     private static CompanyDto MakeCompanyDto() => new()
@@ -51,7 +52,7 @@ public class EmailServiceTests
         _messageBuilder
             .Setup(m => m.BuildInvoiceEmailAsync(
                 invoice, It.IsAny<Kuestencode.Core.Models.Company>(), "kunde@example.com",
-                null, EmailAttachmentFormat.NormalPdf, null, null))
+                null, It.IsAny<EmailAttachmentFormat>(), null, null))
             .ReturnsAsync(message ?? new EmailMessage
             {
                 RecipientEmail = "kunde@example.com",
@@ -158,9 +159,36 @@ public class EmailServiceTests
         var invoice = MakeInvoice(InvoiceStatus.Draft);
         SetupHappyPath(invoice);
 
-        await _service.SendInvoiceEmailAsync(1, "kunde@example.com");
+        await _service.SendInvoiceEmailAsync(1, "kunde@example.com", format: EmailAttachmentFormat.NormalPdf);
 
         _pdfGeneratorService.Verify(p => p.FreezeSnapshotAsync(1), Times.Once);
+    }
+
+    [Fact]
+    public async Task SendInvoiceEmail_NormalPdfAbStichtag_WirftUndVersendetNichts()
+    {
+        _clock.Now = new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        var invoice = MakeInvoice(InvoiceStatus.Draft);
+        SetupHappyPath(invoice);
+
+        var act = () => _service.SendInvoiceEmailAsync(1, "kunde@example.com", format: EmailAttachmentFormat.NormalPdf);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*01.01.2027*");
+        invoice.Status.Should().Be(InvoiceStatus.Draft);
+        _emailEngine.VerifyNoOtherCalls();
+    }
+
+    [Fact]
+    public async Task SendInvoiceEmail_ZugferdAbStichtag_WirdVersendet()
+    {
+        _clock.Now = new DateTimeOffset(2027, 1, 1, 0, 0, 0, TimeSpan.Zero);
+        var invoice = MakeInvoice(InvoiceStatus.Draft);
+        SetupHappyPath(invoice);
+
+        var result = await _service.SendInvoiceEmailAsync(1, "kunde@example.com", format: EmailAttachmentFormat.ZugferdPdf);
+
+        result.Should().BeTrue();
+        invoice.Status.Should().Be(InvoiceStatus.Sent);
     }
 
     [Fact]

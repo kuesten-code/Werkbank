@@ -17,11 +17,6 @@
     <PackageReference Include="SkiaSharp" Version="3.116.1" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="3.116.1" />
 
-    <!-- ZUGFeRD/XRechnung PDF embedding -->
-    <PackageReference Include="itext7" Version="8.0.5" />
-    <PackageReference Include="itext7.bouncy-castle-adapter" Version="8.0.5" />
-    <!-- Transitiv käme BouncyCastle 2.2.1 mit bekannten Lücken; innerhalb von 2.x API-kompatibel. -->
-    <PackageReference Include="BouncyCastle.Cryptography" Version="2.6.2" />
 
 
     <!-- Data Protection -->

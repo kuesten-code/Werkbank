@@ -18,6 +18,7 @@ public class EmailService : IEmailService
     private readonly IEmailMessageBuilder _messageBuilder;
     private readonly IEmailEngine _emailEngine;
     private readonly IPdfGeneratorService _pdfGeneratorService;
+    private readonly TimeProvider _clock;
     private readonly ILogger<EmailService> _logger;
 
     public EmailService(
@@ -26,6 +27,7 @@ public class EmailService : IEmailService
         IEmailMessageBuilder messageBuilder,
         IEmailEngine emailEngine,
         IPdfGeneratorService pdfGeneratorService,
+        TimeProvider clock,
         ILogger<EmailService> logger)
     {
         _invoiceRepository = invoiceRepository;
@@ -33,6 +35,7 @@ public class EmailService : IEmailService
         _messageBuilder = messageBuilder;
         _emailEngine = emailEngine;
         _pdfGeneratorService = pdfGeneratorService;
+        _clock = clock;
         _logger = logger;
     }
 
@@ -40,7 +43,7 @@ public class EmailService : IEmailService
         int invoiceId,
         string recipientEmail,
         string? customMessage = null,
-        EmailAttachmentFormat format = EmailAttachmentFormat.NormalPdf,
+        EmailAttachmentFormat format = EmailAttachmentFormat.ZugferdPdf,
         string? ccEmails = null,
         string? bccEmails = null,
         bool includeClosing = true)
@@ -55,6 +58,11 @@ public class EmailService : IEmailService
             if (string.IsNullOrWhiteSpace(recipientEmail))
             {
                 throw new ArgumentException("Empfänger-E-Mail-Adresse ist erforderlich", nameof(recipientEmail));
+            }
+
+            if (!EInvoiceMandate.IsAllowed(format, _clock))
+            {
+                throw new InvalidOperationException(EInvoiceMandate.PlainPdfNotAllowedMessage);
             }
 
             // Load company with email settings via Host API

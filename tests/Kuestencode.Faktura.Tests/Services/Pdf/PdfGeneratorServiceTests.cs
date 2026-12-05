@@ -73,6 +73,26 @@ public class PdfGeneratorServiceTests : IClassFixture<FakturaWebApplicationFacto
     }
 
     [Fact]
+    public void GeneratePdfWithCompany_ErzeugtPdfA3b()
+    {
+        var invoice = new Invoice
+        {
+            InvoiceNumber = "26-00501-RE",
+            InvoiceDate = new DateTime(2026, 7, 1),
+            CustomerId = 1,
+            Customer = new Customer { Name = "Nordlicht Media", Address = "Hafenstraße 1", City = "Hamburg", PostalCode = "20457" },
+            Items = [new InvoiceItem { Description = "Beratung", Quantity = 1, UnitPrice = 100m, VatRate = 19 }]
+        };
+
+        using var scope = _factory.Services.CreateScope();
+        var pdfBytes = scope.ServiceProvider.GetRequiredService<IPdfGeneratorService>().GeneratePdfWithCompany(invoice, MakeCompany());
+
+        var xmp = TestPdf.Xmp(pdfBytes);
+        xmp.Should().MatchRegex("pdfaid:part(=\"|>)3");
+        xmp.Should().MatchRegex("pdfaid:conformance(=\"|>)B");
+    }
+
+    [Fact]
     public async Task GenerateInvoicePdfAsync_AbschlagMitVerknuepfterAbschlagsrechnungAusDb_LaedtQuellrechnungUndErzeugtPdf()
     {
         int finalInvoiceId;

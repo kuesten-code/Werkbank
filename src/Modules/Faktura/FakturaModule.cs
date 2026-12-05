@@ -8,6 +8,7 @@ using Kuestencode.Faktura.Services.Pdf.Layouts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using FakturaRepo = Kuestencode.Faktura.Data.Repositories;
 
 namespace Kuestencode.Faktura;
@@ -56,6 +57,7 @@ public static class FakturaModule
         services.AddScoped<Kuestencode.Core.Interfaces.IEmailEngine, Kuestencode.Shared.ApiClients.RemoteEmailEngine>();
         services.AddScoped<IEmailMessageBuilder, EmailMessageBuilder>();
         services.AddScoped<Services.IEmailService, EmailService>();
+        services.TryAddSingleton(TimeProvider.System);
 
         // Register PDF Services
         services.AddScoped<PdfTemplateEngine>();

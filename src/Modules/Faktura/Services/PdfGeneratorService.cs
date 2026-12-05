@@ -166,7 +166,9 @@ public class PdfGeneratorService : IPdfGeneratorService
                 page.Content().Element(c => layoutRenderer.RenderContent(c, invoice, company));
                 page.Footer().Element(c => layoutRenderer.RenderFooter(c, company));
             });
-        });
+        })
+        // PDF/A-3 ist Voraussetzung, damit ein ZUGFeRD-Anhang als E-Rechnung erkannt wird
+        .WithSettings(new DocumentSettings { PDFA_Conformance = PDFA_Conformance.PDFA_3B });
 
         var pdfBytes = document.GeneratePdf();
         _logger.LogInformation(

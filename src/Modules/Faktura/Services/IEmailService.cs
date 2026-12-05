@@ -8,7 +8,7 @@ public interface IEmailService
         int invoiceId,
         string recipientEmail,
         string? customMessage = null,
-        EmailAttachmentFormat format = EmailAttachmentFormat.NormalPdf,
+        EmailAttachmentFormat format = EmailAttachmentFormat.ZugferdPdf,
         string? ccEmails = null,
         string? bccEmails = null,
         bool includeClosing = true);

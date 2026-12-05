@@ -20,6 +20,7 @@ public class InvoiceController : ControllerBase
     private readonly IPdfMergeService _pdfMergeService;
     private readonly IEmailService _emailService;
     private readonly IHostApiClient _hostApiClient;
+    private readonly TimeProvider _clock;
     private readonly ILogger<InvoiceController> _logger;
 
     public InvoiceController(
@@ -29,6 +30,7 @@ public class InvoiceController : ControllerBase
         IPdfMergeService pdfMergeService,
         IEmailService emailService,
         IHostApiClient hostApiClient,
+        TimeProvider clock,
         ILogger<InvoiceController> logger)
     {
         _invoiceService = invoiceService;
@@ -37,6 +39,7 @@ public class InvoiceController : ControllerBase
         _pdfMergeService = pdfMergeService;
         _emailService = emailService;
         _hostApiClient = hostApiClient;
+        _clock = clock;
         _logger = logger;
     }
 
@@ -330,11 +333,17 @@ public class InvoiceController : ControllerBase
                 return BadRequest("Recipient email is required");
             }
 
+            var format = request?.Format ?? EmailAttachmentFormat.ZugferdPdf;
+            if (!EInvoiceMandate.IsAllowed(format, _clock))
+            {
+                return BadRequest(EInvoiceMandate.PlainPdfNotAllowedMessage);
+            }
+
             await _emailService.SendInvoiceEmailAsync(
                 id,
                 recipientEmail,
                 request?.CustomMessage,
-                request?.Format ?? EmailAttachmentFormat.NormalPdf,
+                format,
                 request?.CcEmails,
                 request?.BccEmails);
 
@@ -578,6 +587,6 @@ public record AuditChainVerificationDto(bool IsValid, long? BrokenAtSequenceNumb
 public record SendInvoiceRequest(
     string? RecipientEmail = null,
     string? CustomMessage = null,
-    EmailAttachmentFormat Format = EmailAttachmentFormat.NormalPdf,
+    EmailAttachmentFormat Format = EmailAttachmentFormat.ZugferdPdf,
     string? CcEmails = null,
     string? BccEmails = null);
