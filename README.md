@@ -1,6 +1,21 @@
 # Küstencode Werkbank
 
-Küstencode Werkbank ist eine selbst gehostete, modulare Business-Suite für Rechnungsstellung, Buchhaltung, Zeiterfassung und Projektmanagement – für Selbstständige und kleine Unternehmen, die ihre Geschäftsdaten unter eigener Kontrolle behalten wollen, statt sie einem SaaS-Anbieter anzuvertrauen.
+**Open-Source-Büro- und Buchhaltungssoftware für deutsche Kleinunternehmer, Freiberufler und Handwerker – self-hosted, modular und ohne Abo.**
+
+Angebote, Rechnungen und E-Rechnungen (XRechnung, ZUGFeRD), Zeiterfassung, Projektverwaltung, Belegerfassung per OCR, EÜR und DATEV-Export – auf dem eigenen Server statt in der Cloud.
+
+- **Produktseite & Screenshots:** [kuesten-code.de/werkbank](https://kuesten-code.de/werkbank/)
+- **Architektur & Module im Detail:** [kuesten-code.de/werkbank/architektur](https://kuesten-code.de/werkbank/architektur/)
+- **Devlog:** [kuesten-code.de/devlog-werkbank.html](https://kuesten-code.de/devlog-werkbank.html)
+- **Einrichtung & Support:** [Werkbank einrichten lassen](https://kuesten-code.de/werkbank/)
+- **Lizenz:** [MIT](LICENSE)
+
+## Warum Werkbank?
+
+- **Deutsches Steuer- und Rechtsumfeld:** E-Rechnungen nach EN 16931 (XRechnung & ZUGFeRD), Kleinunternehmerregelung nach § 19 UStG, Reverse Charge nach § 13b UStG, EÜR nach § 4 Abs. 3 EStG, DATEV-Buchungsstapel (EXTF, SKR03/SKR04)
+- **Modular:** Jedes Modul ist ein eigener Docker-Container – installiert wird nur, was gebraucht wird
+- **Volle Datenhoheit:** Eigene PostgreSQL-Datenbank auf Server, VPS, NAS oder Homeserver – keine Cloud-Pflicht
+- **Kostenlos:** Open Source unter MIT-Lizenz, kein Abo, keine Nutzerlizenzen
 
 
 ## Was ist Werkbank?
@@ -92,7 +107,20 @@ Finanzbuchhaltung mit Einnahmen-Überschuss-Rechnung (EÜR) und DATEV-Export.
 - DATEV-Export: Buchungsstapel im EXTF-Format (Windows-1252, BU-Schlüssel)
 - Belege-ZIP-Export: PDFs aus Faktura und Recepta gesammelt
 - PDF-Report: EÜR-Bericht mit Deckblatt, Zusammenfassung und Detailtabellen
-- Integration mit Faktura (Einnahmen) und Recepta (Ausgaben)
+- Integration mit Faktura (Einnahmen), Recepta (Ausgaben) und Locatio (Vermietung)
+
+### Locatio
+
+Verwaltung von Einkünften aus Vermietung und Verpachtung.
+
+**Features:**
+- Gebäude und Mieteinheiten verwalten
+- Mieteingänge und Kosten mit eigenen Kategorien erfassen
+- Darlehen mit Zahlungsverlauf (Zins- und Tilgungsanteile)
+- AfA auf Basis der Anschaffungsdaten
+- Nebenkostenabrechnung und Übergabeprotokolle
+- Veräußerungsgewinn bei Verkauf einer Immobilie
+- Übergabe an Saldo für die steuerliche Auswertung
 
 ## Technologie-Stack
 
@@ -114,13 +142,15 @@ Küstencode Werkbank wird als Docker-Compose-Stack betrieben (z.B. auf einem NAS
 - Docker
 - Docker Compose
 
-### Schnellstart
+### Ausprobieren (aus dem Quellcode)
 
 ```bash
-git clone https://github.com/kuesten-code/Werkbank.git
-cd Werkbank
+git clone https://github.com/kuesten-code/werkbank.git
+cd werkbank
 docker compose up -d
 ```
+
+Dieser Stack baut die Module lokal und nutzt Entwicklungs-Defaults – nicht für den Produktivbetrieb geeignet.
 
 Die Anwendung ist dann erreichbar unter:
 - **Host/Übersicht:** http://localhost:8080
@@ -130,12 +160,23 @@ Die Anwendung ist dann erreichbar unter:
 - **Acta:** http://localhost:8080/acta
 - **Recepta:** http://localhost:8080/recepta
 - **Saldo:** http://localhost:8080/saldo
+- **Locatio:** http://localhost:8080/locatio
 
-### Produktions-Deployment
+### Produktivbetrieb
 
-Für Produktionsumgebungen liegt ein fertiger Stack im aktuellen Release. 
-Dieser muss heruntergeladen und entpackt werden. 
-Dann die setup shell (Linux) oder die Powershell (Windows) ausführen.
+Für Produktionsumgebungen liegt ein fertiger Stack (Inhalt von [Installation/](Installation/)) im aktuellen [Release](https://github.com/kuesten-code/werkbank/releases/latest):
+
+```bash
+cp .env.example .env   # POSTGRES_PASSWORD setzen
+./setup.sh             # Windows: setup.ps1 – erzeugt JWT_SECRET und startet den Stack
+```
+
+Konfiguration, Updates und Backups: [Installation/README.md](Installation/README.md)
+
+## Selbst hosten oder einrichten lassen?
+
+- **Selbst hosten (0 €):** Freie Nutzung unter MIT-Lizenz auf eigener Infrastruktur.
+- **Einrichten lassen:** Installation auf deinem Server oder VPS, Einrichtung von Firmendaten, Briefpapier und Kontenrahmen sowie persönliche Einweisung – optional mit Wartungsvertrag. Mehr unter [kuesten-code.de/werkbank](https://kuesten-code.de/werkbank/).
 
 ## Entwicklung
 
@@ -163,7 +204,8 @@ src/
 │   ├── Rapport/             # Zeiterfassungsmodul
 │   ├── Acta/                # Projektverwaltungsmodul
 │   ├── Recepta/             # Eingangsrechnungsmodul
-│   └── Saldo/               # EÜR und DATEV-Export
+│   ├── Saldo/               # EÜR und DATEV-Export
+│   └── Locatio/             # Vermietung und Verpachtung
 ├── Kuestencode.Shared.Contracts/    # DTOs für Modul-Kommunikation
 └── Kuestencode.Shared.ApiClients/   # HTTP-Clients für API-Aufrufe
 ```
@@ -178,8 +220,12 @@ Küstencode Werkbank folgt einer modularen Microservice-Architektur:
 - **Kommunikation** erfolgt über REST-APIs und geteilte Contracts
 - **Deployment** Als Container (Produktion)
 
-Detaillierte Dokumentation: [ARCHITECTURE.md](ARCHITECTURE.md)
+Detaillierte Dokumentation: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
 ## Lizenz
 
 MIT License – Copyright 2026 Kevin Schulze
+
+## English Summary
+
+**Küstencode Werkbank** is a modular, self-hosted open-source suite for invoicing, quotes, time tracking, project management, receipt OCR and bookkeeping, tailored to German freelancers and small businesses. It is built with .NET 9, Blazor Server, PostgreSQL and Docker and supports XRechnung and ZUGFeRD e-invoices (EN 16931), the German small-business rule (§ 19 UStG), cash-basis accounting (EÜR) and DATEV exports. Each module runs in its own container and can be enabled or disabled independently.
