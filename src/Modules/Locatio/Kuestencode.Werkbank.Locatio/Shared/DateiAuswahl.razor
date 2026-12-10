@@ -21,14 +21,6 @@
             return;
         }
 
-        // Browser melden PDFs teils ohne Content-Type.
-        var contentType = string.IsNullOrEmpty(datei.ContentType) && datei.Name.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)
-            ? "application/pdf"
-            : datei.ContentType;
-
-        await using var stream = datei.OpenReadStream(DateiUpload.MaxGroesse);
-        using var puffer = new MemoryStream();
-        await stream.CopyToAsync(puffer);
-        await ValueChanged.InvokeAsync(new DateiUpload(datei.Name, contentType, puffer.ToArray()));
+        await ValueChanged.InvokeAsync(await datei.ZuUploadAsync());
     }
 }

@@ -1,0 +1,118 @@
+@inherits LocatioKomponente
+@inject IEinheitsbildService BildService
+
+<MudPaper Class="pa-4 mb-4" Elevation="1">
+    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
+        <MudText Typo="Typo.subtitle2">Bilder</MudText>
+        @* Ohne Obergrenze: MudBlazor wirft bei mehr Dateien als MaximumFileCount eine unbehandelte Exception. *@
+        <MudFileUpload T="IReadOnlyList<IBrowserFile>" Accept=".jpg,.jpeg,.png" FilesChanged="HochladenAsync"
+                       MaximumFileCount="int.MaxValue" Disabled="_laedtHoch">
+            <ActivatorContent>
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.AddPhotoAlternate" Disabled="_laedtHoch">
+                    @(_laedtHoch ? "Wird hochgeladen …" : "Bilder hinzufügen")
+                </MudButton>
+            </ActivatorContent>
+        </MudFileUpload>
+    </MudStack>
+
+    @if (_bilder.Count == 0)
+    {
+        <MudText Typo="Typo.body2" Color="Color.Secondary">Keine Bilder hinterlegt.</MudText>
+    }
+    else
+    {
+        <div class="einheit-bilder">
+            @for (var i = 0; i < _bilder.Count; i++)
+            {
+                var index = i;
+                var bild = _bilder[i];
+                <div class="einheit-bild" @key="bild.Id">
+                    <img src="@Pfad(bild)" alt="Bild @(index + 1)" loading="lazy" @onclick="() => AnzeigenAsync(index)" />
+                    <MudIconButton Class="einheit-bild-loeschen" Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"
+                                   OnClick="() => LoeschenAsync(bild)" />
+                </div>
+            }
+        </div>
+    }
+</MudPaper>
+
+@code {
+    private const int MaxKantenlaenge = 2560;
+
+    private static readonly DialogOptions BildOptionen = new()
+    {
+        MaxWidth = MaxWidth.Large,
+        FullWidth = true,
+        CloseOnEscapeKey = true,
+        CloseButton = true
+    };
+
+    [Parameter] public Guid EinheitId { get; set; }
+
+    private List<Einheitsbild> _bilder = new();
+    private bool _laedtHoch;
+
+    protected override Task OnParametersSetAsync() => LadeAsync();
+
+    private async Task LadeAsync() => _bilder = await BildService.GetByEinheitAsync(EinheitId);
+
+    private static string Pfad(Einheitsbild bild) => $"api/locatio/dokumente/{bild.DokumentId}";
+
+    private async Task HochladenAsync(IReadOnlyList<IBrowserFile> dateien)
+    {
+        _laedtHoch = true;
+        var gespeichert = 0;
+        foreach (var datei in dateien)
+        {
+            var bild = await VerkleinernAsync(datei);
+            if (bild != null && await VersucheAsync(async () => await BildService.AddAsync(EinheitId, await bild.ZuUploadAsync())))
+                gespeichert++;
+        }
+        _laedtHoch = false;
+
+        if (gespeichert > 0)
+            Snackbar.Add(gespeichert == 1 ? "Bild gespeichert." : $"{gespeichert} Bilder gespeichert.", Severity.Success);
+        await LadeAsync();
+    }
+
+    /// <summary>
+    /// Handyfotos haben oft mehrere MB. Im Browser verkleinert bleiben Seite und Datenbank-Backup schlank;
+    /// nebenbei entfallen EXIF-Daten wie der Aufnahmeort.
+    /// </summary>
+    private async Task<IBrowserFile?> VerkleinernAsync(IBrowserFile datei)
+    {
+        if (!DateiUpload.IstBildTyp(datei.ContentType))
+        {
+            Snackbar.Add($"{datei.Name}: Als Bild sind nur JPEG und PNG erlaubt.", Severity.Warning);
+            return null;
+        }
+
+        try
+        {
+            var verkleinert = await datei.RequestImageFileAsync(datei.ContentType, MaxKantenlaenge, MaxKantenlaenge);
+            if (verkleinert.Size <= DateiUpload.MaxGroesse)
+                return verkleinert;
+
+            Snackbar.Add($"{datei.Name}: Die Datei darf maximal 20 MB groß sein.", Severity.Warning);
+        }
+        catch (JSException)
+        {
+            Snackbar.Add($"{datei.Name} konnte nicht als Bild gelesen werden.", Severity.Warning);
+        }
+        return null;
+    }
+
+    private Task AnzeigenAsync(int index) => DialogService.ShowAsync<BildDialog>(null, new DialogParameters<BildDialog>
+    {
+        { x => x.Quellen, _bilder.Select(Pfad).ToList() },
+        { x => x.StartIndex, index }
+    }, BildOptionen);
+
+    private async Task LoeschenAsync(Einheitsbild bild)
+    {
+        if (!await BestaetigeAsync("Bild löschen?"))
+            return;
+        await VersucheAsync(() => BildService.DeleteAsync(bild.Id), "Bild gelöscht.");
+        await LadeAsync();
+    }
+}

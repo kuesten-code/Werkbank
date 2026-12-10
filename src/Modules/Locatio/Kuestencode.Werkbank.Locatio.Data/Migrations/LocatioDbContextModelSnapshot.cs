@@ -131,6 +131,32 @@ namespace Kuestencode.Werkbank.Locatio.Data.Migrations
                     b.ToTable("Dokumente", "locatio");
                 });
 
+            modelBuilder.Entity("Kuestencode.Werkbank.Locatio.Domain.Entities.Einheitsbild", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<Guid>("DokumentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("MieteinheitId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DokumentId");
+
+                    b.HasIndex("MieteinheitId");
+
+                    b.ToTable("Einheitsbilder", "locatio");
+                });
+
             modelBuilder.Entity("Kuestencode.Werkbank.Locatio.Domain.Entities.Gebaeude", b =>
                 {
                     b.Property<Guid>("Id")
@@ -576,6 +602,21 @@ namespace Kuestencode.Werkbank.Locatio.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Darlehen");
+                });
+
+            modelBuilder.Entity("Kuestencode.Werkbank.Locatio.Domain.Entities.Einheitsbild", b =>
+                {
+                    b.HasOne("Kuestencode.Werkbank.Locatio.Domain.Entities.Dokument", null)
+                        .WithMany()
+                        .HasForeignKey("DokumentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Kuestencode.Werkbank.Locatio.Domain.Entities.Mieteinheit", null)
+                        .WithMany()
+                        .HasForeignKey("MieteinheitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Kuestencode.Werkbank.Locatio.Domain.Entities.Kostenposten", b =>

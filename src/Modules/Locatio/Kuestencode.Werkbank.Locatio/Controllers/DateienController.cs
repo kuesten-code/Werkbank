@@ -34,7 +34,9 @@ public class DateienController : ControllerBase
         _logger = logger;
     }
 
+    // Ein Dokument ändert sich nie – ein Ersatz bekommt eine neue Id. Die Bildergalerie lädt so nicht bei jedem Aufruf alle Fotos neu.
     [HttpGet("dokumente/{id:guid}")]
+    [ResponseCache(Duration = 31_536_000, Location = ResponseCacheLocation.Client)]
     public async Task<IActionResult> Dokument(Guid id)
     {
         await using var db = await _dbFactory.CreateDbContextAsync();

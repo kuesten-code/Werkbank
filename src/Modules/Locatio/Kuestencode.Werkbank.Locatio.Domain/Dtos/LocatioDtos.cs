@@ -28,7 +28,10 @@ public record DateiUpload(string Dateiname, string ContentType, byte[] Inhalt)
 {
     public const long MaxGroesse = 20 * 1024 * 1024;
 
-    private static readonly string[] ErlaubteTypen = ["application/pdf", "image/jpeg", "image/png"];
+    private static readonly string[] BildTypen = ["image/jpeg", "image/png"];
+    private static readonly string[] ErlaubteTypen = ["application/pdf", .. BildTypen];
+
+    public static bool IstBildTyp(string contentType) => BildTypen.Contains(contentType, StringComparer.OrdinalIgnoreCase);
 
     public Entities.Dokument ZuDokument()
     {

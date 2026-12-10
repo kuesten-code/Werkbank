@@ -217,6 +217,17 @@ public class DomainTests
         zuGross.Should().Throw<InvalidOperationException>();
     }
 
+    [Theory]
+    [InlineData("image/jpeg", true)]
+    [InlineData("IMAGE/PNG", true)]
+    [InlineData("application/pdf", false)]
+    [InlineData("image/heic", false)]
+    [InlineData("", false)]
+    public void DateiUpload_IstBildTyp(string contentType, bool erwartet)
+    {
+        DateiUpload.IstBildTyp(contentType).Should().Be(erwartet);
+    }
+
     [Fact]
     public void Veraeusserungsgewinn_UeberschlagUndHaltedauer()
     {

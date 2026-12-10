@@ -1,0 +1,32 @@
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">Bild @(_index + 1) von @Quellen.Count</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.Center">
+            @if (Quellen.Count > 1)
+            {
+                <MudIconButton Icon="@Icons.Material.Filled.ChevronLeft" OnClick="() => Blaettern(-1)" />
+            }
+            <img src="@Quellen[_index]" alt="Bild @(_index + 1)" class="einheit-bild-gross" />
+            @if (Quellen.Count > 1)
+            {
+                <MudIconButton Icon="@Icons.Material.Filled.ChevronRight" OnClick="() => Blaettern(1)" />
+            }
+        </MudStack>
+    </DialogContent>
+    <DialogActions>
+        <MudButton StartIcon="@Icons.Material.Filled.Download" Href="@Quellen[_index]" Target="_blank">Herunterladen</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter] public IReadOnlyList<string> Quellen { get; set; } = [];
+    [Parameter] public int StartIndex { get; set; }
+
+    private int _index;
+
+    protected override void OnInitialized() => _index = StartIndex;
+
+    private void Blaettern(int richtung) => _index = (_index + richtung + Quellen.Count) % Quellen.Count;
+}

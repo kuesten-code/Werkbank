@@ -101,8 +101,14 @@ public class EinheitService : IEinheitService
                 "Die Einheit hat Buchungen und kann nicht gelöscht werden. Verkaufte Einheiten bleiben archiviert.");
 
         var protokolle = await db.Uebergabeprotokolle.Where(p => p.MieteinheitId == id).ToListAsync();
+        var bilder = await db.Einheitsbilder.Where(b => b.MieteinheitId == id).ToListAsync();
+        var dokumentIds = protokolle.Select(p => p.DokumentId).Concat(bilder.Select(b => b.DokumentId)).ToList();
+        if (einheit.GrundrissId is { } grundrissId)
+            dokumentIds.Add(grundrissId);
+
         db.Uebergabeprotokolle.RemoveRange(protokolle);
-        db.Dokumente.RemoveRange(protokolle.Select(p => new Dokument { Id = p.DokumentId }));
+        db.Einheitsbilder.RemoveRange(bilder);
+        db.Dokumente.RemoveRange(dokumentIds.Select(dokumentId => new Dokument { Id = dokumentId }));
         db.Mieteinheiten.Remove(einheit);
         await db.SaveChangesAsync();
     }
