@@ -6,7 +6,7 @@
                     <MudTextField @bind-Value="Einheit.Bezeichnung" Label="Bezeichnung" Variant="Variant.Outlined" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="2">
-                    <MudNumericField T="decimal?" @bind-Value="Einheit.Flaeche" Label="Fläche (m²)" Variant="Variant.Outlined" Min="0" />
+                    <MudNumericField T="decimal?" @bind-Value="Einheit.Flaeche" Label="Fläche (m²)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="0.##" Min="0" />
                 </MudItem>
                 <MudItem xs="12" sm="3">
                     <MudSelect T="EinheitArt" @bind-Value="Einheit.Art" Label="Art" Variant="Variant.Outlined">
@@ -35,11 +35,11 @@
             {
                 <MudGrid Spacing="2">
                     <MudItem xs="12" sm="6">
-                        <MudNumericField T="decimal" @bind-Value="Einheit.Kaltmiete" Variant="Variant.Outlined" Min="0"
+                        <MudNumericField T="decimal" @bind-Value="Einheit.Kaltmiete" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0"
                                          Label="@(Einheit.IstUstPflichtig ? "Kaltmiete netto (€/Monat)" : "Bruttokaltmiete (€/Monat)")" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="NK-Vorauszahlung (€/Monat)" Variant="Variant.Outlined" Min="0" />
+                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="NK-Vorauszahlung (€/Monat)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
                     </MudItem>
                     @if (Einheit.Art == EinheitArt.Gewerbe)
                     {
@@ -47,7 +47,7 @@
                             <MudSwitch T="bool" @bind-Value="Einheit.UstOption" Color="Color.Primary" Label="Umsatzsteuer-Option" />
                         </MudItem>
                         <MudItem xs="12" sm="4">
-                            <MudNumericField T="decimal" @bind-Value="Einheit.UstSatz" Label="Steuersatz (%)" Variant="Variant.Outlined"
+                            <MudNumericField T="decimal" @bind-Value="Einheit.UstSatz" Label="Steuersatz (%)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="0.##"
                                              Min="0" Max="100" Disabled="@(!Einheit.UstOption)" />
                         </MudItem>
                         <MudItem xs="12" sm="4">

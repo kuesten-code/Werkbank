@@ -16,10 +16,10 @@
                     <DatumFeld Label="Für Monat" @bind-Value="_monat" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Eingang.Kaltmiete" Label="Kaltmiete (€)" Variant="Variant.Outlined" Min="0" />
+                    <MudNumericField T="decimal" @bind-Value="Eingang.Kaltmiete" Label="Kaltmiete (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Eingang.Nebenkosten" Label="NK-Vorauszahlung (€)" Variant="Variant.Outlined" Min="0" />
+                    <MudNumericField T="decimal" @bind-Value="Eingang.Nebenkosten" Label="NK-Vorauszahlung (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
                 </MudItem>
             </MudGrid>
             @if (UstSatz > 0)

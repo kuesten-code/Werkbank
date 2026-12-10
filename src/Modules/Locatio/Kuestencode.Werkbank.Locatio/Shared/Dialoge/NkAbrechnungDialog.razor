@@ -9,7 +9,7 @@
                     <MudNumericField T="int" @bind-Value="Abrechnung.Jahr" Label="Abrechnungsjahr" Variant="Variant.Outlined" Min="2000" Max="2100" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudNumericField T="decimal" @bind-Value="Abrechnung.Ergebnis" Label="Ergebnis (€)" Variant="Variant.Outlined"
+                    <MudNumericField T="decimal" @bind-Value="Abrechnung.Ergebnis" Label="Ergebnis (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2"
                                      HelperText="+ Nachzahlung Mieter, − Erstattung" />
                 </MudItem>
                 <MudItem xs="12" sm="4">

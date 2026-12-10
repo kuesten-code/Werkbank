@@ -4,11 +4,11 @@
             <DatumFeld Label="Zahlungsdatum" @bind-Value="_zahlungsdatum" Required="true" />
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Zahlung.Zinsanteil" Label="Zinsanteil (€)" Variant="Variant.Outlined" Min="0"
+                    <MudNumericField T="decimal" @bind-Value="Zahlung.Zinsanteil" Label="Zinsanteil (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0"
                                      HelperText="Werbungskosten, geht an Saldo" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Zahlung.Tilgungsanteil" Label="Tilgungsanteil (€)" Variant="Variant.Outlined" Min="0"
+                    <MudNumericField T="decimal" @bind-Value="Zahlung.Tilgungsanteil" Label="Tilgungsanteil (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0"
                                      HelperText="Nicht abziehbar, geht nicht an Saldo" />
                 </MudItem>
             </MudGrid>

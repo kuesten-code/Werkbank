@@ -34,11 +34,11 @@
                     <MudTextField @bind-Value="Posten.Beschreibung" Label="Beschreibung" Variant="Variant.Outlined" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudNumericField T="decimal" @bind-Value="Posten.Betrag" Label="Getragener Betrag (€)" Variant="Variant.Outlined"
+                    <MudNumericField T="decimal" @bind-Value="Posten.Betrag" Label="Getragener Betrag (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2"
                                      HelperText="Nur dieser Betrag geht an Saldo" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudNumericField T="decimal?" @bind-Value="Posten.Gesamtbetrag" Label="Gesamtbetrag (€, optional)" Variant="Variant.Outlined"
+                    <MudNumericField T="decimal?" @bind-Value="Posten.Gesamtbetrag" Label="Gesamtbetrag (€, optional)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2"
                                      HelperText="Nur zur Dokumentation" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
