@@ -136,23 +136,79 @@ public class BuchungsServiceTests
     }
 
     [Fact]
-    public async Task ErfasseMonat_NurVermieteteEigeneEinheitenOhneBestehendenEintrag()
+    public async Task ErfasseMonat_VermieteteEigeneEinheitenUndFremdeigentumMitNk_OhneBestehendenEintrag()
     {
         var vermietet = TestDaten.Einheit("Whg 1");
         var gekuendigt = TestDaten.Einheit("Whg 2", EinheitStatus.Gekuendigt);
         var bereitsErfasst = TestDaten.Einheit("Whg 3");
         var leer = TestDaten.Einheit("Whg 4", EinheitStatus.Leer);
-        var fremd = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum);
-        _daten.Gebaeude(einheiten: [vermietet, gekuendigt, bereitsErfasst, leer, fremd]);
+        var fremd = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, kaltmiete: 0m, nebenkosten: 150m);
+        var fremdOhneNk = TestDaten.Einheit("Whg 6", EinheitStatus.Fremdeigentum, kaltmiete: 0m, nebenkosten: 0m);
+        _daten.Gebaeude(einheiten: [vermietet, gekuendigt, bereitsErfasst, leer, fremd, fremdOhneNk]);
         _daten.Speichere(new Mieteingang { Id = Guid.NewGuid(), MieteinheitId = bereitsErfasst.Id, Zahlungsdatum = new(2026, 3, 2), Monat = new(2026, 3, 1), Kaltmiete = 800m });
         var service = new MieteingangService(_daten.Factory);
 
         var anzahl = await service.ErfasseMonatAsync(new DateOnly(2026, 3, 15), new DateOnly(2026, 3, 3));
 
-        anzahl.Should().Be(2);
+        anzahl.Should().Be(3);
         var eingaenge = await service.GetAsync(2026);
-        eingaenge.Should().HaveCount(3);
-        eingaenge.Where(e => e.MieteinheitId == vermietet.Id).Single().Netto.Should().Be(1000m);
+        eingaenge.Should().HaveCount(4);
+        var miete = eingaenge.Single(e => e.MieteinheitId == vermietet.Id);
+        miete.Netto.Should().Be(1000m);
+        miete.IstDurchlaufend.Should().BeFalse();
+        var nk = eingaenge.Single(e => e.MieteinheitId == fremd.Id);
+        nk.Nebenkosten.Should().Be(150m);
+        nk.IstDurchlaufend.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Mieteingang_Fremdeigentum_NurNebenkostenUndDurchlaufend()
+    {
+        var fremd = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, kaltmiete: 0m, nebenkosten: 150m);
+        _daten.Gebaeude(einheiten: [fremd]);
+        var service = new MieteingangService(_daten.Factory);
+
+        await service.SaveAsync(new Mieteingang { MieteinheitId = fremd.Id, Zahlungsdatum = new(2026, 3, 3), Monat = new(2026, 3, 1), Nebenkosten = 150m });
+        var mitKaltmiete = () => service.SaveAsync(new Mieteingang
+        {
+            MieteinheitId = fremd.Id, Zahlungsdatum = new(2026, 4, 3), Monat = new(2026, 4, 1), Kaltmiete = 500m, Nebenkosten = 150m
+        });
+
+        await mitKaltmiete.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Kaltmiete*");
+        (await service.GetAsync(2026)).Should().ContainSingle().Which.IstDurchlaufend.Should().BeTrue();
+    }
+
+    [Fact]
+    public async Task Mieteingang_NachKaufDerEinheit_AlteZahlungBleibtDurchlaufend_NeueIstEinnahme()
+    {
+        var fremd = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, kaltmiete: 0m, nebenkosten: 150m);
+        _daten.Gebaeude(einheiten: [fremd]);
+        var service = new MieteingangService(_daten.Factory);
+        var alt = await service.SaveAsync(new Mieteingang { MieteinheitId = fremd.Id, Zahlungsdatum = new(2026, 3, 3), Monat = new(2026, 3, 1), Nebenkosten = 150m });
+
+        fremd.Status = EinheitStatus.Vermietet;
+        fremd.Kaltmiete = 700m;
+        await new EinheitService(_daten.Factory).SaveAsync(fremd);
+        alt.Kaltmiete = 700m;
+        var altMitKaltmiete = () => service.SaveAsync(alt);
+        await service.SaveAsync(new Mieteingang { MieteinheitId = fremd.Id, Zahlungsdatum = new(2026, 4, 3), Monat = new(2026, 4, 1), Kaltmiete = 700m, Nebenkosten = 150m });
+
+        await altMitKaltmiete.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Kaltmiete*");
+        var eingaenge = await service.GetAsync(2026);
+        eingaenge.Single(e => e.Monat.Month == 3).IstDurchlaufend.Should().BeTrue();
+        eingaenge.Single(e => e.Monat.Month == 4).IstDurchlaufend.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task NkAbrechnung_Fremdeigentum_IstDurchlaufend()
+    {
+        var fremd = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, kaltmiete: 0m, nebenkosten: 150m);
+        _daten.Gebaeude(einheiten: [fremd]);
+        var service = new NebenkostenabrechnungService(_daten.Factory);
+
+        await service.SaveAsync(new Nebenkostenabrechnung { MieteinheitId = fremd.Id, Jahr = 2025, Ergebnis = -40m, Zahlungsdatum = new(2026, 5, 2) });
+
+        (await service.GetByEinheitAsync(fremd.Id)).Should().ContainSingle().Which.IstDurchlaufend.Should().BeTrue();
     }
 
     [Fact]

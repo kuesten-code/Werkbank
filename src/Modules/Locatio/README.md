@@ -23,7 +23,7 @@ Die Services arbeiten direkt mit `IDbContextFactory<LocatioDbContext>`; eigene R
 
 | Thema | Regel |
 |-------|-------|
-| Fremdeigentum | Reine Markierung. Keine Einnahmen, Kosten oder AfA, keine Anschaffungsdaten. |
+| Fremdeigentum | Keine Einnahmen, Kosten oder AfA, keine Anschaffungsdaten. Der Eigentümer zahlt uns monatlich seine Nebenkosten; Eigentümer und NK-Vorauszahlung stehen an der Einheit. Diese NK-Zahlungen und die Jahresabrechnung mit dem Eigentümer sind durchlaufend: nur Dokumentation, keine Saldo-Buchung (Gebäudekosten werden weiter nur mit dem eigenen Anteil gebucht). Das Kennzeichen wird beim Erfassen festgeschrieben, ein späterer Kauf der Einheit ändert alte Zahlungen nicht. |
 | Kostenposten | `Betrag` = tatsächlich getragener Anteil, nur dieser geht an Saldo. Gesamtbetrag und Verteilschlüssel sind reine Dokumentation, es gibt keine automatische Aufteilung. |
 | Darlehen | Zins und Tilgung getrennt. Nur der Zins ist Werbungskosten; Tilgung geht nie an Saldo (auch nicht als Kostenposten der Kategorie „Tilgung“). |
 | USt | Nur Gewerbe mit Option: Miete netto, USt getrennt. Ohne Option ist Brutto = Netto. Der Satz wird beim Erfassen eines Mieteingangs festgeschrieben. |
@@ -46,6 +46,7 @@ Die Services arbeiten direkt mit `IDbContextFactory<LocatioDbContext>`; eigene R
 | Darlehensrate | Ausgabe, nur Zinsanteil |
 | NK-Abrechnung | Nachzahlung = Einnahme, Erstattung = Ausgabe |
 | AfA | Ausgabe (als Kostenposten der AfA-Kategorie) |
+| NK-Zahlung / -Abrechnung eines Fremdeigentümers | keine (durchlaufend) |
 
 Das Zielkonto kommt aus der Kategorie (`/locatio/kategorien`). Die Startwerte sind SKR03-Vorschläge und sollten mit dem Steuerberater abgestimmt werden. In Saldo `ServiceUrls__Locatio` setzen und unter _Einstellungen_ die Ermittlungsart „Vermietung und Verpachtung“ wählen.
 

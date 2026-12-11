@@ -2,7 +2,9 @@
     <DialogContent>
         <MudStack Spacing="2">
             <MudText Typo="Typo.body2">
-                Ablage der Abrechnung des externen Abrechners. Das Ergebnis geht als Einnahme (Nachzahlung) bzw. Ausgabe (Erstattung) an Saldo.
+                @(Abrechnung.IstDurchlaufend
+                    ? "Abrechnung mit dem Eigentümer (Fremdeigentum): wird nur dokumentiert und geht nicht an Saldo."
+                    : "Ablage der Abrechnung des externen Abrechners. Das Ergebnis geht als Einnahme (Nachzahlung) bzw. Ausgabe (Erstattung) an Saldo.")
             </MudText>
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="4">
@@ -10,7 +12,7 @@
                 </MudItem>
                 <MudItem xs="12" sm="4">
                     <MudNumericField T="decimal" @bind-Value="Abrechnung.Ergebnis" Label="Ergebnis (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2"
-                                     HelperText="+ Nachzahlung Mieter, − Erstattung" />
+                                     HelperText="@($"+ Nachzahlung {(Abrechnung.IstDurchlaufend ? "Eigentümer" : "Mieter")}, − Erstattung")" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
                     <DatumFeld Label="Zahlungsdatum" @bind-Value="_zahlungsdatum" Required="true" />

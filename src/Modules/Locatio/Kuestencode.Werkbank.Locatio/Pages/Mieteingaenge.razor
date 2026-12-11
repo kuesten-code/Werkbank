@@ -22,7 +22,8 @@
     <MudPaper Class="pa-4 mb-4" Elevation="1">
         <MudText Typo="Typo.subtitle2">Monatsmieten erfassen</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-            Legt für alle vermieteten eigenen Einheiten die vereinbarte Miete an. Bereits erfasste Monate werden übersprungen; Abweichungen bitte einzeln korrigieren.
+            Legt für alle vermieteten eigenen Einheiten die vereinbarte Miete an, für Fremdeigentum die NK-Vorauszahlung des Eigentümers (durchlaufend).
+            Bereits erfasste Monate werden übersprungen; Abweichungen bitte einzeln korrigieren.
         </MudText>
         <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap">
             <DatumFeld Label="Für Monat" @bind-Value="_monat" Required="true" />
@@ -64,7 +65,7 @@
     {
         var einheiten = (await GebaeudeService.GetAllAsync())
             .SelectMany(g => g.Einheiten.Select(e => { e.Gebaeude = g; return e; }))
-            .Where(e => e.IstEigentum || e.Id == eingang?.MieteinheitId)
+            .Where(e => e.IstEigentum || e.IstFremdeigentum || e.Id == eingang?.MieteinheitId)
             .ToList();
 
         var ergebnis = await ZeigeDialogAsync<MieteingangDialog, Mieteingang>("Mieteingang", new()

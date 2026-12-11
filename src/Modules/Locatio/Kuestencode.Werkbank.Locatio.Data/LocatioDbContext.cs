@@ -69,6 +69,7 @@ public class LocatioDbContext : DbContext
             entity.Property(e => e.NebenkostenVorauszahlung).HasPrecision(18, 2);
             entity.Property(e => e.Miteigentumsanteil).HasMaxLength(50);
             entity.Property(e => e.Mieter).HasMaxLength(200);
+            entity.Property(e => e.Eigentuemer).HasMaxLength(200);
             entity.Property(e => e.UstSatz).HasPrecision(5, 2);
             ConfigureEigentumsobjekt(entity);
             entity.Property(e => e.CreatedAt).HasDefaultValueSql("CURRENT_TIMESTAMP");

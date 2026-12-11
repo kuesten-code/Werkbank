@@ -346,6 +346,9 @@ namespace Kuestencode.Werkbank.Locatio.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
+                    b.Property<bool>("IstDurchlaufend")
+                        .HasColumnType("boolean");
+
                     b.Property<decimal>("Kaltmiete")
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
@@ -418,6 +421,10 @@ namespace Kuestencode.Werkbank.Locatio.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+                    b.Property<string>("Eigentuemer")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
 
                     b.Property<decimal?>("Flaeche")
                         .HasPrecision(10, 2)
@@ -508,6 +515,9 @@ namespace Kuestencode.Werkbank.Locatio.Data.Migrations
                     b.Property<decimal>("Ergebnis")
                         .HasPrecision(18, 2)
                         .HasColumnType("numeric(18,2)");
+
+                    b.Property<bool>("IstDurchlaufend")
+                        .HasColumnType("boolean");
 
                     b.Property<int>("Jahr")
                         .HasColumnType("integer");

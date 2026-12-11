@@ -5,7 +5,7 @@
                        Disabled="@(Eingang.Id != Guid.Empty)">
                 @foreach (var e in Einheiten)
                 {
-                    <MudSelectItem T="Guid" Value="e.Id">@e.Gebaeude?.Name – @e.Bezeichnung</MudSelectItem>
+                    <MudSelectItem T="Guid" Value="e.Id">@e.Gebaeude?.Name – @e.Bezeichnung@(e.IstFremdeigentum ? " (Fremdeigentum)" : "")</MudSelectItem>
                 }
             </MudSelect>
             <MudGrid Spacing="2">
@@ -15,14 +15,23 @@
                 <MudItem xs="12" sm="6">
                     <DatumFeld Label="Für Monat" @bind-Value="_monat" Required="true" />
                 </MudItem>
-                <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Eingang.Kaltmiete" Label="Kaltmiete (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
-                </MudItem>
+                @if (!Durchlaufend)
+                {
+                    <MudItem xs="12" sm="6">
+                        <MudNumericField T="decimal" @bind-Value="Eingang.Kaltmiete" Label="Kaltmiete (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
+                    </MudItem>
+                }
                 <MudItem xs="12" sm="6">
                     <MudNumericField T="decimal" @bind-Value="Eingang.Nebenkosten" Label="NK-Vorauszahlung (€)" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
                 </MudItem>
             </MudGrid>
-            @if (UstSatz > 0)
+            @if (Durchlaufend)
+            {
+                <MudAlert Severity="Severity.Info" Dense="true">
+                    Nebenkosten des Eigentümers (Fremdeigentum): werden nur dokumentiert und gehen nicht an Saldo.
+                </MudAlert>
+            }
+            else if (UstSatz > 0)
             {
                 <MudAlert Severity="Severity.Info" Dense="true">
                     Gewerbe mit USt-Option: Beträge netto, zzgl. @UstSatz.ToString("0.##") % USt (wird separat an Saldo übergeben).
@@ -46,9 +55,11 @@
     private DateOnly? _zahlungsdatum;
     private DateOnly? _monat;
 
-    private decimal UstSatz => Eingang.Id == Guid.Empty
-        ? Einheiten.FirstOrDefault(e => e.Id == Eingang.MieteinheitId)?.WirksamerUstSatz ?? 0
-        : Eingang.UstSatz;
+    private Mieteinheit? Einheit => Einheiten.FirstOrDefault(e => e.Id == Eingang.MieteinheitId);
+
+    private decimal UstSatz => Eingang.Id == Guid.Empty ? Einheit?.WirksamerUstSatz ?? 0 : Eingang.UstSatz;
+
+    private bool Durchlaufend => Eingang.Id == Guid.Empty ? Einheit?.IstFremdeigentum == true : Eingang.IstDurchlaufend;
 
     protected override void OnInitialized()
     {

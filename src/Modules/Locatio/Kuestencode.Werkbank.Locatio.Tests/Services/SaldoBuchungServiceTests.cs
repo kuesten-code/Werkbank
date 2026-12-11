@@ -127,6 +127,27 @@ public class SaldoBuchungServiceTests
     }
 
     [Fact]
+    public async Task Durchlaufend_MieteingangUndNkAbrechnung_WerdenNichtUebergeben()
+    {
+        var eigene = TestDaten.Einheit("Whg 1");
+        var fremd = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, kaltmiete: 0m, nebenkosten: 150m);
+        _daten.Gebaeude(einheiten: [eigene, fremd]);
+        var durchlaufend = Miete(fremd.Id, 0m, 150m, ustSatz: 0m);
+        durchlaufend.IstDurchlaufend = true;
+        _daten.Speichere(
+            Miete(eigene.Id, 800m, 200m, ustSatz: 0m),
+            durchlaufend,
+            new Nebenkostenabrechnung
+            {
+                Id = Guid.NewGuid(), MieteinheitId = fremd.Id, Jahr = 2025, Ergebnis = 80m, Zahlungsdatum = new(2026, 5, 2), IstDurchlaufend = true
+            });
+
+        var buchung = (await _service.GetBuchungenAsync(Von, Bis)).Should().ContainSingle().Subject;
+
+        buchung.Netto.Should().Be(1000m);
+    }
+
+    [Fact]
     public async Task NkAbrechnung_GewerbeMitUstOption_RechnetUstHeraus()
     {
         var laden = TestDaten.Einheit("Laden", art: EinheitArt.Gewerbe);

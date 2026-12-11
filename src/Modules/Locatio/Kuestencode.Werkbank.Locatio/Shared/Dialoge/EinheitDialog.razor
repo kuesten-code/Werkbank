@@ -25,11 +25,21 @@
                 </MudItem>
             </MudGrid>
 
-            @if (Einheit.Status == EinheitStatus.Fremdeigentum)
+            @if (Einheit.IstFremdeigentum)
             {
                 <MudAlert Severity="Severity.Info" Dense="true">
-                    Fremdeigentum ist eine reine Markierung: keine Miete, keine Kosten, keine AfA.
+                    Fremdeigentum: keine Miete, keine Kosten, keine AfA. Die Nebenkosten, die der Eigentümer an uns zahlt,
+                    werden nur dokumentiert und gehen nicht an Saldo.
                 </MudAlert>
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="Einheit.Eigentuemer" Label="Eigentümer" Variant="Variant.Outlined" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="NK-Vorauszahlung des Eigentümers (€/Monat)"
+                                         Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
+                    </MudItem>
+                </MudGrid>
             }
             else
             {

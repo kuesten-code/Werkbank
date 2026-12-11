@@ -19,12 +19,14 @@ public class EinheitServiceTests
     }
 
     [Fact]
-    public async Task Save_Fremdeigentum_EntferntEigentumsUndMietdaten()
+    public async Task Save_Fremdeigentum_EntferntEigentumsUndMietdaten_BehaeltNkDesEigentuemers()
     {
         var gebaeude = _daten.Gebaeude();
-        var einheit = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum);
+        var einheit = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, nebenkosten: 150m);
         einheit.GebaeudeId = gebaeude.Id;
         einheit.AnschaffungskostenGebaeude = 100_000m;
+        einheit.Mieter = "Hans Hansen";
+        einheit.Eigentuemer = "Erika Muster";
 
         await _service.SaveAsync(einheit);
 
@@ -32,7 +34,38 @@ public class EinheitServiceTests
         gespeichert!.AnschaffungskostenGebaeude.Should().BeNull();
         gespeichert.Kaltmiete.Should().Be(0m);
         gespeichert.Mieter.Should().BeNull();
+        gespeichert.NebenkostenVorauszahlung.Should().Be(150m);
+        gespeichert.Eigentuemer.Should().Be("Erika Muster");
         gespeichert.Gebaeude!.Name.Should().Be(gebaeude.Name);
+    }
+
+    [Fact]
+    public async Task Save_FremdeigentumMitDurchlaufendenZahlungen_BleibtSpeicherbar()
+    {
+        var fremd = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, kaltmiete: 0m, nebenkosten: 150m);
+        _daten.Gebaeude(einheiten: [fremd]);
+        await new MieteingangService(_daten.Factory).SaveAsync(new Mieteingang
+        {
+            MieteinheitId = fremd.Id, Zahlungsdatum = new(2026, 3, 3), Monat = new(2026, 3, 1), Nebenkosten = 150m
+        });
+
+        fremd.NebenkostenVorauszahlung = 160m;
+        await _service.SaveAsync(fremd);
+
+        (await _service.GetAsync(fremd.Id))!.NebenkostenVorauszahlung.Should().Be(160m);
+    }
+
+    [Fact]
+    public async Task Save_EigeneEinheit_EntferntEigentuemer()
+    {
+        var einheit = TestDaten.Einheit("Whg 5", EinheitStatus.Fremdeigentum, kaltmiete: 0m);
+        einheit.Eigentuemer = "Erika Muster";
+        _daten.Gebaeude(einheiten: [einheit]);
+
+        einheit.Status = EinheitStatus.Vermietet;
+        await _service.SaveAsync(einheit);
+
+        (await _service.GetAsync(einheit.Id))!.Eigentuemer.Should().BeNull();
     }
 
     [Fact]

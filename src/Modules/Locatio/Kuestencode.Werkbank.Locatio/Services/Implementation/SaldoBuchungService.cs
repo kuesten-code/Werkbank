@@ -9,6 +9,7 @@ namespace Kuestencode.Werkbank.Locatio.Services;
 /// <summary>
 /// Übersetzt die erfassten Vorgänge in Saldo-Buchungen nach Zahlungsdatum.
 /// Tilgung ist keine Werbungskosten und wird nie übergeben; Kosten gehen nur mit dem getragenen Anteil ein.
+/// Durchlaufende Nebenkosten der Fremdeigentümer sind keine Einnahme und fehlen deshalb ebenfalls.
 /// </summary>
 public class SaldoBuchungService : ISaldoBuchungService
 {
@@ -30,7 +31,7 @@ public class SaldoBuchungService : ISaldoBuchungService
 
         var mieteingaenge = await db.Mieteingaenge.AsNoTracking()
             .Include(m => m.Mieteinheit)
-            .Where(m => m.Zahlungsdatum >= von && m.Zahlungsdatum <= bis)
+            .Where(m => m.Zahlungsdatum >= von && m.Zahlungsdatum <= bis && !m.IstDurchlaufend)
             .ToListAsync();
         var mietKategorie = SystemKategorie(kategorien, KategorieTyp.Mieteinnahme);
         buchungen.AddRange(mieteingaenge.Select(m => (m.Mieteinheit!.GebaeudeId, Mietbuchung(m, mietKategorie))));
@@ -51,7 +52,7 @@ public class SaldoBuchungService : ISaldoBuchungService
 
         var abrechnungen = await db.Nebenkostenabrechnungen.AsNoTracking()
             .Include(n => n.Mieteinheit)
-            .Where(n => n.Zahlungsdatum >= von && n.Zahlungsdatum <= bis && n.Ergebnis != 0)
+            .Where(n => n.Zahlungsdatum >= von && n.Zahlungsdatum <= bis && n.Ergebnis != 0 && !n.IstDurchlaufend)
             .ToListAsync();
         var nkKategorie = SystemKategorie(kategorien, KategorieTyp.Nebenkostenabrechnung);
         buchungen.AddRange(abrechnungen.Select(n => (n.Mieteinheit!.GebaeudeId, NkBuchung(n, nkKategorie))));

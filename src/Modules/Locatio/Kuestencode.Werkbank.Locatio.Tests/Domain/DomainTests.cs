@@ -198,6 +198,19 @@ public class DomainTests
     }
 
     [Fact]
+    public void Buchungssperre_Eingang_ErlaubtFremdeigentum_SperrtAbGebaeudeverkauf()
+    {
+        var gebaeude = new Gebaeude { Name = "Haus am Deich", VerkaufsDatum = new DateOnly(2026, 7, 1) };
+        var fremd = new Mieteinheit { Bezeichnung = "Whg 5", Status = EinheitStatus.Fremdeigentum, Gebaeude = gebaeude };
+
+        var vorVerkauf = () => Buchungssperre.PruefeEingang(fremd, new DateOnly(2026, 6, 30));
+        var abVerkauf = () => Buchungssperre.PruefeEingang(fremd, new DateOnly(2026, 7, 1));
+
+        vorVerkauf.Should().NotThrow();
+        abVerkauf.Should().Throw<InvalidOperationException>().WithMessage("*veräußert*");
+    }
+
+    [Fact]
     public void Gebaeude_Adresse_LaesstLeereTeileWeg()
     {
         new Gebaeude { Strasse = "Deichstraße 1", Plz = "25813", Ort = "Husum" }.Adresse.Should().Be("Deichstraße 1, 25813 Husum");
