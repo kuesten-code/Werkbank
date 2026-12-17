@@ -101,7 +101,7 @@
                         <MudTh Style="text-align:right">@L["Fläche"]</MudTh>
                         <MudTh>@L["Mieter"]</MudTh>
                         <MudTh Style="text-align:right">@L["Miete/Monat"]</MudTh>
-                        <MudTh>MEA</MudTh>
+                        <MudTh>@L["MEA"]</MudTh>
                     </HeaderContent>
                     <RowTemplate>
                         <MudTd>@context.Bezeichnung</MudTd>
@@ -245,11 +245,11 @@
         if (daten == null)
             return;
 
-        List<string> warnungen = new();
+        List<Meldung> warnungen = new();
         if (await VersucheAsync(async () => warnungen = await VeraeusserungService.VeraeussereGebaeudeAsync(Id, daten), L["Gebäude veräußert."]))
         {
             foreach (var warnung in warnungen)
-                Snackbar.Add(warnung, Severity.Warning);
+                Snackbar.Add(L.Uebersetze(warnung), Severity.Warning);
         }
         await LadeAsync();
     }

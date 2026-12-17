@@ -1,4 +1,5 @@
 using Kuestencode.Werkbank.Locatio.Data;
+using Kuestencode.Werkbank.Locatio.Domain;
 using Kuestencode.Werkbank.Locatio.Domain.Dtos;
 using Kuestencode.Werkbank.Locatio.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -26,11 +27,11 @@ public class EinheitsbildService : IEinheitsbildService
     public async Task AddAsync(Guid einheitId, DateiUpload datei)
     {
         if (!DateiUpload.IstBildTyp(datei.ContentType))
-            throw new InvalidOperationException("Als Bild sind nur JPEG und PNG erlaubt.");
+            throw new Validierungsfehler("Als Bild sind nur JPEG und PNG erlaubt.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
         if (!await db.Mieteinheiten.AnyAsync(e => e.Id == einheitId))
-            throw new InvalidOperationException("Einheit nicht gefunden.");
+            throw new Validierungsfehler("Einheit nicht gefunden.");
 
         var dokument = datei.ZuDokument();
         db.Dokumente.Add(dokument);

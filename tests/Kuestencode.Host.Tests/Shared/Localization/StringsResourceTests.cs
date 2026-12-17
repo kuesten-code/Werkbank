@@ -77,7 +77,8 @@ public partial class StringsResourceTests
         return dir?.FullName ?? throw new InvalidOperationException("Repository-Wurzel nicht gefunden.");
     }
 
-    [GeneratedRegex(@"\b[lL]\[\s*(@?)""((?:[^""\\]|\\.|"""")*)""")]
+    /// <summary>Locatio übergibt Texte aus Services als <c>Meldung</c>/<c>Validierungsfehler</c>, übersetzt erst in der Oberfläche.</summary>
+    [GeneratedRegex(@"\b(?:[lL]\[|Texte\[|Meldung\(|Validierungsfehler\()\s*(@?)""((?:[^""\\]|\\.|"""")*)""")]
     private static partial Regex KeyPattern();
 
     [GeneratedRegex(@"(?<!\{)\{(\d+)(?:[,:][^}]*)?\}(?!\})")]

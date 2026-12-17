@@ -27,11 +27,11 @@ public class DarlehenService : IDarlehenService
     public async Task<Darlehen> SaveAsync(Darlehen darlehen)
     {
         if (string.IsNullOrWhiteSpace(darlehen.Bezeichnung))
-            throw new InvalidOperationException("Bitte eine Bezeichnung für das Darlehen angeben.");
+            throw new Validierungsfehler("Bitte eine Bezeichnung für das Darlehen angeben.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
         if (!await db.Gebaeude.AnyAsync(g => g.Id == darlehen.GebaeudeId))
-            throw new InvalidOperationException("Bitte ein Gebäude zuordnen.");
+            throw new Validierungsfehler("Bitte ein Gebäude zuordnen.");
 
         var vorhanden = await db.Darlehen.FirstOrDefaultAsync(d => d.Id == darlehen.Id);
         if (vorhanden == null)
@@ -59,7 +59,7 @@ public class DarlehenService : IDarlehenService
             return;
 
         if (await db.Darlehenszahlungen.AnyAsync(z => z.DarlehenId == id))
-            throw new InvalidOperationException("Das Darlehen hat Zahlungen und kann nicht gelöscht werden.");
+            throw new Validierungsfehler("Das Darlehen hat Zahlungen und kann nicht gelöscht werden.");
 
         db.Darlehen.Remove(darlehen);
         await db.SaveChangesAsync();
@@ -68,13 +68,13 @@ public class DarlehenService : IDarlehenService
     public async Task<Darlehenszahlung> SaveZahlungAsync(Darlehenszahlung zahlung)
     {
         if (zahlung.Zinsanteil < 0 || zahlung.Tilgungsanteil < 0)
-            throw new InvalidOperationException("Zins und Tilgung dürfen nicht negativ sein.");
+            throw new Validierungsfehler("Zins und Tilgung dürfen nicht negativ sein.");
         if (zahlung.Zinsanteil + zahlung.Tilgungsanteil == 0)
-            throw new InvalidOperationException("Bitte Zins und/oder Tilgung angeben.");
+            throw new Validierungsfehler("Bitte Zins und/oder Tilgung angeben.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
         var darlehen = await db.Darlehen.Include(d => d.Gebaeude).FirstOrDefaultAsync(d => d.Id == zahlung.DarlehenId)
-            ?? throw new InvalidOperationException("Darlehen nicht gefunden.");
+            ?? throw new Validierungsfehler("Darlehen nicht gefunden.");
         Buchungssperre.Pruefe(darlehen.Gebaeude!, zahlung.Zahlungsdatum);
 
         var vorhanden = await db.Darlehenszahlungen.FirstOrDefaultAsync(z => z.Id == zahlung.Id);

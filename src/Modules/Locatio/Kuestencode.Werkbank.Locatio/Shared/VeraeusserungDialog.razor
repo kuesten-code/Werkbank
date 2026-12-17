@@ -38,7 +38,7 @@
 @code {
     [CascadingParameter] public IMudDialogInstance Dialog { get; set; } = default!;
     [Parameter] public string Hinweis { get; set; } = string.Empty;
-    [Parameter, EditorRequired] public Func<DateOnly, Task<List<string>>> Pruefe { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<DateOnly, Task<List<Meldung>>> Pruefe { get; set; } = default!;
 
     private DateOnly? _datum = DateOnly.FromDateTime(DateTime.Today);
     private decimal? _preis;
@@ -55,11 +55,11 @@
     {
         try
         {
-            _warnungen = await Pruefe(_datum!.Value);
+            _warnungen = (await Pruefe(_datum!.Value)).Select(m => L.Uebersetze(m)).ToList();
         }
         catch (InvalidOperationException ex)
         {
-            _warnungen = [ex.Message];
+            _warnungen = [L.Uebersetze(ex)];
         }
     }
 

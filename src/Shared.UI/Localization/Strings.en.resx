@@ -420,6 +420,9 @@
   <data name="Als bezahlt markieren" xml:space="preserve">
     <value>Mark as paid</value>
   </data>
+  <data name="Als Bild sind nur JPEG und PNG erlaubt." xml:space="preserve">
+    <value>Only JPEG and PNG are allowed as images.</value>
+  </data>
   <data name="Als CSV exportieren" xml:space="preserve">
     <value>Export as CSV</value>
   </data>
@@ -689,6 +692,9 @@
   </data>
   <data name="Auf 5 Minuten runden" xml:space="preserve">
     <value>Round to 5 minutes</value>
+  </data>
+  <data name="Auf die Kategorie &quot;{0}&quot; können keine Kosten gebucht werden." xml:space="preserve">
+    <value>No costs can be booked to the category "{0}".</value>
   </data>
   <data name="Auf Standard zurücksetzen" xml:space="preserve">
     <value>Reset to defaults</value>
@@ -1212,14 +1218,26 @@
   <data name="Bisherige Exporte" xml:space="preserve">
     <value>Previous exports</value>
   </data>
+  <data name="Bitte bestätigen" xml:space="preserve">
+    <value>Please confirm</value>
+  </data>
   <data name="Bitte Code aus der Authenticator-App eingeben." xml:space="preserve">
     <value>Please enter the code from the authenticator app.</value>
   </data>
   <data name="Bitte Code eingeben." xml:space="preserve">
     <value>Please enter the code.</value>
   </data>
+  <data name="Bitte das Übergabeprotokoll als Datei anhängen." xml:space="preserve">
+    <value>Please attach the handover protocol as a file.</value>
+  </data>
   <data name="Bitte Datum sowie Start- und Endzeit auswählen." xml:space="preserve">
     <value>Please select a date as well as start and end time.</value>
+  </data>
+  <data name="Bitte den eingegangenen Betrag angeben." xml:space="preserve">
+    <value>Please enter the amount received.</value>
+  </data>
+  <data name="Bitte den getragenen Betrag angeben." xml:space="preserve">
+    <value>Please enter the amount borne.</value>
   </data>
   <data name="Bitte die Meldung des anderen Kunden auswählen." xml:space="preserve">
     <value>Please select the other customer&#x27;s report.</value>
@@ -1227,11 +1245,35 @@
   <data name="Bitte die Original-Meldung auswählen." xml:space="preserve">
     <value>Please select the original report.</value>
   </data>
+  <data name="Bitte ein Gebäude oder eine Einheit zuordnen." xml:space="preserve">
+    <value>Please assign a building or a unit.</value>
+  </data>
+  <data name="Bitte ein Gebäude zuordnen." xml:space="preserve">
+    <value>Please assign a building.</value>
+  </data>
+  <data name="Bitte eine Beschreibung angeben." xml:space="preserve">
+    <value>Please enter a description.</value>
+  </data>
+  <data name="Bitte eine Bezeichnung für das Darlehen angeben." xml:space="preserve">
+    <value>Please enter a name for the loan.</value>
+  </data>
+  <data name="Bitte eine Bezeichnung für die Einheit angeben." xml:space="preserve">
+    <value>Please enter a name for the unit.</value>
+  </data>
+  <data name="Bitte eine Kategorie wählen." xml:space="preserve">
+    <value>Please select a category.</value>
+  </data>
   <data name="Bitte einen Kunden auswählen" xml:space="preserve">
     <value>Please select a customer</value>
   </data>
   <data name="Bitte einen Kunden auswählen." xml:space="preserve">
     <value>Please select a customer.</value>
+  </data>
+  <data name="Bitte einen Namen für das Gebäude angeben." xml:space="preserve">
+    <value>Please enter a name for the building.</value>
+  </data>
+  <data name="Bitte einen Namen für die Kategorie angeben." xml:space="preserve">
+    <value>Please enter a name for the category.</value>
   </data>
   <data name="Bitte einen Namen für die Kunden-Instanz eingeben." xml:space="preserve">
     <value>Please enter a name for the customer instance.</value>
@@ -1292,6 +1334,9 @@
   </data>
   <data name="Bitte wählen Sie einen Lieferanten aus." xml:space="preserve">
     <value>Please select a supplier.</value>
+  </data>
+  <data name="Bitte Zins und/oder Tilgung angeben." xml:space="preserve">
+    <value>Please enter interest and/or repayment.</value>
   </data>
   <data name="Bitte zuerst DATEV- oder Belege-Export für diesen Zeitraum durchführen." xml:space="preserve">
     <value>Please run the DATEV or receipts export for this period first.</value>
@@ -1413,17 +1458,41 @@
   <data name="Darlehen gespeichert." xml:space="preserve">
     <value>Loan saved.</value>
   </data>
+  <data name="Darlehen nicht gefunden." xml:space="preserve">
+    <value>Loan not found.</value>
+  </data>
   <data name="Darlehenszinsen" xml:space="preserve">
     <value>Loan interest</value>
   </data>
   <data name="Das angenommene Angebot" xml:space="preserve">
     <value>The accepted quote</value>
   </data>
+  <data name="Das Darlehen hat Zahlungen und kann nicht gelöscht werden." xml:space="preserve">
+    <value>The loan has payments and cannot be deleted.</value>
+  </data>
   <data name="Das Feedback-System ist auf dieser Werkbank nicht eingerichtet (Einstellungen › Allgemein › Feedback)." xml:space="preserve">
     <value>The feedback system is not set up on this Werkbank (Settings › General › Feedback).</value>
   </data>
+  <data name="Das Gebäude der Einheit wurde nicht gefunden." xml:space="preserve">
+    <value>The unit's building was not found.</value>
+  </data>
+  <data name="Das Gebäude hat Einheiten, Kosten oder Darlehen und kann nicht gelöscht werden. Verkaufte Gebäude bleiben archiviert." xml:space="preserve">
+    <value>The building has units, costs or loans and cannot be deleted. Sold buildings remain archived.</value>
+  </data>
   <data name="Das Konto bestimmt, wohin Saldo die Buchungen dieser Kategorie bucht. Die Startwerte sind SKR03-Vorschläge – bitte mit dem Steuerberater abstimmen." xml:space="preserve">
     <value>The account determines where Saldo books the entries of this category. The initial values are SKR03 suggestions – please check with your tax advisor.</value>
+  </data>
+  <data name="Das Mietverhältnis in {0} wird zum {1:dd.MM.yyyy} beendet (bisher bis {2:dd.MM.yyyy})." xml:space="preserve">
+    <value>The tenancy in {0} will end on {1:dd.MM.yyyy} (previously until {2:dd.MM.yyyy}).</value>
+  </data>
+  <data name="Das Mietverhältnis in {0} wird zum {1:dd.MM.yyyy} beendet (bisher unbefristet)." xml:space="preserve">
+    <value>The tenancy in {0} will end on {1:dd.MM.yyyy} (previously open-ended).</value>
+  </data>
+  <data name="Das Mietverhältnis mit {0} in {1} wird zum {2:dd.MM.yyyy} beendet (bisher bis {3:dd.MM.yyyy})." xml:space="preserve">
+    <value>The tenancy with {0} in {1} will end on {2:dd.MM.yyyy} (previously until {3:dd.MM.yyyy}).</value>
+  </data>
+  <data name="Das Mietverhältnis mit {0} in {1} wird zum {2:dd.MM.yyyy} beendet (bisher unbefristet)." xml:space="preserve">
+    <value>The tenancy with {0} in {1} will end on {2:dd.MM.yyyy} (previously open-ended).</value>
   </data>
   <data name="Das Projekt hat keinen Kunden. Bitte zuerst einen Kunden zuweisen." xml:space="preserve">
     <value>The project has no customer. Please assign a customer first.</value>
@@ -1433,6 +1502,12 @@
   </data>
   <data name="Das Startdatum liegt nach dem Enddatum." xml:space="preserve">
     <value>The start date is after the end date.</value>
+  </data>
+  <data name="Das Verkaufsdatum wird über &quot;Gebäude veräußern&quot; geändert." xml:space="preserve">
+    <value>The sale date is changed via "Sell building".</value>
+  </data>
+  <data name="Das Vertragsende liegt vor dem Vertragsbeginn." xml:space="preserve">
+    <value>The contract end is before the contract start.</value>
   </data>
   <data name="Dashboard - Faktura" xml:space="preserve">
     <value>Dashboard - Faktura</value>
@@ -1460,6 +1535,9 @@
   </data>
   <data name="Datei löschen" xml:space="preserve">
     <value>Delete file</value>
+  </data>
+  <data name="Datei wählen" xml:space="preserve">
+    <value>Choose file</value>
   </data>
   <data name="Datei zu groß: {0}" xml:space="preserve">
     <value>File too large: {0}</value>
@@ -1542,6 +1620,9 @@
   <data name="Der Bruttobetrag darf nicht 0 sein." xml:space="preserve">
     <value>The gross amount must not be 0.</value>
   </data>
+  <data name="Der getragene Anteil ist größer als der Gesamtbetrag." xml:space="preserve">
+    <value>The share borne is greater than the total amount.</value>
+  </data>
   <data name="Der Mitarbeiter kann mit diesem Link über das Handy seine Arbeitszeiten erfassen." xml:space="preserve">
     <value>With this link the employee can record working hours on the phone.</value>
   </data>
@@ -1550,6 +1631,9 @@
   </data>
   <data name="Der Support hat die Meldung abgelehnt: {0}" xml:space="preserve">
     <value>Support rejected the report: {0}</value>
+  </data>
+  <data name="Der Typ einer Systemkategorie kann nicht geändert werden." xml:space="preserve">
+    <value>The type of a system category cannot be changed.</value>
   </data>
   <data name="Der Tätigkeitsnachweis wird als CSV-Anhang versendet." xml:space="preserve">
     <value>The timesheet is sent as a CSV attachment.</value>
@@ -1566,17 +1650,32 @@
   <data name="Deutschland" xml:space="preserve">
     <value>Germany</value>
   </data>
+  <data name="Die AfA {0} für {1} ist bereits gebucht." xml:space="preserve">
+    <value>Depreciation {0} for {1} has already been booked.</value>
+  </data>
+  <data name="Die AfA-Basis von {0} ist bereits vollständig abgeschrieben." xml:space="preserve">
+    <value>The depreciation basis of {0} is already fully depreciated.</value>
+  </data>
   <data name="Die angeforderte Seite konnte nicht gefunden werden." xml:space="preserve">
     <value>The requested page could not be found.</value>
   </data>
   <data name="Die Datei darf maximal 20 MB groß sein." xml:space="preserve">
     <value>The file must not be larger than 20 MB.</value>
   </data>
+  <data name="Die Einheit hat bereits Buchungen und kann nicht als Fremdeigentum markiert werden." xml:space="preserve">
+    <value>The unit already has bookings and cannot be marked as third-party owned.</value>
+  </data>
+  <data name="Die Einheit hat Buchungen und kann nicht gelöscht werden. Verkaufte Einheiten bleiben archiviert." xml:space="preserve">
+    <value>The unit has bookings and cannot be deleted. Sold units remain archived.</value>
+  </data>
   <data name="Die Einheit war in diesem Jahr nicht in unserem Eigentum." xml:space="preserve">
     <value>The unit was not owned by us in this year.</value>
   </data>
   <data name="Die Karte wandert nach „Abgelehnt“, der Kunde sieht den Verweis." xml:space="preserve">
     <value>The card moves to “Rejected”, the customer sees the reference.</value>
+  </data>
+  <data name="Die Kategorie wird von Kostenposten verwendet und kann nicht gelöscht werden." xml:space="preserve">
+    <value>The category is used by cost items and cannot be deleted.</value>
   </data>
   <data name="Die modulare Business-Software für Kleinunternehmer und Freiberufler" xml:space="preserve">
     <value>The modular business software for small businesses and freelancers</value>
@@ -1779,8 +1878,20 @@
   <data name="Ein Fehler ist aufgetreten. Diese Anwendung reagiert möglicherweise nicht mehr, bis sie neu geladen wird." xml:space="preserve">
     <value>An error has occurred. This application may no longer respond until it is reloaded.</value>
   </data>
+  <data name="Ein Fremdeigentümer zahlt nur Nebenkosten, bitte keine Kaltmiete erfassen." xml:space="preserve">
+    <value>A third-party owner only pays service charges, please do not record any base rent.</value>
+  </data>
   <data name="Ein unbehandelter Fehler ist aufgetreten. Details finden Sie in der Browser-Konsole." xml:space="preserve">
     <value>An unhandled error has occurred. See the browser console for details.</value>
+  </data>
+  <data name="Ein Verkauf wird über &quot;Einheit veräußern&quot; erfasst." xml:space="preserve">
+    <value>A sale is recorded via "Sell unit".</value>
+  </data>
+  <data name="Ein Verkauf wird über &quot;Gebäude veräußern&quot; erfasst." xml:space="preserve">
+    <value>A sale is recorded via "Sell building".</value>
+  </data>
+  <data name="Eine Kategorie &quot;{0}&quot; gibt es bereits." xml:space="preserve">
+    <value>A category "{0}" already exists.</value>
   </data>
   <data name="Eine Position mit diesem Text und dieser Einheit gibt es bereits." xml:space="preserve">
     <value>A line item with this text and this unit already exists.</value>
@@ -1812,11 +1923,23 @@
   <data name="Einheit gespeichert." xml:space="preserve">
     <value>Unit saved.</value>
   </data>
+  <data name="Einheit nicht gefunden." xml:space="preserve">
+    <value>Unit not found.</value>
+  </data>
   <data name="Einheit veräußern" xml:space="preserve">
     <value>Sell unit</value>
   </data>
   <data name="Einheit veräußert." xml:space="preserve">
     <value>Unit sold.</value>
+  </data>
+  <data name="Einheit {0} ist bereits veräußert." xml:space="preserve">
+    <value>Unit {0} has already been sold.</value>
+  </data>
+  <data name="Einheit {0} ist Fremdeigentum, Buchungen sind nicht möglich." xml:space="preserve">
+    <value>Unit {0} is third-party owned, bookings are not possible.</value>
+  </data>
+  <data name="Einheit {0} ist seit {1:dd.MM.yyyy} veräußert, Buchungen ab diesem Datum sind gesperrt." xml:space="preserve">
+    <value>Unit {0} has been sold since {1:dd.MM.yyyy}, bookings from this date are locked.</value>
   </data>
   <data name="Einheiten ({0})" xml:space="preserve">
     <value>Units ({0})</value>
@@ -2093,6 +2216,15 @@
   </data>
   <data name="Erweitert" xml:space="preserve">
     <value>Advanced</value>
+  </data>
+  <data name="Es gibt bereits eine Buchung ab dem {0:dd.MM.yyyy}. Sie bleibt erhalten und geht weiter an Saldo – bitte prüfen." xml:space="preserve">
+    <value>There is already one booking from {0:dd.MM.yyyy}. It is kept and still passed to Saldo – please check.</value>
+  </data>
+  <data name="Es gibt bereits {0} Buchungen ab dem {1:dd.MM.yyyy}. Sie bleiben erhalten und gehen weiter an Saldo – bitte prüfen." xml:space="preserve">
+    <value>There are already {0} bookings from {1:dd.MM.yyyy}. They are kept and still passed to Saldo – please check.</value>
+  </data>
+  <data name="Es gibt keine Kategorie vom Typ AfA." xml:space="preserve">
+    <value>There is no category of type depreciation.</value>
   </data>
   <data name="Es sind aktuell keine Module bei der Werkbank registriert." xml:space="preserve">
     <value>No modules are currently registered with the Werkbank.</value>
@@ -2427,6 +2559,9 @@
   <data name="Fremdeigentum" xml:space="preserve">
     <value>Third-party owned</value>
   </data>
+  <data name="Fremdeigentum kann nicht veräußert werden." xml:space="preserve">
+    <value>Third-party owned property cannot be sold.</value>
+  </data>
   <data name="Fremdeigentum – gehört anderen Eigentümern. Keine Einnahmen, Kosten oder AfA; die Nebenkosten des Eigentümers laufen durchlaufend über uns." xml:space="preserve">
     <value>Third-party property – belongs to other owners. No income, costs or depreciation; the owner's service charges pass through us as transitory items.</value>
   </data>
@@ -2457,6 +2592,9 @@
   <data name="Fügen Sie hier eine persönliche Nachricht ein (optional)" xml:space="preserve">
     <value>Add a personal message here (optional)</value>
   </data>
+  <data name="Für diese Einheit ist {0} keine AfA anzusetzen." xml:space="preserve">
+    <value>No depreciation applies to this unit in {0}.</value>
+  </data>
   <data name="Für Monat" xml:space="preserve">
     <value>For month</value>
   </data>
@@ -2468,6 +2606,12 @@
   </data>
   <data name="Für welchen Kunden soll das Angebot erstellt werden?" xml:space="preserve">
     <value>For which customer should the quote be created?</value>
+  </data>
+  <data name="Für {0} ist bereits eine Abrechnung erfasst." xml:space="preserve">
+    <value>A statement has already been recorded for {0}.</value>
+  </data>
+  <data name="Für {0} ist in diesem Gebäude keine AfA mehr offen." xml:space="preserve">
+    <value>There is no open depreciation left in this building for {0}.</value>
   </data>
   <data name="Für {0} ist keine AfA anzusetzen. {1}" xml:space="preserve">
     <value>No depreciation applies for {0}. {1}</value>
@@ -2493,11 +2637,20 @@
   <data name="Gebäude gespeichert." xml:space="preserve">
     <value>Building saved.</value>
   </data>
+  <data name="Gebäude nicht gefunden." xml:space="preserve">
+    <value>Building not found.</value>
+  </data>
   <data name="Gebäude veräußern" xml:space="preserve">
     <value>Sell building</value>
   </data>
   <data name="Gebäude veräußert." xml:space="preserve">
     <value>Building sold.</value>
+  </data>
+  <data name="Gebäude {0} ist bereits veräußert." xml:space="preserve">
+    <value>Building {0} has already been sold.</value>
+  </data>
+  <data name="Gebäude {0} ist seit {1:dd.MM.yyyy} veräußert, Buchungen ab diesem Datum sind gesperrt." xml:space="preserve">
+    <value>Building {0} has been sold since {1:dd.MM.yyyy}, bookings from this date are locked.</value>
   </data>
   <data name="Gedruckt" xml:space="preserve">
     <value>Printed</value>
@@ -3651,6 +3804,9 @@
   <data name="Maximale Größe pro Meldung (MB)" xml:space="preserve">
     <value>Maximum size per report (MB)</value>
   </data>
+  <data name="MEA" xml:space="preserve">
+    <value>Share</value>
+  </data>
   <data name="Mehrere Adressen mit Komma trennen" xml:space="preserve">
     <value>Separate multiple addresses with commas</value>
   </data>
@@ -4086,6 +4242,9 @@
   <data name="Neue Gutschrift - Küstencode Faktura" xml:space="preserve">
     <value>New credit note - Küstencode Faktura</value>
   </data>
+  <data name="Neue Kategorien können nur für Ausgaben angelegt werden." xml:space="preserve">
+    <value>New categories can only be created for expenses.</value>
+  </data>
   <data name="Neue Position" xml:space="preserve">
     <value>New line item</value>
   </data>
@@ -4374,6 +4533,9 @@
   <data name="Nur ohne Projekt (für gewählte Kunden)" xml:space="preserve">
     <value>Only without project (for selected customers)</value>
   </data>
+  <data name="Nur PDF, JPEG und PNG sind erlaubt." xml:space="preserve">
+    <value>Only PDF, JPEG and PNG are allowed.</value>
+  </data>
   <data name="Nur PDF, JPG oder PNG Dateien sind erlaubt." xml:space="preserve">
     <value>Only PDF, JPG or PNG files are allowed.</value>
   </data>
@@ -4493,6 +4655,9 @@
   </data>
   <data name="Ordnen Sie jeder Recepta-Kategorie das passende Buchungskonto zu." xml:space="preserve">
     <value>Assign the matching booking account to each Recepta category.</value>
+  </data>
+  <data name="Orientierungswert, keine Steuerberechnung. Die steuerliche Beurteilung und Berechnung erfolgt durch den Steuerberater. Es erfolgt keine Buchung in Saldo." xml:space="preserve">
+    <value>Guide value, not a tax calculation. The tax assessment and calculation are done by the tax advisor. No booking is made in Saldo.</value>
   </data>
   <data name="Original eines anderen Kunden" xml:space="preserve">
     <value>Original from another customer</value>
@@ -5427,6 +5592,9 @@
   <data name="Status" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="Status &quot;veräußert&quot; und Verkaufsdatum werden über &quot;Einheit veräußern&quot; gesetzt." xml:space="preserve">
+    <value>Status "sold" and the sale date are set via "Sell unit".</value>
+  </data>
   <data name="Status ändern" xml:space="preserve">
     <value>Change status</value>
   </data>
@@ -5546,6 +5714,9 @@
   </data>
   <data name="System" xml:space="preserve">
     <value>System</value>
+  </data>
+  <data name="Systemkategorien können nicht gelöscht werden." xml:space="preserve">
+    <value>System categories cannot be deleted.</value>
   </data>
   <data name="Systemstatus" xml:space="preserve">
     <value>System status</value>
@@ -6330,6 +6501,9 @@
   <data name="Zins (an Saldo)" xml:space="preserve">
     <value>Interest (passed to Saldo)</value>
   </data>
+  <data name="Zins und Tilgung dürfen nicht negativ sein." xml:space="preserve">
+    <value>Interest and repayment must not be negative.</value>
+  </data>
   <data name="Zinsanteil (€)" xml:space="preserve">
     <value>Interest portion (€)</value>
   </data>
@@ -6506,9 +6680,6 @@
   </data>
   <data name="{0} erkannt" xml:space="preserve">
     <value>{0} recognized</value>
-  </data>
-  <data name="{0} Es erfolgt keine Buchung in Saldo." xml:space="preserve">
-    <value>{0} No booking is made in Saldo.</value>
   </data>
   <data name="{0} Feld(er) mit Mustern von &#x27;{1}&#x27; erkannt." xml:space="preserve">
     <value>{0} field(s) recognized with patterns of &#x27;{1}&#x27;.</value>

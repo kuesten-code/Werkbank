@@ -3,13 +3,13 @@
 <MudFileUpload T="IBrowserFile" Accept=".pdf,.jpg,.jpeg,.png" FilesChanged="OnDateiAsync" MaximumFileCount="1">
     <ActivatorContent>
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.AttachFile">
-            @(Value?.Dateiname ?? Label)
+            @(Value?.Dateiname ?? Label ?? L["Datei wählen"])
         </MudButton>
     </ActivatorContent>
 </MudFileUpload>
 
 @code {
-    [Parameter] public string Label { get; set; } = "Datei wählen";
+    [Parameter] public string? Label { get; set; }
     [Parameter] public DateiUpload? Value { get; set; }
     [Parameter] public EventCallback<DateiUpload?> ValueChanged { get; set; }
 

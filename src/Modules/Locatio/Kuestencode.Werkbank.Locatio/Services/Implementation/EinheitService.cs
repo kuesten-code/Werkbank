@@ -1,4 +1,5 @@
 using Kuestencode.Werkbank.Locatio.Data;
+using Kuestencode.Werkbank.Locatio.Domain;
 using Kuestencode.Werkbank.Locatio.Domain.Dtos;
 using Kuestencode.Werkbank.Locatio.Domain.Entities;
 using Kuestencode.Werkbank.Locatio.Domain.Enums;
@@ -27,13 +28,13 @@ public class EinheitService : IEinheitService
     public async Task<Mieteinheit> SaveAsync(Mieteinheit einheit)
     {
         if (string.IsNullOrWhiteSpace(einheit.Bezeichnung))
-            throw new InvalidOperationException("Bitte eine Bezeichnung für die Einheit angeben.");
+            throw new Validierungsfehler("Bitte eine Bezeichnung für die Einheit angeben.");
 
         einheit.Bezeichnung = einheit.Bezeichnung.Trim();
         if (einheit.Art == EinheitArt.Wohnung)
             einheit.UstOption = false;
         if (einheit.VertragsBeginn > einheit.VertragsEnde)
-            throw new InvalidOperationException("Das Vertragsende liegt vor dem Vertragsbeginn.");
+            throw new Validierungsfehler("Das Vertragsende liegt vor dem Vertragsbeginn.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
         var vorhanden = await db.Mieteinheiten.FirstOrDefaultAsync(e => e.Id == einheit.Id);
@@ -41,8 +42,7 @@ public class EinheitService : IEinheitService
         if (einheit.IstFremdeigentum)
         {
             if (vorhanden is { IstFremdeigentum: false } && await HatBuchungenAsync(db, einheit.Id))
-                throw new InvalidOperationException(
-                    "Die Einheit hat bereits Buchungen und kann nicht als Fremdeigentum markiert werden.");
+                throw new Validierungsfehler("Die Einheit hat bereits Buchungen und kann nicht als Fremdeigentum markiert werden.");
             EntferneEigentumsdaten(einheit);
         }
         else
@@ -53,9 +53,9 @@ public class EinheitService : IEinheitService
         if (vorhanden == null)
         {
             if (einheit.Status == EinheitStatus.Veraeussert || einheit.VerkaufsDatum.HasValue)
-                throw new InvalidOperationException("Ein Verkauf wird über \"Einheit veräußern\" erfasst.");
+                throw new Validierungsfehler("Ein Verkauf wird über \"Einheit veräußern\" erfasst.");
             if (!await db.Gebaeude.AnyAsync(g => g.Id == einheit.GebaeudeId))
-                throw new InvalidOperationException("Das Gebäude der Einheit wurde nicht gefunden.");
+                throw new Validierungsfehler("Das Gebäude der Einheit wurde nicht gefunden.");
 
             if (einheit.Id == Guid.Empty)
                 einheit.Id = Guid.NewGuid();
@@ -68,7 +68,7 @@ public class EinheitService : IEinheitService
             var veraeusserungGeaendert = (vorhanden.Status == EinheitStatus.Veraeussert) != (einheit.Status == EinheitStatus.Veraeussert)
                 || vorhanden.VerkaufsDatum != einheit.VerkaufsDatum;
             if (veraeusserungGeaendert)
-                throw new InvalidOperationException("Status \"veräußert\" und Verkaufsdatum werden über \"Einheit veräußern\" gesetzt.");
+                throw new Validierungsfehler("Status \"veräußert\" und Verkaufsdatum werden über \"Einheit veräußern\" gesetzt.");
 
             db.Entry(vorhanden).CurrentValues.SetValues(einheit);
         }
@@ -81,7 +81,7 @@ public class EinheitService : IEinheitService
     {
         await using var db = await _dbFactory.CreateDbContextAsync();
         var einheit = await db.Mieteinheiten.FirstOrDefaultAsync(e => e.Id == einheitId)
-            ?? throw new InvalidOperationException("Einheit nicht gefunden.");
+            ?? throw new Validierungsfehler("Einheit nicht gefunden.");
 
         if (einheit.GrundrissId is { } alterGrundriss)
             db.Dokumente.Remove(new Dokument { Id = alterGrundriss });
@@ -101,8 +101,7 @@ public class EinheitService : IEinheitService
             return;
 
         if (await HatBuchungenAsync(db, id))
-            throw new InvalidOperationException(
-                "Die Einheit hat Buchungen und kann nicht gelöscht werden. Verkaufte Einheiten bleiben archiviert.");
+            throw new Validierungsfehler("Die Einheit hat Buchungen und kann nicht gelöscht werden. Verkaufte Einheiten bleiben archiviert.");
 
         var protokolle = await db.Uebergabeprotokolle.Where(p => p.MieteinheitId == id).ToListAsync();
         var bilder = await db.Einheitsbilder.Where(b => b.MieteinheitId == id).ToListAsync();

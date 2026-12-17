@@ -105,6 +105,7 @@ migrationBuilder.Sql(@"
 - Platzhalter statt Verkettung: `L["Rechnung {0} wurde versendet.", nr]`. Keine deutschen Wortteile (Pluralendungen, Partizipien) als Argumente, sondern ganze Sätze als Schlüssel.
 - Resx-Schlüssel sind nicht case-sensitiv: Zwei Schlüssel, die sich nur in Groß-/Kleinschreibung unterscheiden, sind nicht möglich.
 - Lautet ein deutscher Text gleich, braucht aber verschiedene Übersetzungen (Einzahl/Mehrzahl, nur Groß-/Kleinschreibung), bekommt eine Bedeutung einen eigenen Schlüssel (z. B. `"Mitarbeiter (Mehrzahl)"`) und ihren deutschen Text in `Strings.resx` (neutrale Ressource).
+- Fachliche Meldungen aus Services (Locatio): `throw new Validierungsfehler("Deutscher Text {0}.", arg)` bzw. `new Meldung(...)`; die Oberfläche übersetzt mit `L.Uebersetze(...)`. Die Exception-Message bleibt deutsch (Logs/API).
 - In `object`-Senken (`Dictionary<string, object>`, nicht-generische `DialogParameters`) `L[...].Value` übergeben.
 - DataAnnotations: `ErrorMessageResourceType = typeof(ValidationMessages)` statt `ErrorMessage = "..."`, Übersetzung in `src/Core/Localization/ValidationMessages.en.resx`.
 

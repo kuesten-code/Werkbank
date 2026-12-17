@@ -1,4 +1,6 @@
+using Kuestencode.Shared.UI.Localization;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.Localization;
 using MudBlazor;
 
 namespace Kuestencode.Werkbank.Locatio.Shared;
@@ -11,6 +13,7 @@ public abstract class LocatioKomponente : ComponentBase
     [Inject] protected ISnackbar Snackbar { get; set; } = default!;
     [Inject] protected IDialogService DialogService { get; set; } = default!;
     [Inject] protected NavigationManager Navigation { get; set; } = default!;
+    [Inject] private IStringLocalizer<Strings> Texte { get; set; } = default!;
 
     protected static readonly DialogOptions DialogOptionen = new()
     {
@@ -30,7 +33,7 @@ public abstract class LocatioKomponente : ComponentBase
         }
         catch (InvalidOperationException ex)
         {
-            Snackbar.Add(ex.Message, Severity.Error);
+            Snackbar.Add(Texte.Uebersetze(ex), Severity.Error);
             return false;
         }
     }
@@ -45,7 +48,7 @@ public abstract class LocatioKomponente : ComponentBase
     }
 
     protected async Task<bool> BestaetigeAsync(string frage) =>
-        await DialogService.ShowMessageBox("Bitte bestätigen", frage, yesText: "Ja", cancelText: "Abbrechen") == true;
+        await DialogService.ShowMessageBox(Texte["Bitte bestätigen"], frage, yesText: Texte["Ja"], cancelText: Texte["Abbrechen"]) == true;
 
     protected void Herunterladen(string pfad) => Navigation.NavigateTo(pfad, forceLoad: true);
 

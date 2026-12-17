@@ -10,8 +10,7 @@ public static class Buchungssperre
     public static void Pruefe(Mieteinheit einheit, DateOnly datum)
     {
         if (einheit.IstFremdeigentum)
-            throw new InvalidOperationException(
-                $"Einheit {einheit.Bezeichnung} ist Fremdeigentum, Buchungen sind nicht möglich.");
+            throw new Validierungsfehler("Einheit {0} ist Fremdeigentum, Buchungen sind nicht möglich.", einheit.Bezeichnung);
 
         PruefeEingang(einheit, datum);
     }
@@ -23,14 +22,12 @@ public static class Buchungssperre
     public static void PruefeEingang(Mieteinheit einheit, DateOnly datum)
     {
         if (einheit.GesperrtAb is { } gesperrtAb && datum >= gesperrtAb)
-            throw new InvalidOperationException(
-                $"Einheit {einheit.Bezeichnung} ist seit {gesperrtAb:dd.MM.yyyy} veräußert, Buchungen ab diesem Datum sind gesperrt.");
+            throw new Validierungsfehler("Einheit {0} ist seit {1:dd.MM.yyyy} veräußert, Buchungen ab diesem Datum sind gesperrt.", einheit.Bezeichnung, gesperrtAb);
     }
 
     public static void Pruefe(Gebaeude gebaeude, DateOnly datum)
     {
         if (gebaeude.VerkaufsDatum is { } verkauf && datum >= verkauf)
-            throw new InvalidOperationException(
-                $"Gebäude {gebaeude.Name} ist seit {verkauf:dd.MM.yyyy} veräußert, Buchungen ab diesem Datum sind gesperrt.");
+            throw new Validierungsfehler("Gebäude {0} ist seit {1:dd.MM.yyyy} veräußert, Buchungen ab diesem Datum sind gesperrt.", gebaeude.Name, verkauf);
     }
 }

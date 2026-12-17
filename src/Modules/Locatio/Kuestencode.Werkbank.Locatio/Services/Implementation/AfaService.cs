@@ -57,11 +57,11 @@ public class AfaService : IAfaService
     public async Task BucheAsync(Guid einheitId, int jahr)
     {
         var vorschlag = (await GetVorschlaegeAsync(jahr)).FirstOrDefault(v => v.MieteinheitId == einheitId)
-            ?? throw new InvalidOperationException($"Für diese Einheit ist {jahr} keine AfA anzusetzen.");
+            ?? throw new Validierungsfehler("Für diese Einheit ist {0} keine AfA anzusetzen.", jahr);
         if (vorschlag.BereitsGebucht)
-            throw new InvalidOperationException($"Die AfA {jahr} für {vorschlag.Einheit} ist bereits gebucht.");
+            throw new Validierungsfehler("Die AfA {0} für {1} ist bereits gebucht.", jahr, vorschlag.Einheit);
         if (vorschlag.Betrag <= 0)
-            throw new InvalidOperationException($"Die AfA-Basis von {vorschlag.Einheit} ist bereits vollständig abgeschrieben.");
+            throw new Validierungsfehler("Die AfA-Basis von {0} ist bereits vollständig abgeschrieben.", vorschlag.Einheit);
 
         await BucheAsync([vorschlag], jahr);
     }
@@ -72,7 +72,7 @@ public class AfaService : IAfaService
             .Where(v => v.GebaeudeId == gebaeudeId && !v.BereitsGebucht && v.Betrag > 0)
             .ToList();
         if (offen.Count == 0)
-            throw new InvalidOperationException($"Für {jahr} ist in diesem Gebäude keine AfA mehr offen.");
+            throw new Validierungsfehler("Für {0} ist in diesem Gebäude keine AfA mehr offen.", jahr);
 
         await BucheAsync(offen, jahr);
         return offen.Count;
@@ -82,7 +82,7 @@ public class AfaService : IAfaService
     {
         await using var db = await _dbFactory.CreateDbContextAsync();
         var kategorie = await db.Kostenkategorien.OrderBy(k => k.Sortierung).FirstOrDefaultAsync(k => k.Typ == KategorieTyp.Afa)
-            ?? throw new InvalidOperationException("Es gibt keine Kategorie vom Typ AfA.");
+            ?? throw new Validierungsfehler("Es gibt keine Kategorie vom Typ AfA.");
 
         db.Kostenposten.AddRange(vorschlaege.Select(v => new Kostenposten
         {

@@ -1,4 +1,5 @@
 using Kuestencode.Werkbank.Locatio.Data;
+using Kuestencode.Werkbank.Locatio.Domain;
 using Kuestencode.Werkbank.Locatio.Domain.Dtos;
 using Kuestencode.Werkbank.Locatio.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -27,13 +28,13 @@ public class UebergabeprotokollService : IUebergabeprotokollService
     {
         await using var db = await _dbFactory.CreateDbContextAsync();
         if (!await db.Mieteinheiten.AnyAsync(e => e.Id == protokoll.MieteinheitId))
-            throw new InvalidOperationException("Einheit nicht gefunden.");
+            throw new Validierungsfehler("Einheit nicht gefunden.");
 
         var vorhanden = await db.Uebergabeprotokolle.FirstOrDefaultAsync(p => p.Id == protokoll.Id);
         if (vorhanden == null)
         {
             if (datei == null)
-                throw new InvalidOperationException("Bitte das Übergabeprotokoll als Datei anhängen.");
+                throw new Validierungsfehler("Bitte das Übergabeprotokoll als Datei anhängen.");
 
             if (protokoll.Id == Guid.Empty)
                 protokoll.Id = Guid.NewGuid();

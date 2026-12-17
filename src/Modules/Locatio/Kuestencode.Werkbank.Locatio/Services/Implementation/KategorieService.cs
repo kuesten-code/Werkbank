@@ -1,4 +1,5 @@
 using Kuestencode.Werkbank.Locatio.Data;
+using Kuestencode.Werkbank.Locatio.Domain;
 using Kuestencode.Werkbank.Locatio.Domain.Entities;
 using Kuestencode.Werkbank.Locatio.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -31,21 +32,21 @@ public class KategorieService : IKategorieService
     public async Task<Kostenkategorie> SaveAsync(Kostenkategorie kategorie)
     {
         if (string.IsNullOrWhiteSpace(kategorie.Name))
-            throw new InvalidOperationException("Bitte einen Namen für die Kategorie angeben.");
+            throw new Validierungsfehler("Bitte einen Namen für die Kategorie angeben.");
 
         kategorie.Name = kategorie.Name.Trim();
         kategorie.KontoNummer = string.IsNullOrWhiteSpace(kategorie.KontoNummer) ? null : kategorie.KontoNummer.Trim();
 
         await using var db = await _dbFactory.CreateDbContextAsync();
         if (await db.Kostenkategorien.AnyAsync(k => k.Name == kategorie.Name && k.Id != kategorie.Id))
-            throw new InvalidOperationException($"Eine Kategorie \"{kategorie.Name}\" gibt es bereits.");
+            throw new Validierungsfehler("Eine Kategorie \"{0}\" gibt es bereits.", kategorie.Name);
 
         var vorhanden = await db.Kostenkategorien.FirstOrDefaultAsync(k => k.Id == kategorie.Id);
         if (vorhanden == null)
         {
             // Mieteinnahmen und NK-Abrechnung bebucht Locatio über die Systemkategorien.
             if (!KategorieTypExtensions.Ausgabetypen.Contains(kategorie.Typ))
-                throw new InvalidOperationException("Neue Kategorien können nur für Ausgaben angelegt werden.");
+                throw new Validierungsfehler("Neue Kategorien können nur für Ausgaben angelegt werden.");
 
             if (kategorie.Id == Guid.Empty)
                 kategorie.Id = Guid.NewGuid();
@@ -55,7 +56,7 @@ public class KategorieService : IKategorieService
         else
         {
             if (vorhanden.IstSystem && vorhanden.Typ != kategorie.Typ)
-                throw new InvalidOperationException("Der Typ einer Systemkategorie kann nicht geändert werden.");
+                throw new Validierungsfehler("Der Typ einer Systemkategorie kann nicht geändert werden.");
 
             vorhanden.Name = kategorie.Name;
             vorhanden.KontoNummer = kategorie.KontoNummer;
@@ -75,9 +76,9 @@ public class KategorieService : IKategorieService
             return;
 
         if (kategorie.IstSystem)
-            throw new InvalidOperationException("Systemkategorien können nicht gelöscht werden.");
+            throw new Validierungsfehler("Systemkategorien können nicht gelöscht werden.");
         if (await db.Kostenposten.AnyAsync(k => k.KategorieId == id))
-            throw new InvalidOperationException("Die Kategorie wird von Kostenposten verwendet und kann nicht gelöscht werden.");
+            throw new Validierungsfehler("Die Kategorie wird von Kostenposten verwendet und kann nicht gelöscht werden.");
 
         db.Kostenkategorien.Remove(kategorie);
         await db.SaveChangesAsync();

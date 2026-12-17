@@ -27,18 +27,18 @@ public class MieteingangService : IMieteingangService
     public async Task<Mieteingang> SaveAsync(Mieteingang eingang)
     {
         if (eingang.Netto <= 0)
-            throw new InvalidOperationException("Bitte den eingegangenen Betrag angeben.");
+            throw new Validierungsfehler("Bitte den eingegangenen Betrag angeben.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
         var einheit = await db.Mieteinheiten.Include(e => e.Gebaeude).FirstOrDefaultAsync(e => e.Id == eingang.MieteinheitId)
-            ?? throw new InvalidOperationException("Einheit nicht gefunden.");
+            ?? throw new Validierungsfehler("Einheit nicht gefunden.");
         Buchungssperre.PruefeEingang(einheit, eingang.Zahlungsdatum);
 
         eingang.Monat = new DateOnly(eingang.Monat.Year, eingang.Monat.Month, 1);
 
         var vorhanden = await db.Mieteingaenge.FirstOrDefaultAsync(m => m.Id == eingang.Id);
         if ((vorhanden?.IstDurchlaufend ?? einheit.IstFremdeigentum) && eingang.Kaltmiete != 0)
-            throw new InvalidOperationException("Ein Fremdeigentümer zahlt nur Nebenkosten, bitte keine Kaltmiete erfassen.");
+            throw new Validierungsfehler("Ein Fremdeigentümer zahlt nur Nebenkosten, bitte keine Kaltmiete erfassen.");
 
         if (vorhanden == null)
         {

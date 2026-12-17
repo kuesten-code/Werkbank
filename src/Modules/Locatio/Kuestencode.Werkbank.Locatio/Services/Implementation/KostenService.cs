@@ -31,18 +31,18 @@ public class KostenService : IKostenService
     public async Task<Kostenposten> SaveAsync(Kostenposten posten, DateiUpload? beleg = null)
     {
         if (string.IsNullOrWhiteSpace(posten.Beschreibung))
-            throw new InvalidOperationException("Bitte eine Beschreibung angeben.");
+            throw new Validierungsfehler("Bitte eine Beschreibung angeben.");
         if (posten.Betrag == 0)
-            throw new InvalidOperationException("Bitte den getragenen Betrag angeben.");
+            throw new Validierungsfehler("Bitte den getragenen Betrag angeben.");
         if (posten.Gesamtbetrag is { } gesamt && Math.Abs(posten.Betrag) > Math.Abs(gesamt))
-            throw new InvalidOperationException("Der getragene Anteil ist größer als der Gesamtbetrag.");
+            throw new Validierungsfehler("Der getragene Anteil ist größer als der Gesamtbetrag.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
 
         var kategorie = await db.Kostenkategorien.FirstOrDefaultAsync(k => k.Id == posten.KategorieId)
-            ?? throw new InvalidOperationException("Bitte eine Kategorie wählen.");
+            ?? throw new Validierungsfehler("Bitte eine Kategorie wählen.");
         if (!KategorieTypExtensions.Ausgabetypen.Contains(kategorie.Typ))
-            throw new InvalidOperationException($"Auf die Kategorie \"{kategorie.Name}\" können keine Kosten gebucht werden.");
+            throw new Validierungsfehler("Auf die Kategorie \"{0}\" können keine Kosten gebucht werden.", kategorie.Name);
 
         await PruefeZuordnungAsync(db, posten);
 
@@ -87,17 +87,17 @@ public class KostenService : IKostenService
         if (posten.MieteinheitId is { } einheitId)
         {
             var einheit = await db.Mieteinheiten.Include(e => e.Gebaeude).FirstOrDefaultAsync(e => e.Id == einheitId)
-                ?? throw new InvalidOperationException("Einheit nicht gefunden.");
+                ?? throw new Validierungsfehler("Einheit nicht gefunden.");
             Buchungssperre.Pruefe(einheit, posten.Zahlungsdatum);
             posten.GebaeudeId = einheit.GebaeudeId;
             return;
         }
 
         if (posten.GebaeudeId is not { } gebaeudeId)
-            throw new InvalidOperationException("Bitte ein Gebäude oder eine Einheit zuordnen.");
+            throw new Validierungsfehler("Bitte ein Gebäude oder eine Einheit zuordnen.");
 
         var gebaeude = await db.Gebaeude.FirstOrDefaultAsync(g => g.Id == gebaeudeId)
-            ?? throw new InvalidOperationException("Gebäude nicht gefunden.");
+            ?? throw new Validierungsfehler("Gebäude nicht gefunden.");
         Buchungssperre.Pruefe(gebaeude, posten.Zahlungsdatum);
     }
 

@@ -1,3 +1,4 @@
+using Kuestencode.Werkbank.Locatio.Domain;
 using Kuestencode.Werkbank.Locatio.Domain.Dtos;
 
 namespace Kuestencode.Werkbank.Locatio.Services;
@@ -8,9 +9,9 @@ namespace Kuestencode.Werkbank.Locatio.Services;
 /// </summary>
 public interface IVeraeusserungService
 {
-    Task<List<string>> PruefeEinheitAsync(Guid einheitId, DateOnly datum);
-    Task<List<string>> VeraeussereEinheitAsync(Guid einheitId, VeraeusserungDaten daten);
+    Task<List<Meldung>> PruefeEinheitAsync(Guid einheitId, DateOnly datum);
+    Task<List<Meldung>> VeraeussereEinheitAsync(Guid einheitId, VeraeusserungDaten daten);
 
-    Task<List<string>> PruefeGebaeudeAsync(Guid gebaeudeId, DateOnly datum);
-    Task<List<string>> VeraeussereGebaeudeAsync(Guid gebaeudeId, VeraeusserungDaten daten);
+    Task<List<Meldung>> PruefeGebaeudeAsync(Guid gebaeudeId, DateOnly datum);
+    Task<List<Meldung>> VeraeussereGebaeudeAsync(Guid gebaeudeId, VeraeusserungDaten daten);
 }

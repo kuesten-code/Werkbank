@@ -1,3 +1,4 @@
+using System.Globalization;
 using FluentAssertions;
 using Kuestencode.Werkbank.Locatio.Domain.Dtos;
 using Kuestencode.Werkbank.Locatio.Domain.Entities;
@@ -28,7 +29,7 @@ public class VeraeusserungServiceTests
 
         var warnungen = await _service.VeraeussereEinheitAsync(einheit.Id, new VeraeusserungDaten(Verkauf, 250_000m, 9_000m));
 
-        warnungen.Should().ContainSingle().Which.Should()
+        warnungen.Should().ContainSingle().Which.ToString().Should()
             .Contain("Mieter Whg 3").And.Contain("30.06.2026").And.Contain("bisher unbefristet");
 
         var gespeichert = await LadeEinheitAsync(einheit.Id);
@@ -87,7 +88,7 @@ public class VeraeusserungServiceTests
 
         var warnungen = await _service.PruefeEinheitAsync(einheit.Id, Verkauf);
 
-        warnungen.Should().ContainSingle().Which.Should().Contain("bisher bis 31.12.2027");
+        warnungen.Should().ContainSingle().Which.ToString().Should().Contain("bisher bis 31.12.2027");
         var unveraendert = await LadeEinheitAsync(einheit.Id);
         unveraendert.Status.Should().Be(EinheitStatus.Vermietet);
         unveraendert.VertragsEnde.Should().Be(new DateOnly(2027, 12, 31));
@@ -102,7 +103,37 @@ public class VeraeusserungServiceTests
 
         var warnungen = await _service.PruefeEinheitAsync(einheit.Id, Verkauf);
 
-        warnungen.Should().ContainSingle().Which.Should().Contain("1 Buchung(en)");
+        warnungen.Should().ContainSingle().Which.ToString().Should().StartWith("Es gibt bereits eine Buchung ab dem 01.07.2026.");
+    }
+
+    [Fact]
+    public async Task Pruefe_MehrereBuchungen_NenntDieAnzahl()
+    {
+        var einheit = TestDaten.Einheit("Whg 3", EinheitStatus.Leer);
+        _daten.Gebaeude(einheiten: [einheit]);
+        _daten.Speichere(new Mieteingang { Id = Guid.NewGuid(), MieteinheitId = einheit.Id, Zahlungsdatum = Verkauf.AddDays(2), Monat = Verkauf, Kaltmiete = 1m });
+        _daten.Speichere(new Nebenkostenabrechnung { Id = Guid.NewGuid(), MieteinheitId = einheit.Id, Jahr = 2025, Ergebnis = 5m, Zahlungsdatum = Verkauf });
+
+        var warnungen = await _service.PruefeEinheitAsync(einheit.Id, Verkauf);
+
+        warnungen.Should().ContainSingle().Which.ToString().Should().StartWith("Es gibt bereits 2 Buchungen ab dem 01.07.2026.");
+    }
+
+    [Theory]
+    [InlineData(null, null, "Das Mietverhältnis in Whg 3 wird zum 30.06.2026 beendet (bisher unbefristet).")]
+    [InlineData(null, "2027-12-31", "Das Mietverhältnis in Whg 3 wird zum 30.06.2026 beendet (bisher bis 31.12.2027).")]
+    [InlineData("Erika Muster", null, "Das Mietverhältnis mit Erika Muster in Whg 3 wird zum 30.06.2026 beendet (bisher unbefristet).")]
+    [InlineData("Erika Muster", "2027-12-31", "Das Mietverhältnis mit Erika Muster in Whg 3 wird zum 30.06.2026 beendet (bisher bis 31.12.2027).")]
+    public async Task Pruefe_MietendeWarnung_IstEinGanzerSatzJeFall(string? mieter, string? vertragsEnde, string erwartet)
+    {
+        var einheit = TestDaten.Einheit("Whg 3");
+        einheit.Mieter = mieter;
+        einheit.VertragsEnde = vertragsEnde is null ? null : DateOnly.Parse(vertragsEnde, CultureInfo.InvariantCulture);
+        _daten.Gebaeude(einheiten: [einheit]);
+
+        var warnungen = await _service.PruefeEinheitAsync(einheit.Id, Verkauf);
+
+        warnungen.Should().ContainSingle().Which.ToString().Should().Be(erwartet);
     }
 
     [Fact]

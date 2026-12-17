@@ -1,4 +1,5 @@
 using Kuestencode.Werkbank.Locatio.Data;
+using Kuestencode.Werkbank.Locatio.Domain;
 using Kuestencode.Werkbank.Locatio.Domain.Dtos;
 using Kuestencode.Werkbank.Locatio.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -74,7 +75,7 @@ public class GebaeudeService : IGebaeudeService
     public async Task<Gebaeude> SaveAsync(Gebaeude gebaeude)
     {
         if (string.IsNullOrWhiteSpace(gebaeude.Name))
-            throw new InvalidOperationException("Bitte einen Namen für das Gebäude angeben.");
+            throw new Validierungsfehler("Bitte einen Namen für das Gebäude angeben.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
         gebaeude.Name = gebaeude.Name.Trim();
@@ -83,7 +84,7 @@ public class GebaeudeService : IGebaeudeService
         if (vorhanden == null)
         {
             if (gebaeude.VerkaufsDatum.HasValue)
-                throw new InvalidOperationException("Ein Verkauf wird über \"Gebäude veräußern\" erfasst.");
+                throw new Validierungsfehler("Ein Verkauf wird über \"Gebäude veräußern\" erfasst.");
 
             if (gebaeude.Id == Guid.Empty)
                 gebaeude.Id = Guid.NewGuid();
@@ -92,7 +93,7 @@ public class GebaeudeService : IGebaeudeService
         else
         {
             if (vorhanden.VerkaufsDatum != gebaeude.VerkaufsDatum)
-                throw new InvalidOperationException("Das Verkaufsdatum wird über \"Gebäude veräußern\" geändert.");
+                throw new Validierungsfehler("Das Verkaufsdatum wird über \"Gebäude veräußern\" geändert.");
 
             db.Entry(vorhanden).CurrentValues.SetValues(gebaeude);
         }
@@ -112,8 +113,7 @@ public class GebaeudeService : IGebaeudeService
             || await db.Kostenposten.AnyAsync(k => k.GebaeudeId == id)
             || await db.Darlehen.AnyAsync(d => d.GebaeudeId == id);
         if (inVerwendung)
-            throw new InvalidOperationException(
-                "Das Gebäude hat Einheiten, Kosten oder Darlehen und kann nicht gelöscht werden. Verkaufte Gebäude bleiben archiviert.");
+            throw new Validierungsfehler("Das Gebäude hat Einheiten, Kosten oder Darlehen und kann nicht gelöscht werden. Verkaufte Gebäude bleiben archiviert.");
 
         db.Gebaeude.Remove(gebaeude);
         await db.SaveChangesAsync();

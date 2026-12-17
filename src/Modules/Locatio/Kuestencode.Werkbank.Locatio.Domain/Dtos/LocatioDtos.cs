@@ -36,9 +36,9 @@ public record DateiUpload(string Dateiname, string ContentType, byte[] Inhalt)
     public Entities.Dokument ZuDokument()
     {
         if (!ErlaubteTypen.Contains(ContentType, StringComparer.OrdinalIgnoreCase))
-            throw new InvalidOperationException("Nur PDF, JPEG und PNG sind erlaubt.");
+            throw new Validierungsfehler("Nur PDF, JPEG und PNG sind erlaubt.");
         if (Inhalt.LongLength > MaxGroesse)
-            throw new InvalidOperationException("Die Datei darf maximal 20 MB groß sein.");
+            throw new Validierungsfehler("Die Datei darf maximal 20 MB groß sein.");
 
         return new Entities.Dokument
         {
