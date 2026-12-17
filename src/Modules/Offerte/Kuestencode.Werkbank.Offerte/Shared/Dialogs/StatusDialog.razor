@@ -12,7 +12,7 @@
             @if (NeuerStatus == AngebotStatus.Abgelehnt)
             {
                 <MudTextField @bind-Value="_grund"
-                             Label="Grund (optional)"
+                             Label="@L["Grund (optional)"]"
                              Variant="Variant.Outlined"
                              Lines="3" />
             }
@@ -20,7 +20,7 @@
     </DialogContent>
 
     <DialogActions>
-        <MudButton OnClick="Cancel">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel">@L["Abbrechen"]</MudButton>
         <MudButton Color="@GetButtonColor()" OnClick="Confirm">@GetButtonText()</MudButton>
     </DialogActions>
 </MudDialog>
@@ -39,23 +39,23 @@
 
     private string GetTitle() => NeuerStatus switch
     {
-        AngebotStatus.Angenommen => "Angebot annehmen",
-        AngebotStatus.Abgelehnt => "Angebot ablehnen",
-        _ => "Status ändern"
+        AngebotStatus.Angenommen => L["Angebot annehmen"],
+        AngebotStatus.Abgelehnt => L["Angebot ablehnen"],
+        _ => L["Status ändern"]
     };
 
     private string GetMessage() => NeuerStatus switch
     {
-        AngebotStatus.Angenommen => $"Möchten Sie das Angebot {Angebotsnummer} als angenommen markieren?",
-        AngebotStatus.Abgelehnt => $"Möchten Sie das Angebot {Angebotsnummer} als abgelehnt markieren?",
-        _ => $"Möchten Sie den Status des Angebots {Angebotsnummer} ändern?"
+        AngebotStatus.Angenommen => L["Möchten Sie das Angebot {0} als angenommen markieren?", Angebotsnummer],
+        AngebotStatus.Abgelehnt => L["Möchten Sie das Angebot {0} als abgelehnt markieren?", Angebotsnummer],
+        _ => L["Möchten Sie den Status des Angebots {0} ändern?", Angebotsnummer]
     };
 
     private string GetButtonText() => NeuerStatus switch
     {
-        AngebotStatus.Angenommen => "Annehmen",
-        AngebotStatus.Abgelehnt => "Ablehnen",
-        _ => "Bestätigen"
+        AngebotStatus.Angenommen => L["Annehmen"],
+        AngebotStatus.Abgelehnt => L["Ablehnen"],
+        _ => L["Bestätigen"]
     };
 
     private Color GetButtonColor() => NeuerStatus switch

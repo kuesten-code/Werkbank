@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Faktura.Models;
 
@@ -12,18 +13,18 @@ public class DownPayment
 
     public Invoice Invoice { get; set; } = null!;
 
-    [Required(ErrorMessage = "Beschreibung ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BeschreibungIstErforderlich))]
     [MaxLength(200)]
     public string Description { get; set; } = string.Empty;
 
     public decimal NetAmount { get; set; }
 
-    [Range(0, 100, ErrorMessage = "MwSt-Satz muss zwischen 0 und 100 liegen")]
+    [Range(0, 100, ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.MwStSatzMussZwischen0Und100Liegen))]
     public decimal VatRate { get; set; }
 
     // Bruttobetrag - wird vom Rechnungsbrutto abgezogen
-    [Required(ErrorMessage = "Betrag ist erforderlich")]
-    [Range(0.01, 999999.99, ErrorMessage = "Betrag muss größer als 0 sein")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BetragIstErforderlich))]
+    [Range(0.01, 999999.99, ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BetragMussGroesserAls0Sein))]
     public decimal Amount { get; set; }
 
     [NotMapped]

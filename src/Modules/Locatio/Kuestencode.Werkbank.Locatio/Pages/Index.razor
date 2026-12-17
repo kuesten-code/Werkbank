@@ -2,20 +2,20 @@
 @inherits LocatioKomponente
 @inject IGebaeudeService GebaeudeService
 
-<PageTitle>Locatio</PageTitle>
+<PageTitle>@L["Locatio"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4" Wrap="Wrap.Wrap">
-        <MudText Typo="Typo.h4">Vermietung</MudText>
+        <MudText Typo="Typo.h4">@L["Vermietung"]</MudText>
         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-            <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="Kennzahlen für" Dense="true" Variant="Variant.Outlined" Style="width:140px">
+            <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="@L["Kennzahlen für"]" Dense="true" Variant="Variant.Outlined" Style="width:140px">
                 @foreach (var jahr in Enumerable.Range(DateTime.Today.Year - 5, 6).Reverse())
                 {
                     <MudSelectItem T="int" Value="jahr">@jahr</MudSelectItem>
                 }
             </MudSelect>
             <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="NeuesGebaeudeAsync">
-                Gebäude anlegen
+                @L["Gebäude anlegen"]
             </MudButton>
         </MudStack>
     </MudStack>
@@ -26,7 +26,7 @@
     }
     else if (_kacheln.Count == 0)
     {
-        <MudAlert Severity="Severity.Info">Noch keine Gebäude erfasst.</MudAlert>
+        <MudAlert Severity="Severity.Info">@L["Noch keine Gebäude erfasst."]</MudAlert>
     }
     else
     {
@@ -43,32 +43,32 @@
                             <CardHeaderActions>
                                 @if (kachel.IstVeraeussert)
                                 {
-                                    <MudChip T="string" Color="Color.Default" Size="Size.Small">veräußert @Datum(kachel.VerkaufsDatum)</MudChip>
+                                    <MudChip T="string" Color="Color.Default" Size="Size.Small">@L["veräußert {0}", Datum(kachel.VerkaufsDatum)]</MudChip>
                                 }
                             </CardHeaderActions>
                         </MudCardHeader>
                         <MudCardContent>
                             <MudText Typo="Typo.subtitle1">
-                                @kachel.EinheitenEigentum von @kachel.EinheitenGesamt Einheiten in Eigentum, @kachel.EinheitenVermietet vermietet
+                                @L["{0} von {1} Einheiten in Eigentum, {2} vermietet", kachel.EinheitenEigentum, kachel.EinheitenGesamt, kachel.EinheitenVermietet]
                             </MudText>
                             @if (!kachel.IstVeraeussert)
                             {
                                 <MudSimpleTable Dense="true" Elevation="0" Class="mt-2">
                                     <tbody>
-                                        <tr><td>Leerstand</td><td class="text-right">@kachel.EinheitenLeer</td></tr>
-                                        <tr><td>Sollmiete / Monat</td><td class="text-right">@Euro(kachel.SollmieteMonat)</td></tr>
-                                        <tr><td>Einnahmen @_jahr</td><td class="text-right">@Euro(kachel.EinnahmenJahr)</td></tr>
-                                        <tr><td>Werbungskosten @_jahr</td><td class="text-right">@Euro(kachel.WerbungskostenJahr)</td></tr>
-                                        <tr><td><strong>Überschuss @_jahr</strong></td><td class="text-right"><strong>@Euro(kachel.UeberschussJahr)</strong></td></tr>
+                                        <tr><td>@L["Leerstand"]</td><td class="text-right">@kachel.EinheitenLeer</td></tr>
+                                        <tr><td>@L["Sollmiete / Monat"]</td><td class="text-right">@Euro(kachel.SollmieteMonat)</td></tr>
+                                        <tr><td>@L["Einnahmen {0}", _jahr]</td><td class="text-right">@Euro(kachel.EinnahmenJahr)</td></tr>
+                                        <tr><td>@L["Werbungskosten {0}", _jahr]</td><td class="text-right">@Euro(kachel.WerbungskostenJahr)</td></tr>
+                                        <tr><td><strong>@L["Überschuss {0}", _jahr]</strong></td><td class="text-right"><strong>@Euro(kachel.UeberschussJahr)</strong></td></tr>
                                     </tbody>
                                 </MudSimpleTable>
                             }
                         </MudCardContent>
                         <MudCardActions>
-                            <MudButton Variant="Variant.Text" Color="Color.Primary" Href="@($"gebaeude/{kachel.Id}")">Öffnen</MudButton>
+                            <MudButton Variant="Variant.Text" Color="Color.Primary" Href="@($"gebaeude/{kachel.Id}")">@L["Öffnen"]</MudButton>
                             @if (!string.IsNullOrWhiteSpace(kachel.AbrechnerUrl))
                             {
-                                <MudButton Variant="Variant.Text" Href="@kachel.AbrechnerUrl" Target="_blank" EndIcon="@Icons.Material.Filled.OpenInNew">Abrechner</MudButton>
+                                <MudButton Variant="Variant.Text" Href="@kachel.AbrechnerUrl" Target="_blank" EndIcon="@Icons.Material.Filled.OpenInNew">@L["Abrechner"]</MudButton>
                             }
                         </MudCardActions>
                     </MudCard>
@@ -94,8 +94,8 @@
 
     private async Task NeuesGebaeudeAsync()
     {
-        var gebaeude = await ZeigeDialogAsync<GebaeudeDialog, Gebaeude>("Gebäude anlegen", new());
-        if (gebaeude != null && await VersucheAsync(() => GebaeudeService.SaveAsync(gebaeude), "Gebäude angelegt."))
+        var gebaeude = await ZeigeDialogAsync<GebaeudeDialog, Gebaeude>(L["Gebäude anlegen"], new());
+        if (gebaeude != null && await VersucheAsync(() => GebaeudeService.SaveAsync(gebaeude), L["Gebäude angelegt."]))
             Navigation.NavigateTo($"gebaeude/{gebaeude.Id}");
     }
 }

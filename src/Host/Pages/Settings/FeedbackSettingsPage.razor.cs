@@ -48,7 +48,7 @@ public partial class FeedbackSettingsPage
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden: {0}", ex.Message];
         }
         finally
         {
@@ -83,14 +83,14 @@ public partial class FeedbackSettingsPage
         try
         {
             await SettingsService.UpdateSettingsAsync(_settings, _apiKeyInput);
-            Snackbar.Add("Feedback-Einstellungen gespeichert. Die Navigation aktualisiert sich beim nächsten Seitenaufruf.", Severity.Success);
+            Snackbar.Add(L["Feedback-Einstellungen gespeichert. Die Navigation aktualisiert sich beim nächsten Seitenaufruf."], Severity.Success);
             await LoadAsync();
             _testResult = null;
             await ShowConnectionStatusAsync();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {

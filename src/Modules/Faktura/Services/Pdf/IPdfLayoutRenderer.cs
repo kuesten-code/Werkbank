@@ -22,5 +22,5 @@ public interface IPdfLayoutRenderer
     /// <summary>
     /// Renders the footer section of the PDF.
     /// </summary>
-    void RenderFooter(IContainer container, Company company);
+    void RenderFooter(IContainer container, Invoice invoice, Company company);
 }

@@ -129,7 +129,15 @@ namespace Kuestencode.Werkbank.Host.Data.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
+                    b.Property<string>("EmailClosingEn")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<string>("EmailGreeting")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("EmailGreetingEn")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
@@ -187,7 +195,15 @@ namespace Kuestencode.Werkbank.Host.Data.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
+                    b.Property<string>("PdfCreditNoteFooterTextEn")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<string>("PdfCreditNoteHeaderText")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("PdfCreditNoteHeaderTextEn")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
@@ -195,7 +211,15 @@ namespace Kuestencode.Werkbank.Host.Data.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
+                    b.Property<string>("PdfCreditNotePaymentNoticeEn")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<string>("PdfFooterText")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("PdfFooterTextEn")
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
@@ -203,10 +227,18 @@ namespace Kuestencode.Werkbank.Host.Data.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
+                    b.Property<string>("PdfHeaderTextEn")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
                     b.Property<int>("PdfLayout")
                         .HasColumnType("integer");
 
                     b.Property<string>("PdfPaymentNotice")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("PdfPaymentNoticeEn")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
@@ -297,6 +329,9 @@ namespace Kuestencode.Werkbank.Host.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
+
+                    b.Property<int>("DocumentLanguage")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Email")
                         .HasMaxLength(100)
@@ -1166,6 +1201,10 @@ namespace Kuestencode.Werkbank.Host.Data.Migrations
                     b.Property<string>("TotpSecret")
                         .HasColumnType("text");
 
+                    b.Property<string>("UiLanguage")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
                     b.Property<DateTime>("UpdatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("timestamp with time zone")
@@ -1194,6 +1233,11 @@ namespace Kuestencode.Werkbank.Host.Data.Migrations
 
                     b.Property<string>("BaseUrl")
                         .HasColumnType("text");
+
+                    b.Property<string>("UiLanguage")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
 
                     b.HasKey("Id");
 

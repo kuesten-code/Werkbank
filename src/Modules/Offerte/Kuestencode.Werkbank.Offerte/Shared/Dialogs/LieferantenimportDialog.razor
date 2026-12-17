@@ -8,7 +8,7 @@
     <TitleContent>
         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
             <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Color="Color.Primary" />
-            <MudText Typo="Typo.h6">Aus Lieferantenangebot erstellen</MudText>
+            <MudText Typo="Typo.h6">@L["Aus Lieferantenangebot erstellen"]</MudText>
         </MudStack>
     </TitleContent>
 
@@ -39,9 +39,9 @@
 
         @if (_step == 1)
         {
-            <MudText Typo="Typo.subtitle1" Class="mb-1"><strong>Schritt 1:</strong> PDF hochladen</MudText>
+            <MudText Typo="Typo.subtitle1" Class="mb-1"><strong>@L["Schritt 1:"]</strong> @L["PDF hochladen"]</MudText>
             <MudText Class="mb-4" Typo="Typo.body2" Color="Color.Secondary">
-                Wählen Sie das Lieferantenangebot als PDF-Datei aus.
+                @L["Wählen Sie das Lieferantenangebot als PDF-Datei aus."]
             </MudText>
 
             <MudFileUpload T="IBrowserFile" FilesChanged="OnFileSelected" Accept=".pdf" MaximumFileCount="1">
@@ -49,7 +49,7 @@
                     <MudPaper Height="100px" Outlined="true" Class="d-flex flex-column align-center justify-center cursor-pointer pa-4"
                               Style="border-style: dashed; border-color: var(--mud-palette-primary)">
                         <MudIcon Icon="@Icons.Material.Filled.UploadFile" Size="Size.Large" Color="Color.Primary" />
-                        <MudText Typo="Typo.body2" Class="mt-1">PDF auswählen oder hier ablegen</MudText>
+                        <MudText Typo="Typo.body2" Class="mt-1">@L["PDF auswählen oder hier ablegen"]</MudText>
                     </MudPaper>
                 </ActivatorContent>
             </MudFileUpload>
@@ -63,12 +63,12 @@
         }
         @if (_step == 2)
         {
-            <MudText Typo="Typo.subtitle1" Class="mb-1"><strong>Schritt 2:</strong> Aufschlag festlegen</MudText>
+            <MudText Typo="Typo.subtitle1" Class="mb-1"><strong>@L["Schritt 2:"]</strong> @L["Aufschlag festlegen"]</MudText>
             <MudText Class="mb-4" Typo="Typo.body2" Color="Color.Secondary">
-                Um wie viel Prozent sollen die Lieferantenpreise erhöht werden?
+                @L["Um wie viel Prozent sollen die Lieferantenpreise erhöht werden?"]
             </MudText>
 
-            <MudNumericField T="decimal" @bind-Value="_aufschlagProzent" Label="Aufschlag"
+            <MudNumericField T="decimal" @bind-Value="_aufschlagProzent" Label="@L["Aufschlag"]"
                 Variant="Variant.Outlined" Min="0" Max="1000" HideSpinButtons="true"
                 Adornment="Adornment.End" AdornmentText="%" Culture="@_culture"
                 HelperText="@AufschlagBeispiel"
@@ -76,9 +76,9 @@
         }
         @if (_step == 3)
         {
-            <MudText Typo="Typo.subtitle1" Class="mb-1"><strong>Schritt 3:</strong> Endkunden auswählen</MudText>
+            <MudText Typo="Typo.subtitle1" Class="mb-1"><strong>@L["Schritt 3:"]</strong> @L["Endkunden auswählen"]</MudText>
             <MudText Class="mb-4" Typo="Typo.body2" Color="Color.Secondary">
-                Für welchen Kunden soll das Angebot erstellt werden?
+                @L["Für welchen Kunden soll das Angebot erstellt werden?"]
             </MudText>
 
             <KundenAuswahl @bind-SelectedCustomer="_selectedCustomer" Required="true" />
@@ -89,47 +89,46 @@
             {
                 <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Class="py-6" Spacing="3">
                     <MudProgressCircular Indeterminate="true" Color="Color.Primary" Size="Size.Large" />
-                    <MudText>PDF wird analysiert und Angebot erstellt ...</MudText>
+                    <MudText>@L["PDF wird analysiert und Angebot erstellt ..."]</MudText>
                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                        Dieser Vorgang kann je nach Dateigröße einige Sekunden dauern.
+                        @L["Dieser Vorgang kann je nach Dateigröße einige Sekunden dauern."]
                     </MudText>
                 </MudStack>
             }
             else if (_ergebnis == null)
             {
-                <MudText Typo="Typo.subtitle1" Class="mb-3"><strong>Schritt 4:</strong> Bestätigen</MudText>
+                <MudText Typo="Typo.subtitle1" Class="mb-3"><strong>@L["Schritt 4:"]</strong> @L["Bestätigen"]</MudText>
                 <MudList T="string" Dense="true" Class="pa-0">
                     <MudListItem T="string" Icon="@Icons.Material.Filled.PictureAsPdf">
                         <strong>PDF:</strong>&nbsp;@_selectedFile?.Name
                     </MudListItem>
                     <MudListItem T="string" Icon="@Icons.Material.Filled.Percent">
-                        <strong>Aufschlag:</strong>&nbsp;@_aufschlagProzent.ToString("0.##", _culture) %
+                        <strong>@L["Aufschlag:"]</strong>&nbsp;@_aufschlagProzent.ToString("0.##", _culture) %
                     </MudListItem>
                     <MudListItem T="string" Icon="@Icons.Material.Filled.Person">
-                        <strong>Kunde:</strong>&nbsp;@_selectedCustomer?.Name
+                        <strong>@L["Kunde:"]</strong>&nbsp;@_selectedCustomer?.Name
                     </MudListItem>
                 </MudList>
                 <MudAlert Severity="Severity.Info" Dense="true" Class="mt-3">
-                    Erkannte Positionen und Preise werden im Angebot vorausgefüllt.
-                    Sie können alles im Editor anpassen.
+                    @L["Erkannte Positionen und Preise werden im Angebot vorausgefüllt. Sie können alles im Editor anpassen."]
                 </MudAlert>
             }
             else if (_ergebnis.Erfolgreich)
             {
                 <MudStack AlignItems="AlignItems.Center" Spacing="3" Class="py-2">
                     <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Style="font-size: 3.5rem" />
-                    <MudText Typo="Typo.h6">Angebot erstellt!</MudText>
+                    <MudText Typo="Typo.h6">@L["Angebot erstellt!"]</MudText>
                     <MudText>
-                        Angebot <strong>@_ergebnis.Angebotsnummer</strong> wurde als Entwurf angelegt.
+                        @L["Angebot"] <strong>@_ergebnis.Angebotsnummer</strong> @L["wurde als Entwurf angelegt."]
                     </MudText>
                     @if (_ergebnis.Warnungen.Count > 0)
                     {
                         <MudAlert Severity="Severity.Warning" Dense="true" Class="w-100">
-                            <MudText Typo="Typo.subtitle2" Class="mb-1">Hinweise:</MudText>
+                            <MudText Typo="Typo.subtitle2" Class="mb-1">@L["Hinweise:"]</MudText>
                             @foreach (var w in _ergebnis.Warnungen)
                             {
                                 <MudText Typo="Typo.body2">
-                                    @(w.Position.HasValue ? $"Pos. {w.Position}: " : "")@w.Meldung
+                                    @(w.Position.HasValue ? L["Pos. {0}: ", w.Position] : "")@w.Meldung
                                 </MudText>
                             }
                         </MudAlert>
@@ -139,7 +138,7 @@
             else
             {
                 <MudAlert Severity="Severity.Error">
-                    <MudText Typo="Typo.subtitle2">Import fehlgeschlagen</MudText>
+                    <MudText Typo="Typo.subtitle2">@L["Import fehlgeschlagen"]</MudText>
                     <MudText Typo="Typo.body2" Class="mt-1">@_ergebnis.Fehler</MudText>
                 </MudAlert>
             }
@@ -149,41 +148,41 @@
     <DialogActions>
         @if (!_importing && (_ergebnis == null || !_ergebnis.Erfolgreich))
         {
-            <MudButton OnClick="Cancel" Variant="Variant.Text">Abbrechen</MudButton>
+            <MudButton OnClick="Cancel" Variant="Variant.Text">@L["Abbrechen"]</MudButton>
         }
 
         @if (_step > 1 && !_importing && _ergebnis == null)
         {
-            <MudButton OnClick="PreviousStep" StartIcon="@Icons.Material.Filled.ArrowBack">Zurück</MudButton>
+            <MudButton OnClick="PreviousStep" StartIcon="@Icons.Material.Filled.ArrowBack">@L["Zurück"]</MudButton>
         }
 
         @if (_step < 4 && !_importing)
         {
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="NextStep"
                 Disabled="@(!CanProceed())" EndIcon="@Icons.Material.Filled.ArrowForward">
-                Weiter
+                @L["Weiter"]
             </MudButton>
         }
         else if (_step == 4 && !_importing && _ergebnis == null)
         {
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Importieren"
                 StartIcon="@Icons.Material.Filled.AutoFixHigh">
-                Angebot erstellen
+                @L["Angebot erstellen"]
             </MudButton>
         }
         else if (_ergebnis?.Erfolgreich == true)
         {
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenAngebot"
                 StartIcon="@Icons.Material.Filled.Edit">
-                Im Editor öffnen
+                @L["Im Editor öffnen"]
             </MudButton>
         }
         else if (_ergebnis?.Erfolgreich == false)
         {
-            <MudButton OnClick="Cancel">Schließen</MudButton>
+            <MudButton OnClick="Cancel">@L["Schließen"]</MudButton>
             <MudButton Variant="Variant.Filled" Color="Color.Warning" OnClick="Reset"
                 StartIcon="@Icons.Material.Filled.Refresh">
-                Erneut versuchen
+                @L["Erneut versuchen"]
             </MudButton>
         }
     </DialogActions>
@@ -237,7 +236,7 @@
                 _ergebnis = new AngebotImportErgebnis
                 {
                     Erfolgreich = false,
-                    Fehler = $"Fehler beim Lesen der Datei: {ex.Message}"
+                    Fehler = L["Fehler beim Lesen der Datei: {0}", ex.Message]
                 };
                 _step = 4;
                 return;
@@ -271,7 +270,7 @@
             _ergebnis = new AngebotImportErgebnis
             {
                 Erfolgreich = false,
-                Fehler = $"Interner Fehler: {ex.Message}"
+                Fehler = L["Interner Fehler: {0}", ex.Message]
             };
         }
         finally

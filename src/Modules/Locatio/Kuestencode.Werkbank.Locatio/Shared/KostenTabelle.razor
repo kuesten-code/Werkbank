@@ -1,11 +1,11 @@
 <MudTable T="Kostenposten" Items="Kosten" Dense="true" Hover="true" Elevation="0">
     <HeaderContent>
-        <MudTh>Zahlungsdatum</MudTh>
-        <MudTh>Beschreibung</MudTh>
-        <MudTh>Kategorie</MudTh>
-        <MudTh>Zuordnung</MudTh>
-        <MudTh Style="text-align:right">Getragen</MudTh>
-        <MudTh Style="text-align:right">Gesamt</MudTh>
+        <MudTh>@L["Zahlungsdatum"]</MudTh>
+        <MudTh>@L["Beschreibung"]</MudTh>
+        <MudTh>@L["Kategorie"]</MudTh>
+        <MudTh>@L["Zuordnung"]</MudTh>
+        <MudTh Style="text-align:right">@L["Getragen"]</MudTh>
+        <MudTh Style="text-align:right">@L["Gesamt"]</MudTh>
         <MudTh></MudTh>
     </HeaderContent>
     <RowTemplate>
@@ -14,14 +14,14 @@
             @context.Beschreibung
             @if (!string.IsNullOrWhiteSpace(context.Verteilschluessel))
             {
-                <MudText Typo="Typo.caption" Color="Color.Secondary">Schlüssel: @context.Verteilschluessel</MudText>
+                <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Schlüssel: {0}", context.Verteilschluessel]</MudText>
             }
         </MudTd>
         <MudTd>
             @context.Kategorie?.Name
             @if (context.Kategorie?.Typ == KategorieTyp.Tilgung)
             {
-                <MudText Typo="Typo.caption" Color="Color.Secondary">nicht an Saldo</MudText>
+                <MudText Typo="Typo.caption" Color="Color.Secondary">@L["nicht an Saldo"]</MudText>
             }
         </MudTd>
         <MudTd>@(context.Mieteinheit?.Bezeichnung ?? context.Gebaeude?.Name)</MudTd>
@@ -38,10 +38,10 @@
         </MudTd>
     </RowTemplate>
     <NoRecordsContent>
-        <MudText Color="Color.Secondary">Keine Kosten im gewählten Jahr.</MudText>
+        <MudText Color="Color.Secondary">@L["Keine Kosten im gewählten Jahr."]</MudText>
     </NoRecordsContent>
     <FooterContent>
-        <MudTd colspan="4"><strong>Summe getragener Anteil (ohne Tilgung)</strong></MudTd>
+        <MudTd colspan="4"><strong>@L["Summe getragener Anteil (ohne Tilgung)"]</strong></MudTd>
         <MudTd Style="text-align:right"><strong>@Kosten.Where(k => k.Kategorie?.Typ != KategorieTyp.Tilgung).Sum(k => k.Betrag).ToString("C")</strong></MudTd>
         <MudTd colspan="2"></MudTd>
     </FooterContent>

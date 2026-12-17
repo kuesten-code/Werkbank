@@ -19,4 +19,6 @@
 @using Kuestencode.Werkbank.Locatio.Domain.Enums
 @using Kuestencode.Werkbank.Locatio.Domain.Dtos
 @using Kuestencode.Shared.UI.Auth
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Kuestencode.Shared.UI.Localization.Strings> L
 @attribute [Authorize(Roles = "Admin,Buero")]

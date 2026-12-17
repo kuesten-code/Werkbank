@@ -95,7 +95,7 @@ public partial class Index : IDisposable
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Download fehlgeschlagen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Download fehlgeschlagen: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -117,9 +117,9 @@ public partial class Index : IDisposable
             catch { hasCompany = false; }
 
             configItems.Add(new SystemStatusItem(
-                "Firmenstammdaten",
+                L["Firmenstammdaten"],
                 hasCompany,
-                hasCompany ? null : "Bitte vervollständigen Sie Ihre Firmenstammdaten.",
+                hasCompany ? null : L["Bitte vervollständigen Sie Ihre Firmenstammdaten."].Value,
                 "/settings/company"));
 
             bool hasEmail;
@@ -127,9 +127,9 @@ public partial class Index : IDisposable
             catch { hasEmail = false; }
 
             configItems.Add(new SystemStatusItem(
-                "E-Mail-Versand",
+                L["E-Mail-Versand"],
                 hasEmail,
-                hasEmail ? null : "E-Mail-Versand ist noch nicht eingerichtet.",
+                hasEmail ? null : L["E-Mail-Versand ist noch nicht eingerichtet."].Value,
                 "/settings/email"));
 
             _configItems = configItems;

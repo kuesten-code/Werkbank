@@ -30,7 +30,7 @@ public class EmailAttachmentBuilder : IEmailAttachmentBuilder
 
     public async Task<List<EmailAttachment>> BuildInvoiceAttachmentsAsync(
         int invoiceId,
-        string invoiceNumber,
+        string fileBaseName,
         EmailAttachmentFormat format)
     {
         _logger.LogInformation(
@@ -43,20 +43,20 @@ public class EmailAttachmentBuilder : IEmailAttachmentBuilder
         switch (format)
         {
             case EmailAttachmentFormat.NormalPdf:
-                attachments.Add(await BuildNormalPdfAsync(invoiceId, invoiceNumber));
+                attachments.Add(await BuildNormalPdfAsync(invoiceId, fileBaseName));
                 break;
 
             case EmailAttachmentFormat.ZugferdPdf:
-                attachments.Add(await BuildZugferdPdfAsync(invoiceId, invoiceNumber));
+                attachments.Add(await BuildZugferdPdfAsync(invoiceId, fileBaseName));
                 break;
 
             case EmailAttachmentFormat.XRechnungXmlOnly:
-                attachments.Add(await BuildXRechnungXmlAsync(invoiceId, invoiceNumber));
+                attachments.Add(await BuildXRechnungXmlAsync(invoiceId, fileBaseName));
                 break;
 
             case EmailAttachmentFormat.XRechnungXmlAndPdf:
-                attachments.Add(await BuildXRechnungXmlAsync(invoiceId, invoiceNumber));
-                attachments.Add(await BuildNormalPdfAsync(invoiceId, invoiceNumber));
+                attachments.Add(await BuildXRechnungXmlAsync(invoiceId, fileBaseName));
+                attachments.Add(await BuildNormalPdfAsync(invoiceId, fileBaseName));
                 break;
 
             default:
@@ -70,7 +70,7 @@ public class EmailAttachmentBuilder : IEmailAttachmentBuilder
         return attachments;
     }
 
-    private async Task<EmailAttachment> BuildNormalPdfAsync(int invoiceId, string invoiceNumber)
+    private async Task<EmailAttachment> BuildNormalPdfAsync(int invoiceId, string fileBaseName)
     {
         var sw = Stopwatch.StartNew();
         var pdfBytes = await _pdfGenerator.TryGetFrozenSnapshotAsync(invoiceId);
@@ -79,7 +79,7 @@ public class EmailAttachmentBuilder : IEmailAttachmentBuilder
             _logger.LogInformation("EmailAttachmentBuilder: using frozen snapshot (InvoiceId={InvoiceId})", invoiceId);
             return new EmailAttachment
             {
-                FileName = $"Rechnung_{invoiceNumber}.pdf",
+                FileName = $"{fileBaseName}.pdf",
                 Content = pdfBytes,
                 ContentType = "application/pdf"
             };
@@ -95,13 +95,13 @@ public class EmailAttachmentBuilder : IEmailAttachmentBuilder
 
         return new EmailAttachment
         {
-            FileName = $"Rechnung_{invoiceNumber}.pdf",
+            FileName = $"{fileBaseName}.pdf",
             Content = pdfBytes,
             ContentType = "application/pdf"
         };
     }
 
-    private async Task<EmailAttachment> BuildZugferdPdfAsync(int invoiceId, string invoiceNumber)
+    private async Task<EmailAttachment> BuildZugferdPdfAsync(int invoiceId, string fileBaseName)
     {
         var sw = Stopwatch.StartNew();
         _logger.LogInformation("EmailAttachmentBuilder: generating ZUGFeRD PDF (InvoiceId={InvoiceId})", invoiceId);
@@ -114,13 +114,13 @@ public class EmailAttachmentBuilder : IEmailAttachmentBuilder
 
         return new EmailAttachment
         {
-            FileName = $"Rechnung_{invoiceNumber}_zugferd.pdf",
+            FileName = $"{fileBaseName}_zugferd.pdf",
             Content = zugferdPdf,
             ContentType = "application/pdf"
         };
     }
 
-    private async Task<EmailAttachment> BuildXRechnungXmlAsync(int invoiceId, string invoiceNumber)
+    private async Task<EmailAttachment> BuildXRechnungXmlAsync(int invoiceId, string fileBaseName)
     {
         var sw = Stopwatch.StartNew();
         _logger.LogInformation("EmailAttachmentBuilder: generating XRechnung XML (InvoiceId={InvoiceId})", invoiceId);
@@ -134,7 +134,7 @@ public class EmailAttachmentBuilder : IEmailAttachmentBuilder
 
         return new EmailAttachment
         {
-            FileName = $"Rechnung_{invoiceNumber}_xrechnung.xml",
+            FileName = $"{fileBaseName}_xrechnung.xml",
             Content = xmlBytes,
             ContentType = "application/xml"
         };

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Kuestencode.Core.Interfaces;
+using Kuestencode.Core.Localization;
 using Kuestencode.Rapport.Data.Repositories;
 using Kuestencode.Rapport.Models;
 using Kuestencode.Rapport.Models.Timesheets;
@@ -77,9 +78,10 @@ public class TimesheetExportService
         var settings = await _settingsService.GetSettingsAsync();
         var showEmployeeColumn = await _teamMemberCacheService.HasMultipleActiveMembersAsync();
 
+        var t = DocumentLocalizer.For(customer.DocumentLanguage);
         var dto = new TimesheetDto
         {
-            Title = string.IsNullOrWhiteSpace(request.Title) ? "Tätigkeitsnachweis" : request.Title.Trim(),
+            Title = string.IsNullOrWhiteSpace(request.Title) ? t["Tätigkeitsnachweis"] : request.Title.Trim(),
             From = request.From,
             To = request.To,
             HourlyRate = request.HourlyRate ?? (settings.DefaultHourlyRate > 0 ? settings.DefaultHourlyRate : (decimal?)null),
@@ -90,7 +92,8 @@ public class TimesheetExportService
                 Address = customer.Address,
                 PostalCode = customer.PostalCode,
                 City = customer.City,
-                Country = customer.Country
+                Country = customer.Country,
+                DocumentLanguage = customer.DocumentLanguage
             },
             Project = projectId.HasValue
                 ? new TimesheetProjectInfoDto { ProjectId = projectId.Value, ProjectName = projectName ?? "" }
@@ -109,8 +112,8 @@ public class TimesheetExportService
             {
                 ProjectId = group.Key,
                 ProjectName = group.Key.HasValue
-                    ? group.FirstOrDefault()?.ProjectName ?? "Unbekanntes Projekt"
-                    : "Ohne Projekt"
+                    ? group.FirstOrDefault()?.ProjectName ?? t["Unbekanntes Projekt"]
+                    : t["Ohne Projekt"]
             };
 
             foreach (var entry in group.OrderBy(e => e.StartTime))

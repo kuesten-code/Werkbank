@@ -7,6 +7,7 @@ using Kuestencode.Faktura.Services;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
+using Kuestencode.Core.Enums;
 
 namespace Kuestencode.Faktura.Tests.Services;
 
@@ -671,5 +672,46 @@ public class XRechnungXmlTests
         var (_, missing) = await _service.ValidateForXRechnungAsync(1);
 
         missing.Should().ContainSingle(m => m.Contains("Firmen Land"));
+    }
+
+    // ─── Belegsprache Englisch ────────────────────────────────────────────────
+
+    [Fact]
+    public async Task EnglischerKunde_Paragraph19HinweisAufEnglisch()
+    {
+        _company.IsKleinunternehmer = true;
+        var invoice = MakeInvoice(new InvoiceItem { Description = "Consulting", Quantity = 2, UnitPrice = 100m, VatRate = 0 });
+        invoice.Customer!.DocumentLanguage = DocumentLanguage.English;
+
+        var doc = await GenerateAsync(invoice);
+
+        IncludedNote(doc).Should().Be("Small business regulation pursuant to Section 19 UStG");
+    }
+
+    [Fact]
+    public async Task EnglischerKunde_ReverseChargeHinweisAufEnglisch()
+    {
+        var invoice = MakeInvoice(new InvoiceItem { Description = "Assembly", Quantity = 1, UnitPrice = 500m, VatRate = 0 });
+        invoice.IsReverseCharge = true;
+        invoice.Customer!.DocumentLanguage = DocumentLanguage.English;
+
+        var doc = await GenerateAsync(invoice);
+
+        IncludedNote(doc).Should().Be("Reverse charge: the recipient of the service is liable for VAT pursuant to Section 13b UStG");
+    }
+
+    [Fact]
+    public async Task EnglischeGutschriftMitGewaehrtemSkonto_HinweisTextAufEnglisch()
+    {
+        var invoice = MakeInvoice(new InvoiceItem { Description = "Service", Quantity = 1, UnitPrice = -1000m, VatRate = 19 });
+        invoice.Type = InvoiceType.CreditNote;
+        invoice.SkontoType = DiscountType.Percentage;
+        invoice.SkontoValue = 2m;
+        invoice.SkontoApplied = true;
+        invoice.Customer!.DocumentLanguage = DocumentLanguage.English;
+
+        var doc = await GenerateAsync(invoice);
+
+        PaymentTermsDescription(doc).Should().Be("Less early payment discount already granted of 23.80 EUR, amount to be refunded: 1166.20 EUR\n");
     }
 }

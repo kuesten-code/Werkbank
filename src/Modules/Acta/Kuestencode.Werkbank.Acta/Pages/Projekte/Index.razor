@@ -9,19 +9,19 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
-<PageTitle>Projekte - Küstencode Acta</PageTitle>
+<PageTitle>@L["Projekte - Küstencode Acta"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Projekte</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Projekte"]</MudText>
 
     <MudPaper Class="pa-4 mt-4">
         <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
             <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
                 <MudTextField @bind-Value="_searchString" @bind-Value:after="SyncTabToUrl"
-                             Placeholder="Projekt oder Kunde suchen"
+                             Placeholder="@L["Projekt oder Kunde suchen"]"
                              Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                              IconSize="Size.Medium" Class="mt-0" Immediate="true" Style="max-width: 300px;" />
-                <MudSelect T="int?" Label="Kunde" Value="_selectedCustomerId" ValueChanged="OnCustomerFilterChanged"
+                <MudSelect T="int?" Label="@L["Kunde"]" Value="_selectedCustomerId" ValueChanged="OnCustomerFilterChanged"
                           Clearable="true" Style="min-width: 200px;" Variant="Variant.Outlined" Margin="Margin.Dense">
                     @foreach (var customer in _customers)
                     {
@@ -31,41 +31,41 @@
             </MudStack>
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                       StartIcon="@Icons.Material.Filled.Add" OnClick="CreateProject">
-                Neues Projekt
+                @L["Neues Projekt"]
             </MudButton>
         </MudStack>
 
         <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" Class="mb-4 filter-tabs"
                 @bind-ActivePanelIndex="_activeTabIndex" @bind-ActivePanelIndex:after="OnTabChanged">
-            <MudTabPanel Text="Alle" Icon="@Icons.Material.Filled.List" />
-            <MudTabPanel Text="Entwurf" Icon="@Icons.Material.Filled.Edit" BadgeData="@_draftCount" BadgeColor="Color.Default" />
-            <MudTabPanel Text="Aktiv" Icon="@Icons.Material.Filled.PlayArrow" BadgeData="@_activeCount" BadgeColor="Color.Success" />
-            <MudTabPanel Text="Pausiert" Icon="@Icons.Material.Filled.Pause" BadgeData="@_pausedCount" BadgeColor="Color.Warning" />
-            <MudTabPanel Text="Abgeschlossen" Icon="@Icons.Material.Filled.CheckCircle" BadgeData="@_completedCount" BadgeColor="Color.Info" />
-            <MudTabPanel Text="Archiv" Icon="@Icons.Material.Filled.Archive" BadgeData="@_archivedCount" BadgeColor="Color.Dark" />
+            <MudTabPanel Text="@L["Alle"]" Icon="@Icons.Material.Filled.List" />
+            <MudTabPanel Text="@L["Entwurf"]" Icon="@Icons.Material.Filled.Edit" BadgeData="@_draftCount" BadgeColor="Color.Default" />
+            <MudTabPanel Text="@L["Aktiv"]" Icon="@Icons.Material.Filled.PlayArrow" BadgeData="@_activeCount" BadgeColor="Color.Success" />
+            <MudTabPanel Text="@L["Pausiert"]" Icon="@Icons.Material.Filled.Pause" BadgeData="@_pausedCount" BadgeColor="Color.Warning" />
+            <MudTabPanel Text="@L["Abgeschlossen"]" Icon="@Icons.Material.Filled.CheckCircle" BadgeData="@_completedCount" BadgeColor="Color.Info" />
+            <MudTabPanel Text="@L["Archiv"]" Icon="@Icons.Material.Filled.Archive" BadgeData="@_archivedCount" BadgeColor="Color.Dark" />
         </MudTabs>
 
         <MudTable Items="@_filteredProjects" Hover="true" Breakpoint="Breakpoint.Sm"
                  Loading="@_loading" LoadingProgressColor="Color.Info"
-                 RowsPerPage="25" SortLabel="Sortieren nach"
+                 RowsPerPage="25" SortLabel="@L["Sortieren nach"]"
                  OnRowClick="@(args => ViewProject(args.Item!.Id))" T="Project" RowClass="cursor-pointer">
             <HeaderContent>
-                <MudTh><MudTableSortLabel SortBy="new Func<Project, object>(x => x.ProjectNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">Projektnr.</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Project, object>(x => x.Name)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">Name</MudTableSortLabel></MudTh>
-                <MudTh>Kunde</MudTh>
-                <MudTh>Status</MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Project, object>(x => x.TargetDate ?? DateOnly.MaxValue)" InitialDirection="@_sort.InitialDirectionFor("targetdate")" SortDirectionChanged="@(d => _sort.Update("targetdate", d))">Zieldatum</MudTableSortLabel></MudTh>
-                <MudTh>Fortschritt</MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Project, object>(x => x.ProjectNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">@L["Projektnr."]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Project, object>(x => x.Name)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">@L["Name"]</MudTableSortLabel></MudTh>
+                <MudTh>@L["Kunde"]</MudTh>
+                <MudTh>@L["Status"]</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Project, object>(x => x.TargetDate ?? DateOnly.MaxValue)" InitialDirection="@_sort.InitialDirectionFor("targetdate")" SortDirectionChanged="@(d => _sort.Update("targetdate", d))">@L["Zieldatum"]</MudTableSortLabel></MudTh>
+                <MudTh>@L["Fortschritt"]</MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
-                <MudTd DataLabel="Projektnr.">@context.ProjectNumber</MudTd>
-                <MudTd DataLabel="Name">@context.Name</MudTd>
-                <MudTd DataLabel="Kunde">@GetCustomerName(context.CustomerId)</MudTd>
-                <MudTd DataLabel="Status">
+                <MudTd DataLabel="@L["Projektnr."]">@context.ProjectNumber</MudTd>
+                <MudTd DataLabel="@L["Name"]">@context.Name</MudTd>
+                <MudTd DataLabel="@L["Kunde"]">@GetCustomerName(context.CustomerId)</MudTd>
+                <MudTd DataLabel="@L["Status"]">
                     <ProjectStatusBadge Status="@context.Status" />
                 </MudTd>
-                <MudTd DataLabel="Zieldatum">
+                <MudTd DataLabel="@L["Zieldatum"]">
                     @if (context.TargetDate.HasValue)
                     {
                         var isOverdue = context.TargetDate.Value < DateOnly.FromDateTime(DateTime.Today)
@@ -79,7 +79,7 @@
                         <MudText Color="Color.Secondary">-</MudText>
                     }
                 </MudTd>
-                <MudTd DataLabel="Fortschritt">
+                <MudTd DataLabel="@L["Fortschritt"]">
                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                         <MudProgressLinear Color="@GetProgressColor(context.ProgressPercent)"
                                           Value="@context.ProgressPercent"
@@ -87,15 +87,15 @@
                         <MudText Typo="Typo.caption">@context.CompletedTasksCount/@context.Tasks.Count</MudText>
                     </MudStack>
                 </MudTd>
-                <MudTd DataLabel="Aktionen" Style="text-align: right" @onclick:stopPropagation="true">
-                    <MudTooltip Text="Anzeigen">
+                <MudTd DataLabel="@L["Aktionen"]" Style="text-align: right" @onclick:stopPropagation="true">
+                    <MudTooltip Text="@L["Anzeigen"]">
                         <MudIconButton Icon="@Icons.Material.Filled.Visibility"
                                       Color="Color.Info" Size="Size.Small"
                                       OnClick="@(() => ViewProject(context.Id))" />
                     </MudTooltip>
                     @if (context.IsEditable)
                     {
-                        <MudTooltip Text="Bearbeiten">
+                        <MudTooltip Text="@L["Bearbeiten"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                           Color="Color.Primary" Size="Size.Small"
                                           OnClick="@(() => EditProject(context.Id))" />
@@ -103,7 +103,7 @@
                     }
                     @if (context.Status == ProjectStatus.Draft)
                     {
-                        <MudTooltip Text="Löschen">
+                        <MudTooltip Text="@L["Löschen"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Delete"
                                           Color="Color.Error" Size="Size.Small"
                                           OnClick="@(() => DeleteProject(context))" />
@@ -115,11 +115,11 @@
                 <MudText Typo="Typo.body1" Align="Align.Center" Class="pa-4">
                     @if (_loading)
                     {
-                        <text>Lade Projekte...</text>
+                        <text>@L["Lade Projekte..."]</text>
                     }
                     else
                     {
-                        <text>Noch keine Projekte vorhanden.</text>
+                        <text>@L["Noch keine Projekte vorhanden."]</text>
                     }
                 </MudText>
             </NoRecordsContent>
@@ -178,7 +178,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -231,7 +231,7 @@
 
     private string GetCustomerName(int customerId)
     {
-        return _customerNames.TryGetValue(customerId, out var name) ? name : "Kunde";
+        return _customerNames.TryGetValue(customerId, out var name) ? name : L["Kunde"];
     }
 
     private Color GetProgressColor(int percent) => percent switch
@@ -269,13 +269,13 @@
     {
         var parameters = new DialogParameters<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Projekt löschen" },
-            { x => x.ContentText, $"Möchten Sie das Projekt '{project.Name}' wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Projekt löschen"] },
+            { x => x.ContentText, L["Möchten Sie das Projekt '{0}' wirklich löschen?", project.Name] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -283,12 +283,12 @@
             try
             {
                 await ProjectService.DeleteAsync(project.Id);
-                Snackbar.Add($"Projekt '{project.Name}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Projekt '{0}' wurde gelöscht.", project.Name], Severity.Success);
                 await LoadDataAsync();
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }

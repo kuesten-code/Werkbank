@@ -10,7 +10,7 @@ else if (Item.Type == NavItemType.Group)
 {
     @if (HasIconName(Item.Icon))
     {
-        <MudNavGroup Title="@Item.Label" Icon="@GetIcon(Item.Icon)" Expanded="@IsExpanded(Item)">
+        <MudNavGroup Title="@L[Item.Label]" Icon="@GetIcon(Item.Icon)" Expanded="@IsExpanded(Item)">
             @foreach (var child in Item.Children)
             {
                 <NavItemRenderer Item="child" CurrentUri="CurrentUri" />
@@ -19,7 +19,7 @@ else if (Item.Type == NavItemType.Group)
     }
     else
     {
-        <MudNavGroup Title="@Item.Label" Class="nav-group--no-icon" Expanded="@IsExpanded(Item)">
+        <MudNavGroup Title="@L[Item.Label]" Class="nav-group--no-icon" Expanded="@IsExpanded(Item)">
             @foreach (var child in Item.Children)
             {
                 <NavItemRenderer Item="child" CurrentUri="CurrentUri" />
@@ -33,8 +33,8 @@ else
     {
         <MudNavLink Class="@GetActiveClass(Item)" OnClick="@(() => NavigateTo(Item.Href))">
             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                <MudImage Src="@Item.Icon" Alt="@Item.Label" Width="24" Height="24" />
-                <span class="@(IsOverviewItem(Item) ? "nav-overview-link" : "")">@Item.Label</span>
+                <MudImage Src="@Item.Icon" Alt="@L[Item.Label]" Width="24" Height="24" />
+                <span class="@(IsOverviewItem(Item) ? "nav-overview-link" : "")">@L[Item.Label]</span>
             </MudStack>
         </MudNavLink>
     }
@@ -50,7 +50,7 @@ else
                 {
                     <MudIcon Icon="@Icons.Material.Filled.Circle" Style="visibility:hidden;" />
                 }
-                <span class="@(IsOverviewItem(Item) ? "nav-overview-link" : "")">@Item.Label</span>
+                <span class="@(IsOverviewItem(Item) ? "nav-overview-link" : "")">@L[Item.Label]</span>
             </MudStack>
         </MudNavLink>
     }

@@ -1,7 +1,7 @@
 <MudDialog>
     <DialogContent>
         <MudStack Spacing="2">
-            <MudSelect T="Guid" Value="Eingang.MieteinheitId" ValueChanged="EinheitGeaendert" Label="Einheit" Variant="Variant.Outlined"
+            <MudSelect T="Guid" Value="Eingang.MieteinheitId" ValueChanged="EinheitGeaendert" Label="@L["Einheit"]" Variant="Variant.Outlined"
                        Disabled="@(Eingang.Id != Guid.Empty)">
                 @foreach (var e in Einheiten)
                 {
@@ -10,31 +10,31 @@
             </MudSelect>
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="6">
-                    <DatumFeld Label="Zahlungsdatum" @bind-Value="_zahlungsdatum" Required="true" HelperText="Zuflussprinzip: maßgeblich für Saldo" />
+                    <DatumFeld Label="@L["Zahlungsdatum"]" @bind-Value="_zahlungsdatum" Required="true" HelperText="@L["Zuflussprinzip: maßgeblich für Saldo"]" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <DatumFeld Label="Für Monat" @bind-Value="_monat" Required="true" />
+                    <DatumFeld Label="@L["Für Monat"]" @bind-Value="_monat" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Eingang.Kaltmiete" Label="Kaltmiete (€)" Variant="Variant.Outlined" Min="0" />
+                    <MudNumericField T="decimal" @bind-Value="Eingang.Kaltmiete" Label="@L["Kaltmiete (€)"]" Variant="Variant.Outlined" Min="0" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Eingang.Nebenkosten" Label="NK-Vorauszahlung (€)" Variant="Variant.Outlined" Min="0" />
+                    <MudNumericField T="decimal" @bind-Value="Eingang.Nebenkosten" Label="@L["NK-Vorauszahlung (€)"]" Variant="Variant.Outlined" Min="0" />
                 </MudItem>
             </MudGrid>
             @if (UstSatz > 0)
             {
                 <MudAlert Severity="Severity.Info" Dense="true">
-                    Gewerbe mit USt-Option: Beträge netto, zzgl. @UstSatz.ToString("0.##") % USt (wird separat an Saldo übergeben).
+                    @L["Gewerbe mit USt-Option: Beträge netto, zzgl. {0} % USt (wird separat an Saldo übergeben).", UstSatz.ToString("0.##")]
                 </MudAlert>
             }
-            <MudTextField @bind-Value="Eingang.Notiz" Label="Notiz" Variant="Variant.Outlined" />
+            <MudTextField @bind-Value="Eingang.Notiz" Label="@L["Notiz"]" Variant="Variant.Outlined" />
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Speichern"
-                   Disabled="@(_zahlungsdatum == null || _monat == null || Eingang.MieteinheitId == Guid.Empty)">Speichern</MudButton>
+                   Disabled="@(_zahlungsdatum == null || _monat == null || Eingang.MieteinheitId == Guid.Empty)">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

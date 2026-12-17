@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 using Kuestencode.Core.Interfaces;
+using Kuestencode.Core.Localization;
 using Kuestencode.Rapport.Models.Timesheets;
 using Kuestencode.Shared.Contracts.Rapport;
 
@@ -72,7 +73,8 @@ public class TimesheetEmailService
             contentType = "application/pdf";
         }
 
-        var subject = $"{timesheet.Title} - {timesheet.Customer.Name} ({timesheet.From:dd.MM.yyyy} - {timesheet.To:dd.MM.yyyy})";
+        var t = DocumentLocalizer.For(timesheet.Customer.DocumentLanguage);
+        var subject = $"{timesheet.Title} - {timesheet.Customer.Name} ({t.Date(timesheet.From)} - {t.Date(timesheet.To)})";
         var attachment = new EmailAttachment
         {
             FileName = attachmentName,
@@ -83,11 +85,12 @@ public class TimesheetEmailService
         var success = await _emailEngine.SendEmailAsync(
             request.RecipientEmail,
             subject,
-            BuildHtmlContent(timesheet, request.CustomMessage),
-            BuildTextContent(timesheet, request.CustomMessage),
+            BuildHtmlContent(timesheet, request.CustomMessage, t),
+            BuildTextContent(timesheet, request.CustomMessage, t),
             new[] { attachment },
             request.CcEmails,
-            request.BccEmails);
+            request.BccEmails,
+            language: timesheet.Customer.DocumentLanguage);
 
         if (!success)
         {
@@ -97,10 +100,10 @@ public class TimesheetEmailService
         _logger.LogInformation("Timesheet email sent to {Recipient}", request.RecipientEmail);
     }
 
-    private static string BuildHtmlContent(TimesheetDto timesheet, string? customMessage)
+    private static string BuildHtmlContent(TimesheetDto timesheet, string? customMessage, DocumentLocalizer t)
     {
         var sb = new StringBuilder();
-        sb.Append($"<p>anbei erhalten Sie den {EmailTemplateRenderer.Html(timesheet.Title)} für <strong>{EmailTemplateRenderer.Html(timesheet.Customer.Name)}</strong> im Zeitraum <strong>{timesheet.From:dd.MM.yyyy} - {timesheet.To:dd.MM.yyyy}</strong>.</p>");
+        sb.Append($"<p>{t["anbei erhalten Sie den {0} für {1} im Zeitraum {2}.", EmailTemplateRenderer.Html(timesheet.Title), $"<strong>{EmailTemplateRenderer.Html(timesheet.Customer.Name)}</strong>", $"<strong>{Period(timesheet, t)}</strong>"]}</p>");
 
         if (!string.IsNullOrWhiteSpace(customMessage))
         {
@@ -110,10 +113,10 @@ public class TimesheetEmailService
         return sb.ToString();
     }
 
-    private static string BuildTextContent(TimesheetDto timesheet, string? customMessage)
+    private static string BuildTextContent(TimesheetDto timesheet, string? customMessage, DocumentLocalizer t)
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"Anbei erhalten Sie den {timesheet.Title} für {timesheet.Customer.Name} im Zeitraum {timesheet.From:dd.MM.yyyy} - {timesheet.To:dd.MM.yyyy}.");
+        sb.AppendLine(t["anbei erhalten Sie den {0} für {1} im Zeitraum {2}.", timesheet.Title, timesheet.Customer.Name, Period(timesheet, t)]);
         if (!string.IsNullOrWhiteSpace(customMessage))
         {
             sb.AppendLine();
@@ -121,6 +124,9 @@ public class TimesheetEmailService
         }
         return sb.ToString();
     }
+
+    private static string Period(TimesheetDto timesheet, DocumentLocalizer t) =>
+        $"{t.Date(timesheet.From)} - {t.Date(timesheet.To)}";
 }
 
 public class TimesheetEmailRequest

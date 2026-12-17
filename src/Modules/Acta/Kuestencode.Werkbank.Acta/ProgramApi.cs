@@ -1,4 +1,3 @@
-using System.Globalization;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Shared.ApiClients;
 using Kuestencode.Shared.Contracts.Host;
@@ -18,10 +17,6 @@ public class ProgramApi
 {
     public static async Task Main(string[] args)
     {
-        // Deutsche Lokalisierung für MudBlazor DatePicker etc.
-        var culture = new CultureInfo("de-DE");
-        CultureInfo.DefaultThreadCurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
 
         var builder = WebApplication.CreateBuilder(args);
         builder.WebHost.UseStaticWebAssets();
@@ -43,7 +38,7 @@ public class ProgramApi
 
         // Add MudBlazor
         builder.Services.AddMudServices();
-        builder.Services.AddSingleton<MudBlazor.MudLocalizer, Kuestencode.Shared.UI.GermanMudLocalizer>();
+        builder.Services.AddWerkbankLocalization();
 
         // Add Controllers for API
         builder.Services.AddControllers();
@@ -157,6 +152,7 @@ public class ProgramApi
 
         app.UseWerkbankSecurityHeaders();
         app.UseStaticFiles();
+        app.UseWerkbankLocalization();
 
         // Add Health Check Tracker Middleware
         app.UseModuleHealthMonitor();

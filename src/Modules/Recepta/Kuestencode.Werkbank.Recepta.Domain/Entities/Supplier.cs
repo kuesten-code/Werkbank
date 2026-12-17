@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Kuestencode.Werkbank.Recepta.Domain.Enums;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Recepta.Domain.Entities;
 
@@ -13,14 +14,14 @@ public class Supplier
     /// <summary>
     /// Eindeutige Lieferantennummer.
     /// </summary>
-    [Required(ErrorMessage = "Lieferantennummer ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.LieferantennummerIstErforderlich))]
     [MaxLength(50)]
     public string SupplierNumber { get; set; } = string.Empty;
 
     /// <summary>
     /// Name des Lieferanten.
     /// </summary>
-    [Required(ErrorMessage = "Lieferantenname ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.LieferantennameIstErforderlich))]
     [MaxLength(200)]
     public string Name { get; set; } = string.Empty;
 

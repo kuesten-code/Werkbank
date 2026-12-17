@@ -1,0 +1,26 @@
+@using System.Globalization
+@using Kuestencode.Shared.UI.Localization
+@inject NavigationManager NavigationManager
+
+<MudTooltip Text="@L["Sprache"]">
+    <MudMenu Icon="@Icons.Material.Filled.Translate" Color="@Color" AriaLabel="@L["Sprache"]"
+             AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
+        @foreach (var culture in WerkbankCultures.Supported)
+        {
+            <MudMenuItem Disabled="@IsCurrent(culture)" OnClick="@(() => SwitchTo(culture))">@culture.Parent.NativeName</MudMenuItem>
+        }
+    </MudMenu>
+</MudTooltip>
+
+@code {
+    [Parameter]
+    public Color Color { get; set; } = Color.Inherit;
+
+    private static bool IsCurrent(CultureInfo culture) => CultureInfo.CurrentUICulture.Name == culture.Name;
+
+    private void SwitchTo(CultureInfo culture)
+    {
+        var current = new Uri(NavigationManager.Uri).PathAndQuery;
+        NavigationManager.NavigateTo(CultureSwitch.BuildUrl(culture.Name, current), forceLoad: true);
+    }
+}

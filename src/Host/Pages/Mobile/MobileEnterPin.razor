@@ -3,8 +3,8 @@
 @inject NavigationManager NavigationManager
 
 <div class="mobile-pin-enter">
-    <h2>Hallo @UserName!</h2>
-    <p>Gib deine PIN ein.</p>
+    <h2>@L["Hallo {0}!", UserName]</h2>
+    <p>@L["Gib deine PIN ein."]</p>
 
     <div class="pin-display">
         @for (int i = 0; i < 4; i++)
@@ -19,7 +19,7 @@
             @_error
             @if (_remainingAttempts > 0)
             {
-                <br/><small>Noch @_remainingAttempts Versuch@(_remainingAttempts == 1 ? "" : "e")</small>
+                <br/><small>@(_remainingAttempts == 1 ? L["Noch 1 Versuch"] : L["Noch {0} Versuche", _remainingAttempts])</small>
             }
         </div>
     }
@@ -101,7 +101,7 @@
             }
             else
             {
-                _error = "Falsche PIN";
+                _error = L["Falsche PIN"];
                 if (payload.RootElement.TryGetProperty("remainingAttempts", out var attemptsElement) &&
                     attemptsElement.ValueKind == JsonValueKind.Number)
                 {
@@ -112,7 +112,7 @@
         }
         catch (Exception ex)
         {
-            _error = $"Fehler: {ex.Message}";
+            _error = L["Fehler: {0}", ex.Message];
             _pin = "";
         }
         finally

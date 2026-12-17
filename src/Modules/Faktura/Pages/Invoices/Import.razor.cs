@@ -56,13 +56,13 @@ public partial class Import
     {
         if (!string.Equals(Path.GetExtension(file.Name), ".pdf", StringComparison.OrdinalIgnoreCase))
         {
-            Snackbar.Add($"Nur PDF-Dateien erlaubt: {file.Name}", Severity.Error);
+            Snackbar.Add(L["Nur PDF-Dateien erlaubt: {0}", file.Name], Severity.Error);
             return;
         }
 
         if (file.Size > MaxPdfSize)
         {
-            Snackbar.Add($"Datei zu groß: {file.Name}", Severity.Error);
+            Snackbar.Add(L["Datei zu groß: {0}", file.Name], Severity.Error);
             return;
         }
 
@@ -90,7 +90,7 @@ public partial class Import
         _errorMessage = null;
         if (!_invoiceDate.HasValue)
         {
-            _errorMessage = "Rechnungsdatum ist erforderlich.";
+            _errorMessage = L["Rechnungsdatum ist erforderlich."];
             return;
         }
 
@@ -98,7 +98,7 @@ public partial class Import
         try
         {
             var invoice = await ImportService.ImportAsync(BuildImport());
-            Snackbar.Add($"Altrechnung {invoice.InvoiceNumber} wurde übernommen.", Severity.Success);
+            Snackbar.Add(L["Altrechnung {0} wurde übernommen.", invoice.InvoiceNumber], Severity.Success);
 
             if (continueWithNext)
                 ResetForNextInvoice();

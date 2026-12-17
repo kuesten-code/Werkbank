@@ -3,21 +3,21 @@
 @if (IsKleinunternehmer)
 {
     <MudStack Row="true" Justify="Justify.SpaceBetween">
-        <MudText>MwSt (0%, §19 UStG):</MudText>
+        <MudText>@L["MwSt (0%, §19 UStG):"]</MudText>
         <MudText>@Format(Invoice.TotalVat)</MudText>
     </MudStack>
 }
 else if (Invoice.IsReverseCharge)
 {
     <MudStack Row="true" Justify="Justify.SpaceBetween">
-        <MudText>MwSt (0%, §13b UStG):</MudText>
+        <MudText>@L["MwSt (0%, §13b UStG):"]</MudText>
         <MudText>@Format(Invoice.TotalVat)</MudText>
     </MudStack>
 }
 else if (Invoice.VatBreakdown.Count == 0)
 {
     <MudStack Row="true" Justify="Justify.SpaceBetween">
-        <MudText>MwSt:</MudText>
+        <MudText>@L["MwSt:"]</MudText>
         <MudText>@Format(0)</MudText>
     </MudStack>
 }
@@ -26,7 +26,7 @@ else
     @foreach (var group in Invoice.VatBreakdown)
     {
         <MudStack Row="true" Justify="Justify.SpaceBetween">
-            <MudText>MwSt (@group.Rate.ToString("0.##", Culture)%):</MudText>
+            <MudText>@L["MwSt ({0}%):", group.Rate.ToString("0.##", Culture)]</MudText>
             <MudText>@Format(group.Vat)</MudText>
         </MudStack>
     }

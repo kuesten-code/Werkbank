@@ -8,7 +8,7 @@
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
-<PageTitle>Kunde bearbeiten - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Kunde bearbeiten - Küstencode Werkbank"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
     @if (_loading)
@@ -17,17 +17,17 @@
     }
     else if (_customer == null)
     {
-        <MudAlert Severity="Severity.Error">Kunde nicht gefunden.</MudAlert>
+        <MudAlert Severity="Severity.Error">@L["Kunde nicht gefunden."]</MudAlert>
     }
     else
     {
         <MudPaper Class="pa-4">
             <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
-                <MudText Typo="Typo.h4">Kunde bearbeiten</MudText>
+                <MudText Typo="Typo.h4">@L["Kunde bearbeiten"]</MudText>
                 <MudButton Variant="Variant.Filled" Color="Color.Error"
                           StartIcon="@Icons.Material.Filled.Delete"
                           OnClick="DeleteCustomer">
-                    Kunde löschen
+                    @L["Kunde löschen"]
                 </MudButton>
             </MudStack>
 
@@ -41,71 +41,76 @@
 
                 <MudGrid>
                     <MudItem xs="12" sm="6">
-                        <MudTextField Label="Kundennummer" @bind-Value="_customer.CustomerNumber"
+                        <MudTextField Label="@L["Kundennummer"]" @bind-Value="_customer.CustomerNumber"
                                      For="@(() => _customer.CustomerNumber)" ReadOnly="true" />
                     </MudItem>
                     <MudItem xs="12" sm="6"></MudItem>
 
                     <MudItem xs="12">
-                        <MudTextField Label="Name" @bind-Value="_customer.Name"
+                        <MudTextField Label="@L["Name"]" @bind-Value="_customer.Name"
                                      For="@(() => _customer.Name)" Required="true" />
                     </MudItem>
 
                     <MudItem xs="12">
-                        <MudTextField Label="Adresse" @bind-Value="_customer.Address"
+                        <MudTextField Label="@L["Adresse"]" @bind-Value="_customer.Address"
                                      For="@(() => _customer.Address)" Lines="3" Required="true" />
                     </MudItem>
 
                     <MudItem xs="12" sm="4">
-                        <MudTextField Label="Postleitzahl" @bind-Value="_customer.PostalCode"
+                        <MudTextField Label="@L["Postleitzahl"]" @bind-Value="_customer.PostalCode"
                                      For="@(() => _customer.PostalCode)" Required="true" />
                     </MudItem>
 
                     <MudItem xs="12" sm="8">
-                        <MudTextField Label="Stadt" @bind-Value="_customer.City"
+                        <MudTextField Label="@L["Stadt"]" @bind-Value="_customer.City"
                                      For="@(() => _customer.City)" Required="true" />
                     </MudItem>
 
                     <MudItem xs="12">
-                        <MudTextField Label="Land" @bind-Value="_customer.Country"
+                        <MudTextField Label="@L["Land"]" @bind-Value="_customer.Country"
                                      For="@(() => _customer.Country)" />
                     </MudItem>
 
                     <MudItem xs="12" sm="6">
-                        <MudTextField Label="Email" @bind-Value="_customer.Email"
+                        <MudTextField Label="@L["Email"]" @bind-Value="_customer.Email"
                                      For="@(() => _customer.Email)" InputType="InputType.Email" />
                     </MudItem>
 
                     <MudItem xs="12" sm="6">
-                        <MudTextField Label="Telefon" @bind-Value="_customer.Phone"
+                        <MudTextField Label="@L["Telefon"]" @bind-Value="_customer.Phone"
                                      For="@(() => _customer.Phone)" />
                     </MudItem>
 
-                    <MudItem xs="12">
-                        <MudTextField Label="Anrede (optional)" @bind-Value="_customer.Salutation"
+                    <MudItem xs="12" sm="8">
+                        <MudTextField Label="@L["Anrede (optional)"]" @bind-Value="_customer.Salutation"
                                      For="@(() => _customer.Salutation)"
-                                     Placeholder="z.B. Sehr geehrter Herr Müller,"
-                                     HelperText="Wird in Rechnungen und E-Mails verwendet. Leer = Standard-Anrede." />
+                                     Placeholder="@L["z.B. Sehr geehrter Herr Müller,"]"
+                                     HelperText="@L["Wird in Rechnungen und E-Mails verwendet. Leer = Standard-Anrede."]" />
+                    </MudItem>
+
+                    <MudItem xs="12" sm="4">
+                        <DocumentLanguageSelect @bind-Value="_customer.DocumentLanguage"
+                                                HelperText="@L["Sprache von Rechnungen, Angeboten, Tätigkeitsnachweisen und E-Mails an diesen Kunden."]" />
                     </MudItem>
 
                     <MudItem xs="12">
-                        <MudTextField Label="Notizen" @bind-Value="_customer.Notes"
+                        <MudTextField Label="@L["Notizen"]" @bind-Value="_customer.Notes"
                                      For="@(() => _customer.Notes)" Lines="4" />
                     </MudItem>
 
                     <MudItem xs="12" Class="d-flex justify-end gap-2">
                         <MudButton Variant="Variant.Filled" Color="Color.Default"
-                                  OnClick="Cancel">Abbrechen</MudButton>
+                                  OnClick="Cancel">@L["Abbrechen"]</MudButton>
                         <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                   ButtonType="ButtonType.Submit" Disabled="@_saving">
                             @if (_saving)
                             {
                                 <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                                <MudText Class="ms-2">Speichert...</MudText>
+                                <MudText Class="ms-2">@L["Speichert..."]</MudText>
                             }
                             else
                             {
-                                <MudText>Speichern</MudText>
+                                <MudText>@L["Speichern"]</MudText>
                             }
                         </MudButton>
                     </MudItem>

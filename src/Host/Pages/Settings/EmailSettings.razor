@@ -7,14 +7,14 @@
 @inject IEmailEngine EmailEngine
 @inject ISnackbar Snackbar
 
-<PageTitle>Einstellungen | E-Mail-Versand - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | E-Mail-Versand - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
     <MudPaper Elevation="2" Class="pa-4">
-        <MudText Typo="Typo.h4" GutterBottom="true">Einstellungen | E-Mail-Versand</MudText>
+        <MudText Typo="Typo.h4" GutterBottom="true">@L["Einstellungen | E-Mail-Versand"]</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-            Konfigurieren Sie den SMTP Versand für ausgehende E-Mails.
+            @L["Konfigurieren Sie den SMTP Versand für ausgehende E-Mails."]
         </MudText>
 
         @if (_loading)
@@ -34,27 +34,27 @@
                 @if (IsConfigured())
                 {
                     <MudAlert Severity="Severity.Success" Class="mb-4">
-                        SMTP ist konfiguriert.
+                        @L["SMTP ist konfiguriert."]
                     </MudAlert>
                 }
                 else
                 {
                     <MudAlert Severity="Severity.Warning" Class="mb-4">
-                        SMTP ist nicht vollständig konfiguriert.
+                        @L["SMTP ist nicht vollständig konfiguriert."]
                     </MudAlert>
                 }
 
-                <MudText Typo="Typo.h6" Class="mt-4 mb-2">SMTP Server</MudText>
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["SMTP Server"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="8">
-                        <MudTextField Label="SMTP Host"
+                        <MudTextField Label="@L["SMTP Host"]"
                                      @bind-Value="_model.SmtpHost"
                                      For="@(() => _model.SmtpHost)"
                                      Required="true"
                                      Placeholder="smtp.example.com" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
-                        <MudNumericField T="int?" Label="SMTP Port"
+                        <MudNumericField T="int?" Label="@L["SMTP Port"]"
                                         @bind-Value="_model.SmtpPort"
                                         For="@(() => _model.SmtpPort)"
                                         Required="true"
@@ -62,48 +62,48 @@
                     </MudItem>
                     <MudItem xs="12">
                         <MudCheckBox @bind-Value="_model.SmtpUseSsl"
-                                    Label="SSL/TLS verwenden"
+                                    Label="@L["SSL/TLS verwenden"]"
                                     Color="Color.Primary" />
                     </MudItem>
                 </MudGrid>
 
-                <MudText Typo="Typo.h6" Class="mt-4 mb-2">Authentifizierung</MudText>
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["Authentifizierung"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="6">
-                        <MudTextField Label="Benutzername"
+                        <MudTextField Label="@L["Benutzername"]"
                                      @bind-Value="_model.SmtpUsername"
                                      For="@(() => _model.SmtpUsername)"
                                      Required="true" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudTextField Label="Passwort"
+                        <MudTextField Label="@L["Passwort"]"
                                      @bind-Value="_model.SmtpPassword"
                                      For="@(() => _model.SmtpPassword)"
-                                     HelperText="Leer lassen, um das aktuelle Passwort zu behalten."
+                                     HelperText="@L["Leer lassen, um das aktuelle Passwort zu behalten."]"
                                      InputType="InputType.Password" />
                     </MudItem>
                 </MudGrid>
 
-                <MudText Typo="Typo.h6" Class="mt-4 mb-2">Absender</MudText>
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["Absender"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="6">
-                        <MudTextField Label="Absender Email"
+                        <MudTextField Label="@L["Absender Email"]"
                                      @bind-Value="_model.SenderEmail"
                                      For="@(() => _model.SenderEmail)"
                                      Required="true"
                                      InputType="InputType.Email" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudTextField Label="Absender Name"
+                        <MudTextField Label="@L["Absender Name"]"
                                      @bind-Value="_model.SenderName"
                                      For="@(() => _model.SenderName)"
-                                     Placeholder="z.B. Ihr Firmenname" />
+                                     Placeholder="@L["z.B. Ihr Firmenname"]" />
                     </MudItem>
                 </MudGrid>
 
                 <MudStack Row="true" Justify="Justify.SpaceBetween" Class="mt-6">
                     <MudButton Variant="Variant.Text" Color="Color.Default" OnClick="ResetForm">
-                        Zurücksetzen
+                        @L["Zurücksetzen"]
                     </MudButton>
                     <MudStack Row="true" Spacing="2">
                         <MudButton Variant="Variant.Outlined" Color="Color.Primary"
@@ -112,11 +112,11 @@
                             @if (_testing)
                             {
                                 <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                                <MudText Class="ms-2">Teste...</MudText>
+                                <MudText Class="ms-2">@L["Teste..."]</MudText>
                             }
                             else
                             {
-                                <MudText>Verbindung testen</MudText>
+                                <MudText>@L["Verbindung testen"]</MudText>
                             }
                         </MudButton>
                         <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary"
@@ -124,11 +124,11 @@
                             @if (_saving)
                             {
                                 <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                                <MudText Class="ms-2">Speichern...</MudText>
+                                <MudText Class="ms-2">@L["Speichern..."]</MudText>
                             }
                             else
                             {
-                                <MudText>Speichern</MudText>
+                                <MudText>@L["Speichern"]</MudText>
                             }
                         </MudButton>
                     </MudStack>
@@ -139,78 +139,78 @@
 
             <!-- Hilfe-Sektion -->
             <MudExpansionPanels MultiExpansion="true" Class="mt-8">
-                <MudExpansionPanel Text="Wie finde ich meine SMTP-Daten?" @bind-Expanded="_helpExpanded">
-                    <MudText Typo="Typo.body2" Class="mb-3">Gängige E-Mail-Anbieter und ihre SMTP-Einstellungen:</MudText>
+                <MudExpansionPanel Text="@L["Wie finde ich meine SMTP-Daten?"]" @bind-Expanded="_helpExpanded">
+                    <MudText Typo="Typo.body2" Class="mb-3">@L["Gängige E-Mail-Anbieter und ihre SMTP-Einstellungen:"]</MudText>
 
                     <MudSimpleTable Dense="true" Hover="true" Bordered="true">
                         <thead>
                             <tr>
-                                <th>Anbieter</th>
-                                <th>SMTP-Server</th>
-                                <th>Port</th>
+                                <th>@L["Anbieter"]</th>
+                                <th>@L["SMTP-Server"]</th>
+                                <th>@L["Port"]</th>
                                 <th>SSL</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Gmail</strong></td>
+                                <td><strong>@L["Gmail"]</strong></td>
                                 <td>smtp.gmail.com</td>
                                 <td>587</td>
-                                <td>Ja</td>
+                                <td>@L["Ja"]</td>
                             </tr>
                             <tr>
                                 <td><strong>GMX</strong></td>
                                 <td>smtp.gmx.de</td>
                                 <td>587</td>
-                                <td>Ja</td>
+                                <td>@L["Ja"]</td>
                             </tr>
                             <tr>
                                 <td><strong>Web.de</strong></td>
                                 <td>smtp.web.de</td>
                                 <td>587</td>
-                                <td>Ja</td>
+                                <td>@L["Ja"]</td>
                             </tr>
                             <tr>
-                                <td><strong>Posteo</strong></td>
+                                <td><strong>@L["Posteo"]</strong></td>
                                 <td>posteo.de</td>
                                 <td>587</td>
-                                <td>Ja</td>
+                                <td>@L["Ja"]</td>
                             </tr>
                             <tr>
-                                <td><strong>Strato</strong></td>
+                                <td><strong>@L["Strato"]</strong></td>
                                 <td>smtp.strato.de</td>
                                 <td>465</td>
-                                <td>Ja</td>
+                                <td>@L["Ja"]</td>
                             </tr>
                             <tr>
                                 <td><strong>1&1/IONOS</strong></td>
                                 <td>smtp.ionos.de</td>
                                 <td>587</td>
-                                <td>Ja</td>
+                                <td>@L["Ja"]</td>
                             </tr>
                         </tbody>
                     </MudSimpleTable>
 
                     <MudAlert Severity="Severity.Warning" Class="mt-4">
-                        <strong>Wichtig: App-Passwörter verwenden!</strong><br />
-                        Aus Sicherheitsgründen akzeptieren viele E-Mail-Anbieter keine normalen Passwörter mehr für externe Anwendungen. Sie benötigen stattdessen ein <strong>App-Passwort</strong>:
+                        <strong>@L["Wichtig: App-Passwörter verwenden!"]</strong><br />
+                        @L["Aus Sicherheitsgründen akzeptieren viele E-Mail-Anbieter keine normalen Passwörter mehr für externe Anwendungen. Sie benötigen stattdessen ein"] <strong>@L["App-Passwort"]</strong>:
                         <br /><br />
-                        <strong>Gmail / Google Workspace:</strong><br />
-                        1. Gehen Sie zu <a href="https://myaccount.google.com/security" target="_blank">myaccount.google.com/security</a><br />
-                        2. Aktivieren Sie die 2-Faktor-Authentifizierung (falls noch nicht aktiviert)<br />
-                        3. Suchen Sie nach "App-Passwörter" oder gehen Sie zu <a href="https://myaccount.google.com/apppasswords" target="_blank">myaccount.google.com/apppasswords</a><br />
-                        4. Erstellen Sie ein neues App-Passwort für "Mail"<br />
-                        5. Verwenden Sie das generierte 16-stellige Passwort (ohne Leerzeichen) im Passwort-Feld oben<br />
+                        <strong>@L["Gmail / Google Workspace:"]</strong><br />
+                        @L["1. Gehen Sie zu"] <a href="https://myaccount.google.com/security" target="_blank">myaccount.google.com/security</a><br />
+                        @L["2. Aktivieren Sie die 2-Faktor-Authentifizierung (falls noch nicht aktiviert)"]<br />
+                        @L["3. Suchen Sie nach \"App-Passwörter\" oder gehen Sie zu"] <a href="https://myaccount.google.com/apppasswords" target="_blank">myaccount.google.com/apppasswords</a><br />
+                        @L["4. Erstellen Sie ein neues App-Passwort für \"Mail\""]<br />
+                        @L["5. Verwenden Sie das generierte 16-stellige Passwort (ohne Leerzeichen) im Passwort-Feld oben"]<br />
                         <br />
-                        <strong>Outlook / Microsoft 365 / Hotmail:</strong><br />
-                        1. Gehen Sie zu <a href="https://account.microsoft.com/security" target="_blank">account.microsoft.com/security</a><br />
-                        2. Aktivieren Sie die zweistufige Überprüfung (falls noch nicht aktiviert)<br />
-                        3. Klicken Sie auf "Erweiterte Sicherheitsoptionen"<br />
-                        4. Unter "App-Kennwörter" klicken Sie auf "Neues App-Kennwort erstellen"<br />
-                        5. Verwenden Sie das generierte Passwort im Passwort-Feld oben<br />
+                        <strong>@L["Outlook / Microsoft 365 / Hotmail:"]</strong><br />
+                        @L["1. Gehen Sie zu"] <a href="https://account.microsoft.com/security" target="_blank">account.microsoft.com/security</a><br />
+                        @L["2. Aktivieren Sie die zweistufige Überprüfung (falls noch nicht aktiviert)"]<br />
+                        @L["3. Klicken Sie auf \"Erweiterte Sicherheitsoptionen\""]<br />
+                        @L["4. Unter \"App-Kennwörter\" klicken Sie auf \"Neues App-Kennwort erstellen\""]<br />
+                        @L["5. Verwenden Sie das generierte Passwort im Passwort-Feld oben"]<br />
                         <br />
-                        <strong>GMX / Web.de:</strong><br />
-                        Bei GMX und Web.de können Sie Ihr normales Passwort verwenden. Stellen Sie sicher, dass IMAP/POP3 in den E-Mail-Einstellungen aktiviert ist.
+                        <strong>@L["GMX / Web.de:"]</strong><br />
+                        @L["Bei GMX und Web.de können Sie Ihr normales Passwort verwenden. Stellen Sie sicher, dass IMAP/POP3 in den E-Mail-Einstellungen aktiviert ist."]
                     </MudAlert>
                 </MudExpansionPanel>
             </MudExpansionPanels>

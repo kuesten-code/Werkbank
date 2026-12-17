@@ -2,26 +2,25 @@
 @using Kuestencode.Werkbank.Host.Services
 
 <MudStack Spacing="3">
-    <MudText Typo="Typo.h5">URL-Konfiguration</MudText>
-    <MudText Typo="Typo.body1">Lege fest, wie auf die Werkbank zugegriffen werden kann.</MudText>
+    <MudText Typo="Typo.h5">@L["URL-Konfiguration"]</MudText>
+    <MudText Typo="Typo.body1">@L["Lege fest, wie auf die Werkbank zugegriffen werden kann."]</MudText>
 
-    <MudCheckBox @bind-Value="Data.LocalOnly" Label="Nur lokaler Zugriff" Color="Color.Primary" />
+    <MudCheckBox @bind-Value="Data.LocalOnly" Label="@L["Nur lokaler Zugriff"]" Color="Color.Primary" />
 
     @if (Data.LocalOnly)
     {
         <MudAlert Severity="Severity.Info">
-            Die Werkbank ist nur lokal unter http://localhost erreichbar.
-            Du kannst diese Einstellung später in den Einstellungen ändern.
+            @L["Die Werkbank ist nur lokal unter http://localhost erreichbar. Du kannst diese Einstellung später in den Einstellungen ändern."]
         </MudAlert>
     }
     else
     {
-        <MudTextField @bind-Value="Data.BaseUrl" Label="Basis-URL" Variant="Variant.Outlined"
+        <MudTextField @bind-Value="Data.BaseUrl" Label="@L["Basis-URL"]" Variant="Variant.Outlined"
                       Placeholder="https://beispiel.de"
-                      HelperText="Die URL, unter der die Werkbank erreichbar sein soll"
-                      Required="true" RequiredError="Basis-URL ist erforderlich"
+                      HelperText="@L["Die URL, unter der die Werkbank erreichbar sein soll"]"
+                      Required="true" RequiredError="@L["Basis-URL ist erforderlich"]"
                       Error="@(!IsValidUrl())"
-                      ErrorText="URL muss mit http:// oder https:// beginnen" />
+                      ErrorText="@L["URL muss mit http:// oder https:// beginnen"]" />
     }
 
     @if (!string.IsNullOrEmpty(_error))
@@ -32,12 +31,12 @@
     <MudStack Row="true" Justify="Justify.SpaceBetween" Class="mt-4">
         <MudButton Variant="Variant.Text" OnClick="@(() => OnBack.InvokeAsync())">
             <MudIcon Icon="@Icons.Material.Filled.ArrowBack" Class="mr-2" />
-            Zurück
+            @L["Zurück"]
         </MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary"
                    OnClick="HandleNext"
                    Disabled="@(!IsValid())">
-            Weiter
+            @L["Weiter"]
             <MudIcon Icon="@Icons.Material.Filled.ArrowForward" Class="ml-2" />
         </MudButton>
     </MudStack>

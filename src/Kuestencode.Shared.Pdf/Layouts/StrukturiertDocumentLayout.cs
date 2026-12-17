@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Shared.Pdf.Core;
 using Kuestencode.Shared.Pdf.Styling;
@@ -12,6 +13,8 @@ namespace Kuestencode.Shared.Pdf.Layouts;
 public abstract class StrukturiertDocumentLayout : BaseDocumentLayout
 {
     protected abstract PdfDocumentContext Context { get; }
+
+    protected override DocumentLocalizer DocumentText => DocumentLocalizer.For(Context.Customer.DocumentLanguage);
     protected abstract PdfDocumentInfo Metadata { get; }
     protected abstract DocumentTexts Texts { get; }
     protected abstract IEnumerable<DocumentLineItem> LineItems { get; }
@@ -86,30 +89,30 @@ public abstract class StrukturiertDocumentLayout : BaseDocumentLayout
 
                     rightColumn.Item().PaddingTop(5).LineHorizontal(1).LineColor(PdfColors.Divider);
 
-                    rightColumn.Item().PaddingTop(5).Text($"Datum: {Metadata.DocumentDate:dd.MM.yyyy}")
+                    rightColumn.Item().PaddingTop(5).Text(DocumentText["Datum: {0}", DocumentText.Date(Metadata.DocumentDate)])
                         .FontSize(PdfFonts.Small);
-                    rightColumn.Item().Text($"Kundennr.: {Metadata.CustomerNumber}")
+                    rightColumn.Item().Text(DocumentText["Kundennr.: {0}", Metadata.CustomerNumber])
                         .FontSize(PdfFonts.Small);
 
                     if (Metadata.DueDate.HasValue)
                     {
-                        rightColumn.Item().Text($"{Metadata.DueDateLabel} {Metadata.DueDate.Value:dd.MM.yyyy}")
+                        rightColumn.Item().Text($"{Metadata.DueDateLabel} {DocumentText.Date(Metadata.DueDate.Value)}")
                             .FontSize(PdfFonts.Small)
                             .Bold();
                     }
 
                     if (Metadata.ServicePeriodStart.HasValue && Metadata.ServicePeriodEnd.HasValue)
                     {
-                        rightColumn.Item().PaddingTop(3).Text("Leistungszeitraum:")
+                        rightColumn.Item().PaddingTop(3).Text(DocumentText["Leistungszeitraum:"])
                             .FontSize(PdfFonts.Footer)
                             .FontColor(PdfColors.TextSecondary);
-                        rightColumn.Item().Text($"{Metadata.ServicePeriodStart.Value:dd.MM.yyyy} - {Metadata.ServicePeriodEnd.Value:dd.MM.yyyy}")
+                        rightColumn.Item().Text($"{DocumentText.Date(Metadata.ServicePeriodStart.Value)} - {DocumentText.Date(Metadata.ServicePeriodEnd.Value)}")
                             .FontSize(PdfFonts.Footer);
                     }
 
                     if (!string.IsNullOrEmpty(Metadata.Reference))
                     {
-                        rightColumn.Item().PaddingTop(3).Text($"Ref: {Metadata.Reference}")
+                        rightColumn.Item().PaddingTop(3).Text(DocumentText["Ref: {0}", Metadata.Reference])
                             .FontSize(PdfFonts.Footer)
                             .FontColor(PdfColors.TextSecondary);
                     }
@@ -133,7 +136,7 @@ public abstract class StrukturiertDocumentLayout : BaseDocumentLayout
             column.Item().PaddingTop(10)
                 .Border(1).BorderColor(accentColor).Padding(10).Column(addressColumn =>
             {
-                addressColumn.Item().Text("Empfänger")
+                addressColumn.Item().Text(DocumentText["Empfänger"])
                     .FontSize(PdfFonts.Footer)
                     .FontColor(PdfColors.TextSecondary);
                 addressColumn.Item().PaddingTop(3);

@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Faktura.Validation;
 
@@ -19,7 +20,7 @@ public class FullNameAttribute : ValidationAttribute
         // Check if the name contains at least one space (indicates first and last name)
         if (!fullName.Trim().Contains(' '))
         {
-            return new ValidationResult("Bitte geben Sie Vor- und Nachnamen ein");
+            return new ValidationResult(ValidationMessages.BitteGebenSieVorUndNachnamenEin);
         }
 
         return ValidationResult.Success;

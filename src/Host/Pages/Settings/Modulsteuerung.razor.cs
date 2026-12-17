@@ -26,7 +26,7 @@ public partial class Modulsteuerung
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Docker-Steuerung nicht erreichbar: {ex.Message}";
+            _errorMessage = L["Docker-Steuerung nicht erreichbar: {0}", ex.Message];
         }
         finally
         {
@@ -37,18 +37,18 @@ public partial class Modulsteuerung
     private async Task StopAsync(ModuleStatus status)
     {
         var warnings = ModuleControlService.GetStopWarnings(status.Module.Key, _modules);
-        var text = $"Modul '{status.Module.DisplayName}' wirklich stoppen?";
+        var text = L["Modul '{0}' wirklich stoppen?", status.Module.DisplayName].Value;
         if (warnings.Count > 0)
             text += " " + string.Join(" ", warnings);
 
         var parameters = new DialogParameters<ConfirmDialog>
         {
             { x => x.ContentText, text },
-            { x => x.ConfirmButtonText, "Stoppen" },
+            { x => x.ConfirmButtonText, L["Stoppen"] },
             { x => x.ConfirmButtonColor, Color.Warning }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Modul stoppen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Modul stoppen"], parameters);
         var result = await dialog.Result;
 
         if (result == null || result.Canceled)

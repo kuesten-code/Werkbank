@@ -8,7 +8,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
-<PageTitle>@(_isNew ? "Neuer Lieferant" : "Lieferant bearbeiten") - Küstencode Recepta</PageTitle>
+<PageTitle>@L["{0} - Küstencode Recepta", _isNew ? L["Neuer Lieferant"] : L["Lieferant bearbeiten"]]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     @if (_loading)
@@ -17,12 +17,12 @@
     }
     else if (!_isNew && _supplier == null)
     {
-        <MudAlert Severity="Severity.Error">Lieferant nicht gefunden.</MudAlert>
+        <MudAlert Severity="Severity.Error">@L["Lieferant nicht gefunden."]</MudAlert>
     }
     else
     {
         <MudPaper Class="pa-4">
-            <MudText Typo="Typo.h4" GutterBottom="true">@(_isNew ? "Neuer Lieferant" : "Lieferant bearbeiten")</MudText>
+            <MudText Typo="Typo.h4" GutterBottom="true">@(_isNew ? L["Neuer Lieferant"] : L["Lieferant bearbeiten"])</MudText>
             @if (!_isNew)
             {
                 <MudText Typo="Typo.subtitle1" Color="Color.Secondary" Class="mb-4">@_supplier!.SupplierNumber</MudText>
@@ -37,31 +37,31 @@
                 <DataAnnotationsValidator />
 
                 <!-- Stammdaten -->
-                <MudText Typo="Typo.h6" Class="mt-4 mb-2">Stammdaten</MudText>
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["Stammdaten"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="4">
                         @if (_isNew)
                         {
                             <MudTextField @bind-Value="_model.SupplierNumber"
-                                         Label="Lieferantennummer"
+                                         Label="@L["Lieferantennummer"]"
                                          Required="true"
-                                         RequiredError="Lieferantennummer ist erforderlich"
+                                         RequiredError="@L["Lieferantennummer ist erforderlich"]"
                                          Variant="Variant.Outlined"
                                          MaxLength="50"
                                          Immediate="true"
-                                         HelperText="Wird automatisch generiert, kann angepasst werden" />
+                                         HelperText="@L["Wird automatisch generiert, kann angepasst werden"]" />
                         }
                         else
                         {
-                            <MudTextField Label="Lieferantennummer" Value="@_supplier!.SupplierNumber"
+                            <MudTextField Label="@L["Lieferantennummer"]" Value="@_supplier!.SupplierNumber"
                                          ReadOnly="true" Variant="Variant.Outlined" />
                         }
                     </MudItem>
                     <MudItem xs="12" sm="8">
                         <MudTextField @bind-Value="_model.Name"
-                                     Label="Name"
+                                     Label="@L["Name"]"
                                      Required="true"
-                                     RequiredError="Name ist erforderlich"
+                                     RequiredError="@L["Name ist erforderlich"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="200"
                                      Immediate="true" />
@@ -69,60 +69,60 @@
                 </MudGrid>
 
                 <!-- Einstellungen -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Einstellungen</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Einstellungen"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="6">
                         <MudSelect T="DocumentCategory?" @bind-Value="_model.DefaultCategory"
-                                  Label="Standard-Kategorie"
+                                  Label="@L["Standard-Kategorie"]"
                                   Variant="Variant.Outlined"
                                   Clearable="true"
-                                  HelperText="Wird bei neuen Belegen dieses Lieferanten vorbelegt">
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)null)"><em>— Keine Standard-Kategorie —</em></MudSelectItem>
+                                  HelperText="@L["Wird bei neuen Belegen dieses Lieferanten vorbelegt"]">
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)null)"><em>@L["— Keine Standard-Kategorie —"]</em></MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-1)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Wareneinsatz</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Material)">Material / Waren</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-1)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Wareneinsatz"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Material)">@L["Material / Waren"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-2)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Fremdleistungen</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Subcontractor)">Subunternehmer / Fremdleistungen</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-2)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Fremdleistungen"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Subcontractor)">@L["Subunternehmer / Fremdleistungen"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-3)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Personal</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Wages)">Löhne & Gehälter</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.SocialSecurity)">Sozialversicherung</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-3)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Personal"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Wages)">@L["Löhne & Gehälter"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.SocialSecurity)">@L["Sozialversicherung"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-4)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Raum & Betrieb</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Rent)">Miete</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Utilities)">Nebenkosten (Strom, Wasser, Heizung)</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-4)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Raum & Betrieb"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Rent)">@L["Miete"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Utilities)">@L["Nebenkosten (Strom, Wasser, Heizung)"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-5)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Fahrzeuge</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Vehicle)">Kfz-Kosten</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-5)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Fahrzeuge"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Vehicle)">@L["Kfz-Kosten"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-6)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Reisen</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Travel)">Reisekosten</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-6)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Reisen"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Travel)">@L["Reisekosten"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-7)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Marketing</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Marketing)">Marketing & Werbung</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-7)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Marketing"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Marketing)">@L["Marketing & Werbung"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-8)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Büro & IT</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Office)">Büromaterial</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Software)">Software & Lizenzen</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Phone)">Telefon & Internet</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-8)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Büro & IT"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Office)">@L["Büromaterial"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Software)">@L["Software & Lizenzen"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Phone)">@L["Telefon & Internet"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-9)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Versicherungen & Beiträge</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Insurance)">Versicherungen</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Fees)">Beiträge & Gebühren</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-9)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Versicherungen & Beiträge"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Insurance)">@L["Versicherungen"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Fees)">@L["Beiträge & Gebühren"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-10)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Sonstiges</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Other)">Sonstige Kosten</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="(DocumentCategory?)(-10)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Sonstiges"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory?" Value="@((DocumentCategory?)DocumentCategory.Other)">@L["Sonstige Kosten"]</MudSelectItem>
                         </MudSelect>
                     </MudItem>
                 </MudGrid>
 
                 <!-- Adresse -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Adresse</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Adresse"]</MudText>
                 <MudGrid>
                     <MudItem xs="12">
                         <MudTextField @bind-Value="_model.Address"
-                                     Label="Straße"
+                                     Label="@L["Straße"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="200" />
                     </MudItem>
@@ -134,31 +134,31 @@
                     </MudItem>
                     <MudItem xs="12" sm="5">
                         <MudTextField @bind-Value="_model.City"
-                                     Label="Ort"
+                                     Label="@L["Ort"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="100" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="_model.Country"
-                                     Label="Land"
+                                     Label="@L["Land"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="50" />
                     </MudItem>
                 </MudGrid>
 
                 <!-- Kontakt -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Kontakt</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Kontakt"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="_model.Email"
-                                     Label="E-Mail"
+                                     Label="@L["E-Mail"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="200"
                                      InputType="InputType.Email" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="_model.Phone"
-                                     Label="Telefon"
+                                     Label="@L["Telefon"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="50"
                                      InputType="InputType.Telephone" />
@@ -166,11 +166,11 @@
                 </MudGrid>
 
                 <!-- Steuer & Bank -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Steuer & Bankverbindung</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Steuer & Bankverbindung"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="_model.TaxId"
-                                     Label="USt-ID"
+                                     Label="@L["USt-ID"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="50" />
                     </MudItem>
@@ -189,11 +189,11 @@
                 </MudGrid>
 
                 <!-- Notizen -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Notizen</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Notizen"]</MudText>
                 <MudGrid>
                     <MudItem xs="12">
                         <MudTextField @bind-Value="_model.Notes"
-                                     Label="Notizen (optional)"
+                                     Label="@L["Notizen (optional)"]"
                                      Lines="3"
                                      Variant="Variant.Outlined"
                                      MaxLength="2000" />
@@ -208,14 +208,14 @@
                             <MudButton Variant="Variant.Outlined" Color="Color.Error"
                                       StartIcon="@Icons.Material.Filled.Delete"
                                       OnClick="DeleteSupplier">
-                                Löschen
+                                @L["Löschen"]
                             </MudButton>
                         }
                     </MudStack>
 
                     <MudStack Row="true" Class="gap-2">
                         <MudButton Variant="Variant.Filled" Color="Color.Default" OnClick="Cancel">
-                            Abbrechen
+                            @L["Abbrechen"]
                         </MudButton>
 
                         <MudButton Variant="Variant.Filled" Color="Color.Primary"
@@ -224,11 +224,11 @@
                             @if (_saving)
                             {
                                 <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                                <MudText Class="ms-2">Speichert...</MudText>
+                                <MudText Class="ms-2">@L["Speichert..."]</MudText>
                             }
                             else
                             {
-                                <MudText>@(_isNew ? "Lieferant erstellen" : "Änderungen speichern")</MudText>
+                                <MudText>@(_isNew ? L["Lieferant erstellen"] : L["Änderungen speichern"])</MudText>
                             }
                         </MudButton>
                     </MudStack>
@@ -240,24 +240,24 @@
         @if (!_isNew && _documents.Count > 0)
         {
             <MudPaper Class="pa-4 mt-4">
-                <MudText Typo="Typo.h6" GutterBottom="true">Belege dieses Lieferanten (@_documents.Count)</MudText>
+                <MudText Typo="Typo.h6" GutterBottom="true">@L["Belege dieses Lieferanten ({0})", _documents.Count]</MudText>
 
                 <MudTable Items="@_documents" Hover="true" Breakpoint="Breakpoint.Sm"
                          Dense="true" RowsPerPage="5"
                          OnRowClick="@(args => NavigateToDocument(args.Item!.Id))" T="DocumentDto" RowClass="cursor-pointer">
                     <HeaderContent>
-                        <MudTh>Belegnr.</MudTh>
-                        <MudTh>Rechnungsnr.</MudTh>
-                        <MudTh>Datum</MudTh>
-                        <MudTh>Brutto</MudTh>
-                        <MudTh>Status</MudTh>
+                        <MudTh>@L["Belegnr."]</MudTh>
+                        <MudTh>@L["Rechnungsnr."]</MudTh>
+                        <MudTh>@L["Datum"]</MudTh>
+                        <MudTh>@L["Brutto"]</MudTh>
+                        <MudTh>@L["Status"]</MudTh>
                     </HeaderContent>
                     <RowTemplate>
-                        <MudTd DataLabel="Belegnr.">@context.DocumentNumber</MudTd>
-                        <MudTd DataLabel="Rechnungsnr.">@context.InvoiceNumber</MudTd>
-                        <MudTd DataLabel="Datum">@context.InvoiceDate.ToString("dd.MM.yyyy")</MudTd>
-                        <MudTd DataLabel="Brutto">@context.AmountGross.ToString("N2", _culture) €</MudTd>
-                        <MudTd DataLabel="Status">
+                        <MudTd DataLabel="@L["Belegnr."]">@context.DocumentNumber</MudTd>
+                        <MudTd DataLabel="@L["Rechnungsnr."]">@context.InvoiceNumber</MudTd>
+                        <MudTd DataLabel="@L["Datum"]">@context.InvoiceDate.ToString("dd.MM.yyyy")</MudTd>
+                        <MudTd DataLabel="@L["Brutto"]">@context.AmountGross.ToString("N2", _culture) €</MudTd>
+                        <MudTd DataLabel="@L["Status"]">
                             <MudChip T="string" Color="@GetStatusColor(context.Status)" Size="Size.Small">
                                 @GetStatusText(context.Status)
                             </MudChip>
@@ -302,7 +302,7 @@
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Lieferantennummer konnte nicht generiert werden: {ex.Message}", Severity.Warning);
+                Snackbar.Add(L["Lieferantennummer konnte nicht generiert werden: {0}", ex.Message], Severity.Warning);
             }
             _model.Country = "DE";
             _loading = false;
@@ -348,7 +348,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -362,13 +362,13 @@
 
         if (string.IsNullOrWhiteSpace(_model.Name))
         {
-            _errorMessage = "Bitte geben Sie einen Namen ein.";
+            _errorMessage = L["Bitte geben Sie einen Namen ein."];
             return false;
         }
 
         if (_isNew && string.IsNullOrWhiteSpace(_model.SupplierNumber))
         {
-            _errorMessage = "Bitte geben Sie eine Lieferantennummer ein.";
+            _errorMessage = L["Bitte geben Sie eine Lieferantennummer ein."];
             return false;
         }
 
@@ -404,7 +404,7 @@
                 };
 
                 var supplier = await SupplierService.CreateAsync(dto);
-                Snackbar.Add($"Lieferant '{supplier.Name}' wurde erstellt.", Severity.Success);
+                Snackbar.Add(L["Lieferant '{0}' wurde erstellt.", supplier.Name], Severity.Success);
                 NavigationManager.NavigateTo($"/recepta/lieferanten/{supplier.Id}");
             }
             else
@@ -426,13 +426,13 @@
                 };
 
                 await SupplierService.UpdateAsync(Id!.Value, dto);
-                Snackbar.Add($"Lieferant '{_model.Name}' wurde aktualisiert.", Severity.Success);
+                Snackbar.Add(L["Lieferant '{0}' wurde aktualisiert.", _model.Name], Severity.Success);
                 NavigationManager.NavigateTo("/recepta/lieferanten");
             }
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {
@@ -444,13 +444,13 @@
     {
         var parameters = new DialogParameters<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Lieferant löschen" },
-            { x => x.ContentText, $"Möchten Sie den Lieferanten '{_supplier!.Name}' wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Lieferant löschen"] },
+            { x => x.ContentText, L["Möchten Sie den Lieferanten '{0}' wirklich löschen?", _supplier!.Name] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -458,12 +458,12 @@
             try
             {
                 await SupplierService.DeleteAsync(Id!.Value);
-                Snackbar.Add($"Lieferant '{_supplier!.Name}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Lieferant '{0}' wurde gelöscht.", _supplier!.Name], Severity.Success);
                 NavigationManager.NavigateTo("/recepta/lieferanten");
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }
@@ -478,11 +478,11 @@
         NavigationManager.NavigateTo("/recepta/lieferanten");
     }
 
-    private static string GetStatusText(string status) => status switch
+    private string GetStatusText(string status) => status switch
     {
-        "Draft" => "Entwurf",
-        "Booked" => "Verbucht",
-        "Paid" => "Bezahlt",
+        "Draft" => L["Entwurf"],
+        "Booked" => L["Verbucht"],
+        "Paid" => L["Bezahlt"],
         _ => status
     };
 

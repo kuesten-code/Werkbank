@@ -9,42 +9,44 @@
 <MudDialog>
     <DialogContent>
         <MudStack Spacing="3">
-            <MudText>Rechnung <strong>@Invoice?.InvoiceNumber</strong> per E-Mail versenden</MudText>
+            <MudText>@L["Rechnung {0} per E-Mail versenden", Invoice?.InvoiceNumber ?? string.Empty]</MudText>
+
+            <DocumentLanguageHint Language="@(Invoice?.DocumentLanguage ?? default)" />
 
             <MudTextField @bind-Value="_recipientEmail"
-                          Label="Empfänger E-Mail"
+                          Label="@L["Empfänger E-Mail"]"
                           Variant="Variant.Outlined"
                           Required="true"
                           Validation="@(new Func<string, string?>(ValidateEmail))"
                           Immediate="true" />
 
             <MudTextField @bind-Value="_customMessage"
-                          Label="Persönliche Nachricht (optional)"
+                          Label="@L["Persönliche Nachricht (optional)"]"
                           Variant="Variant.Outlined"
                           Lines="4"
-                          Placeholder="Fügen Sie hier eine persönliche Nachricht ein (optional)" />
+                          Placeholder="@L["Fügen Sie hier eine persönliche Nachricht ein (optional)"]" />
 
             <MudCheckBox @bind-Value="_includeClosing"
-                         Label="Mit Abschiedsformel"
+                         Label="@L["Mit Abschiedsformel"]"
                          Color="Color.Primary"
                          Dense="true" />
 
             <MudExpansionPanels>
-                <MudExpansionPanel Text="Weitere Empfänger (optional)" Expanded="@_hasAdditionalRecipients">
+                <MudExpansionPanel Text="@L["Weitere Empfänger (optional)"]" Expanded="@_hasAdditionalRecipients">
                     <MudStack Spacing="2">
                         <MudTextField @bind-Value="_ccEmails"
-                                      Label="CC (Kopie)"
+                                      Label="@L["CC (Kopie)"]"
                                       Variant="Variant.Outlined"
-                                      Placeholder="email1@beispiel.de, email2@beispiel.de"
-                                      HelperText="Mehrere Adressen mit Komma trennen"
+                                      Placeholder="@L["email1@beispiel.de, email2@beispiel.de"]"
+                                      HelperText="@L["Mehrere Adressen mit Komma trennen"]"
                                       Validation="@(new Func<string, string?>(ValidateEmailList))"
                                       Immediate="false" />
 
                         <MudTextField @bind-Value="_bccEmails"
-                                      Label="BCC (Blindkopie)"
+                                      Label="@L["BCC (Blindkopie)"]"
                                       Variant="Variant.Outlined"
-                                      Placeholder="email@beispiel.de"
-                                      HelperText="Empfänger sehen diese Adressen nicht"
+                                      Placeholder="@L["email@beispiel.de"]"
+                                      HelperText="@L["Empfänger sehen diese Adressen nicht"]"
                                       Validation="@(new Func<string, string?>(ValidateEmailList))"
                                       Immediate="false" />
                     </MudStack>
@@ -52,16 +54,16 @@
             </MudExpansionPanels>
 
             <MudRadioGroup @bind-Value="_selectedFormat" T="EmailAttachmentFormat">
-                <MudText Typo="Typo.subtitle2" Class="mb-2">Anhang-Format:</MudText>
+                <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Anhang-Format:"]</MudText>
 
                 @if (_plainPdfAllowed)
                 {
                     <MudRadio Value="@EmailAttachmentFormat.NormalPdf" Color="Color.Primary">
                         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                             <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Size="Size.Small" />
-                            <MudText>Normal PDF</MudText>
+                            <MudText>@L["Normal PDF"]</MudText>
                         </MudStack>
-                        <MudText Typo="Typo.caption" Class="ml-6">Standard-Rechnung als PDF – Versand nur noch bis 31.12.2026 möglich</MudText>
+                        <MudText Typo="Typo.caption" Class="ml-6">@L["Standard-Rechnung als PDF – Versand nur noch bis 31.12.2026 möglich"]</MudText>
                     </MudRadio>
                 }
 
@@ -70,13 +72,13 @@
                           Disabled="@(!_isXRechnungValid)">
                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                         <MudIcon Icon="@Icons.Material.Filled.IntegrationInstructions" Size="Size.Small" />
-                        <MudText>ZUGFeRD PDF</MudText>
+                        <MudText>@L["ZUGFeRD PDF"]</MudText>
                         @if (!_isXRechnungValid)
                         {
-                            <MudChip T="string" Size="Size.Small" Color="Color.Warning">Validierung erforderlich</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Warning">@L["Validierung erforderlich"]</MudChip>
                         }
                     </MudStack>
-                    <MudText Typo="Typo.caption" Class="ml-6">Hybrid-PDF mit eingebettetem XML</MudText>
+                    <MudText Typo="Typo.caption" Class="ml-6">@L["Hybrid-PDF mit eingebettetem XML"]</MudText>
                 </MudRadio>
 
                 <MudRadio Value="@EmailAttachmentFormat.XRechnungXmlOnly"
@@ -84,13 +86,13 @@
                           Disabled="@(!_isXRechnungValid)">
                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                         <MudIcon Icon="@Icons.Material.Filled.Code" Size="Size.Small" />
-                        <MudText>XRechnung (nur XML)</MudText>
+                        <MudText>@L["XRechnung (nur XML)"]</MudText>
                         @if (!_isXRechnungValid)
                         {
-                            <MudChip T="string" Size="Size.Small" Color="Color.Warning">Validierung erforderlich</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Warning">@L["Validierung erforderlich"]</MudChip>
                         }
                     </MudStack>
-                    <MudText Typo="Typo.caption" Class="ml-6">Nur XML-Datei</MudText>
+                    <MudText Typo="Typo.caption" Class="ml-6">@L["Nur XML-Datei"]</MudText>
                 </MudRadio>
 
                 <MudRadio Value="@EmailAttachmentFormat.XRechnungXmlAndPdf"
@@ -98,20 +100,20 @@
                           Disabled="@(!_isXRechnungValid)">
                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                         <MudIcon Icon="@Icons.Material.Filled.FolderOpen" Size="Size.Small" />
-                        <MudText>XRechnung (XML + PDF)</MudText>
+                        <MudText>@L["XRechnung (XML + PDF)"]</MudText>
                         @if (!_isXRechnungValid)
                         {
-                            <MudChip T="string" Size="Size.Small" Color="Color.Warning">Validierung erforderlich</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Warning">@L["Validierung erforderlich"]</MudChip>
                         }
                     </MudStack>
-                    <MudText Typo="Typo.caption" Class="ml-6">XML und PDF als Anhänge</MudText>
+                    <MudText Typo="Typo.caption" Class="ml-6">@L["XML und PDF als Anhänge"]</MudText>
                 </MudRadio>
             </MudRadioGroup>
 
             @if (!_isXRechnungValid && _validationErrors.Any())
             {
                 <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2">
-                    <MudText Typo="Typo.body2"><strong>XRechnung-Validierung fehlgeschlagen:</strong></MudText>
+                    <MudText Typo="Typo.body2"><strong>@L["XRechnung-Validierung fehlgeschlagen:"]</strong></MudText>
                     <MudList T="string" Dense="true" Class="pa-0">
                         @foreach (var error in _validationErrors)
                         {
@@ -123,14 +125,13 @@
                     @if (!_plainPdfAllowed)
                     {
                         <MudText Typo="Typo.caption" Class="mt-1">
-                            Seit dem 01.01.2027 werden Rechnungen nur noch als E-Rechnung versendet.
-                            Ohne vollständige Daten ist kein Versand möglich.
+                            @L["Seit dem 01.01.2027 werden Rechnungen nur noch als E-Rechnung versendet. Ohne vollständige Daten ist kein Versand möglich."]
                         </MudText>
                     }
                     <MudText Typo="Typo.caption" Class="mt-1">
-                        Bitte ergänzen Sie die Daten in den
-                        <MudLink Href="/settings/company">Firmeneinstellungen</MudLink> oder
-                        <MudLink Href="/customers">Kundendaten</MudLink>.
+                        @L["Bitte ergänzen Sie die Daten in den"]
+                        <MudLink Href="/settings/company">@L["Firmeneinstellungen"]</MudLink> @L["oder"]
+                        <MudLink Href="/customers">@L["Kundendaten"]</MudLink>.
                     </MudText>
                 </MudAlert>
             }
@@ -138,38 +139,37 @@
             <MudAlert Severity="Severity.Info" Dense="true">
                 @if (_selectedFormat == EmailAttachmentFormat.NormalPdf)
                 {
-                    <text>Die Rechnung wird als PDF-Anhang versendet.</text>
+                    <text>@L["Die Rechnung wird als PDF-Anhang versendet."]</text>
                 }
                 else if (_selectedFormat == EmailAttachmentFormat.ZugferdPdf)
                 {
-                    <text>Die Rechnung wird als ZUGFeRD-PDF (Hybrid mit XML) versendet.</text>
+                    <text>@L["Die Rechnung wird als ZUGFeRD-PDF (Hybrid mit XML) versendet."]</text>
                 }
                 else if (_selectedFormat == EmailAttachmentFormat.XRechnungXmlOnly)
                 {
-                    <text>Die Rechnung wird als XRechnung-XML Datei versendet.</text>
+                    <text>@L["Die Rechnung wird als XRechnung-XML Datei versendet."]</text>
                 }
                 else if (_selectedFormat == EmailAttachmentFormat.XRechnungXmlAndPdf)
                 {
-                    <text>Die Rechnung wird als XRechnung-XML und PDF versendet.</text>
+                    <text>@L["Die Rechnung wird als XRechnung-XML und PDF versendet."]</text>
                 }
 
                 @if (Invoice?.Status == InvoiceStatus.Draft)
                 {
-                    <text> Der Status wird automatisch auf "Versendet" geändert.</text>
+                    <text> @L["Der Status wird automatisch auf \"Versendet\" geändert."]</text>
                 }
             </MudAlert>
 
             @if (Invoice?.EmailSendCount > 0 && Invoice.EmailSentAt.HasValue)
             {
                 <MudAlert Severity="Severity.Warning" Dense="true">
-                    Zuletzt versendet am @Invoice.EmailSentAt.Value.ToLocalTime().ToString("dd.MM.yyyy") um @Invoice.EmailSentAt.Value.ToLocalTime().ToString("HH:mm") Uhr
-                    an @Invoice.EmailSentTo (@Invoice.EmailSendCount mal versendet)
+                    @L["Zuletzt versendet am {0} um {1} Uhr an {2} ({3} mal versendet)", Invoice.EmailSentAt.Value.ToLocalTime().ToString("dd.MM.yyyy"), Invoice.EmailSentAt.Value.ToLocalTime().ToString("HH:mm"), Invoice.EmailSentTo ?? string.Empty, Invoice.EmailSendCount]
                 </MudAlert>
             }
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel" Variant="Variant.Text">@L["Abbrechen"]</MudButton>
         <MudButton OnClick="Send"
                    Variant="Variant.Filled"
                    Color="Color.Primary"
@@ -178,11 +178,11 @@
             @if (_sending)
             {
                 <MudProgressCircular Size="Size.Small" Indeterminate="true" />
-                <span class="ml-2">Wird versendet...</span>
+                <span class="ml-2">@L["Wird versendet..."]</span>
             }
             else
             {
-                <span>Versenden</span>
+                <span>@L["Versenden"]</span>
             }
         </MudButton>
     </DialogActions>
@@ -248,7 +248,7 @@
         catch (Exception ex)
         {
             _isXRechnungValid = false;
-            _validationErrors = new List<string> { $"Validierungsfehler: {ex.Message}" };
+            _validationErrors = new List<string> { L["Validierungsfehler: {0}", ex.Message] };
         }
     }
 
@@ -285,7 +285,7 @@
 
         if (!CanSendSelectedFormat)
         {
-            Snackbar.Add("E-Rechnungsformate erfordern vollständige Daten.", Severity.Warning);
+            Snackbar.Add(L["E-Rechnungsformate erfordern vollständige Daten."], Severity.Warning);
             return;
         }
 
@@ -308,7 +308,7 @@
             if (completed != sendTask)
             {
                 Logger.LogWarning("SendEmailDialog: send timeout (InvoiceId={InvoiceId})", Invoice?.Id);
-                Snackbar.Add("E-Mail-Versand dauert zu lange. Bitte SMTP-Host/Port/SSL prüfen.", Severity.Warning);
+                Snackbar.Add(L["E-Mail-Versand dauert zu lange. Bitte SMTP-Host/Port/SSL prüfen."], Severity.Warning);
                 _sending = false;
                 StateHasChanged();
                 return;
@@ -320,7 +320,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "SendEmailDialog: send failed (InvoiceId={InvoiceId})", Invoice?.Id);
-            Snackbar.Add($"Fehler beim Versenden der E-Mail: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Versenden der E-Mail: {0}", ex.Message], Severity.Error);
             _sending = false;
             StateHasChanged();
         }
@@ -330,12 +330,12 @@
     {
         if (string.IsNullOrWhiteSpace(email))
         {
-            return "E-Mail-Adresse ist erforderlich";
+            return L["E-Mail-Adresse ist erforderlich"];
         }
 
         if (!IsValidEmail(email))
         {
-            return "Ungültige E-Mail-Adresse";
+            return L["Ungültige E-Mail-Adresse"];
         }
 
         return null;
@@ -356,7 +356,7 @@
         {
             if (!IsValidEmail(email))
             {
-                return $"Ungültige E-Mail-Adresse: {email}";
+                return L["Ungültige E-Mail-Adresse: {0}", email];
             }
         }
 

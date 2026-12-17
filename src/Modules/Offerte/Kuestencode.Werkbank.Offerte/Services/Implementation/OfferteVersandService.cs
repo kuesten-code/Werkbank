@@ -1,4 +1,5 @@
 using Kuestencode.Core.Interfaces;
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Werkbank.Offerte.Data.Repositories;
 using Kuestencode.Werkbank.Offerte.Domain.Services;
@@ -84,18 +85,19 @@ public class OfferteVersandService : IOfferteVersandService
         // PDF erzeugen
         var pdfBytes = _pdfService.Erstelle(angebot, kunde, firma, settings);
 
+        var t = DocumentLocalizer.For(kunde.DocumentLanguage);
         var firmenName = firma.BusinessName ?? firma.OwnerFullName;
-        var emailBetreff = betreff ?? $"Angebot {angebot.Angebotsnummer} von {firmenName}";
+        var emailBetreff = betreff ?? t["Angebot {0} von {1}", angebot.Angebotsnummer, firmenName];
         var greeting = _templateRenderer.ResolveGreeting(kunde, nachricht);
-        var contentHtml = _templateRenderer.RenderContentHtml(angebot);
-        var contentText = _templateRenderer.RenderContentText(angebot);
+        var contentHtml = _templateRenderer.RenderContentHtml(angebot, kunde.DocumentLanguage);
+        var contentText = _templateRenderer.RenderContentText(angebot, kunde.DocumentLanguage);
 
         try
         {
             // E-Mail senden
             var attachment = new EmailAttachment
             {
-                FileName = $"Angebot_{angebot.Angebotsnummer}.pdf",
+                FileName = $"{t["Angebot_{0}", angebot.Angebotsnummer]}.pdf",
                 Content = pdfBytes,
                 ContentType = "application/pdf"
             };
@@ -109,7 +111,8 @@ public class OfferteVersandService : IOfferteVersandService
                 ccEmails: ccEmails,
                 bccEmails: bccEmails,
                 greeting: greeting,
-                includeClosing: includeClosing);
+                includeClosing: includeClosing,
+                language: kunde.DocumentLanguage);
 
             // Status aktualisieren
             _statusService.Versenden(angebot);

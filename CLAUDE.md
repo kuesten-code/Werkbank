@@ -97,6 +97,25 @@ migrationBuilder.Sql(@"
 - Komponente mit generischem Typ immer `T="..."` angeben wenn `ValueChanged` mit Methodengruppe verwendet wird (sonst CS1503-Fehler)
 - `@bind-Value` mit `:after` für Callbacks die Recalculation auslösen
 
+## Lokalisierung (UI-Texte und Belege)
+
+- Oberfläche Deutsch/Englisch per Culture-Cookie (`LanguageSwitcher` in der App-Leiste). Das Cookie ist nur Zwischenspeicher: Die Wahl liegt in der Host-DB (`TeamMember.UiLanguage`, sonst `WerkbankSettings.UiLanguage` aus dem Setup); fehlt das Cookie, stellt `UiLanguageMiddleware` es wieder her, und jeder Login setzt es neu (persönliche Sprache, sonst die der Installation).
+- Sichtbare Texte in Razor-Komponenten laufen über `L["Deutscher Text"]` (in allen `_Imports.razor` injiziert). Der deutsche Text ist der Schlüssel.
+- Neue Texte in `src/Shared.UI/Localization/Strings.en.resx` übersetzen, sonst schlägt `StringsResourceTests` fehl.
+- Platzhalter statt Verkettung: `L["Rechnung {0} wurde versendet.", nr]`. Keine deutschen Wortteile (Pluralendungen, Partizipien) als Argumente, sondern ganze Sätze als Schlüssel.
+- Resx-Schlüssel sind nicht case-sensitiv: Zwei Schlüssel, die sich nur in Groß-/Kleinschreibung unterscheiden, sind nicht möglich.
+- Lautet ein deutscher Text gleich, braucht aber verschiedene Übersetzungen (Einzahl/Mehrzahl, nur Groß-/Kleinschreibung), bekommt eine Bedeutung einen eigenen Schlüssel (z. B. `"Mitarbeiter (Mehrzahl)"`) und ihren deutschen Text in `Strings.resx` (neutrale Ressource).
+- In `object`-Senken (`Dictionary<string, object>`, nicht-generische `DialogParameters`) `L[...].Value` übergeben.
+- DataAnnotations: `ErrorMessageResourceType = typeof(ValidationMessages)` statt `ErrorMessage = "..."`, Übersetzung in `src/Core/Localization/ValidationMessages.en.resx`.
+
+Belege an Kunden (PDF, E-Mail, XRechnung-Hinweise) folgen der **Belegsprache des Kunden** (`Customer.DocumentLanguage`), nicht der Oberflächensprache:
+
+- Texte über `DocumentLocalizer.For(language)` – lokal `t`/`_t`, als Member `DocumentText`; Schlüssel ist der deutsche Text, Übersetzung in `src/Core/Localization/DocumentLocalizer.en.resx` (sonst schlägt `DocumentLocalizerTests` fehl).
+- Datum und Betrag immer über `t.Date(...)`/`t.Money(...)` statt `"dd.MM.yyyy"`/`de-DE` (Englisch = `en-IE`: `€1,234.56`, `31/12/2026`).
+- Frei einstellbare Belegtexte haben eine englische Fassung (`...En`-Felder); Auswahl mit `t.Choose(deutsch, englisch)`, leer = eingebauter englischer Standardtext.
+- Exporte für Steuerberatung/Finanzamt (DATEV, CSV, EÜR, Saldo-Berichte) bleiben deutsch.
+- Host-DTOs ↔ Core-Modelle nur über `HostDtoMappings` (`Shared.ApiClients`): Fehlt beim Zurückschreiben der Firma ein Feld, geht es im Host verloren.
+
 ## Steuerlogik (Faktura-Modul)
 
 Dreistufige Priorität für MwSt:

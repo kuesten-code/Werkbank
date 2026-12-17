@@ -1,38 +1,38 @@
 <MudDialog>
     <TitleContent>
-        <MudText Typo="Typo.h6">@(IsEdit ? "Konto bearbeiten" : "Neues Konto")</MudText>
+        <MudText Typo="Typo.h6">@(IsEdit ? L["Konto bearbeiten"] : L["Neues Konto"])</MudText>
     </TitleContent>
 
     <DialogContent>
         <MudStack Spacing="4">
-            <MudSelect T="string" @bind-Value="_kontenrahmen" Label="Kontenrahmen"
+            <MudSelect T="string" @bind-Value="_kontenrahmen" Label="@L["Kontenrahmen"]"
                        Variant="Variant.Outlined" ReadOnly="@IsEdit">
                 <MudSelectItem T="string" Value="@("SKR03")">SKR03</MudSelectItem>
                 <MudSelectItem T="string" Value="@("SKR04")">SKR04</MudSelectItem>
             </MudSelect>
-            <MudTextField @bind-Value="_kontoNummer" Label="Kontonummer"
+            <MudTextField @bind-Value="_kontoNummer" Label="@L["Kontonummer"]"
                           Variant="Variant.Outlined" ReadOnly="@IsEdit" />
-            <MudTextField @bind-Value="_kontoBezeichnung" Label="Bezeichnung" Variant="Variant.Outlined" />
-            <MudSelect T="KontoTyp" @bind-Value="_kontoTyp" Label="Typ" Variant="Variant.Outlined">
+            <MudTextField @bind-Value="_kontoBezeichnung" Label="@L["Bezeichnung"]" Variant="Variant.Outlined" />
+            <MudSelect T="KontoTyp" @bind-Value="_kontoTyp" Label="@L["Typ"]" Variant="Variant.Outlined">
                 @foreach (var typ in Enum.GetValues<KontoTyp>())
                 {
                     <MudSelectItem T="KontoTyp" Value="@typ">@typ</MudSelectItem>
                 }
             </MudSelect>
-            <MudNumericField @bind-Value="_ustSatz" Label="USt-Satz (%)" Variant="Variant.Outlined"
+            <MudNumericField @bind-Value="_ustSatz" Label="@L["USt-Satz (%)"]" Variant="Variant.Outlined"
                               Min="0" Max="100" T="decimal?" />
             @if (IsEdit)
             {
-                <MudSwitch @bind-Value="_isActive" T="bool" Color="Color.Success" Label="Aktiv" />
+                <MudSwitch @bind-Value="_isActive" T="bool" Color="Color.Success" Label="@L["Aktiv"]" />
             }
         </MudStack>
     </DialogContent>
 
     <DialogActions>
-        <MudButton OnClick="Cancel">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel">@L["Abbrechen"]</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Confirm"
                    Disabled="@(string.IsNullOrWhiteSpace(_kontoNummer) || string.IsNullOrWhiteSpace(_kontoBezeichnung))">
-            Speichern
+            @L["Speichern"]
         </MudButton>
     </DialogActions>
 </MudDialog>

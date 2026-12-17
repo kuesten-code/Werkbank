@@ -4,7 +4,7 @@
 @inject ITeamMemberDirectory TeamMemberDirectory
 
 <MudPaper Class="pa-4">
-    <MudText Typo="Typo.h6" Class="mb-3">Aufgaben</MudText>
+    <MudText Typo="Typo.h6" Class="mb-3">@L["Aufgaben"]</MudText>
 
     @if (_loading)
     {
@@ -49,7 +49,7 @@
                                 {
                                     <MudText Typo="Typo.caption"
                                             Style="@(IsOverdue(task) ? "color: var(--mud-palette-error);" : "")">
-                                        Fällig: @task.TargetDate.Value.ToString("dd.MM.yyyy")
+                                        @L["Fällig: {0}", task.TargetDate.Value.ToString("dd.MM.yyyy")]
                                     </MudText>
                                 }
                             </MudStack>
@@ -68,7 +68,7 @@
                             }
                             else
                             {
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Unzugewiesen</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Unzugewiesen"]</MudText>
                             }
                         </MudStack>
                     </MudStack>
@@ -78,7 +78,7 @@
             @if (GetCompletedTasks().Any())
             {
                 <MudDivider Class="my-2" />
-                <MudText Typo="Typo.subtitle2" Color="Color.Secondary">Erledigt</MudText>
+                <MudText Typo="Typo.subtitle2" Color="Color.Secondary">@L["Erledigt"]</MudText>
 
                 @foreach (var task in GetCompletedTasks())
                 {
@@ -97,7 +97,7 @@
                                     @if (task.CompletedAt.HasValue)
                                     {
                                         <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                            Erledigt am: @task.CompletedAt.Value.ToString("dd.MM.yyyy HH:mm")
+                                            @L["Erledigt am: {0}", task.CompletedAt.Value.ToString("dd.MM.yyyy HH:mm")]
                                         </MudText>
                                     }
                                 </MudStack>
@@ -116,7 +116,7 @@
                                 }
                                 else
                                 {
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Unzugewiesen</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Unzugewiesen"]</MudText>
                                 }
                             </MudStack>
                         </MudStack>
@@ -129,7 +129,7 @@
                 <MudPaper Class="pa-2" Outlined="true">
                     <MudTextField @ref="_newTaskField"
                                  @bind-Value="_newTaskTitle"
-                                 Placeholder="Neue Aufgabe..."
+                                 Placeholder="@L["Neue Aufgabe..."]"
                                  Variant="Variant.Text"
                                  Immediate="true"
                                  OnKeyDown="@OnNewTaskKeyDown"
@@ -144,35 +144,35 @@
 </MudPaper>
 
 @* Sidebar Drawer for editing task details *@
-<SideDrawer @bind-IsOpen="_drawerOpen" Title="Aufgabe bearbeiten">
+<SideDrawer @bind-IsOpen="_drawerOpen" Title="@L["Aufgabe bearbeiten"]">
     <ChildContent>
         @if (_editingTask != null)
         {
             <MudStack Spacing="3">
                 <MudTextField @bind-Value="_editModel.Title"
-                             Label="Titel"
+                             Label="@L["Titel"]"
                              Required="true"
-                             RequiredError="Titel ist erforderlich"
+                             RequiredError="@L["Titel ist erforderlich"]"
                              Variant="Variant.Outlined"
                              Disabled="@Disabled"
                              MaxLength="500" />
 
                 <MudTextField @bind-Value="_editModel.Notes"
-                             Label="Notizen"
+                             Label="@L["Notizen"]"
                              Variant="Variant.Outlined"
                              Disabled="@Disabled"
                              Lines="4"
                              MaxLength="2000" />
 
                 <MudDatePicker @bind-Date="_editTargetDate"
-                              Label="Zieltermin"
+                              Label="@L["Zieltermin"]"
                               Variant="Variant.Outlined"
                               Disabled="@Disabled"
                               DateFormat="dd.MM.yyyy"
                               Clearable="true" />
 
                 <MudSelect T="Guid?" @bind-Value="_editModel.AssignedUserId"
-                          Label="Zuständig"
+                          Label="@L["Zuständig"]"
                           Variant="Variant.Outlined"
                           Disabled="@Disabled"
                           Clearable="true">
@@ -191,7 +191,7 @@
                                       Variant="Variant.Text"
                                       StartIcon="@Icons.Material.Filled.Delete"
                                       OnClick="DeleteEditingTask">
-                                Löschen
+                                @L["Löschen"]
                             </MudButton>
                         }
                         else
@@ -203,7 +203,7 @@
                                   StartIcon="@Icons.Material.Filled.Save"
                                   OnClick="SaveEditingTask"
                                   Disabled="@(string.IsNullOrWhiteSpace(_editModel.Title))">
-                            Speichern
+                            @L["Speichern"]
                         </MudButton>
                     </MudStack>
                 }
@@ -319,7 +319,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -365,7 +365,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Sortieren: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Sortieren: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -394,13 +394,13 @@
                 await _newTaskField.Clear();
             await LoadTasksAsync();
             await OnTasksChanged.InvokeAsync();
-            Snackbar.Add("Aufgabe erstellt", Severity.Success);
+            Snackbar.Add(L["Aufgabe erstellt"], Severity.Success);
             if (_newTaskField != null)
                 await _newTaskField.FocusAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -440,14 +440,14 @@
                 : null;
 
             await TaskService.UpdateAsync(_editingTask.Id, _editModel);
-            Snackbar.Add("Aufgabe gespeichert", Severity.Success);
+            Snackbar.Add(L["Aufgabe gespeichert"], Severity.Success);
             CloseDrawer();
             await LoadTasksAsync();
             await OnTasksChanged.InvokeAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -457,13 +457,13 @@
 
         var parameters = new DialogParameters<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Aufgabe löschen" },
-            { x => x.ContentText, $"Möchten Sie die Aufgabe '{_editingTask.Title}' wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Aufgabe löschen"] },
+            { x => x.ContentText, L["Möchten Sie die Aufgabe '{0}' wirklich löschen?", _editingTask.Title] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -471,14 +471,14 @@
             try
             {
                 await TaskService.DeleteAsync(_editingTask.Id);
-                Snackbar.Add("Aufgabe gelöscht", Severity.Success);
+                Snackbar.Add(L["Aufgabe gelöscht"], Severity.Success);
                 CloseDrawer();
                 await LoadTasksAsync();
                 await OnTasksChanged.InvokeAsync();
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }

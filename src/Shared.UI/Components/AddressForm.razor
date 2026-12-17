@@ -2,10 +2,10 @@
 
 <MudStack Spacing="3">
     <MudTextField @bind-Value="Address.Street"
-                  Label="Straße und Hausnummer"
+                  Label="@L["Straße und Hausnummer"]"
                   Variant="Variant.Outlined"
                   Required="true"
-                  RequiredError="Adresse ist erforderlich"
+                  RequiredError="@L["Adresse ist erforderlich"]"
                   Disabled="@Disabled" />
 
     <MudStack Row="true" Spacing="2">
@@ -13,33 +13,34 @@
                       Label="PLZ"
                       Variant="Variant.Outlined"
                       Required="true"
-                      RequiredError="PLZ ist erforderlich"
+                      RequiredError="@L["PLZ ist erforderlich"]"
                       Style="max-width: 150px;"
                       Disabled="@Disabled" />
 
         <MudTextField @bind-Value="Address.City"
-                      Label="Stadt"
+                      Label="@L["Stadt"]"
                       Variant="Variant.Outlined"
                       Required="true"
-                      RequiredError="Stadt ist erforderlich"
+                      RequiredError="@L["Stadt ist erforderlich"]"
                       Disabled="@Disabled" />
     </MudStack>
 
     <MudSelect @bind-Value="Address.Country"
-               Label="Land"
+               ToStringFunc="@(country => L[country ?? string.Empty].Value)"
+               Label="@L["Land"]"
                Variant="Variant.Outlined"
                Required="true"
                Disabled="@Disabled">
-        <MudSelectItem Value="@("Deutschland")">Deutschland</MudSelectItem>
-        <MudSelectItem Value="@("Österreich")">Österreich</MudSelectItem>
-        <MudSelectItem Value="@("Schweiz")">Schweiz</MudSelectItem>
-        <MudSelectItem Value="@("Frankreich")">Frankreich</MudSelectItem>
-        <MudSelectItem Value="@("Niederlande")">Niederlande</MudSelectItem>
-        <MudSelectItem Value="@("Belgien")">Belgien</MudSelectItem>
-        <MudSelectItem Value="@("Luxemburg")">Luxemburg</MudSelectItem>
-        <MudSelectItem Value="@("Italien")">Italien</MudSelectItem>
-        <MudSelectItem Value="@("Spanien")">Spanien</MudSelectItem>
-        <MudSelectItem Value="@("Polen")">Polen</MudSelectItem>
+        <MudSelectItem Value="@("Deutschland")">@L["Deutschland"]</MudSelectItem>
+        <MudSelectItem Value="@("Österreich")">@L["Österreich"]</MudSelectItem>
+        <MudSelectItem Value="@("Schweiz")">@L["Schweiz"]</MudSelectItem>
+        <MudSelectItem Value="@("Frankreich")">@L["Frankreich"]</MudSelectItem>
+        <MudSelectItem Value="@("Niederlande")">@L["Niederlande"]</MudSelectItem>
+        <MudSelectItem Value="@("Belgien")">@L["Belgien"]</MudSelectItem>
+        <MudSelectItem Value="@("Luxemburg")">@L["Luxemburg"]</MudSelectItem>
+        <MudSelectItem Value="@("Italien")">@L["Italien"]</MudSelectItem>
+        <MudSelectItem Value="@("Spanien")">@L["Spanien"]</MudSelectItem>
+        <MudSelectItem Value="@("Polen")">@L["Polen"]</MudSelectItem>
     </MudSelect>
 </MudStack>
 

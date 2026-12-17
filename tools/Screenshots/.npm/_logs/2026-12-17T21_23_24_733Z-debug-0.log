@@ -1,0 +1,50 @@
+0 verbose cli /usr/bin/node /usr/bin/npm
+1 info using npm@10.8.2
+2 info using node@v20.18.0
+3 silly config load:file:/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/work/.npmrc
+5 silly config load:file:/usr/etc/npmrc
+6 verbose title npm i
+7 verbose argv "i" "--no-audit" "--no-fund"
+8 verbose logfile logs-max:10 dir:/work/.npm/_logs/2026-12-17T21_23_24_733Z-
+9 verbose logfile /work/.npm/_logs/2026-12-17T21_23_24_733Z-debug-0.log
+10 silly packumentCache heap:4345298944 maxSize:1086324736 maxEntrySize:543162368
+11 silly logfile done cleaning log files
+12 silly idealTree buildDeps
+13 silly fetch manifest playwright@1.48.2
+14 silly packumentCache full:https://registry.npmjs.org/playwright cache-miss
+15 http fetch GET 200 https://registry.npmjs.org/npm 2899ms
+16 http fetch GET 200 https://registry.npmjs.org/playwright 5754ms (cache miss)
+17 silly packumentCache full:https://registry.npmjs.org/playwright set size:undefined disposed:false
+18 silly placeDep ROOT playwright@1.48.2 OK for:  want: 1.48.2
+19 silly fetch manifest playwright-core@1.48.2
+20 silly packumentCache full:https://registry.npmjs.org/playwright-core cache-miss
+21 silly fetch manifest fsevents@2.3.2
+22 silly packumentCache full:https://registry.npmjs.org/fsevents cache-miss
+23 http fetch GET 200 https://registry.npmjs.org/fsevents 417ms (cache miss)
+24 silly packumentCache full:https://registry.npmjs.org/fsevents set size:undefined disposed:false
+25 http fetch GET 200 https://registry.npmjs.org/playwright-core 2821ms (cache miss)
+26 silly packumentCache full:https://registry.npmjs.org/playwright-core set size:undefined disposed:false
+27 silly placeDep ROOT fsevents@2.3.2 OK for: playwright@1.48.2 want: 2.3.2
+28 silly placeDep ROOT playwright-core@1.48.2 OK for: playwright@1.48.2 want: 1.48.2
+29 silly reify moves {}
+30 verbose reify failed optional dependency /work/node_modules/fsevents
+31 silly reify mark deleted [ '/work/node_modules/fsevents' ]
+32 silly tarball no local data for playwright-core@https://registry.npmjs.org/playwright-core/-/playwright-core-1.48.2.tgz. Extracting by manifest.
+33 silly tarball no local data for playwright@https://registry.npmjs.org/playwright/-/playwright-1.48.2.tgz. Extracting by manifest.
+34 http fetch GET 200 https://registry.npmjs.org/playwright/-/playwright-1.48.2.tgz 1260ms (cache miss)
+35 http fetch GET 200 https://registry.npmjs.org/playwright-core/-/playwright-core-1.48.2.tgz 1290ms (cache miss)
+36 silly ADD node_modules/playwright-core
+37 silly ADD
+38 silly ADD node_modules/playwright
+39 verbose cwd /work
+40 verbose os Linux 7.3.8-1-cachyos
+41 verbose node v20.18.0
+42 verbose npm  v10.8.2
+43 notice
+43 notice New major version of npm available! 10.8.2 -> 12.2.3
+43 notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+43 notice To update run: npm install -g npm@12.2.3
+43 notice  { force: true, [Symbol(proc-log.meta)]: true }
+44 verbose exit 0
+45 info ok

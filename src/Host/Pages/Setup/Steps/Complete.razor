@@ -2,48 +2,48 @@
 @using Kuestencode.Werkbank.Host.Services
 
 <MudStack Spacing="3">
-    <MudText Typo="Typo.h5">Zusammenfassung</MudText>
-    <MudText Typo="Typo.body1">Überprüfe deine Einstellungen vor dem Abschluss.</MudText>
+    <MudText Typo="Typo.h5">@L["Zusammenfassung"]</MudText>
+    <MudText Typo="Typo.body1">@L["Überprüfe deine Einstellungen vor dem Abschluss."]</MudText>
 
     <MudPaper Elevation="2" Class="pa-4">
         <MudStack Spacing="2">
-            <MudText Typo="Typo.h6">Administrator</MudText>
+            <MudText Typo="Typo.h6">@L["Administrator"]</MudText>
             <MudStack Spacing="1">
-                <MudText><strong>Name:</strong> @Data.AdminName</MudText>
-                <MudText><strong>E-Mail:</strong> @Data.AdminEmail</MudText>
+                <MudText><strong>@L["Name:"]</strong> @Data.AdminName</MudText>
+                <MudText><strong>@L["E-Mail:"]</strong> @Data.AdminEmail</MudText>
             </MudStack>
         </MudStack>
     </MudPaper>
 
     <MudPaper Elevation="2" Class="pa-4">
         <MudStack Spacing="2">
-            <MudText Typo="Typo.h6">Zugriff</MudText>
+            <MudText Typo="Typo.h6">@L["Zugriff"]</MudText>
             @if (Data.LocalOnly)
             {
-                <MudText>Nur lokaler Zugriff (http://localhost)</MudText>
+                <MudText>@L["Nur lokaler Zugriff (http://localhost)"]</MudText>
             }
             else
             {
-                <MudText><strong>Basis-URL:</strong> @Data.BaseUrl</MudText>
+                <MudText><strong>@L["Basis-URL:"]</strong> @Data.BaseUrl</MudText>
             }
         </MudStack>
     </MudPaper>
 
     <MudPaper Elevation="2" Class="pa-4">
         <MudStack Spacing="2">
-            <MudText Typo="Typo.h6">Authentifizierung</MudText>
+            <MudText Typo="Typo.h6">@L["Authentifizierung"]</MudText>
             @if (Data.AuthEnabled)
             {
                 <MudText Color="Color.Success">
                     <MudIcon Icon="@Icons.Material.Filled.Lock" Size="Size.Small" />
-                    Aktiviert - Login erforderlich
+                    @L["Aktiviert - Login erforderlich"]
                 </MudText>
             }
             else
             {
                 <MudText Color="Color.Warning">
                     <MudIcon Icon="@Icons.Material.Filled.LockOpen" Size="Size.Small" />
-                    Deaktiviert - Kein Login erforderlich
+                    @L["Deaktiviert - Kein Login erforderlich"]
                 </MudText>
             }
         </MudStack>
@@ -57,19 +57,19 @@
     @if (_isProcessing)
     {
         <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
-        <MudText Align="Align.Center">Setup wird abgeschlossen...</MudText>
+        <MudText Align="Align.Center">@L["Setup wird abgeschlossen..."]</MudText>
     }
 
     <MudStack Row="true" Justify="Justify.SpaceBetween" Class="mt-4">
         <MudButton Variant="Variant.Text" OnClick="@(() => OnBack.InvokeAsync())" Disabled="@_isProcessing">
             <MudIcon Icon="@Icons.Material.Filled.ArrowBack" Class="mr-2" />
-            Zurück
+            @L["Zurück"]
         </MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Success"
                    OnClick="HandleFinish"
                    Disabled="@_isProcessing">
             <MudIcon Icon="@Icons.Material.Filled.Check" Class="mr-2" />
-            Setup abschließen
+            @L["Setup abschließen"]
         </MudButton>
     </MudStack>
 </MudStack>
@@ -93,7 +93,7 @@
         }
         catch (Exception ex)
         {
-            _error = $"Fehler beim Abschließen des Setups: {ex.Message}";
+            _error = L["Fehler beim Abschließen des Setups: {0}", ex.Message];
         }
         finally
         {

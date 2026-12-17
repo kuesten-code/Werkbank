@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
 using Kuestencode.Core.Enums;
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Core.Services;
 using Kuestencode.Shared.UI.Components.Settings;
@@ -19,43 +20,51 @@ public partial class EmailDesign
     private bool _saving = false;
     private List<PreviewTab> _previewTabs = new();
 
+    private DocumentLanguage _language = DocumentLanguage.German;
+
     private record PreviewTab(string Title, string Html);
 
-    private static readonly Dictionary<string, (string Title, string ContentHtml)> ModuleExamples = new()
+    // Beispielinhalte mit denselben Belegtexten wie die Module, damit die Vorschau in beiden Sprachen echt aussieht.
+    private static readonly Dictionary<string, (string Title, Func<DocumentLocalizer, string> ContentHtml)> ModuleExamples = new()
     {
         ["Faktura"] = ("Rechnung", FakturaExampleHtml),
         ["Offerte"] = ("Angebot", OfferteExampleHtml),
         ["Rapport"] = ("Tätigkeitsnachweis", RapportExampleHtml)
     };
 
-    private const string FakturaExampleHtml =
-        "<p>anbei erhalten Sie die Rechnung <strong>RE-2025-001</strong>.</p>" +
-        "<table style='width:100%; border-collapse:collapse; background-color:white; padding:15px; margin:15px 0;'>" +
-        "<tr><td><strong>Rechnungsbetrag:</strong></td><td><strong>1.190,00 €</strong></td></tr>" +
-        "<tr><td><strong>Rechnungsnummer:</strong></td><td>RE-2025-001</td></tr>" +
-        "<tr><td><strong>Rechnungsdatum:</strong></td><td>17.01.2025</td></tr>" +
-        "<tr><td><strong>Fällig am:</strong></td><td>31.01.2025</td></tr>" +
-        "</table>" +
-        "<p>Die Rechnung finden Sie im Anhang dieser E-Mail als PDF-Datei.</p>";
+    private const string ExampleTableStyle = "width:100%; border-collapse:collapse; background-color:white; padding:15px; margin:15px 0;";
 
-    private const string OfferteExampleHtml =
-        "<p>anbei erhalten Sie unser Angebot <strong>AN-2025-001</strong>.</p>" +
-        "<table style='width:100%; border-collapse:collapse; background-color:white; padding:15px; margin:15px 0;'>" +
-        "<tr><td><strong>Angebotsbetrag:</strong></td><td><strong>3.925,00 €</strong></td></tr>" +
-        "<tr><td><strong>Angebotsnummer:</strong></td><td>AN-2025-001</td></tr>" +
-        "<tr><td><strong>Angebotsdatum:</strong></td><td>17.01.2025</td></tr>" +
-        "<tr><td><strong>Gültig bis:</strong></td><td>15.02.2025</td></tr>" +
+    private static string FakturaExampleHtml(DocumentLocalizer t) =>
+        $"<p>{t["anbei erhalten Sie die Rechnung {0}.", "<strong>RE-2025-001</strong>"]}</p>" +
+        $"<table style='{ExampleTableStyle}'>" +
+        $"<tr><td><strong>{t["Rechnungsbetrag:"]}</strong></td><td><strong>{t.Money(1190m)}</strong></td></tr>" +
+        $"<tr><td><strong>{t["Rechnungsnummer:"]}</strong></td><td>RE-2025-001</td></tr>" +
+        $"<tr><td><strong>{t["Rechnungsdatum:"]}</strong></td><td>{t.Date(new DateTime(2025, 1, 17))}</td></tr>" +
+        $"<tr><td><strong>{t["Fällig am:"]}</strong></td><td>{t.Date(new DateTime(2025, 1, 31))}</td></tr>" +
         "</table>" +
-        "<p>Das Angebot finden Sie im Anhang dieser E-Mail als PDF-Datei.</p>";
+        $"<p>{t["Die Rechnung finden Sie im Anhang dieser E-Mail als PDF-Datei."]}</p>";
 
-    private const string RapportExampleHtml =
-        "<p>anbei erhalten Sie den Tätigkeitsnachweis für <strong>Musterkunde GmbH</strong> im Zeitraum <strong>01.01.2025 - 31.01.2025</strong>.</p>" +
-        "<table style='width:100%; border-collapse:collapse; background-color:white; padding:15px; margin:15px 0;'>" +
-        "<tr><td><strong>Kunde:</strong></td><td>Musterkunde GmbH</td></tr>" +
-        "<tr><td><strong>Zeitraum:</strong></td><td>01.01.2025 - 31.01.2025</td></tr>" +
-        "<tr><td><strong>Gesamtstunden:</strong></td><td>42,5 Std.</td></tr>" +
+    private static string OfferteExampleHtml(DocumentLocalizer t) =>
+        $"<p>{t["anbei erhalten Sie unser Angebot {0}.", "<strong>AN-2025-001</strong>"]}</p>" +
+        $"<table style='{ExampleTableStyle}'>" +
+        $"<tr><td><strong>{t["Angebotsbetrag:"]}</strong></td><td><strong>{t.Money(3925m)}</strong></td></tr>" +
+        $"<tr><td><strong>{t["Angebotsnummer:"]}</strong></td><td>AN-2025-001</td></tr>" +
+        $"<tr><td><strong>{t["Angebotsdatum:"]}</strong></td><td>{t.Date(new DateTime(2025, 1, 17))}</td></tr>" +
+        $"<tr><td><strong>{t["Gültig bis:"]}</strong></td><td>{t.Date(new DateTime(2025, 2, 15))}</td></tr>" +
         "</table>" +
-        "<p>Den Tätigkeitsnachweis finden Sie im Anhang dieser E-Mail als PDF-Datei.</p>";
+        $"<p>{t["Das Angebot finden Sie im Anhang dieser E-Mail als PDF-Datei."]}</p>";
+
+    private static string RapportExampleHtml(DocumentLocalizer t)
+    {
+        var period = $"{t.Date(new DateTime(2025, 1, 1))} - {t.Date(new DateTime(2025, 1, 31))}";
+        return $"<p>{t["anbei erhalten Sie den {0} für {1} im Zeitraum {2}.", t["Tätigkeitsnachweis"], "<strong>Musterkunde GmbH</strong>", $"<strong>{period}</strong>"]}</p>" +
+            $"<table style='{ExampleTableStyle}'>" +
+            $"<tr><td><strong>{t["Kunde:"]}</strong></td><td>Musterkunde GmbH</td></tr>" +
+            $"<tr><td><strong>{t["Zeitraum:"]}</strong></td><td>{period}</td></tr>" +
+            $"<tr><td><strong>{t["Gesamtstunden:"]}</strong></td><td>{t["{0} Std.", 42.5m.ToString("0.##", t.Culture)]}</td></tr>" +
+            "</table>" +
+            $"<p>{t["Den Tätigkeitsnachweis finden Sie im Anhang dieser E-Mail als PDF-Datei."]}</p>";
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -67,7 +76,7 @@ public partial class EmailDesign
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -81,6 +90,12 @@ public partial class EmailDesign
         RebuildPreviews();
     }
 
+    private void OnLanguageChanged(DocumentLanguage language)
+    {
+        _language = language;
+        RebuildPreviews();
+    }
+
     private async Task HandleSubmit()
     {
         _saving = true;
@@ -88,11 +103,11 @@ public partial class EmailDesign
         {
             ApplyToCompany(_company, _model);
             await CompanyService.UpdateCompanyAsync(_company);
-            Snackbar.Add("E-Mail-Design gespeichert", Severity.Success);
+            Snackbar.Add(L["E-Mail-Design gespeichert"], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Speichern: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Speichern: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -103,17 +118,17 @@ public partial class EmailDesign
     private async Task ResetToDefaults()
     {
         var result = await DialogService.ShowMessageBox(
-            "Auf Standard zurücksetzen",
-            "Möchten Sie wirklich alle E-Mail-Design-Einstellungen auf die Standardwerte zurücksetzen?",
-            yesText: "Ja, zurücksetzen",
-            cancelText: "Abbrechen");
+            L["Auf Standard zurücksetzen"],
+            L["Möchten Sie wirklich alle E-Mail-Design-Einstellungen auf die Standardwerte zurücksetzen?"],
+            yesText: L["Ja, zurücksetzen"],
+            cancelText: L["Abbrechen"]);
 
         if (result == true)
         {
             _model = new EmailSettingsModel();
             ApplyToCompany(_company, _model);
             RebuildPreviews();
-            Snackbar.Add("Auf Standardwerte zurückgesetzt", Severity.Info);
+            Snackbar.Add(L["Auf Standardwerte zurückgesetzt"], Severity.Info);
         }
     }
 
@@ -124,8 +139,8 @@ public partial class EmailDesign
             .Select(m =>
             {
                 var (title, contentHtml) = ModuleExamples[m.ModuleName];
-                var html = EmailTemplateRenderer.WrapHtml(_company, contentHtml, greeting: null, includeClosing: true);
-                return new PreviewTab(title, html);
+                var html = EmailTemplateRenderer.WrapHtml(_company, contentHtml(DocumentLocalizer.For(_language)), greeting: null, includeClosing: true, _language);
+                return new PreviewTab(L[title], html);
             })
             .ToList();
     }
@@ -137,6 +152,8 @@ public partial class EmailDesign
         AccentColor = company.EmailAccentColor,
         Greeting = company.EmailGreeting,
         Closing = company.EmailClosing,
+        GreetingEn = company.EmailGreetingEn,
+        ClosingEn = company.EmailClosingEn,
         Signature = company.EmailSignature
     };
 
@@ -147,6 +164,8 @@ public partial class EmailDesign
         company.EmailAccentColor = model.AccentColor;
         company.EmailGreeting = model.Greeting;
         company.EmailClosing = model.Closing;
+        company.EmailGreetingEn = model.GreetingEn;
+        company.EmailClosingEn = model.ClosingEn;
         company.EmailSignature = model.Signature;
     }
 }

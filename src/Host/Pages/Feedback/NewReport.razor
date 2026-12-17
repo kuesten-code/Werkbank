@@ -5,23 +5,23 @@
 @using Kuestencode.Werkbank.Host.Services.Feedback
 @implements IAsyncDisposable
 
-<PageTitle>Problem melden - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Problem melden - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin, UserRole.Buero, UserRole.Mitarbeiter })" RedirectTo="/">
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
     <MudPaper Class="pa-4">
-        <MudText Typo="Typo.h4" GutterBottom="true">Problem melden</MudText>
+        <MudText Typo="Typo.h4" GutterBottom="true">@L["Problem melden"]</MudText>
 
         @if (ModeState.Role != FeedbackRole.Client)
         {
             <MudAlert Severity="Severity.Info">
-                Das Feedback-System ist auf dieser Werkbank nicht eingerichtet (Einstellungen › Allgemein › Feedback).
+                @L["Das Feedback-System ist auf dieser Werkbank nicht eingerichtet (Einstellungen › Allgemein › Feedback)."]
             </MudAlert>
         }
         else
         {
             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-                Ihr Name, die aktuelle Seite und die Werkbank-Version werden automatisch mitgeschickt.
+                @L["Ihr Name, die aktuelle Seite und die Werkbank-Version werden automatisch mitgeschickt."]
             </MudText>
 
             @if (_errors.Count > 0)
@@ -37,13 +37,13 @@
             <MudGrid>
                 <MudItem xs="12">
                     <MudRadioGroup T="FeedbackType" @bind-Value="_request.Type">
-                        <MudRadio T="FeedbackType" Value="FeedbackType.Bug" Color="Color.Error">Bug — etwas funktioniert nicht</MudRadio>
-                        <MudRadio T="FeedbackType" Value="FeedbackType.Wunsch" Color="Color.Secondary">Wunsch — Idee oder Verbesserung</MudRadio>
+                        <MudRadio T="FeedbackType" Value="FeedbackType.Bug" Color="Color.Error">@L["Bug — etwas funktioniert nicht"]</MudRadio>
+                        <MudRadio T="FeedbackType" Value="FeedbackType.Wunsch" Color="Color.Secondary">@L["Wunsch — Idee oder Verbesserung"]</MudRadio>
                     </MudRadioGroup>
                 </MudItem>
 
                 <MudItem xs="12">
-                    <MudSelect T="string" Label="@(IsBug ? "Modul" : "Modul (optional)")" @bind-Value="_request.Module"
+                    <MudSelect T="string" Label="@(IsBug ? L["Modul"] : L["Modul (optional)"])" @bind-Value="_request.Module"
                                Required="@IsBug" Clearable="true">
                         @foreach (var module in _modules)
                         {
@@ -53,34 +53,34 @@
                 </MudItem>
 
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="_request.Title" Label="Titel" Required="true"
+                    <MudTextField @bind-Value="_request.Title" Label="@L["Titel"]" Required="true"
                                   MaxLength="@FeedbackReportValidator.TitleMaxLength" Counter="@FeedbackReportValidator.TitleMaxLength" />
                 </MudItem>
 
                 @if (IsBug)
                 {
                     <MudItem xs="12">
-                        <MudTextField @bind-Value="_request.Expected" Label="Erwartung — was hätte passieren sollen?"
+                        <MudTextField @bind-Value="_request.Expected" Label="@L["Erwartung — was hätte passieren sollen?"]"
                                       Required="true" Lines="3" AutoGrow="true" />
                     </MudItem>
                 }
 
                 <MudItem xs="12">
                     <MudTextField @bind-Value="_request.Actual"
-                                  Label="@(IsBug ? "Ist-Zustand — was ist stattdessen passiert?" : "Beschreibung")"
+                                  Label="@(IsBug ? L["Ist-Zustand — was ist stattdessen passiert?"] : L["Beschreibung"])"
                                   Required="true" Lines="4" AutoGrow="true" />
                 </MudItem>
 
                 <MudItem xs="12">
-                    <MudText Typo="Typo.subtitle2">Screenshots</MudText>
+                    <MudText Typo="Typo.subtitle2">@L["Screenshots"]</MudText>
                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                        png, jpg, webp oder pdf, max. @FeedbackUploadPolicy.DefaultMaxFileSizeMb MB pro Datei — oder einfach mit Strg+V aus der Zwischenablage einfügen.
+                        @L["png, jpg, webp oder pdf, max. {0} MB pro Datei — oder einfach mit Strg+V aus der Zwischenablage einfügen.", FeedbackUploadPolicy.DefaultMaxFileSizeMb]
                     </MudText>
                     <div class="mt-2">
                         <InputFile id="@FileInputId" OnChange="OnFilesSelectedAsync" multiple accept=".png,.jpg,.jpeg,.webp,.pdf" hidden />
                         <MudButton HtmlTag="label" for="@FileInputId" Variant="Variant.Outlined"
                                    StartIcon="@Icons.Material.Filled.AttachFile">
-                            Dateien auswählen
+                            @L["Dateien auswählen"]
                         </MudButton>
                     </div>
                     @if (_files.Count > 0)
@@ -102,7 +102,7 @@
                                             @file.Upload.FileName
                                         </MudText>
                                         <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small"
-                                                       OnClick="@(() => _files.Remove(file))" aria-label="Entfernen" />
+                                                       OnClick="@(() => _files.Remove(file))" aria-label="@L["Entfernen"]" />
                                     </MudStack>
                                 </MudPaper>
                             }
@@ -111,10 +111,10 @@
                 </MudItem>
 
                 <MudItem xs="12" Class="d-flex justify-end gap-2">
-                    <MudButton Variant="Variant.Text" Href="/feedback">Meine Meldungen</MudButton>
+                    <MudButton Variant="Variant.Text" Href="/feedback">@L["Meine Meldungen"]</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SubmitAsync"
                                StartIcon="@Icons.Material.Filled.Send">
-                        Melden
+                        @L["Melden"]
                     </MudButton>
                 </MudItem>
             </MudGrid>

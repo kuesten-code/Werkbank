@@ -73,26 +73,7 @@ public class EmailService : IEmailService
                 throw new InvalidOperationException("Firmendaten nicht gefunden");
             }
 
-            var company = new Company
-            {
-                Id = companyDto.Id,
-                OwnerFullName = companyDto.OwnerFullName,
-                BusinessName = companyDto.BusinessName,
-                Email = companyDto.Email,
-                SmtpHost = companyDto.SmtpHost,
-                SmtpPort = companyDto.SmtpPort,
-                SmtpUseSsl = companyDto.SmtpUseSsl,
-                SmtpUsername = companyDto.SmtpUsername,
-                SmtpPassword = companyDto.SmtpPassword,
-                EmailSenderEmail = companyDto.EmailSenderEmail,
-                EmailSenderName = companyDto.EmailSenderName,
-                EmailSignature = companyDto.EmailSignature,
-                EmailLayout = Enum.Parse<EmailLayout>(companyDto.EmailLayout),
-                EmailPrimaryColor = companyDto.EmailPrimaryColor,
-                EmailAccentColor = companyDto.EmailAccentColor,
-                EmailGreeting = companyDto.EmailGreeting,
-                EmailClosing = companyDto.EmailClosing
-            };
+            var company = companyDto.ToCompany();
 
             // Load invoice with details
             _logger.LogInformation("EmailService: loading invoice (InvoiceId={InvoiceId})", invoiceId);
@@ -124,7 +105,8 @@ public class EmailService : IEmailService
                 message.CcEmails,
                 message.BccEmails,
                 message.Greeting,
-                includeClosing);
+                includeClosing,
+                message.Language);
 
             // Update invoice with email tracking
             await UpdateInvoiceAfterSendAsync(invoice, recipientEmail, ccEmails, bccEmails);

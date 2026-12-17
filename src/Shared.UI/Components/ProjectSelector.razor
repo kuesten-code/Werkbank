@@ -3,9 +3,9 @@
 @if (IsAvailable && Projects.Count > 0)
 {
     <MudStack Spacing="1">
-        <MudSelect T="int?" Label="Projekt" Variant="Variant.Outlined" Clearable="true"
+        <MudSelect T="int?" Label="@L["Projekt"]" Variant="Variant.Outlined" Clearable="true"
                    Value="SelectedProjectId" ValueChanged="OnSelectedProjectChanged">
-            <MudSelectItem T="int?" Value="@(null)">Kein Projekt</MudSelectItem>
+            <MudSelectItem T="int?" Value="@(null)">@L["Kein Projekt"]</MudSelectItem>
             @foreach (var project in Projects)
             {
                 <MudSelectItem T="int?" Value="project.Id">@FormatProject(project)</MudSelectItem>
@@ -18,7 +18,7 @@
             if (selectedProject != null)
             {
                 <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-1">
-                    Kunde: @selectedProject.CustomerName (wird automatisch zugeordnet)
+                    @L["Kunde: {0} (wird automatisch zugeordnet)", selectedProject.CustomerName]
                 </MudText>
             }
         }

@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using QRCoder;
@@ -24,7 +25,7 @@ public class PdfQRCodeGenerator
 
         var paymentAmount = invoice.DocumentAmount;
         var amount = paymentAmount.ToString("F2", System.Globalization.CultureInfo.InvariantCulture);
-        var purpose = $"Rechnung {invoice.InvoiceNumber}";
+        var purpose = DocumentLocalizer.For(invoice.DocumentLanguage)["Rechnung {0}", invoice.InvoiceNumber];
 
         // GiroCode Format
         var giroCodeData = string.Join("\n", new[]

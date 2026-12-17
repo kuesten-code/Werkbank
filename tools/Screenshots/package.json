@@ -1,0 +1,1 @@
+{ "name": "werkbank-screenshots", "private": true, "dependencies": { "playwright": "1.48.2" } }

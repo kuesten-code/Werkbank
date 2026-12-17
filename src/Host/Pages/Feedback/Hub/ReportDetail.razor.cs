@@ -113,7 +113,7 @@ public partial class ReportDetail
     {
         if (_duplicateOriginal == null)
         {
-            Snackbar.Add("Bitte die Original-Meldung auswählen.", Severity.Warning);
+            Snackbar.Add(L["Bitte die Original-Meldung auswählen."], Severity.Warning);
             return;
         }
 
@@ -138,7 +138,7 @@ public partial class ReportDetail
     {
         if (_hubDuplicateOriginal == null)
         {
-            Snackbar.Add("Bitte die Meldung des anderen Kunden auswählen.", Severity.Warning);
+            Snackbar.Add(L["Bitte die Meldung des anderen Kunden auswählen."], Severity.Warning);
             return;
         }
 
@@ -181,7 +181,7 @@ public partial class ReportDetail
         catch (Exception ex)
         {
             revert();
-            Snackbar.Add($"Speichern fehlgeschlagen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Speichern fehlgeschlagen: {0}", ex.Message], Severity.Error);
         }
     }
 }

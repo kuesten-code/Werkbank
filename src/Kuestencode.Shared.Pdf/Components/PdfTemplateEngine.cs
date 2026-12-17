@@ -1,6 +1,6 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Shared.Pdf.Core;
-using System.Globalization;
 
 // Note: PdfDocumentInfo is used instead of DocumentMetadata to avoid conflict with QuestPDF.Infrastructure.DocumentMetadata
 
@@ -11,8 +11,6 @@ namespace Kuestencode.Shared.Pdf.Components;
 /// </summary>
 public class PdfTemplateEngine
 {
-    private readonly CultureInfo _germanCulture = new("de-DE");
-
     /// <summary>
     /// Ersetzt Platzhalter für Rechnungen.
     /// </summary>
@@ -35,6 +33,9 @@ public class PdfTemplateEngine
         var firmenname = !string.IsNullOrEmpty(company.BusinessName)
             ? company.BusinessName
             : company.OwnerFullName;
+        var t = DocumentLocalizer.For(customer.DocumentLanguage);
+        var documentDate = t.Date(metadata.DocumentDate);
+        var dueDate = metadata.DueDate.HasValue ? t.Date(metadata.DueDate.Value) : "";
 
         return text
             // Firmendaten
@@ -45,24 +46,24 @@ public class PdfTemplateEngine
 
             // Dokumentdaten
             .Replace("{{Dokumentnummer}}", metadata.DocumentNumber)
-            .Replace("{{Dokumentdatum}}", metadata.DocumentDate.ToString("dd.MM.yyyy", _germanCulture))
-            .Replace("{{Gueltigkeitsdatum}}", metadata.DueDate?.ToString("dd.MM.yyyy", _germanCulture) ?? "")
-            .Replace("{{Faelligkeitsdatum}}", metadata.DueDate?.ToString("dd.MM.yyyy", _germanCulture) ?? "")
+            .Replace("{{Dokumentdatum}}", documentDate)
+            .Replace("{{Gueltigkeitsdatum}}", dueDate)
+            .Replace("{{Faelligkeitsdatum}}", dueDate)
 
             // Rechnungsspezifisch (für Abwärtskompatibilität)
             .Replace("{{Rechnungsnummer}}", metadata.DocumentNumber)
-            .Replace("{{Rechnungsdatum}}", metadata.DocumentDate.ToString("dd.MM.yyyy", _germanCulture))
-            .Replace("{{Rechnungsbetrag}}", summary.TotalGross.ToString("C2", _germanCulture))
+            .Replace("{{Rechnungsdatum}}", documentDate)
+            .Replace("{{Rechnungsbetrag}}", t.Money(summary.TotalGross))
 
             // Angebotsspezifisch
             .Replace("{{Angebotsnummer}}", metadata.DocumentNumber)
-            .Replace("{{Angebotsdatum}}", metadata.DocumentDate.ToString("dd.MM.yyyy", _germanCulture))
-            .Replace("{{Angebotsbetrag}}", summary.TotalGross.ToString("C2", _germanCulture))
+            .Replace("{{Angebotsdatum}}", documentDate)
+            .Replace("{{Angebotsbetrag}}", t.Money(summary.TotalGross))
 
             // Beträge
-            .Replace("{{Bruttosumme}}", summary.TotalGross.ToString("C2", _germanCulture))
-            .Replace("{{Nettosumme}}", summary.TotalNet.ToString("C2", _germanCulture))
-            .Replace("{{ZuZahlen}}", summary.AmountDue.ToString("C2", _germanCulture));
+            .Replace("{{Bruttosumme}}", t.Money(summary.TotalGross))
+            .Replace("{{Nettosumme}}", t.Money(summary.TotalNet))
+            .Replace("{{ZuZahlen}}", t.Money(summary.AmountDue));
     }
 
     /// <summary>

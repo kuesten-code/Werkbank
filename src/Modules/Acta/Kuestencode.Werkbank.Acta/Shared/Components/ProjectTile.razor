@@ -28,31 +28,31 @@
                 var days = Project.TargetDate.Value.DayNumber - DateOnly.FromDateTime(DateTime.Today).DayNumber;
                 @if (days >= 0)
                 {
-                    <MudText Typo="Typo.body2">@days Tage bis geplanter Abschluss</MudText>
+                    <MudText Typo="Typo.body2">@L["{0} Tage bis geplanter Abschluss", days]</MudText>
                 }
                 else
                 {
-                    <MudText Typo="Typo.body2" Color="Color.Error">@(-days) Tage überfällig</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Error">@L["{0} Tage überfällig", -days]</MudText>
                 }
             }
             else
             {
-                <MudText Typo="Typo.body2" Color="Color.Secondary">Kein Zieldatum</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Kein Zieldatum"]</MudText>
             }
 
             @if (Summary == null)
             {
-                <MudText Typo="Typo.body2" Color="Color.Secondary">Budget nicht verfügbar</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Budget nicht verfügbar"]</MudText>
             }
             else if (Summary.BudgetNet == null)
             {
-                <MudText Typo="Typo.body2" Color="Color.Secondary">Kein Budget hinterlegt</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Kein Budget hinterlegt"]</MudText>
             }
             else
             {
                 var remaining = Summary.BudgetRemaining ?? 0;
                 <MudText Typo="Typo.body2" Color="@(remaining < 0 ? Color.Error : Color.Default)">
-                    @remaining.ToString("C") verfügbar
+                    @L["{0} verfügbar", remaining.ToString("C")]
                 </MudText>
             }
         </MudStack>

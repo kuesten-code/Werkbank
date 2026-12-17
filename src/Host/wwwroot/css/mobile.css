@@ -5,6 +5,7 @@
 }
 
 .mobile-header {
+    position: relative;
     background: var(--mud-palette-surface);
     padding: 1rem;
     text-align: center;

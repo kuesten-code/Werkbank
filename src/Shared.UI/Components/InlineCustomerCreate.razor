@@ -9,16 +9,16 @@
     <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
               StartIcon="@Icons.Material.Filled.PersonAdd"
               OnClick="ShowForm" Class="mt-1">
-        Neuen Kunden anlegen
+        @L["Neuen Kunden anlegen"]
     </MudButton>
 }
 else
 {
     <MudPaper Class="pa-3 mt-2" Elevation="1" Style="border-left: 3px solid var(--mud-palette-primary);">
-        <MudText Typo="Typo.subtitle2" Class="mb-2">Neuer Kunde</MudText>
+        <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Neuer Kunde"]</MudText>
 
         <MudTextField @bind-Value="_name"
-                     Label="Name"
+                     Label="@L["Name"]"
                      Required="true"
                      Variant="Variant.Outlined"
                      Margin="Margin.Dense"
@@ -28,7 +28,7 @@ else
         <MudGrid Class="mt-1" Spacing="1">
             <MudItem xs="12">
                 <MudTextField @bind-Value="_address"
-                             Label="Adresse"
+                             Label="@L["Adresse"]"
                              Variant="Variant.Outlined"
                              Margin="Margin.Dense"
                              MaxLength="500" />
@@ -42,7 +42,7 @@ else
             </MudItem>
             <MudItem xs="8">
                 <MudTextField @bind-Value="_city"
-                             Label="Stadt"
+                             Label="@L["Stadt"]"
                              Variant="Variant.Outlined"
                              Margin="Margin.Dense"
                              MaxLength="100" />
@@ -57,7 +57,7 @@ else
         <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-2 gap-1">
             <MudButton Variant="Variant.Text" Color="Color.Default" Size="Size.Small"
                       OnClick="Cancel" Disabled="@_saving">
-                Abbrechen
+                @L["Abbrechen"]
             </MudButton>
             <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
                       OnClick="CreateCustomer" Disabled="@_saving">
@@ -65,7 +65,7 @@ else
                 {
                     <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-1" Style="width: 16px; height: 16px;" />
                 }
-                Anlegen
+                @L["Anlegen"]
             </MudButton>
         </MudStack>
     </MudPaper>
@@ -109,7 +109,7 @@ else
 
         if (string.IsNullOrWhiteSpace(_name))
         {
-            _error = "Name ist erforderlich.";
+            _error = L["Name ist erforderlich."];
             return;
         }
 
@@ -131,29 +131,16 @@ else
 
             var dto = await HostApiClient.CreateCustomerAsync(request);
 
-            var created = new Customer
-            {
-                Id = dto.Id,
-                CustomerNumber = dto.CustomerNumber,
-                Name = dto.Name,
-                Address = dto.Address,
-                PostalCode = dto.PostalCode,
-                City = dto.City,
-                Country = dto.Country,
-                Email = dto.Email,
-                Phone = dto.Phone,
-                Notes = dto.Notes,
-                Salutation = dto.Salutation
-            };
+            var created = dto.ToCustomer();
 
-            Snackbar.Add($"Kunde '{created.Name}' wurde angelegt.", Severity.Success);
+            Snackbar.Add(L["Kunde '{0}' wurde angelegt.", created.Name], Severity.Success);
             _showForm = false;
 
             await OnCreated.InvokeAsync(created);
         }
         catch (Exception ex)
         {
-            _error = $"Fehler: {ex.Message}";
+            _error = L["Fehler: {0}", ex.Message];
         }
         finally
         {

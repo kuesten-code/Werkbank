@@ -3,23 +3,23 @@
 @inherits LocatioKomponente
 @inject IKategorieService KategorieService
 
-<PageTitle>Locatio – Kategorien</PageTitle>
+<PageTitle>@L["Locatio – Kategorien"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-2">
-        <MudText Typo="Typo.h4">Kategorien</MudText>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => BearbeitenAsync(null)">Kategorie anlegen</MudButton>
+        <MudText Typo="Typo.h4">@L["Kategorien"]</MudText>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => BearbeitenAsync(null)">@L["Kategorie anlegen"]</MudButton>
     </MudStack>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-        Das Konto bestimmt, wohin Saldo die Buchungen dieser Kategorie bucht. Die Startwerte sind SKR03-Vorschläge – bitte mit dem Steuerberater abstimmen.
+        @L["Das Konto bestimmt, wohin Saldo die Buchungen dieser Kategorie bucht. Die Startwerte sind SKR03-Vorschläge – bitte mit dem Steuerberater abstimmen."]
     </MudText>
 
     <MudPaper Elevation="1">
         <MudTable T="Kostenkategorie" Items="_kategorien" Dense="true" Hover="true" Elevation="0">
             <HeaderContent>
-                <MudTh>Name</MudTh>
-                <MudTh>Typ</MudTh>
-                <MudTh>Konto</MudTh>
+                <MudTh>@L["Name"]</MudTh>
+                <MudTh>@L["Typ"]</MudTh>
+                <MudTh>@L["Konto"]</MudTh>
                 <MudTh></MudTh>
             </HeaderContent>
             <RowTemplate>
@@ -27,11 +27,11 @@
                     @context.Name
                     @if (context.IstSystem)
                     {
-                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">System</MudChip>
+                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@L["System"]</MudChip>
                     }
                 </MudTd>
-                <MudTd>@context.Typ.Anzeigename()</MudTd>
-                <MudTd>@(context.Typ == KategorieTyp.Tilgung ? "nicht an Saldo" : context.KontoNummer ?? "Standard")</MudTd>
+                <MudTd>@L[context.Typ.Anzeigename()]</MudTd>
+                <MudTd>@(context.Typ == KategorieTyp.Tilgung ? L["nicht an Saldo"] : context.KontoNummer ?? L["Standard"])</MudTd>
                 <MudTd Style="text-align:right; white-space:nowrap">
                     <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" OnClick="() => BearbeitenAsync(context)" />
                     @if (!context.IstSystem)
@@ -53,20 +53,20 @@
 
     private async Task BearbeitenAsync(Kostenkategorie? kategorie)
     {
-        var ergebnis = await ZeigeDialogAsync<KategorieDialog, Kostenkategorie>("Kategorie", new()
+        var ergebnis = await ZeigeDialogAsync<KategorieDialog, Kostenkategorie>(L["Kategorie"], new()
         {
             { x => x.Kategorie, kategorie ?? new Kostenkategorie { Typ = KategorieTyp.Werbungskosten, Sortierung = 100 } }
         });
         if (ergebnis != null)
-            await VersucheAsync(() => KategorieService.SaveAsync(ergebnis), "Kategorie gespeichert.");
+            await VersucheAsync(() => KategorieService.SaveAsync(ergebnis), L["Kategorie gespeichert."]);
         await LadeAsync();
     }
 
     private async Task LoeschenAsync(Kostenkategorie kategorie)
     {
-        if (!await BestaetigeAsync($"Kategorie \"{kategorie.Name}\" löschen?"))
+        if (!await BestaetigeAsync(L["Kategorie \"{0}\" löschen?", kategorie.Name]))
             return;
-        await VersucheAsync(() => KategorieService.DeleteAsync(kategorie.Id), "Kategorie gelöscht.");
+        await VersucheAsync(() => KategorieService.DeleteAsync(kategorie.Id), L["Kategorie gelöscht."]);
         await LadeAsync();
     }
 }

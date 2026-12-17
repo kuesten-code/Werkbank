@@ -1,0 +1,282 @@
+[
+ {
+  "name": "check-start",
+  "url": "/"
+ },
+ {
+  "name": "check-acta",
+  "url": "/acta"
+ },
+ {
+  "name": "check-acta-projekte",
+  "url": "/acta/projekte"
+ },
+ {
+  "name": "check-acta-projekte-neu",
+  "url": "/acta/projekte/neu"
+ },
+ {
+  "name": "check-customers",
+  "url": "/customers"
+ },
+ {
+  "name": "check-customers-create",
+  "url": "/customers/create"
+ },
+ {
+  "name": "check-faktura",
+  "url": "/faktura"
+ },
+ {
+  "name": "check-faktura-credit-notes",
+  "url": "/faktura/credit-notes"
+ },
+ {
+  "name": "check-faktura-credit-notes-create",
+  "url": "/faktura/credit-notes/create"
+ },
+ {
+  "name": "check-faktura-invoices",
+  "url": "/faktura/invoices"
+ },
+ {
+  "name": "check-faktura-invoices-create",
+  "url": "/faktura/invoices/create"
+ },
+ {
+  "name": "check-faktura-invoices-import",
+  "url": "/faktura/invoices/import"
+ },
+ {
+  "name": "check-faktura-op-listen",
+  "url": "/faktura/op-listen"
+ },
+ {
+  "name": "check-faktura-settings-pdf-anpassung",
+  "url": "/faktura/settings/pdf-anpassung"
+ },
+ {
+  "name": "check-feedback",
+  "url": "/feedback"
+ },
+ {
+  "name": "check-feedback-hub",
+  "url": "/feedback/hub"
+ },
+ {
+  "name": "check-feedback-hub-instances",
+  "url": "/feedback/hub/instances"
+ },
+ {
+  "name": "check-feedback-new",
+  "url": "/feedback/new"
+ },
+ {
+  "name": "check-locatio",
+  "url": "/locatio"
+ },
+ {
+  "name": "check-locatio-darlehen",
+  "url": "/locatio/darlehen"
+ },
+ {
+  "name": "check-locatio-kategorien",
+  "url": "/locatio/kategorien"
+ },
+ {
+  "name": "check-locatio-kosten",
+  "url": "/locatio/kosten"
+ },
+ {
+  "name": "check-locatio-mieteingaenge",
+  "url": "/locatio/mieteingaenge"
+ },
+ {
+  "name": "check-offerte",
+  "url": "/offerte"
+ },
+ {
+  "name": "check-offerte-angebote",
+  "url": "/offerte/angebote"
+ },
+ {
+  "name": "check-offerte-angebote-neu",
+  "url": "/offerte/angebote/neu"
+ },
+ {
+  "name": "check-offerte-settings-pdf-anpassung",
+  "url": "/offerte/settings/pdf-anpassung"
+ },
+ {
+  "name": "check-rapport",
+  "url": "/rapport"
+ },
+ {
+  "name": "check-rapport-reports",
+  "url": "/rapport/reports"
+ },
+ {
+  "name": "check-rapport-settings",
+  "url": "/rapport/settings"
+ },
+ {
+  "name": "check-rapport-settings-pdf-anpassung",
+  "url": "/rapport/settings/pdf-anpassung"
+ },
+ {
+  "name": "check-rapport-time-entries",
+  "url": "/rapport/time-entries"
+ },
+ {
+  "name": "check-rapport-time-entries-create",
+  "url": "/rapport/time-entries/create"
+ },
+ {
+  "name": "check-recepta",
+  "url": "/recepta"
+ },
+ {
+  "name": "check-recepta-belege",
+  "url": "/recepta/belege"
+ },
+ {
+  "name": "check-recepta-belege-scan",
+  "url": "/recepta/belege/scan"
+ },
+ {
+  "name": "check-recepta-lieferanten",
+  "url": "/recepta/lieferanten"
+ },
+ {
+  "name": "check-recepta-lieferanten-neu",
+  "url": "/recepta/lieferanten/neu"
+ },
+ {
+  "name": "check-saldo",
+  "url": "/saldo"
+ },
+ {
+  "name": "check-saldo-buchungen",
+  "url": "/saldo/buchungen"
+ },
+ {
+  "name": "check-saldo-einstellungen",
+  "url": "/saldo/einstellungen"
+ },
+ {
+  "name": "check-saldo-einstellungen-mapping",
+  "url": "/saldo/einstellungen/mapping"
+ },
+ {
+  "name": "check-saldo-euer",
+  "url": "/saldo/euer"
+ },
+ {
+  "name": "check-saldo-export-historie",
+  "url": "/saldo/export/historie"
+ },
+ {
+  "name": "check-saldo-konten",
+  "url": "/saldo/konten"
+ },
+ {
+  "name": "check-saldo-ust",
+  "url": "/saldo/ust"
+ },
+ {
+  "name": "check-settings-auth",
+  "url": "/settings/auth"
+ },
+ {
+  "name": "check-settings-backup",
+  "url": "/settings/backup"
+ },
+ {
+  "name": "check-settings-company",
+  "url": "/settings/company"
+ },
+ {
+  "name": "check-settings-email",
+  "url": "/settings/email"
+ },
+ {
+  "name": "check-settings-email-design",
+  "url": "/settings/email-design"
+ },
+ {
+  "name": "check-settings-feedback",
+  "url": "/settings/feedback"
+ },
+ {
+  "name": "check-settings-mitarbeiter-rollen",
+  "url": "/settings/mitarbeiter-rollen"
+ },
+ {
+  "name": "check-settings-modulsteuerung",
+  "url": "/settings/modulsteuerung"
+ },
+ {
+  "name": "check-settings-nummernkreise",
+  "url": "/settings/nummernkreise"
+ },
+ {
+  "name": "check-settings-positionen",
+  "url": "/settings/positionen"
+ },
+ {
+  "name": "check-settings-security",
+  "url": "/settings/security"
+ },
+ {
+  "name": "check-team-members",
+  "url": "/team-members"
+ },
+ {
+  "name": "check-team-members-create",
+  "url": "/team-members/create"
+ },
+ {
+  "name": "check-detail-invoice",
+  "url": "/faktura/invoices/details/9"
+ },
+ {
+  "name": "check-detail-invoice-edit",
+  "url": "/faktura/invoices/edit/8"
+ },
+ {
+  "name": "check-detail-customer",
+  "url": "/customers/edit/4"
+ },
+ {
+  "name": "check-detail-quote",
+  "url": "/offerte/angebote/11111111-0000-0000-0000-000000000002"
+ },
+ {
+  "name": "check-detail-quote-edit",
+  "url": "/offerte/angebote/11111111-0000-0000-0000-000000000003/bearbeiten"
+ },
+ {
+  "name": "check-detail-receipt",
+  "url": "/recepta/belege/10e9020c-7214-46a9-91b5-c45a7990ba6d/details"
+ },
+ {
+  "name": "check-detail-supplier",
+  "url": "/recepta/lieferanten/23afb7d1-c7d0-4b9c-b64b-2b277673de2a"
+ },
+ {
+  "name": "check-detail-team-member",
+  "url": "/team-members/edit/1ea1d609-0b41-4f7b-82be-c5db3091abce"
+ },
+ {
+  "name": "check-detail-project",
+  "url": "/acta/projekte/3501ee99-f49b-44ad-b82a-9e501ea0ee04"
+ },
+ {
+  "name": "check-detail-project-edit",
+  "url": "/acta/projekte/3501ee99-f49b-44ad-b82a-9e501ea0ee04/bearbeiten"
+ },
+ {
+  "name": "check-detail-time-entry",
+  "url": "/rapport/time-entries/edit/1"
+ }
+]

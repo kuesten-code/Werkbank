@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Interfaces;
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Rapport.Models;
 using Kuestencode.Rapport.Models.Timesheets;
@@ -114,10 +116,12 @@ public class TimesheetPreviewService
     /// Synchronous preview generation for use in preview callbacks where async is not supported.
     /// Requires pre-loaded company and settings.
     /// </summary>
-    public byte[] GeneratePreview(RapportSettings settings, Company company)
+    public byte[] GeneratePreview(RapportSettings settings, Company company, DocumentLanguage language)
     {
+        var t = DocumentLocalizer.For(language);
         var customerInfo = new TimesheetCustomerInfoDto
         {
+            DocumentLanguage = language,
             Name = "Musterkunde GmbH",
             CustomerNumber = "K-1001",
             Address = "Musterstraße 12",
@@ -170,7 +174,7 @@ public class TimesheetPreviewService
         var groupB = new TimesheetProjectGroupDto
         {
             ProjectId = null,
-            ProjectName = "Ohne Projekt",
+            ProjectName = t["Ohne Projekt"],
             Entries = entriesB,
             SubtotalHours = entriesB.Sum(e => (decimal)e.Duration.TotalHours)
         };
@@ -185,7 +189,7 @@ public class TimesheetPreviewService
 
         var dto = new TimesheetDto
         {
-            Title = "Tätigkeitsnachweis",
+            Title = t["Tätigkeitsnachweis"],
             From = today.AddDays(-7),
             To = today,
             Customer = customerInfo,

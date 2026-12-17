@@ -5,14 +5,14 @@
         <MudPaper Class="pa-4 cursor-pointer" Elevation="2" Style="height: 100%; display: flex; align-items: center; justify-content: center;">
             <MudStack AlignItems="AlignItems.Center" Spacing="1">
                 <MudIcon Icon="@Icons.Material.Filled.Add" Size="Size.Large" Color="Color.Primary" />
-                <MudText Typo="Typo.body2">Projekt hinzufügen</MudText>
+                <MudText Typo="Typo.body2">@L["Projekt hinzufügen"]</MudText>
             </MudStack>
         </MudPaper>
     </ActivatorContent>
     <ChildContent>
         <div style="min-width: 320px; padding: 8px;">
             <MudAutocomplete T="Project"
-                             Label="Projekt suchen"
+                             Label="@L["Projekt suchen"]"
                              Value="null"
                              ValueChanged="OnProjectSelected"
                              SearchFunc="SearchProjects"
@@ -29,7 +29,7 @@
                     </MudStack>
                 </ItemTemplate>
                 <NoItemsTemplate>
-                    <MudText Typo="Typo.body2" Class="pa-2">Alle aktiven Projekte sind bereits angeheftet</MudText>
+                    <MudText Typo="Typo.body2" Class="pa-2">@L["Alle aktiven Projekte sind bereits angeheftet"]</MudText>
                 </NoItemsTemplate>
             </MudAutocomplete>
         </div>

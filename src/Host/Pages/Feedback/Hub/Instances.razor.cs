@@ -28,7 +28,7 @@ public partial class Instances
     {
         if (string.IsNullOrWhiteSpace(_newName))
         {
-            Snackbar.Add("Bitte einen Namen für die Kunden-Instanz eingeben.", Severity.Warning);
+            Snackbar.Add(L["Bitte einen Namen für die Kunden-Instanz eingeben."], Severity.Warning);
             return;
         }
 
@@ -42,13 +42,13 @@ public partial class Instances
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Neuen API-Key für „{instance.Name}“ erzeugen?" },
-            { x => x.WarningText, "Der bisherige Key wird sofort ungültig — die Kunden-Werkbank kann erst wieder senden, wenn der neue Key dort eingetragen ist." },
-            { x => x.ConfirmButtonText, "Neu erzeugen" },
+            { x => x.ContentText, L["Neuen API-Key für „{0}“ erzeugen?", instance.Name] },
+            { x => x.WarningText, L["Der bisherige Key wird sofort ungültig — die Kunden-Werkbank kann erst wieder senden, wenn der neue Key dort eingetragen ist."] },
+            { x => x.ConfirmButtonText, L["Neu erzeugen"] },
             { x => x.ConfirmButtonColor, Color.Warning }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("API-Key neu erzeugen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["API-Key neu erzeugen"], parameters);
         var result = await dialog.Result;
         if (result is not { Canceled: false })
             return;
@@ -59,7 +59,7 @@ public partial class Instances
     private async Task ToggleActiveAsync(FeedbackInstance instance)
     {
         await InstanceService.SetActiveAsync(instance.Id, !instance.IsActive);
-        Snackbar.Add(instance.IsActive ? $"„{instance.Name}“ deaktiviert." : $"„{instance.Name}“ aktiviert.", Severity.Success);
+        Snackbar.Add(instance.IsActive ? L["„{0}“ deaktiviert.", instance.Name] : L["„{0}“ aktiviert.", instance.Name], Severity.Success);
         _instances = await InstanceService.GetInstancesAsync();
     }
 
@@ -72,6 +72,6 @@ public partial class Instances
     private async Task CopyApiKeyAsync()
     {
         await JSRuntime.InvokeVoidAsync("navigator.clipboard.writeText", _shownApiKey);
-        Snackbar.Add("API-Key kopiert.", Severity.Info);
+        Snackbar.Add(L["API-Key kopiert."], Severity.Info);
     }
 }

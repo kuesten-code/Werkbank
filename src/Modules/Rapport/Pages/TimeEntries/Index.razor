@@ -11,26 +11,26 @@
 @inject IUserContextService UserContextService
 @inject TeamMemberCacheService TeamMemberCacheService
 
-<PageTitle>Zeiteinträge - Küstencode Rapport</PageTitle>
+<PageTitle>@L["Zeiteinträge - Küstencode Rapport"]</PageTitle>
 
 <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-4">
-    <MudText Typo="Typo.h4">Zeiteinträge</MudText>
+    <MudText Typo="Typo.h4">@L["Zeiteinträge"]</MudText>
     <MudSpacer />
-    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="GoToCreate">Manuellen Eintrag erstellen</MudButton>
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="GoToCreate">@L["Manuellen Eintrag erstellen"]</MudButton>
 </MudStack>
 
 <MudPaper Elevation="1" Class="pa-4 mb-4">
     <MudGrid>
         <MudItem xs="12" md="3">
-            <MudDatePicker Label="Von" @bind-Date="_fromDate" Variant="Variant.Outlined" />
+            <MudDatePicker Label="@L["Von"]" @bind-Date="_fromDate" Variant="Variant.Outlined" />
         </MudItem>
         <MudItem xs="12" md="3">
-            <MudDatePicker Label="Bis" @bind-Date="_toDate" Variant="Variant.Outlined" />
+            <MudDatePicker Label="@L["Bis"]" @bind-Date="_toDate" Variant="Variant.Outlined" />
         </MudItem>
         @if (_isAdminOrBuero)
         {
             <MudItem xs="12" md="3">
-                <MudSelect T="Guid?" Label="Mitarbeiter" @bind-Value="_selectedTeamMemberId" Variant="Variant.Outlined" Clearable="true">
+                <MudSelect T="Guid?" Label="@L["Mitarbeiter"]" @bind-Value="_selectedTeamMemberId" Variant="Variant.Outlined" Clearable="true">
                     @foreach (var member in _teamMembers)
                     {
                         <MudSelectItem T="Guid?" Value="@member.Id">@member.DisplayName</MudSelectItem>
@@ -39,7 +39,7 @@
             </MudItem>
         }
         <MudItem xs="12" md="3">
-            <MudSelect T="Customer" Label="Kunden" Variant="Variant.Outlined" MultiSelection="true"
+            <MudSelect T="Customer" Label="@L["Kunden"]" Variant="Variant.Outlined" MultiSelection="true"
                        SelectedValues="_selectedCustomers"
                        SelectedValuesChanged="OnCustomersChanged">
                 @foreach (var customer in _customers)
@@ -51,7 +51,7 @@
         @if (_projectsAvailable)
         {
             <MudItem xs="12" md="6">
-                <MudSelect T="IProject" Label="Projekte" Variant="Variant.Outlined" MultiSelection="true"
+                <MudSelect T="IProject" Label="@L["Projekte"]" Variant="Variant.Outlined" MultiSelection="true"
                            Disabled="@_onlyWithoutProject"
                            SelectedValues="_selectedProjects"
                            SelectedValuesChanged="OnProjectsChanged">
@@ -62,49 +62,49 @@
                 </MudSelect>
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudCheckBox T="bool" @bind-Value="_onlyWithoutProject" @bind-Value:after="OnWithoutProjectChanged" Label="Nur ohne Projekt (für gewählte Kunden)" />
+                <MudCheckBox T="bool" @bind-Value="_onlyWithoutProject" @bind-Value:after="OnWithoutProjectChanged" Label="@L["Nur ohne Projekt (für gewählte Kunden)"]" />
             </MudItem>
         }
         <MudItem xs="12" Class="d-flex gap-2">
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadEntriesAsync">Filter anwenden</MudButton>
-            <MudButton Variant="Variant.Text" OnClick="ResetFilters">Zurücksetzen</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadEntriesAsync">@L["Filter anwenden"]</MudButton>
+            <MudButton Variant="Variant.Text" OnClick="ResetFilters">@L["Zurücksetzen"]</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
 
-<MudTable Items="_entries" Hover="true" Dense="@_isMobile" SortLabel="Sortieren nach" T="TimeEntry">
+<MudTable Items="_entries" Hover="true" Dense="@_isMobile" SortLabel="@L["Sortieren nach"]" T="TimeEntry">
     <HeaderContent>
-        <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.StartTime)" InitialDirection="@_sort.InitialDirectionFor("date")" SortDirectionChanged="@(d => _sort.Update("date", d))">Datum</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.StartTime)" InitialDirection="@_sort.InitialDirectionFor("date")" SortDirectionChanged="@(d => _sort.Update("date", d))">@L["Datum"]</MudTableSortLabel></MudTh>
         @if (!_isMobile)
         {
-            <MudTh>Zeit</MudTh>
+            <MudTh>@L["Zeit"]</MudTh>
         }
-        <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.CustomerName ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _sort.Update("customer", d))">Kunde</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.CustomerName ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _sort.Update("customer", d))">@L["Kunde"]</MudTableSortLabel></MudTh>
         @if (!_isMobile)
         {
-            <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.ProjectName ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("project")" SortDirectionChanged="@(d => _sort.Update("project", d))">Projekt</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.ProjectName ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("project")" SortDirectionChanged="@(d => _sort.Update("project", d))">@L["Projekt"]</MudTableSortLabel></MudTh>
         }
-        <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.NetDuration)" InitialDirection="@_sort.InitialDirectionFor("duration")" SortDirectionChanged="@(d => _sort.Update("duration", d))">Dauer</MudTableSortLabel></MudTh>
+        <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.NetDuration)" InitialDirection="@_sort.InitialDirectionFor("duration")" SortDirectionChanged="@(d => _sort.Update("duration", d))">@L["Dauer"]</MudTableSortLabel></MudTh>
         @if (_isAdminOrBuero)
         {
-            <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.TeamMemberName ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("member")" SortDirectionChanged="@(d => _sort.Update("member", d))">Mitarbeiter</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.TeamMemberName ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("member")" SortDirectionChanged="@(d => _sort.Update("member", d))">@L["Mitarbeiter (Mehrzahl)"]</MudTableSortLabel></MudTh>
         }
         @if (!_isMobile)
         {
-            <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.IsManual || x.Status == TimeEntryStatus.Manual)" InitialDirection="@_sort.InitialDirectionFor("typ")" SortDirectionChanged="@(d => _sort.Update("typ", d))">Typ</MudTableSortLabel></MudTh>
+            <MudTh><MudTableSortLabel SortBy="new Func<TimeEntry, object>(x => x.IsManual || x.Status == TimeEntryStatus.Manual)" InitialDirection="@_sort.InitialDirectionFor("typ")" SortDirectionChanged="@(d => _sort.Update("typ", d))">@L["Typ"]</MudTableSortLabel></MudTh>
         }
-        <MudTh>Aktionen</MudTh>
+        <MudTh>@L["Aktionen"]</MudTh>
     </HeaderContent>
     <RowTemplate>
-        <MudTd DataLabel="Datum">@RapportTimeZone.UtcToBerlin(context.StartTime).ToString("dd.MM.yyyy")</MudTd>
+        <MudTd DataLabel="@L["Datum"]">@RapportTimeZone.UtcToBerlin(context.StartTime).ToString("dd.MM.yyyy")</MudTd>
         @if (!_isMobile)
         {
-            <MudTd DataLabel="Zeit">
+            <MudTd DataLabel="@L["Zeit"]">
                 @RapportTimeZone.UtcToBerlin(context.StartTime).ToString("HH:mm") -
                 @(context.EndTime.HasValue ? RapportTimeZone.UtcToBerlin(context.EndTime.Value).ToString("HH:mm") : "...")
             </MudTd>
         }
-        <MudTd DataLabel="Kunde">
+        <MudTd DataLabel="@L["Kunde"]">
             @(context.CustomerName ?? "—")
             @if (_isMobile && !string.IsNullOrWhiteSpace(context.ProjectName))
             {
@@ -113,29 +113,29 @@
         </MudTd>
         @if (!_isMobile)
         {
-            <MudTd DataLabel="Projekt">@(string.IsNullOrWhiteSpace(context.ProjectName) ? "—" : context.ProjectName)</MudTd>
+            <MudTd DataLabel="@L["Projekt"]">@(string.IsNullOrWhiteSpace(context.ProjectName) ? "—" : context.ProjectName)</MudTd>
         }
-        <MudTd DataLabel="Dauer">@FormatDuration(context.NetDuration)</MudTd>
+        <MudTd DataLabel="@L["Dauer"]">@FormatDuration(context.NetDuration)</MudTd>
         @if (_isAdminOrBuero)
         {
-            <MudTd DataLabel="Mitarbeiter">@(context.TeamMemberName ?? "—")</MudTd>
+            <MudTd DataLabel="@L["Mitarbeiter (Mehrzahl)"]">@(context.TeamMemberName ?? "—")</MudTd>
         }
         @if (!_isMobile)
         {
-            <MudTd DataLabel="Typ">
+            <MudTd DataLabel="@L["Typ"]">
                 @if (context.IsManual || context.Status == TimeEntryStatus.Manual)
                 {
                     <MudIcon Icon="@Icons.Material.Filled.Edit" Size="Size.Small" />
-                    <span class="ml-1">Manuell</span>
+                    <span class="ml-1">@L["Manuell"]</span>
                 }
                 else
                 {
                     <MudIcon Icon="@Icons.Material.Filled.Timer" Size="Size.Small" />
-                    <span class="ml-1">Timer</span>
+                    <span class="ml-1">@L["Timer"]</span>
                 }
             </MudTd>
         }
-        <MudTd DataLabel="Aktionen">
+        <MudTd DataLabel="@L["Aktionen"]">
             <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="@(_isMobile ? Size.Small : Size.Medium)" OnClick="@(() => EditEntry(context.Id))" />
             <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="@(_isMobile ? Size.Small : Size.Medium)" OnClick="@(() => DeleteEntryAsync(context.Id))" />
         </MudTd>
@@ -212,13 +212,13 @@
     {
         var parameters = new DialogParameters
         {
-            { "ContentText", "Möchtest du diesen Eintrag löschen?" },
-            { "ConfirmButtonText", "Löschen" },
+            { "ContentText", L["Möchtest du diesen Eintrag löschen?"].Value },
+            { "ConfirmButtonText", L["Löschen"].Value },
             { "ConfirmButtonColor", Color.Error },
-            { "CancelButtonText", "Abbrechen" }
+            { "CancelButtonText", L["Abbrechen"].Value }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Shared.UI.Components.ConfirmDialog>("Bestätigen", parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Shared.UI.Components.ConfirmDialog>(L["Bestätigen"], parameters);
         if (dialog is null)
         {
             return;
@@ -228,7 +228,7 @@
         if (result is not null && !result.Canceled)
         {
             await TimeEntryService.SoftDeleteEntryAsync(id);
-            Snackbar.Add("Eintrag wurde gelöscht.", Severity.Success);
+            Snackbar.Add(L["Eintrag wurde gelöscht."], Severity.Success);
             await LoadEntriesAsync();
         }
     }

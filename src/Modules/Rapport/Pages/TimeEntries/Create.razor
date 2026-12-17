@@ -11,45 +11,45 @@
 @inject IUserContextService UserContextService
 @inject TeamMemberCacheService TeamMemberCacheService
 
-<PageTitle>Manueller Eintrag - Küstencode Rapport</PageTitle>
+<PageTitle>@L["Manueller Eintrag - Küstencode Rapport"]</PageTitle>
 
-<MudText Typo="Typo.h4" GutterBottom="true">Manueller Eintrag</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@L["Manueller Eintrag"]</MudText>
 
 <MudPaper Elevation="2" Class="pa-6">
     <MudGrid>
         <MudItem xs="12" md="6">
-            <MudDatePicker Label="Datum" @bind-Date="_date" Variant="Variant.Outlined" />
+            <MudDatePicker Label="@L["Datum"]" @bind-Date="_date" Variant="Variant.Outlined" />
         </MudItem>
         <MudItem xs="12" md="3">
-            <MudTextField Label="Startzeit" Variant="Variant.Outlined"
+            <MudTextField Label="@L["Startzeit"]" Variant="Variant.Outlined"
                           InputType="InputType.Time"
                           Value="@(_startTime.HasValue ? _startTime.Value.ToString(@"hh\:mm") : "")"
                           ValueChanged="@((string v) => { _startTime = TimeSpan.TryParse(v, out var t) ? t : null; UpdateDuration(); })" />
         </MudItem>
         <MudItem xs="12" md="3">
-            <MudTextField Label="Endzeit" Variant="Variant.Outlined"
+            <MudTextField Label="@L["Endzeit"]" Variant="Variant.Outlined"
                           InputType="InputType.Time"
                           Value="@(_endTime.HasValue ? _endTime.Value.ToString(@"hh\:mm") : "")"
                           ValueChanged="@((string v) => { _endTime = TimeSpan.TryParse(v, out var t) ? t : null; UpdateDuration(); })" />
         </MudItem>
         <MudItem xs="12" md="3">
-            <MudNumericField T="int" Label="Pause (min)" Variant="Variant.Outlined" Min="0"
+            <MudNumericField T="int" Label="@L["Pause (min)"]" Variant="Variant.Outlined" Min="0"
                              Value="_breakMinutes"
                              ValueChanged="@((int v) => { _breakMinutes = v; UpdateDuration(); })" />
         </MudItem>
         <MudItem xs="12" md="3" Class="d-flex align-center">
-            <MudText Typo="Typo.subtitle2">Netto-Dauer: @_durationDisplay</MudText>
+            <MudText Typo="Typo.subtitle2">@L["Netto-Dauer: {0}", _durationDisplay]</MudText>
         </MudItem>
         @if (_isAdminOrBuero)
         {
             <MudItem xs="12" md="6" Class="d-flex align-end gap-2">
-                <MudSelect T="Guid?" Label="Mitarbeiter" @bind-Value="_selectedTeamMemberId" Variant="Variant.Outlined" Style="flex: 1">
+                <MudSelect T="Guid?" Label="@L["Mitarbeiter"]" @bind-Value="_selectedTeamMemberId" Variant="Variant.Outlined" Style="flex: 1">
                     @foreach (var member in _teamMembers)
                     {
                         <MudSelectItem T="Guid?" Value="@member.Id">@member.DisplayName</MudSelectItem>
                     }
                 </MudSelect>
-                <MudTooltip Text="Mitarbeiterliste aktualisieren">
+                <MudTooltip Text="@L["Mitarbeiterliste aktualisieren"]">
                     <MudIconButton Icon="@Icons.Material.Filled.Refresh" OnClick="RefreshTeamMembersAsync" />
                 </MudTooltip>
             </MudItem>
@@ -68,20 +68,20 @@
                             OnCustomerCreated="OnNewCustomerCreated"
                             Disabled="@(_selectedProjectId.HasValue)"
                             Required="@(!_selectedProjectId.HasValue)"
-                            RequiredError="Kunde ist erforderlich" />
+                            RequiredError="@L["Kunde ist erforderlich"]" />
         </MudItem>
         <MudItem xs="12" md="6">
-            <MudTextField T="string" Label="Beschreibung" Variant="Variant.Outlined"
+            <MudTextField T="string" Label="@L["Beschreibung"]" Variant="Variant.Outlined"
                           @bind-Value="_description" />
         </MudItem>
         <MudItem xs="12" Class="d-flex gap-2 flex-wrap">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@(() => SaveAsync(false))">
-                Speichern
+                @L["Speichern"]
             </MudButton>
             <MudButton Variant="Variant.Filled" Color="Color.Secondary" OnClick="@(() => SaveAsync(true))">
-                Speichern &amp; Weiteren hinzufügen
+                @L["Speichern & Weiteren hinzufügen"]
             </MudButton>
-            <MudButton Variant="Variant.Text" OnClick="Cancel">Abbrechen</MudButton>
+            <MudButton Variant="Variant.Text" OnClick="Cancel">@L["Abbrechen"]</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -123,7 +123,7 @@
                 _teamMembers.Insert(0, new TeamMemberDto
                 {
                     Id = currentUserId.Value,
-                    DisplayName = string.IsNullOrWhiteSpace(currentUserName) ? "Aktueller Benutzer" : currentUserName,
+                    DisplayName = string.IsNullOrWhiteSpace(currentUserName) ? L["Aktueller Benutzer"] : currentUserName,
                     Email = string.Empty,
                     Role = string.Empty,
                     IsActive = true
@@ -145,7 +145,7 @@
             _teamMembers.Insert(0, new TeamMemberDto
             {
                 Id = currentUserId.Value,
-                DisplayName = string.IsNullOrWhiteSpace(currentUserName) ? "Aktueller Benutzer" : currentUserName,
+                DisplayName = string.IsNullOrWhiteSpace(currentUserName) ? L["Aktueller Benutzer"] : currentUserName,
                 Email = string.Empty,
                 Role = string.Empty,
                 IsActive = true
@@ -199,13 +199,13 @@
     {
         if (_date == null || _startTime == null || _endTime == null)
         {
-            Snackbar.Add("Bitte Datum sowie Start- und Endzeit auswählen.", Severity.Warning);
+            Snackbar.Add(L["Bitte Datum sowie Start- und Endzeit auswählen."], Severity.Warning);
             return;
         }
 
         if (!_selectedProjectId.HasValue && _selectedCustomer == null)
         {
-            Snackbar.Add("Bitte wähle einen Kunden oder ein Projekt.", Severity.Warning);
+            Snackbar.Add(L["Bitte wähle einen Kunden oder ein Projekt."], Severity.Warning);
             return;
         }
 
@@ -252,7 +252,7 @@
                 mitarbeiterRolleName,
                 _breakMinutes);
 
-            Snackbar.Add("Eintrag wurde gespeichert.", Severity.Success);
+            Snackbar.Add(L["Eintrag wurde gespeichert."], Severity.Success);
 
             if (continueAdding)
             {

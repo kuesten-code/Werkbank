@@ -1,23 +1,23 @@
 <MudDialog>
     <DialogContent>
         <MudStack Spacing="2">
-            <DatumFeld Label="Zahlungsdatum" @bind-Value="_zahlungsdatum" Required="true" />
+            <DatumFeld Label="@L["Zahlungsdatum"]" @bind-Value="_zahlungsdatum" Required="true" />
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Zahlung.Zinsanteil" Label="Zinsanteil (€)" Variant="Variant.Outlined" Min="0"
-                                     HelperText="Werbungskosten, geht an Saldo" />
+                    <MudNumericField T="decimal" @bind-Value="Zahlung.Zinsanteil" Label="@L["Zinsanteil (€)"]" Variant="Variant.Outlined" Min="0"
+                                     HelperText="@L["Werbungskosten, geht an Saldo"]" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudNumericField T="decimal" @bind-Value="Zahlung.Tilgungsanteil" Label="Tilgungsanteil (€)" Variant="Variant.Outlined" Min="0"
-                                     HelperText="Nicht abziehbar, geht nicht an Saldo" />
+                    <MudNumericField T="decimal" @bind-Value="Zahlung.Tilgungsanteil" Label="@L["Tilgungsanteil (€)"]" Variant="Variant.Outlined" Min="0"
+                                     HelperText="@L["Nicht abziehbar, geht nicht an Saldo"]" />
                 </MudItem>
             </MudGrid>
-            <MudTextField @bind-Value="Zahlung.Notiz" Label="Notiz" Variant="Variant.Outlined" />
+            <MudTextField @bind-Value="Zahlung.Notiz" Label="@L["Notiz"]" Variant="Variant.Outlined" />
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
-        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Speichern" Disabled="@(_zahlungsdatum == null)">Speichern</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Speichern" Disabled="@(_zahlungsdatum == null)">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

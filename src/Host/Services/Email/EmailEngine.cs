@@ -1,3 +1,4 @@
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Core.Models;
 using Kuestencode.Core.Services;
@@ -41,7 +42,8 @@ public class EmailEngine : IEmailEngine, IInternalEmailSender
         string? ccEmails = null,
         string? bccEmails = null,
         string? greeting = null,
-        bool includeClosing = true)
+        bool includeClosing = true,
+        DocumentLanguage language = DocumentLanguage.German)
     {
         try
         {
@@ -53,8 +55,8 @@ public class EmailEngine : IEmailEngine, IInternalEmailSender
                 return false;
             }
 
-            var htmlBody = EmailTemplateRenderer.WrapHtml(company, contentHtml, greeting, includeClosing);
-            var textBody = EmailTemplateRenderer.WrapText(company, contentText ?? StripHtml(contentHtml), greeting, includeClosing);
+            var htmlBody = EmailTemplateRenderer.WrapHtml(company, contentHtml, greeting, includeClosing, language);
+            var textBody = EmailTemplateRenderer.WrapText(company, contentText ?? StripHtml(contentHtml), greeting, includeClosing, language);
 
             var message = CreateMessage(
                 company,

@@ -6,16 +6,16 @@
 @inject NavigationManager NavigationManager
 @inject IJSRuntime JSRuntime
 
-<PageTitle>Zwei-Faktor-Authentifizierung - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Zwei-Faktor-Authentifizierung - Küstencode Werkbank"]</PageTitle>
 
 <link rel="stylesheet" href="/css/auth.css?v=2" />
 
 <div class="auth-container">
     <MudPaper Elevation="4" Class="auth-card pa-6">
         <MudStack AlignItems="AlignItems.Center" Spacing="2" Class="mb-4">
-            <MudImage Src="/company/logos/logo_no_name.png" Alt="Küstencode Werkbank Logo" Width="100" Class="mb-1" />
-            <MudText Typo="Typo.h4" Color="Color.Primary">Küstencode Werkbank</MudText>
-            <MudText Typo="Typo.h6">Zwei-Faktor-Authentifizierung</MudText>
+            <MudImage Src="/company/logos/logo_no_name.png" Alt="@L["Küstencode Werkbank Logo"]" Width="100" Class="mb-1" />
+            <MudText Typo="Typo.h4" Color="Color.Primary">@L["Küstencode Werkbank"]</MudText>
+            <MudText Typo="Typo.h6">@L["Zwei-Faktor-Authentifizierung"]</MudText>
         </MudStack>
 
         @if (!string.IsNullOrEmpty(_errorMessage))
@@ -26,21 +26,21 @@
         @if (string.IsNullOrEmpty(_mfaToken))
         {
             <MudAlert Severity="Severity.Warning" Class="mb-4">
-                Ungültiger oder abgelaufener Anmelde-Link. Bitte erneut anmelden.
+                @L["Ungültiger oder abgelaufener Anmelde-Link. Bitte erneut anmelden."]
             </MudAlert>
             <MudButton Variant="Variant.Filled" Color="Color.Primary" FullWidth="true"
                       OnClick="@(() => NavigationManager.NavigateTo("/login"))">
-                Zurück zur Anmeldung
+                @L["Zurück zur Anmeldung"]
             </MudButton>
         }
         else if (!_useRecoveryCode)
         {
             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-                Gib den 6-stelligen Code aus deiner Authenticator-App ein.
+                @L["Gib den 6-stelligen Code aus deiner Authenticator-App ein."]
             </MudText>
 
             <form @onsubmit="HandleVerify" @onsubmit:preventDefault>
-                <MudTextField Label="Authentifizierungscode"
+                <MudTextField Label="@L["Authentifizierungscode"]"
                              @bind-Value="_code"
                              InputType="InputType.Text"
                              Variant="Variant.Outlined"
@@ -59,11 +59,11 @@
                     @if (_loading)
                     {
                         <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
-                        <span>Verifizierung...</span>
+                        <span>@L["Verifizierung..."]</span>
                     }
                     else
                     {
-                        <span>Bestätigen</span>
+                        <span>@L["Bestätigen"]</span>
                     }
                 </MudButton>
             </form>
@@ -72,18 +72,18 @@
                 <MudLink Typo="Typo.body2" Color="Color.Secondary"
                         @onclick="@(() => { _useRecoveryCode = true; _code = ""; _errorMessage = null; })"
                         Style="cursor:pointer">
-                    Wiederherstellungscode verwenden
+                    @L["Wiederherstellungscode verwenden"]
                 </MudLink>
             </MudText>
         }
         else
         {
             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-                Gib einen deiner Wiederherstellungscodes ein. Der Code wird nach der Verwendung ungültig.
+                @L["Gib einen deiner Wiederherstellungscodes ein. Der Code wird nach der Verwendung ungültig."]
             </MudText>
 
             <form @onsubmit="HandleVerify" @onsubmit:preventDefault>
-                <MudTextField Label="Wiederherstellungscode"
+                <MudTextField Label="@L["Wiederherstellungscode"]"
                              @bind-Value="_code"
                              InputType="InputType.Text"
                              Variant="Variant.Outlined"
@@ -101,11 +101,11 @@
                     @if (_loading)
                     {
                         <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
-                        <span>Verifizierung...</span>
+                        <span>@L["Verifizierung..."]</span>
                     }
                     else
                     {
-                        <span>Anmelden</span>
+                        <span>@L["Anmelden"]</span>
                     }
                 </MudButton>
             </form>
@@ -114,7 +114,7 @@
                 <MudLink Typo="Typo.body2" Color="Color.Secondary"
                         @onclick="@(() => { _useRecoveryCode = false; _code = ""; _errorMessage = null; })"
                         Style="cursor:pointer">
-                    Authenticator-Code verwenden
+                    @L["Authenticator-Code verwenden"]
                 </MudLink>
             </MudText>
         }
@@ -147,7 +147,7 @@
     {
         if (string.IsNullOrWhiteSpace(_code))
         {
-            _errorMessage = "Bitte Code eingeben.";
+            _errorMessage = L["Bitte Code eingeben."];
             return;
         }
 
@@ -176,13 +176,12 @@
                 return;
             }
 
-            _errorMessage = payload.RootElement.TryGetProperty("error", out var err)
-                ? err.GetString() ?? "Verifizierung fehlgeschlagen."
-                : "Verifizierung fehlgeschlagen.";
+            var error = payload.RootElement.TryGetProperty("error", out var err) ? err.GetString() : null;
+            _errorMessage = L[error ?? "Verifizierung fehlgeschlagen."];
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler: {ex.Message}";
+            _errorMessage = L["Fehler: {0}", ex.Message];
         }
         finally
         {

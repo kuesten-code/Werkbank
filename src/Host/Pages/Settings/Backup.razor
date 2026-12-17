@@ -7,13 +7,13 @@
 @inject ISnackbar Snackbar
 @inject IJSRuntime JSRuntime
 
-<PageTitle>Einstellungen | Backup - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | Backup - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Einstellungen | Backup</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Einstellungen | Backup"]</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-        Sichert den kompletten data/-Ordner (Datenbank, Uploads, Keys) als tar.gz zu einem oder mehreren Zielen.
+        @L["Sichert den kompletten data/-Ordner (Datenbank, Uploads, Keys) als tar.gz zu einem oder mehreren Zielen."]
     </MudText>
 
     @if (_loading)
@@ -25,7 +25,7 @@
         @if (_status is { IsOverdue: true })
         {
             <MudAlert Severity="Severity.Warning" Class="mb-4">
-                Letztes erfolgreiches Backup vor @_status.DaysSinceLastBackup Tagen!
+                @L["Letztes erfolgreiches Backup vor {0} Tagen!", _status.DaysSinceLastBackup]
             </MudAlert>
         }
 
@@ -33,7 +33,7 @@
         {
             <MudAlert Severity="Severity.Info" Class="mb-4">
                 <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
-                Backup läuft...
+                @L["Backup läuft..."]
             </MudAlert>
         }
 
@@ -44,11 +44,11 @@
 
         <MudCard Class="mb-4">
             <MudCardContent>
-                <MudSwitch @bind-Value="_settings.Enabled" Label="Automatische Backups aktiviert" Color="Color.Primary" />
+                <MudSwitch @bind-Value="_settings.Enabled" Label="@L["Automatische Backups aktiviert"]" Color="Color.Primary" />
 
                 <MudTextField @bind-Value="_settings.Schedule"
-                              Label="Zeitplan (Cron)"
-                              HelperText="z.B. '0 3 * * *' = täglich um 03:00 Uhr"
+                              Label="@L["Zeitplan (Cron)"]"
+                              HelperText="@L["z.B. '0 3 * * *' = täglich um 03:00 Uhr"]"
                               Class="mt-4" />
 
                 <MudButton Variant="Variant.Outlined"
@@ -61,26 +61,26 @@
                     {
                         <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
                     }
-                    Jetzt sichern
+                    @L["Jetzt sichern"]
                 </MudButton>
             </MudCardContent>
         </MudCard>
 
-        <MudText Typo="Typo.h6" Class="mb-2">Backup-Ziele</MudText>
+        <MudText Typo="Typo.h6" Class="mb-2">@L["Backup-Ziele"]</MudText>
 
         <MudTable Items="@_targets" Hover="true" Dense="true" Class="mb-4">
             <HeaderContent>
-                <MudTh>Name</MudTh>
-                <MudTh>Typ</MudTh>
-                <MudTh>Aktiv</MudTh>
-                <MudTh>Letztes Backup</MudTh>
-                <MudTh>Status</MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh>@L["Name"]</MudTh>
+                <MudTh>@L["Typ"]</MudTh>
+                <MudTh>@L["Aktiv"]</MudTh>
+                <MudTh>@L["Letztes Backup"]</MudTh>
+                <MudTh>@L["Status"]</MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
                 <MudTd>@context.Name</MudTd>
                 <MudTd>@context.Type</MudTd>
-                <MudTd>@(context.Enabled ? "Ja" : "Nein")</MudTd>
+                <MudTd>@(context.Enabled ? L["Ja"] : L["Nein"])</MudTd>
                 <MudTd>@(context.LastBackupAt?.ToString("dd.MM.yyyy HH:mm") ?? "–")</MudTd>
                 <MudTd>
                     @if (context.LastBackupSuccess == true)
@@ -95,13 +95,13 @@
                     }
                 </MudTd>
                 <MudTd Style="text-align: right">
-                    <MudTooltip Text="Verbindung testen">
+                    <MudTooltip Text="@L["Verbindung testen"]">
                         <MudIconButton Icon="@Icons.Material.Filled.Wifi" Size="Size.Small"
                                        OnClick="@(() => TestConnectionAsync(context))" />
                     </MudTooltip>
                     @if (context.Type == BackupTargetType.Sftp && context.SftpHostKeyFingerprint != null)
                     {
-                        <MudTooltip Text="@($"Gespeicherten Host-Key zurücksetzen ({context.SftpHostKeyFingerprint})")">
+                        <MudTooltip Text="@(L["Gespeicherten Host-Key zurücksetzen ({0})", context.SftpHostKeyFingerprint])">
                             <MudIconButton Icon="@Icons.Material.Filled.KeyOff" Size="Size.Small"
                                            OnClick="@(() => ResetHostKeyAsync(context))" />
                         </MudTooltip>
@@ -113,60 +113,60 @@
                 </MudTd>
             </RowTemplate>
             <NoRecordsContent>
-                <MudText Color="Color.Secondary">Noch keine Backup-Ziele konfiguriert.</MudText>
+                <MudText Color="Color.Secondary">@L["Noch keine Backup-Ziele konfiguriert."]</MudText>
             </NoRecordsContent>
         </MudTable>
 
         <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Add" OnClick="AddTargetAsync" Class="mb-4">
-            Backup-Ziel hinzufügen
+            @L["Backup-Ziel hinzufügen"]
         </MudButton>
 
         <MudExpansionPanels Class="mt-4">
-            <MudExpansionPanel Text="Rotation">
-                <MudNumericField @bind-Value="_settings.KeepDaily" Label="Tägliche Backups behalten" Min="1" Max="30" />
-                <MudNumericField @bind-Value="_settings.KeepWeekly" Label="Wöchentliche Backups behalten" Min="1" Max="12" />
-                <MudNumericField @bind-Value="_settings.KeepMonthly" Label="Monatliche Backups behalten" Min="1" Max="24" />
-                <MudNumericField @bind-Value="_settings.KeepYearly" Label="Jährliche Backups behalten" Min="1" Max="20" />
+            <MudExpansionPanel Text="@L["Rotation"]">
+                <MudNumericField @bind-Value="_settings.KeepDaily" Label="@L["Tägliche Backups behalten"]" Min="1" Max="30" />
+                <MudNumericField @bind-Value="_settings.KeepWeekly" Label="@L["Wöchentliche Backups behalten"]" Min="1" Max="12" />
+                <MudNumericField @bind-Value="_settings.KeepMonthly" Label="@L["Monatliche Backups behalten"]" Min="1" Max="24" />
+                <MudNumericField @bind-Value="_settings.KeepYearly" Label="@L["Jährliche Backups behalten"]" Min="1" Max="20" />
             </MudExpansionPanel>
 
-            <MudExpansionPanel Text="Verschlüsselung">
-                <MudSwitch @bind-Value="_settings.EncryptionEnabled" Label="Backups verschlüsseln" Color="Color.Primary" />
+            <MudExpansionPanel Text="@L["Verschlüsselung"]">
+                <MudSwitch @bind-Value="_settings.EncryptionEnabled" Label="@L["Backups verschlüsseln"]" Color="Color.Primary" />
                 @if (_settings.EncryptionEnabled)
                 {
                     <MudTextField @bind-Value="_encryptionPasswordInput"
-                                  Label="@(_hasStoredEncryptionPassword ? "Neues Verschlüsselungs-Passwort (leer lassen zum Beibehalten)" : "Verschlüsselungs-Passwort")"
+                                  Label="@(_hasStoredEncryptionPassword ? L["Neues Verschlüsselungs-Passwort (leer lassen zum Beibehalten)"] : L["Verschlüsselungs-Passwort"])"
                                   InputType="InputType.Password"
                                   Class="mt-2" />
                     <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2">
-                        Ohne dieses Passwort können verschlüsselte Backups nicht wiederhergestellt werden!
+                        @L["Ohne dieses Passwort können verschlüsselte Backups nicht wiederhergestellt werden!"]
                     </MudAlert>
                 }
             </MudExpansionPanel>
 
-            <MudExpansionPanel Text="Benachrichtigungen">
-                <MudSwitch @bind-Value="_settings.AlertOnFailure" Label="Bei Fehler benachrichtigen" Color="Color.Primary" />
-                <MudTextField @bind-Value="_settings.AlertEmail" Label="E-Mail" Class="mt-2" />
-                <MudTextField @bind-Value="_settings.AlertWebhookUrl" Label="Webhook-URL" Class="mt-2" />
-                <MudNumericField @bind-Value="_settings.WarnAfterDays" Label="Warnen wenn letztes Backup älter als (Tage)" Min="1" Class="mt-2" />
+            <MudExpansionPanel Text="@L["Benachrichtigungen"]">
+                <MudSwitch @bind-Value="_settings.AlertOnFailure" Label="@L["Bei Fehler benachrichtigen"]" Color="Color.Primary" />
+                <MudTextField @bind-Value="_settings.AlertEmail" Label="@L["E-Mail"]" Class="mt-2" />
+                <MudTextField @bind-Value="_settings.AlertWebhookUrl" Label="@L["Webhook-URL"]" Class="mt-2" />
+                <MudNumericField @bind-Value="_settings.WarnAfterDays" Label="@L["Warnen wenn letztes Backup älter als (Tage)"]" Min="1" Class="mt-2" />
             </MudExpansionPanel>
         </MudExpansionPanels>
 
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveSettingsAsync" Disabled="@_saving" Class="mt-4">
-            Speichern
+            @L["Speichern"]
         </MudButton>
 
         <MudDivider Class="my-6" />
 
-        <MudText Typo="Typo.h6" Class="mb-2">Backup-Historie</MudText>
+        <MudText Typo="Typo.h6" Class="mb-2">@L["Backup-Historie"]</MudText>
         <MudTable Items="@_history" Hover="true" Dense="true" Class="mb-4">
             <HeaderContent>
-                <MudTh>Gestartet</MudTh>
-                <MudTh>Ziel</MudTh>
-                <MudTh>Datei</MudTh>
-                <MudTh>Typ</MudTh>
-                <MudTh>Größe</MudTh>
-                <MudTh>Status</MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh>@L["Gestartet"]</MudTh>
+                <MudTh>@L["Ziel"]</MudTh>
+                <MudTh>@L["Datei"]</MudTh>
+                <MudTh>@L["Typ"]</MudTh>
+                <MudTh>@L["Größe"]</MudTh>
+                <MudTh>@L["Status"]</MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
                 <MudTd>@context.StartedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</MudTd>
@@ -178,28 +178,28 @@
                     @switch (context.Status)
                     {
                         case BackupStatus.Success:
-                            <MudChip T="string" Color="Color.Success" Size="Size.Small">Erfolgreich</MudChip>
+                            <MudChip T="string" Color="Color.Success" Size="Size.Small">@L["Erfolgreich"]</MudChip>
                             break;
                         case BackupStatus.Failed:
                             <MudTooltip Text="@context.ErrorMessage">
-                                <MudChip T="string" Color="Color.Error" Size="Size.Small">Fehlgeschlagen</MudChip>
+                                <MudChip T="string" Color="Color.Error" Size="Size.Small">@L["Fehlgeschlagen"]</MudChip>
                             </MudTooltip>
                             break;
                         default:
-                            <MudChip T="string" Color="Color.Info" Size="Size.Small">Läuft</MudChip>
+                            <MudChip T="string" Color="Color.Info" Size="Size.Small">@L["Läuft"]</MudChip>
                             break;
                     }
                 </MudTd>
                 <MudTd Style="text-align: right">
                     @if (context.Status == BackupStatus.Success)
                     {
-                        <MudTooltip Text="Herunterladen">
+                        <MudTooltip Text="@L["Herunterladen"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Download" Size="Size.Small"
                                            Disabled="@(_downloadingFileName == context.FileName)"
                                            OnClick="@(() => DownloadAsync(context.BackupTargetId, context.FileName))" />
                         </MudTooltip>
                     }
-                    <MudTooltip Text="Löschen">
+                    <MudTooltip Text="@L["Löschen"]">
                         <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"
                                        Disabled="@(_deletingFileName == context.FileName)"
                                        OnClick="@(() => DeleteBackupFileAsync(context))" />
@@ -207,20 +207,20 @@
                 </MudTd>
             </RowTemplate>
             <NoRecordsContent>
-                <MudText Color="Color.Secondary">Noch keine Backups durchgeführt.</MudText>
+                <MudText Color="Color.Secondary">@L["Noch keine Backups durchgeführt."]</MudText>
             </NoRecordsContent>
         </MudTable>
 
         <MudDivider Class="my-6" />
 
-        <MudText Typo="Typo.h6" Class="mb-2">Wiederherstellen</MudText>
+        <MudText Typo="Typo.h6" Class="mb-2">@L["Wiederherstellen"]</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-            Öffnet einen Dialog zur Auswahl von Ziel, Backup-Datei und Bestätigung.
+            @L["Öffnet einen Dialog zur Auswahl von Ziel, Backup-Datei und Bestätigung."]
         </MudText>
 
         <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Filled.Restore"
                    OnClick="OpenRestoreDialogAsync">
-            Backup wiederherstellen
+            @L["Backup wiederherstellen"]
         </MudButton>
     }
 </MudContainer>

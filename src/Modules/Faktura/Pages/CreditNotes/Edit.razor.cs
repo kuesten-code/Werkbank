@@ -94,7 +94,7 @@ public partial class Edit
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden: {0}", ex.Message];
         }
         finally
         {
@@ -321,7 +321,7 @@ public partial class Edit
         if (_selectedCustomer == null)
         {
             _customerError = true;
-            _customerErrorText = "Kunde auswählen";
+            _customerErrorText = L["Kunde auswählen"];
 
             if (_customerAuto is not null)
                 await _customerAuto.FocusAsync();
@@ -333,19 +333,19 @@ public partial class Edit
         var nonHeaderItems = _invoice.Items.Where(i => !i.IsHeader).ToList();
         if (nonHeaderItems.Count == 0 || nonHeaderItems.All(i => string.IsNullOrWhiteSpace(i.Description)))
         {
-            _errorMessage = "Mindestens eine Position angeben.";
+            _errorMessage = L["Mindestens eine Position angeben."];
             return;
         }
 
         if (nonHeaderItems.Any(i => i.Quantity <= 0))
         {
-            _errorMessage = "Menge muss > 0 sein.";
+            _errorMessage = L["Menge muss > 0 sein."];
             return;
         }
 
         if (nonHeaderItems.Any(i => i.UnitPrice == 0))
         {
-            _errorMessage = "Einzelpreis muss größer als 0 sein.";
+            _errorMessage = L["Einzelpreis muss größer als 0 sein."];
             return;
         }
 
@@ -356,13 +356,13 @@ public partial class Edit
         // Validate credit note date
         if (_invoiceDate == null)
         {
-            _errorMessage = "Gutschriftdatum fehlt.";
+            _errorMessage = L["Gutschriftdatum fehlt."];
             return;
         }
 
         if (_invoiceDate.Value > DateTime.Today)
         {
-            _errorMessage = "Gutschriftdatum darf nicht in der Zukunft liegen.";
+            _errorMessage = L["Gutschriftdatum darf nicht in der Zukunft liegen."];
             return;
         }
 
@@ -382,14 +382,16 @@ public partial class Edit
 
             await InvoiceService.UpdateAsync(_invoice);
 
-            var statusText = asDraft ? "als Entwurf gespeichert" : "versendet";
-            Snackbar.Add($"Gutschrift {_invoice.InvoiceNumber} wurde {statusText}.", Severity.Success);
+            var message = asDraft
+                ? L["Gutschrift {0} wurde als Entwurf gespeichert.", _invoice.InvoiceNumber]
+                : L["Gutschrift {0} wurde versendet.", _invoice.InvoiceNumber];
+            Snackbar.Add(message, Severity.Success);
 
             NavigationManager.NavigateTo($"/faktura/credit-notes/details/{_invoice.Id}");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {
@@ -411,13 +413,13 @@ public partial class Edit
             var extension = Path.GetExtension(file.Name);
             if (!AllowedAttachmentExtensions.Contains(extension))
             {
-                Snackbar.Add($"Dateityp nicht erlaubt: {file.Name}", Severity.Error);
+                Snackbar.Add(L["Dateityp nicht erlaubt: {0}", file.Name], Severity.Error);
                 continue;
             }
 
             if (file.Size > MaxAttachmentSize)
             {
-                Snackbar.Add($"Datei zu groß: {file.Name}", Severity.Error);
+                Snackbar.Add(L["Datei zu groß: {0}", file.Name], Severity.Error);
                 continue;
             }
 
@@ -438,7 +440,7 @@ public partial class Edit
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Upload: {file.Name} ({ex.Message})", Severity.Error);
+                Snackbar.Add(L["Fehler beim Upload: {0} ({1})", file.Name, ex.Message], Severity.Error);
             }
         }
     }

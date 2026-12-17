@@ -40,7 +40,7 @@ public partial class Historie
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -57,12 +57,12 @@ public partial class Historie
             var bytes    = await ExportService.ExportBuchungsstapelAsync(von, bis, CurrentUserAccessor.Get().UserId);
             var fileName = $"EXTF_Buchungsstapel_{von:yyyy}_{GetQuartal(von, bis)}.csv";
             await DownloadAsync(bytes, fileName, "text/csv");
-            Snackbar.Add($"DATEV-Export erstellt: {fileName}", Severity.Success);
+            Snackbar.Add(L["DATEV-Export erstellt: {0}", fileName], Severity.Success);
             await LoadAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -79,12 +79,12 @@ public partial class Historie
             var bytes    = await ExportService.ExportBelegeAsync(von, bis, CurrentUserAccessor.Get().UserId);
             var fileName = $"Belege_{von:yyyy}_{GetQuartal(von, bis)}.zip";
             await DownloadAsync(bytes, fileName, "application/zip");
-            Snackbar.Add($"Belege-Export erstellt: {fileName}", Severity.Success);
+            Snackbar.Add(L["Belege-Export erstellt: {0}", fileName], Severity.Success);
             await LoadAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -117,10 +117,10 @@ public partial class Historie
         };
     }
 
-    private static string GetZeitraumLabel(DateOnly von, DateOnly bis)
+    private string GetZeitraumLabel(DateOnly von, DateOnly bis)
     {
         if (von.Month == 1 && von.Day == 1 && bis.Month == 12 && bis.Day == 31)
-            return $"Gesamtjahr {von.Year}";
+            return L["Gesamtjahr {0}", von.Year];
         if (bis.Month - von.Month == 2 && von.Day == 1)
             return $"Q{(von.Month - 1) / 3 + 1} {von.Year}";
         return string.Empty;
@@ -133,9 +133,9 @@ public partial class Historie
         _             => $"{bytes / (1024.0 * 1024):N1} MB"
     };
 
-    private static string GetDatevTooltip(DateOnly von, DateOnly bis)
-        => "DATEV-Export für " + von.ToString("dd.MM.yy") + "–" + bis.ToString("dd.MM.yy") + " erneut erstellen";
+    private string GetDatevTooltip(DateOnly von, DateOnly bis)
+        => L["DATEV-Export für "] + von.ToString("dd.MM.yy") + "–" + bis.ToString("dd.MM.yy") + L[" erneut erstellen"];
 
-    private static string GetBelegeTooltip(DateOnly von, DateOnly bis)
-        => "Belege-ZIP für " + von.ToString("dd.MM.yy") + "–" + bis.ToString("dd.MM.yy") + " erneut erstellen";
+    private string GetBelegeTooltip(DateOnly von, DateOnly bis)
+        => L["Belege-ZIP für "] + von.ToString("dd.MM.yy") + "–" + bis.ToString("dd.MM.yy") + L[" erneut erstellen"];
 }

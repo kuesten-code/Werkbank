@@ -7,14 +7,14 @@
 @inject Kuestencode.Core.Interfaces.ICompanyService CompanyService
 @inject ISnackbar Snackbar
 
-<PageTitle>Einstellungen | Authentifizierung - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | Authentifizierung - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
     <MudPaper Elevation="2" Class="pa-4">
-        <MudText Typo="Typo.h4" GutterBottom="true">Einstellungen | Authentifizierung</MudText>
+        <MudText Typo="Typo.h4" GutterBottom="true">@L["Einstellungen | Authentifizierung"]</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-            Konfigurieren Sie die Benutzeranmeldung für die Werkbank.
+            @L["Konfigurieren Sie die Benutzeranmeldung für die Werkbank."]
         </MudText>
 
         @if (_loading)
@@ -31,52 +31,52 @@
             @if (_settings.AuthEnabled)
             {
                 <MudAlert Severity="Severity.Success" Class="mb-4">
-                    Authentifizierung ist aktiviert. Benutzer müssen sich anmelden.
+                    @L["Authentifizierung ist aktiviert. Benutzer müssen sich anmelden."]
                 </MudAlert>
             }
             else
             {
                 <MudAlert Severity="Severity.Info" Class="mb-4">
-                    Authentifizierung ist deaktiviert. Alle Benutzer haben vollen Zugriff.
+                    @L["Authentifizierung ist deaktiviert. Alle Benutzer haben vollen Zugriff."]
                 </MudAlert>
             }
 
-            <MudText Typo="Typo.h6" Class="mt-4 mb-2">Basis-URL</MudText>
+            <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["Basis-URL"]</MudText>
             <MudGrid>
                 <MudItem xs="12">
-                    <MudTextField Label="Basis-URL der Werkbank"
+                    <MudTextField Label="@L["Basis-URL der Werkbank"]"
                                  @bind-Value="_settings.BaseUrl"
                                  Placeholder="https://werkbank.example.com"
-                                 HelperText="Wird für Einladungs- und Passwort-Reset-Links benötigt. Muss mit http:// oder https:// beginnen."
+                                 HelperText="@L["Wird für Einladungs- und Passwort-Reset-Links benötigt. Muss mit http:// oder https:// beginnen."]"
                                  Required="true" />
                 </MudItem>
             </MudGrid>
 
-            <MudText Typo="Typo.h6" Class="mt-6 mb-2">Anmeldung</MudText>
+            <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Anmeldung"]</MudText>
 
             @if (!_canEnableAuth && !_settings.AuthEnabled)
             {
                 <MudAlert Severity="Severity.Warning" Class="mb-4">
-                    Authentifizierung kann erst aktiviert werden, wenn folgende Voraussetzungen erfüllt sind:
+                    @L["Authentifizierung kann erst aktiviert werden, wenn folgende Voraussetzungen erfüllt sind:"]
                 </MudAlert>
 
                 <MudList T="string" Dense="true" Class="mb-4">
                     @if (!_hasBaseUrl)
                     {
                         <MudListItem Icon="@Icons.Material.Filled.Close" IconColor="Color.Error">
-                            Basis-URL muss gesetzt sein
+                            @L["Basis-URL muss gesetzt sein"]
                         </MudListItem>
                     }
                     @if (!_hasSmtp)
                     {
                         <MudListItem Icon="@Icons.Material.Filled.Close" IconColor="Color.Error">
-                            SMTP muss konfiguriert sein (unter Email Versand)
+                            @L["SMTP muss konfiguriert sein (unter Email Versand)"]
                         </MudListItem>
                     }
                     @if (!_hasAdmin)
                     {
                         <MudListItem Icon="@Icons.Material.Filled.Close" IconColor="Color.Error">
-                            Mindestens ein Admin-Benutzer muss das Setup abgeschlossen haben
+                            @L["Mindestens ein Admin-Benutzer muss das Setup abgeschlossen haben"]
                         </MudListItem>
                     }
                 </MudList>
@@ -86,7 +86,7 @@
                 <MudItem xs="12">
                     <MudSwitch T="bool" @bind-Value="_settings.AuthEnabled"
                               Color="Color.Primary"
-                              Label="@(_settings.AuthEnabled ? "Authentifizierung aktiviert" : "Authentifizierung deaktiviert")"
+                              Label="@(_settings.AuthEnabled ? L["Authentifizierung aktiviert"] : L["Authentifizierung deaktiviert"])"
                               Disabled="@(!_canEnableAuth && !_settings.AuthEnabled)" />
                 </MudItem>
             </MudGrid>
@@ -94,8 +94,7 @@
             @if (_settings.AuthEnabled)
             {
                 <MudAlert Severity="Severity.Warning" Class="mt-4">
-                    <strong>Achtung:</strong> Wenn die Authentifizierung aktiviert ist, müssen sich alle Benutzer anmelden.
-                    Stellen Sie sicher, dass mindestens ein Admin-Benutzer Zugang hat, bevor Sie diese Einstellung ändern.
+                    <strong>@L["Achtung:"]</strong> @L["Wenn die Authentifizierung aktiviert ist, müssen sich alle Benutzer anmelden. Stellen Sie sicher, dass mindestens ein Admin-Benutzer Zugang hat, bevor Sie diese Einstellung ändern."]
                 </MudAlert>
             }
 
@@ -105,11 +104,11 @@
                     @if (_saving)
                     {
                         <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                        <MudText Class="ms-2">Speichern...</MudText>
+                        <MudText Class="ms-2">@L["Speichern..."]</MudText>
                     }
                     else
                     {
-                        <MudText>Speichern</MudText>
+                        <MudText>@L["Speichern"]</MudText>
                     }
                 </MudButton>
             </MudStack>
@@ -149,7 +148,7 @@
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden: {0}", ex.Message];
         }
         finally
         {
@@ -176,7 +175,7 @@
                 _hasSmtp = await CompanyService.IsEmailConfiguredAsync();
                 if (!_hasSmtp)
                 {
-                    _errorMessage = "SMTP muss konfiguriert sein, bevor Auth aktiviert werden kann.";
+                    _errorMessage = L["SMTP muss konfiguriert sein, bevor Auth aktiviert werden kann."];
                     return;
                 }
 
@@ -184,7 +183,7 @@
                 _hasAdmin = members.Any(m => m.Role == UserRole.Admin && m.HasCompletedSetup);
                 if (!_hasAdmin)
                 {
-                    _errorMessage = "Mindestens ein Admin-Benutzer muss das Setup abgeschlossen haben.";
+                    _errorMessage = L["Mindestens ein Admin-Benutzer muss das Setup abgeschlossen haben."];
                     return;
                 }
             }
@@ -194,12 +193,12 @@
                          (_settings.BaseUrl.StartsWith("http://") || _settings.BaseUrl.StartsWith("https://"));
 
             await SettingsService.UpdateSettingsAsync(_settings);
-            Snackbar.Add("Authentifizierungs-Einstellungen gespeichert.", Severity.Success);
+            Snackbar.Add(L["Authentifizierungs-Einstellungen gespeichert."], Severity.Success);
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
         finally
         {

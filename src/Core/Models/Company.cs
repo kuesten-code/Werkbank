@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Kuestencode.Core.Enums;
 using Kuestencode.Core.Validation;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Core.Models;
 
@@ -13,7 +14,7 @@ public class Company : BaseEntity, IValidatableObject
 {
     // === Grunddaten ===
 
-    [Required(ErrorMessage = "Vollständiger Name ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.VollstaendigerNameIstErforderlich))]
     [MaxLength(200)]
     [FullName]
     public string OwnerFullName { get; set; } = string.Empty;
@@ -21,20 +22,20 @@ public class Company : BaseEntity, IValidatableObject
     [MaxLength(200)]
     public string? BusinessName { get; set; }
 
-    [Required(ErrorMessage = "Adresse ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.AdresseIstErforderlich))]
     [MaxLength(500)]
     public string Address { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "PLZ ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PLZIstErforderlich))]
     [GermanPostalCode]
     [MaxLength(10)]
     public string PostalCode { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Stadt ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.StadtIstErforderlich))]
     [MaxLength(100)]
     public string City { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Land ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.LandIstErforderlich))]
     [MaxLength(100)]
     public string Country { get; set; } = "Deutschland";
 
@@ -50,11 +51,11 @@ public class Company : BaseEntity, IValidatableObject
 
     // === Bankverbindung ===
 
-    [Required(ErrorMessage = "Bankname ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BanknameIstErforderlich))]
     [MaxLength(100)]
     public string BankName { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "IBAN ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.IBANIstErforderlich))]
     [Iban]
     [MaxLength(50)]
     public string BankAccount { get; set; } = string.Empty;
@@ -67,8 +68,8 @@ public class Company : BaseEntity, IValidatableObject
 
     // === Kontakt ===
 
-    [Required(ErrorMessage = "Email ist erforderlich")]
-    [EmailAddress(ErrorMessage = "Ungültige Email-Adresse")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EmailIstErforderlich))]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.UngueltigeEmailAdresse))]
     [MaxLength(100)]
     public string Email { get; set; } = string.Empty;
 
@@ -76,7 +77,7 @@ public class Company : BaseEntity, IValidatableObject
     public string? Phone { get; set; }
 
     [MaxLength(200)]
-    [Url(ErrorMessage = "Ungültige URL")]
+    [Url(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.UngueltigeURL))]
     public string? Website { get; set; }
 
     // === Rechnungseinstellungen ===
@@ -113,7 +114,7 @@ public class Company : BaseEntity, IValidatableObject
     [MaxLength(500)]
     public string? SmtpPassword { get; set; }
 
-    [EmailAddress(ErrorMessage = "Ungültige Email-Adresse")]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.UngueltigeEmailAdresse))]
     [MaxLength(200)]
     public string? EmailSenderEmail { get; set; }
 
@@ -138,6 +139,12 @@ public class Company : BaseEntity, IValidatableObject
 
     [MaxLength(500)]
     public string? EmailClosing { get; set; }
+
+    [MaxLength(500)]
+    public string? EmailGreetingEn { get; set; }
+
+    [MaxLength(500)]
+    public string? EmailClosingEn { get; set; }
 
     // === PDF Design Settings ===
 
@@ -166,6 +173,26 @@ public class Company : BaseEntity, IValidatableObject
 
     [MaxLength(500)]
     public string? PdfCreditNotePaymentNotice { get; set; }
+
+    // === Englische Fassungen für Kunden mit Belegsprache Englisch (leer = eingebauter englischer Standardtext) ===
+
+    [MaxLength(500)]
+    public string? PdfHeaderTextEn { get; set; }
+
+    [MaxLength(1000)]
+    public string? PdfFooterTextEn { get; set; }
+
+    [MaxLength(500)]
+    public string? PdfPaymentNoticeEn { get; set; }
+
+    [MaxLength(500)]
+    public string? PdfCreditNoteHeaderTextEn { get; set; }
+
+    [MaxLength(1000)]
+    public string? PdfCreditNoteFooterTextEn { get; set; }
+
+    [MaxLength(500)]
+    public string? PdfCreditNotePaymentNoticeEn { get; set; }
 
     // === Weitere Bankverbindungen ===
 

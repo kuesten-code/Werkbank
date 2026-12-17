@@ -19,6 +19,7 @@ using Kuestencode.Shared.ApiClients;
 using Kuestencode.Shared.Contracts.Acta;
 using Kuestencode.Shared.Contracts.Rapport;
 using Kuestencode.Shared.Contracts.Recepta;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Faktura.Pages.Invoices;
 
@@ -69,7 +70,7 @@ public partial class Edit
     private DateTime? _timesheetFromDate;
     private DateTime? _timesheetToDate;
     private decimal? _timesheetHourlyRate;
-    private string _timesheetTitle = "Tätigkeitsnachweis";
+    private string _timesheetTitle = string.Empty;
     private string? _timesheetFileName;
     private TimesheetAttachmentFormat _timesheetFormat = TimesheetAttachmentFormat.Pdf;
     private bool _timesheetGenerating;
@@ -127,7 +128,7 @@ public partial class Edit
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden: {0}", ex.Message];
         }
         finally
         {
@@ -407,7 +408,7 @@ public partial class Edit
         if (_selectedCustomer == null)
         {
             _customerError = true;
-            _customerErrorText = "Kunde auswählen";
+            _customerErrorText = L["Kunde auswählen"];
 
             if (_customerAuto is not null)
                 await _customerAuto.FocusAsync();
@@ -419,26 +420,26 @@ public partial class Edit
         var nonHeaderItems = _invoice.Items.Where(i => !i.IsHeader).ToList();
         if (nonHeaderItems.Count == 0 || nonHeaderItems.All(i => string.IsNullOrWhiteSpace(i.Description)))
         {
-            _errorMessage = "Mindestens eine Position angeben.";
+            _errorMessage = L["Mindestens eine Position angeben."];
             return;
         }
 
         if (nonHeaderItems.Any(i => i.Quantity <= 0))
         {
-            _errorMessage = "Menge muss > 0 sein.";
+            _errorMessage = L["Menge muss > 0 sein."];
             return;
         }
 
         // Validate invoice date
         if (_invoiceDate == null)
         {
-            _errorMessage = "Rechnungsdatum fehlt.";
+            _errorMessage = L["Rechnungsdatum fehlt."];
             return;
         }
 
         if (_invoiceDate.Value > DateTime.Today)
         {
-            _errorMessage = "Rechnungsdatum darf nicht in der Zukunft liegen.";
+            _errorMessage = L["Rechnungsdatum darf nicht in der Zukunft liegen."];
             return;
         }
 
@@ -473,14 +474,16 @@ public partial class Edit
             await InvoiceService.UpdateAsync(_invoice);
             await MarkPendingReceiptAttachmentsAsync();
 
-            var statusText = asDraft ? "als Entwurf gespeichert" : "versendet";
-            Snackbar.Add($"Faktura {_invoice.InvoiceNumber} wurde {statusText}.", Severity.Success);
+            var message = asDraft
+                ? L["Faktura {0} wurde als Entwurf gespeichert.", _invoice.InvoiceNumber]
+                : L["Faktura {0} wurde versendet.", _invoice.InvoiceNumber];
+            Snackbar.Add(message, Severity.Success);
 
             NavigationManager.NavigateTo($"/faktura/invoices/details/{_invoice.Id}");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {
@@ -502,13 +505,13 @@ public partial class Edit
             var extension = Path.GetExtension(file.Name);
             if (!AllowedAttachmentExtensions.Contains(extension))
             {
-                Snackbar.Add($"Dateityp nicht erlaubt: {file.Name}", Severity.Error);
+                Snackbar.Add(L["Dateityp nicht erlaubt: {0}", file.Name], Severity.Error);
                 continue;
             }
 
             if (file.Size > MaxAttachmentSize)
             {
-                Snackbar.Add($"Datei zu groß: {file.Name}", Severity.Error);
+                Snackbar.Add(L["Datei zu groß: {0}", file.Name], Severity.Error);
                 continue;
             }
 
@@ -529,7 +532,7 @@ public partial class Edit
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Upload: {file.Name} ({ex.Message})", Severity.Error);
+                Snackbar.Add(L["Fehler beim Upload: {0} ({1})", file.Name, ex.Message], Severity.Error);
             }
         }
     }
@@ -539,7 +542,7 @@ public partial class Edit
         var ok = await EnsureTimesheetAttachmentAsync();
         if (ok)
         {
-            Snackbar.Add("Tätigkeitsnachweis wurde als Anhang hinzugefügt.", Severity.Success);
+            Snackbar.Add(L["Tätigkeitsnachweis wurde als Anhang hinzugefügt."], Severity.Success);
         }
     }
 
@@ -552,13 +555,13 @@ public partial class Edit
 
         if (!_rapportAvailable)
         {
-            Snackbar.Add("Rapport Modul ist nicht registriert. Tätigkeitsnachweis kann nicht angehängt werden.", Severity.Warning);
+            Snackbar.Add(L["Rapport Modul ist nicht registriert. Tätigkeitsnachweis kann nicht angehängt werden."], Severity.Warning);
             return false;
         }
 
         if (_invoice == null || _selectedCustomer == null)
         {
-            Snackbar.Add("Bitte zuerst einen Kunden auswählen.", Severity.Warning);
+            Snackbar.Add(L["Bitte zuerst einen Kunden auswählen."], Severity.Warning);
             return false;
         }
 
@@ -569,7 +572,7 @@ public partial class Edit
 
         if (!_timesheetFromDate.HasValue || !_timesheetToDate.HasValue)
         {
-            Snackbar.Add("Bitte einen Zeitraum für den Tätigkeitsnachweis auswählen.", Severity.Warning);
+            Snackbar.Add(L["Bitte einen Zeitraum für den Tätigkeitsnachweis auswählen."], Severity.Warning);
             return false;
         }
 
@@ -601,7 +604,7 @@ public partial class Edit
                 contentType = "application/pdf";
             }
 
-            var fileName = BuildTimesheetFileName(request, _selectedCustomer.Name, _timesheetFormat);
+            var fileName = BuildTimesheetFileName(request, _selectedCustomer, _timesheetFormat);
 
             _invoice.Attachments.Add(new InvoiceAttachment
             {
@@ -616,7 +619,7 @@ public partial class Edit
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Erstellen des Tätigkeitsnachweises: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Erstellen des Tätigkeitsnachweises: {0}", ex.Message], Severity.Error);
             return false;
         }
         finally
@@ -630,7 +633,7 @@ public partial class Edit
         var ok = await EnsureReceiptAttachmentAsync();
         if (ok)
         {
-            Snackbar.Add("Belegliste wurde als Anhang hinzugefügt.", Severity.Success);
+            Snackbar.Add(L["Belegliste wurde als Anhang hinzugefügt."], Severity.Success);
         }
     }
 
@@ -735,7 +738,7 @@ public partial class Edit
         var markSuccess = await ReceptaApiClient.MarkDocumentsAsAttachedAsync(ids);
         if (!markSuccess)
         {
-            Snackbar.Add("Belege konnten nicht als angehängt markiert werden. Bitte erneut versuchen.", Severity.Warning);
+            Snackbar.Add(L["Belege konnten nicht als angehängt markiert werden. Bitte erneut versuchen."], Severity.Warning);
         }
     }
 
@@ -861,7 +864,7 @@ public partial class Edit
             string.Equals(a.FileName, fileName, StringComparison.OrdinalIgnoreCase));
     }
 
-    private static string BuildTimesheetFileName(TimesheetExportRequestDto request, string customerName, TimesheetAttachmentFormat format)
+    private static string BuildTimesheetFileName(TimesheetExportRequestDto request, Customer customer, TimesheetAttachmentFormat format)
     {
         var extension = format == TimesheetAttachmentFormat.Csv ? ".csv" : ".pdf";
 
@@ -876,9 +879,11 @@ public partial class Edit
             return SanitizeFileName(raw);
         }
 
-        var title = string.IsNullOrWhiteSpace(request.Title) ? "Tätigkeitsnachweis" : request.Title.Trim();
+        var title = string.IsNullOrWhiteSpace(request.Title)
+            ? DocumentLocalizer.For(customer.DocumentLanguage)["Tätigkeitsnachweis"]
+            : request.Title.Trim();
         var period = request.From.ToString("yyyy-MM", CultureInfo.InvariantCulture);
-        var baseName = $"{title}_{customerName}_{period}{extension}";
+        var baseName = $"{title}_{customer.Name}_{period}{extension}";
         return SanitizeFileName(baseName);
     }
 

@@ -10,7 +10,7 @@
 @inject IVeraeusserungService VeraeusserungService
 @inject IUebergabeprotokollService ProtokollService
 
-<PageTitle>Locatio – @_einheit?.Bezeichnung</PageTitle>
+<PageTitle>@L["Locatio – {0}", _einheit?.Bezeichnung ?? string.Empty]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
     @if (_einheit == null)
@@ -21,7 +21,7 @@
     {
         <MudBreadcrumbs Items="@(new List<BreadcrumbItem>
         {
-            new("Übersicht", href: "./"),
+            new(L["Übersicht"], href: "./"),
             new(_einheit.Gebaeude!.Name, href: $"gebaeude/{_einheit.GebaeudeId}"),
             new(_einheit.Bezeichnung, href: null, disabled: true)
         })" />
@@ -29,26 +29,26 @@
         <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4" Wrap="Wrap.Wrap">
             <MudStack Row="true" AlignItems="AlignItems.Center">
                 <MudText Typo="Typo.h4">@_einheit.Bezeichnung</MudText>
-                <MudChip T="string" Color="@GebaeudeDetail.StatusFarbe(_einheit.Status)">@_einheit.Status.Anzeigename()</MudChip>
+                <MudChip T="string" Color="@GebaeudeDetail.StatusFarbe(_einheit.Status)">@L[_einheit.Status.Anzeigename()]</MudChip>
                 <MudChip T="string" Variant="Variant.Outlined">@_einheit.Art</MudChip>
             </MudStack>
             <MudStack Row="true" Spacing="2">
-                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Edit" OnClick="BearbeitenAsync">Bearbeiten</MudButton>
+                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Edit" OnClick="BearbeitenAsync">@L["Bearbeiten"]</MudButton>
                 @if (_einheit.Status == EinheitStatus.Veraeussert)
                 {
                     <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Calculate"
-                               Href="@($"veraeusserungsgewinn/einheit/{Id}")">Veräußerungsgewinn</MudButton>
+                               Href="@($"veraeusserungsgewinn/einheit/{Id}")">@L["Veräußerungsgewinn"]</MudButton>
                 }
                 else if (_einheit.IstEigentum)
                 {
-                    <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Filled.Sell" OnClick="VeraeussernAsync">Einheit veräußern</MudButton>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Filled.Sell" OnClick="VeraeussernAsync">@L["Einheit veräußern"]</MudButton>
                 }
             </MudStack>
         </MudStack>
 
         @if (_einheit.GesperrtAb is { } gesperrt)
         {
-            <MudAlert Severity="Severity.Info" Class="mb-3">Veräußert zum @Datum(gesperrt) – Buchungen ab diesem Datum sind gesperrt.</MudAlert>
+            <MudAlert Severity="Severity.Info" Class="mb-3">@L["Veräußert zum {0} – Buchungen ab diesem Datum sind gesperrt.", Datum(gesperrt)]</MudAlert>
         }
 
         <MudGrid Class="mb-2">
@@ -56,40 +56,40 @@
                 <MudPaper Class="pa-4" Elevation="1">
                     <MudSimpleTable Dense="true" Elevation="0">
                         <tbody>
-                            <tr><td>Fläche</td><td>@Flaeche(_einheit.Flaeche)</td></tr>
+                            <tr><td>@L["Fläche"]</td><td>@Flaeche(_einheit.Flaeche)</td></tr>
                             @if (_einheit.Status == EinheitStatus.Fremdeigentum)
                             {
-                                <tr><td colspan="2">Fremdeigentum – gehört anderen Eigentümern. Keine Einnahmen, Kosten oder AfA.</td></tr>
+                                <tr><td colspan="2">@L["Fremdeigentum – gehört anderen Eigentümern. Keine Einnahmen, Kosten oder AfA."]</td></tr>
                             }
                             else
                             {
-                                <tr><td>Mieter</td><td>@(_einheit.Mieter ?? "–")</td></tr>
-                                <tr><td>Vertrag</td><td>@Datum(_einheit.VertragsBeginn) bis @Datum(_einheit.VertragsEnde)</td></tr>
-                                <tr><td>@(_einheit.IstUstPflichtig ? "Kaltmiete netto" : "Bruttokaltmiete")</td><td>@Euro(_einheit.Kaltmiete)</td></tr>
-                                <tr><td>NK-Vorauszahlung</td><td>@Euro(_einheit.NebenkostenVorauszahlung)</td></tr>
+                                <tr><td>@L["Mieter"]</td><td>@(_einheit.Mieter ?? "–")</td></tr>
+                                <tr><td>@L["Vertrag"]</td><td>@L["{0} bis {1}", Datum(_einheit.VertragsBeginn), Datum(_einheit.VertragsEnde)]</td></tr>
+                                <tr><td>@(_einheit.IstUstPflichtig ? L["Kaltmiete netto"] : L["Bruttokaltmiete"])</td><td>@Euro(_einheit.Kaltmiete)</td></tr>
+                                <tr><td>@L["NK-Vorauszahlung"]</td><td>@Euro(_einheit.NebenkostenVorauszahlung)</td></tr>
                                 @if (_einheit.Art == EinheitArt.Gewerbe)
                                 {
-                                    <tr><td>Umsatzsteuer-Option</td><td>@(_einheit.UstOption ? $"ja, {_einheit.UstSatz:0.##} %" : "nein")</td></tr>
-                                    <tr><td>Monatsmiete netto / brutto</td><td>@Euro(_einheit.MonatsmieteNetto) / @Euro(_einheit.MonatsmieteBrutto)</td></tr>
+                                    <tr><td>@L["Umsatzsteuer-Option"]</td><td>@(_einheit.UstOption ? L["ja, {0:0.##} %", _einheit.UstSatz] : "nein")</td></tr>
+                                    <tr><td>@L["Monatsmiete netto / brutto"]</td><td>@Euro(_einheit.MonatsmieteNetto) / @Euro(_einheit.MonatsmieteBrutto)</td></tr>
                                 }
-                                <tr><td>Miteigentumsanteil</td><td>@(_einheit.Miteigentumsanteil ?? "noch offen")</td></tr>
+                                <tr><td>@L["Miteigentumsanteil"]</td><td>@(_einheit.Miteigentumsanteil ?? L["noch offen"])</td></tr>
                                 @if (_grundlage == null)
                                 {
-                                    <tr><td>Anschaffung / AfA</td><td>@KeineGrundlageText</td></tr>
+                                    <tr><td>@L["Anschaffung / AfA"]</td><td>@KeineGrundlageText</td></tr>
                                 }
                                 else
                                 {
-                                    <tr><td>Anschaffung</td><td>@Datum(_grundlage.AnschaffungsDatum) · @Euro(_grundlage.Anschaffungskosten) gesamt@(AnteilText)</td></tr>
-                                    <tr><td>AfA</td><td>@_grundlage.AfaSatz.ToString("0.##") % p. a. auf @Euro(_grundlage.AfaBasis)</td></tr>
+                                    <tr><td>@L["Anschaffung"]</td><td>@L["{0} · {1} gesamt{2}", Datum(_grundlage.AnschaffungsDatum), Euro(_grundlage.Anschaffungskosten), AnteilText]</td></tr>
+                                    <tr><td>@L["AfA"]</td><td>@L["{0} % p. a. auf {1}", _grundlage.AfaSatz.ToString("0.##"), Euro(_grundlage.AfaBasis)]</td></tr>
                                 }
                                 @if (_einheit.VerkaufsDatum.HasValue)
                                 {
-                                    <tr><td>Veräußerung</td><td>@Datum(_einheit.VerkaufsDatum) · Preis @Euro(_einheit.Veraeusserungspreis ?? 0) · Kosten @Euro(_einheit.Veraeusserungskosten ?? 0)</td></tr>
+                                    <tr><td>@L["Veräußerung"]</td><td>@L["{0} · Preis {1} · Kosten {2}", Datum(_einheit.VerkaufsDatum), Euro(_einheit.Veraeusserungspreis ?? 0), Euro(_einheit.Veraeusserungskosten ?? 0)]</td></tr>
                                 }
                             }
                             @if (!string.IsNullOrWhiteSpace(_einheit.Notizen))
                             {
-                                <tr><td>Notizen</td><td style="white-space:pre-line">@_einheit.Notizen</td></tr>
+                                <tr><td>@L["Notizen"]</td><td style="white-space:pre-line">@_einheit.Notizen</td></tr>
                             }
                         </tbody>
                     </MudSimpleTable>
@@ -97,18 +97,18 @@
             </MudItem>
             <MudItem xs="12" md="4">
                 <MudPaper Class="pa-4" Elevation="1">
-                    <MudText Typo="Typo.subtitle2" Class="mb-2">Grundriss</MudText>
+                    <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Grundriss"]</MudText>
                     @if (_einheit.GrundrissId.HasValue)
                     {
                         <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Map" Href="@($"api/locatio/dokumente/{_einheit.GrundrissId}")" Target="_blank">
-                            Grundriss öffnen
+                            @L["Grundriss öffnen"]
                         </MudButton>
                     }
                     else
                     {
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Kein Grundriss hinterlegt.</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Kein Grundriss hinterlegt."]</MudText>
                     }
-                    <DateiAuswahl Label="@(_einheit.GrundrissId.HasValue ? "Grundriss ersetzen" : "Grundriss hochladen")" ValueChanged="GrundrissHochladenAsync" />
+                    <DateiAuswahl Label="@(_einheit.GrundrissId.HasValue ? L["Grundriss ersetzen"] : L["Grundriss hochladen"])" ValueChanged="GrundrissHochladenAsync" />
                 </MudPaper>
             </MudItem>
         </MudGrid>
@@ -116,7 +116,7 @@
         @if (_einheit.Status != EinheitStatus.Fremdeigentum)
         {
             <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="Jahr" Dense="true" Variant="Variant.Outlined" Style="max-width:140px">
+                <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="@L["Jahr"]" Dense="true" Variant="Variant.Outlined" Style="max-width:140px">
                     @foreach (var jahr in Enumerable.Range(DateTime.Today.Year - 5, 6).Reverse())
                     {
                         <MudSelectItem T="int" Value="jahr">@jahr</MudSelectItem>
@@ -125,28 +125,28 @@
             </MudStack>
 
             <MudTabs Elevation="1" Rounded="true" PanelClass="pa-4">
-                <MudTabPanel Text="Mieteingänge">
+                <MudTabPanel Text="@L["Mieteingänge"]">
                     <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => MieteingangAsync(null)">Mieteingang erfassen</MudButton>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => MieteingangAsync(null)">@L["Mieteingang erfassen"]</MudButton>
                     </MudStack>
                     <MieteingangTabelle Eingaenge="_mieteingaenge" Bearbeiten="MieteingangAsync" Loeschen="MieteingangLoeschenAsync" />
                 </MudTabPanel>
 
-                <MudTabPanel Text="NK-Abrechnungen">
+                <MudTabPanel Text="@L["NK-Abrechnungen"]">
                     <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => NkAbrechnungAsync(null)">Abrechnung ablegen</MudButton>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => NkAbrechnungAsync(null)">@L["Abrechnung ablegen"]</MudButton>
                     </MudStack>
                     <MudTable T="Nebenkostenabrechnung" Items="_abrechnungen" Dense="true" Elevation="0">
                         <HeaderContent>
-                            <MudTh>Jahr</MudTh>
-                            <MudTh>Ergebnis</MudTh>
-                            <MudTh>Zahlungsdatum</MudTh>
-                            <MudTh>Notiz</MudTh>
+                            <MudTh>@L["Jahr"]</MudTh>
+                            <MudTh>@L["Ergebnis"]</MudTh>
+                            <MudTh>@L["Zahlungsdatum"]</MudTh>
+                            <MudTh>@L["Notiz"]</MudTh>
                             <MudTh></MudTh>
                         </HeaderContent>
                         <RowTemplate>
                             <MudTd>@context.Jahr</MudTd>
-                            <MudTd>@Euro(Math.Abs(context.Ergebnis)) @(context.Ergebnis >= 0 ? "Nachzahlung" : "Erstattung")</MudTd>
+                            <MudTd>@Euro(Math.Abs(context.Ergebnis)) @(context.Ergebnis >= 0 ? L["Nachzahlung"] : L["Erstattung"])</MudTd>
                             <MudTd>@Datum(context.Zahlungsdatum)</MudTd>
                             <MudTd>@context.Notiz</MudTd>
                             <MudTd Style="text-align:right; white-space:nowrap">
@@ -158,20 +158,20 @@
                                 <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => NkLoeschenAsync(context)" />
                             </MudTd>
                         </RowTemplate>
-                        <NoRecordsContent><MudText Color="Color.Secondary">Keine Abrechnungen abgelegt.</MudText></NoRecordsContent>
+                        <NoRecordsContent><MudText Color="Color.Secondary">@L["Keine Abrechnungen abgelegt."]</MudText></NoRecordsContent>
                     </MudTable>
                 </MudTabPanel>
 
-                <MudTabPanel Text="Übergabeprotokolle">
+                <MudTabPanel Text="@L["Übergabeprotokolle"]">
                     <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => ProtokollAsync(null)">Protokoll ablegen</MudButton>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => ProtokollAsync(null)">@L["Protokoll ablegen"]</MudButton>
                     </MudStack>
                     <MudTable T="Uebergabeprotokoll" Items="_protokolle" Dense="true" Elevation="0">
                         <HeaderContent>
-                            <MudTh>Datum</MudTh>
-                            <MudTh>Art</MudTh>
-                            <MudTh>Mieter</MudTh>
-                            <MudTh>Notiz</MudTh>
+                            <MudTh>@L["Datum"]</MudTh>
+                            <MudTh>@L["Art"]</MudTh>
+                            <MudTh>@L["Mieter"]</MudTh>
+                            <MudTh>@L["Notiz"]</MudTh>
                             <MudTh></MudTh>
                         </HeaderContent>
                         <RowTemplate>
@@ -185,37 +185,37 @@
                                 <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => ProtokollLoeschenAsync(context)" />
                             </MudTd>
                         </RowTemplate>
-                        <NoRecordsContent><MudText Color="Color.Secondary">Keine Übergabeprotokolle abgelegt.</MudText></NoRecordsContent>
+                        <NoRecordsContent><MudText Color="Color.Secondary">@L["Keine Übergabeprotokolle abgelegt."]</MudText></NoRecordsContent>
                     </MudTable>
                 </MudTabPanel>
 
-                <MudTabPanel Text="Kosten">
+                <MudTabPanel Text="@L["Kosten"]">
                     <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => KostenAsync(null)">Kosten erfassen</MudButton>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => KostenAsync(null)">@L["Kosten erfassen"]</MudButton>
                     </MudStack>
                     <KostenTabelle Kosten="_kosten" Bearbeiten="KostenAsync" Loeschen="KostenLoeschenAsync" />
                 </MudTabPanel>
 
-                <MudTabPanel Text="AfA">
+                <MudTabPanel Text="@L["AfA"]">
                     @if (_afa == null)
                     {
                         <MudText Color="Color.Secondary">
-                            Für @_jahr ist keine AfA anzusetzen. @(_grundlage == null ? KeineGrundlageText : "Die Einheit war in diesem Jahr nicht in unserem Eigentum.")
+                            @L["Für {0} ist keine AfA anzusetzen. {1}", _jahr, _grundlage == null ? KeineGrundlageText : L["Die Einheit war in diesem Jahr nicht in unserem Eigentum."]]
                         </MudText>
                     }
                     else
                     {
                         <MudText>
-                            @_afa.AfaSatz.ToString("0.##") % von @Euro(_afa.AfaBasis)@(AnteilText) für @_afa.Monate Monate = <strong>@Euro(_afa.Betrag)</strong>
-                            (bisher angesetzt: @Euro(_afa.BereitsAngesetzt))
+                            @L["{0} % von {1}{2} für {3} Monate =", _afa.AfaSatz.ToString("0.##"), Euro(_afa.AfaBasis), AnteilText, _afa.Monate] <strong>@Euro(_afa.Betrag)</strong>
+                            @L["(bisher angesetzt: {0})", Euro(_afa.BereitsAngesetzt)]
                         </MudText>
                         @if (_afa.BereitsGebucht)
                         {
-                            <MudAlert Severity="Severity.Success" Dense="true" Class="mt-2">AfA @_jahr ist gebucht.</MudAlert>
+                            <MudAlert Severity="Severity.Success" Dense="true" Class="mt-2">@L["AfA {0} ist gebucht.", _jahr]</MudAlert>
                         }
                         else
                         {
-                            <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-2" OnClick="AfaBuchenAsync">AfA @_jahr buchen (@Datum(_afa.Buchungsdatum))</MudButton>
+                            <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-2" OnClick="AfaBuchenAsync">@L["AfA {0} buchen ({1})", _jahr, Datum(_afa.Buchungsdatum)]</MudButton>
                         }
                     }
                 </MudTabPanel>
@@ -265,123 +265,123 @@
 
     private async Task BearbeitenAsync()
     {
-        var einheit = await ZeigeDialogAsync<EinheitDialog, Mieteinheit>("Einheit bearbeiten", new() { { x => x.Einheit, _einheit! } });
+        var einheit = await ZeigeDialogAsync<EinheitDialog, Mieteinheit>(L["Einheit bearbeiten"], new() { { x => x.Einheit, _einheit! } });
         if (einheit != null)
-            await VersucheAsync(() => EinheitService.SaveAsync(einheit), "Einheit gespeichert.");
+            await VersucheAsync(() => EinheitService.SaveAsync(einheit), L["Einheit gespeichert."]);
         await LadeAsync();
     }
 
     private async Task GrundrissHochladenAsync(DateiUpload? datei)
     {
-        if (datei != null && await VersucheAsync(() => EinheitService.SetGrundrissAsync(Id, datei), "Grundriss gespeichert."))
+        if (datei != null && await VersucheAsync(() => EinheitService.SetGrundrissAsync(Id, datei), L["Grundriss gespeichert."]))
             await LadeAsync();
     }
 
     private async Task MieteingangAsync(Mieteingang? eingang)
     {
-        var ergebnis = await ZeigeDialogAsync<MieteingangDialog, Mieteingang>("Mieteingang", new()
+        var ergebnis = await ZeigeDialogAsync<MieteingangDialog, Mieteingang>(L["Mieteingang"], new()
         {
             { x => x.Eingang, eingang ?? new Mieteingang { MieteinheitId = Id, Kaltmiete = _einheit!.Kaltmiete, Nebenkosten = _einheit.NebenkostenVorauszahlung } },
             { x => x.Einheiten, new List<Mieteinheit> { _einheit! } }
         });
         if (ergebnis != null)
-            await VersucheAsync(() => MieteingangService.SaveAsync(ergebnis), "Mieteingang gespeichert.");
+            await VersucheAsync(() => MieteingangService.SaveAsync(ergebnis), L["Mieteingang gespeichert."]);
         await LadeJahrAsync();
     }
 
     private async Task MieteingangLoeschenAsync(Mieteingang eingang)
     {
-        if (!await BestaetigeAsync($"Mieteingang vom {Datum(eingang.Zahlungsdatum)} löschen?"))
+        if (!await BestaetigeAsync(L["Mieteingang vom {0} löschen?", Datum(eingang.Zahlungsdatum)]))
             return;
-        await VersucheAsync(() => MieteingangService.DeleteAsync(eingang.Id), "Mieteingang gelöscht.");
+        await VersucheAsync(() => MieteingangService.DeleteAsync(eingang.Id), L["Mieteingang gelöscht."]);
         await LadeJahrAsync();
     }
 
     private async Task NkAbrechnungAsync(Nebenkostenabrechnung? abrechnung)
     {
-        var erfassung = await ZeigeDialogAsync<NkAbrechnungDialog, ErfassungMitDatei<Nebenkostenabrechnung>>("Nebenkostenabrechnung", new()
+        var erfassung = await ZeigeDialogAsync<NkAbrechnungDialog, ErfassungMitDatei<Nebenkostenabrechnung>>(L["Nebenkostenabrechnung"], new()
         {
             { x => x.Abrechnung, abrechnung ?? new Nebenkostenabrechnung { MieteinheitId = Id, Jahr = DateTime.Today.Year - 1 } }
         });
         if (erfassung != null)
-            await VersucheAsync(() => NkService.SaveAsync(erfassung.Eintrag, erfassung.Datei), "Abrechnung gespeichert.");
+            await VersucheAsync(() => NkService.SaveAsync(erfassung.Eintrag, erfassung.Datei), L["Abrechnung gespeichert."]);
         _abrechnungen = await NkService.GetByEinheitAsync(Id);
     }
 
     private async Task NkLoeschenAsync(Nebenkostenabrechnung abrechnung)
     {
-        if (!await BestaetigeAsync($"Abrechnung {abrechnung.Jahr} löschen?"))
+        if (!await BestaetigeAsync(L["Abrechnung {0} löschen?", abrechnung.Jahr]))
             return;
-        await VersucheAsync(() => NkService.DeleteAsync(abrechnung.Id), "Abrechnung gelöscht.");
+        await VersucheAsync(() => NkService.DeleteAsync(abrechnung.Id), L["Abrechnung gelöscht."]);
         _abrechnungen = await NkService.GetByEinheitAsync(Id);
     }
 
     private async Task ProtokollAsync(Uebergabeprotokoll? protokoll)
     {
-        var erfassung = await ZeigeDialogAsync<UebergabeprotokollDialog, ErfassungMitDatei<Uebergabeprotokoll>>("Übergabeprotokoll", new()
+        var erfassung = await ZeigeDialogAsync<UebergabeprotokollDialog, ErfassungMitDatei<Uebergabeprotokoll>>(L["Übergabeprotokoll"], new()
         {
             { x => x.Protokoll, protokoll ?? new Uebergabeprotokoll { MieteinheitId = Id, Mieter = _einheit!.Mieter } }
         });
         if (erfassung != null)
-            await VersucheAsync(() => ProtokollService.SaveAsync(erfassung.Eintrag, erfassung.Datei), "Übergabeprotokoll gespeichert.");
+            await VersucheAsync(() => ProtokollService.SaveAsync(erfassung.Eintrag, erfassung.Datei), L["Übergabeprotokoll gespeichert."]);
         _protokolle = await ProtokollService.GetByEinheitAsync(Id);
     }
 
     private async Task ProtokollLoeschenAsync(Uebergabeprotokoll protokoll)
     {
-        if (!await BestaetigeAsync($"Übergabeprotokoll ({protokoll.Art}) vom {Datum(protokoll.Datum)} löschen?"))
+        if (!await BestaetigeAsync(L["Übergabeprotokoll ({0}) vom {1} löschen?", protokoll.Art, Datum(protokoll.Datum)]))
             return;
-        await VersucheAsync(() => ProtokollService.DeleteAsync(protokoll.Id), "Übergabeprotokoll gelöscht.");
+        await VersucheAsync(() => ProtokollService.DeleteAsync(protokoll.Id), L["Übergabeprotokoll gelöscht."]);
         _protokolle = await ProtokollService.GetByEinheitAsync(Id);
     }
 
     private string AnteilText => _grundlage is { AusGebaeude: true }
-        ? $" (anteilig {_grundlage.Anteil:P1} vom Gebäude nach Fläche)"
+        ? L[" (anteilig {0:P1} vom Gebäude nach Fläche)", _grundlage.Anteil]
         : string.Empty;
 
-    private const string KeineGrundlageText =
-        "Keine Anschaffungsdaten an der Einheit oder am Gebäude – oder nicht alle eigenen Einheiten haben eine Fläche.";
+    private string KeineGrundlageText =>
+        L["Keine Anschaffungsdaten an der Einheit oder am Gebäude – oder nicht alle eigenen Einheiten haben eine Fläche."];
 
     private async Task KostenAsync(Kostenposten? posten)
     {
         var gebaeude = await GebaeudeService.GetAsync(_einheit!.GebaeudeId);
-        var erfassung = await ZeigeDialogAsync<KostenDialog, ErfassungMitDatei<Kostenposten>>("Kosten", new()
+        var erfassung = await ZeigeDialogAsync<KostenDialog, ErfassungMitDatei<Kostenposten>>(L["Kosten"], new()
         {
             { x => x.Posten, posten ?? new Kostenposten { GebaeudeId = _einheit.GebaeudeId, MieteinheitId = Id } },
             { x => x.Gebaeude, new List<Gebaeude> { gebaeude! } },
             { x => x.Kategorien, await KategorieService.GetAusgabekategorienAsync() }
         });
         if (erfassung != null)
-            await VersucheAsync(() => KostenService.SaveAsync(erfassung.Eintrag, erfassung.Datei), "Kosten gespeichert.");
+            await VersucheAsync(() => KostenService.SaveAsync(erfassung.Eintrag, erfassung.Datei), L["Kosten gespeichert."]);
         await LadeJahrAsync();
     }
 
     private async Task KostenLoeschenAsync(Kostenposten posten)
     {
-        if (!await BestaetigeAsync($"Kostenposten \"{posten.Beschreibung}\" löschen?"))
+        if (!await BestaetigeAsync(L["Kostenposten \"{0}\" löschen?", posten.Beschreibung]))
             return;
-        await VersucheAsync(() => KostenService.DeleteAsync(posten.Id), "Kostenposten gelöscht.");
+        await VersucheAsync(() => KostenService.DeleteAsync(posten.Id), L["Kostenposten gelöscht."]);
         await LadeJahrAsync();
     }
 
     private async Task AfaBuchenAsync()
     {
-        await VersucheAsync(() => AfaService.BucheAsync(Id, _jahr), $"AfA {_jahr} gebucht.");
+        await VersucheAsync(() => AfaService.BucheAsync(Id, _jahr), L["AfA {0} gebucht.", _jahr]);
         await LadeJahrAsync();
     }
 
     private async Task VeraeussernAsync()
     {
-        var daten = await ZeigeDialogAsync<VeraeusserungDialog, VeraeusserungDaten>("Einheit veräußern", new()
+        var daten = await ZeigeDialogAsync<VeraeusserungDialog, VeraeusserungDaten>(L["Einheit veräußern"], new()
         {
-            { x => x.Hinweis, $"{_einheit!.Bezeichnung} wird auf \"veräußert\" gesetzt und bleibt archiviert erhalten." },
+            { x => x.Hinweis, L["{0} wird auf \"veräußert\" gesetzt und bleibt archiviert erhalten.", _einheit!.Bezeichnung] },
             { x => x.Pruefe, datum => VeraeusserungService.PruefeEinheitAsync(Id, datum) }
         });
         if (daten == null)
             return;
 
         List<string> warnungen = new();
-        if (await VersucheAsync(async () => warnungen = await VeraeusserungService.VeraeussereEinheitAsync(Id, daten), "Einheit veräußert."))
+        if (await VersucheAsync(async () => warnungen = await VeraeusserungService.VeraeussereEinheitAsync(Id, daten), L["Einheit veräußert."]))
         {
             foreach (var warnung in warnungen)
                 Snackbar.Add(warnung, Severity.Warning);

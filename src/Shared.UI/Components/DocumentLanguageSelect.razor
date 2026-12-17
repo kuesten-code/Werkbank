@@ -1,0 +1,20 @@
+@using Kuestencode.Core.Enums
+
+<MudSelect T="DocumentLanguage" Label="@(Label ?? L["Belegsprache"])" Value="Value" ValueChanged="ValueChanged" HelperText="@HelperText">
+    <MudSelectItem T="DocumentLanguage" Value="DocumentLanguage.German">@L["Deutsch"]</MudSelectItem>
+    <MudSelectItem T="DocumentLanguage" Value="DocumentLanguage.English">@L["Englisch"]</MudSelectItem>
+</MudSelect>
+
+@code {
+    [Parameter]
+    public DocumentLanguage Value { get; set; }
+
+    [Parameter]
+    public EventCallback<DocumentLanguage> ValueChanged { get; set; }
+
+    [Parameter]
+    public string? Label { get; set; }
+
+    [Parameter]
+    public string? HelperText { get; set; }
+}

@@ -13,7 +13,7 @@
 @implements IDisposable
 
 <MudPaper Elevation="2" Class="pa-6">
-    <MudText Typo="Typo.h5" GutterBottom="true">Zeiterfassung starten</MudText>
+    <MudText Typo="Typo.h5" GutterBottom="true">@L["Zeiterfassung starten"]</MudText>
 
     @if (_isLoading)
     {
@@ -25,12 +25,12 @@
             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                 <span class="timer-pulse"></span>
                 <MudText Typo="Typo.subtitle1">
-                    Läuft für: @_runningCustomerDisplay
+                    @L["Läuft für: {0}", _runningCustomerDisplay]
                 </MudText>
             </MudStack>
             <MudText Typo="Typo.h3" Class="timer-duration">@_runningDuration</MudText>
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="OpenStopDialog">
-                Timer stoppen
+                @L["Timer stoppen"]
             </MudButton>
         </MudStack>
     }
@@ -51,15 +51,15 @@
                                     SelectedCustomerChanged="OnCustomerChanged"
                                     Disabled="@(_selectedProjectId.HasValue)"
                                     Required="@(!_selectedProjectId.HasValue)"
-                                    RequiredError="Kunde ist erforderlich" />
+                                    RequiredError="@L["Kunde ist erforderlich"]" />
                 </MudItem>
             </MudGrid>
 
-            <MudTextField T="string" Label="Beschreibung" Variant="Variant.Outlined"
+            <MudTextField T="string" Label="@L["Beschreibung"]" Variant="Variant.Outlined"
                           @bind-Value="_description" />
 
             <MudButton Variant="Variant.Filled" Color="Color.Success" OnClick="StartTimerAsync">
-                Timer starten
+                @L["Timer starten"]
             </MudButton>
         </MudStack>
     }
@@ -154,7 +154,7 @@
     {
         if (!_selectedProjectId.HasValue && _selectedCustomer == null)
         {
-            Snackbar.Add("Bitte wähle einen Kunden oder ein Projekt.", Severity.Warning);
+            Snackbar.Add(L["Bitte wähle einen Kunden oder ein Projekt."], Severity.Warning);
             return;
         }
 
@@ -193,7 +193,7 @@
             return;
         }
 
-        var customer = _runningEntry.CustomerName ?? "Unbekannter Kunde";
+        var customer = _runningEntry.CustomerName ?? L["Unbekannter Kunde"];
         if (!string.IsNullOrWhiteSpace(_runningEntry.ProjectName))
         {
             _runningCustomerDisplay = $"{customer} - {_runningEntry.ProjectName}";
@@ -251,7 +251,7 @@
             { "Duration", _runningEntry.Duration }
         };
 
-        var dialog = await DialogService.ShowAsync<StopTimerDialog>("Timer stoppen", parameters);
+        var dialog = await DialogService.ShowAsync<StopTimerDialog>(L["Timer stoppen"], parameters);
         if (dialog is null)
         {
             return;

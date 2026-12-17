@@ -12,16 +12,16 @@
 @inject IDialogService DialogService
 @inject IDocumentPaymentService PaymentService
 
-<PageTitle>Belege - Küstencode Recepta</PageTitle>
+<PageTitle>@L["Belege - Küstencode Recepta"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Belege</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Belege"]</MudText>
 
     <MudPaper Class="pa-4 mt-4">
         <!-- Toolbar -->
         <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
             <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
-                <MudTextField Value="_searchString" Placeholder="Beleg suchen"
+                <MudTextField Value="_searchString" Placeholder="@L["Beleg suchen"]"
                              Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                              IconSize="Size.Medium" Class="mt-0" Immediate="true" Style="max-width: 250px;"
                              ValueChanged="OnSearchChanged" T="string" />
@@ -29,39 +29,39 @@
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                       StartIcon="@Icons.Material.Filled.Add"
                         OnClick="ScanDocument">
-                Beleg erfassen
+                @L["Beleg erfassen"]
             </MudButton>
         </MudStack>
 
         <!-- Quick-Filter-Tabs -->
         <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" Class="mb-4"
                  ActivePanelIndex="_activeTabIndex" ActivePanelIndexChanged="OnTabIndexChanged">
-            <MudTabPanel Text="Alle" Icon="@Icons.Material.Filled.List" />
-            <MudTabPanel Text="Entwurf" Icon="@Icons.Material.Filled.Edit"
+            <MudTabPanel Text="@L["Alle"]" Icon="@Icons.Material.Filled.List" />
+            <MudTabPanel Text="@L["Entwurf"]" Icon="@Icons.Material.Filled.Edit"
                          BadgeData="@_draftCount" BadgeColor="Color.Default" />
-            <MudTabPanel Text="Verbucht" Icon="@Icons.Material.Filled.BookmarkAdded"
+            <MudTabPanel Text="@L["Verbucht"]" Icon="@Icons.Material.Filled.BookmarkAdded"
                          BadgeData="@_bookedCount" BadgeColor="Color.Info" />
-            <MudTabPanel Text="Bezahlt" Icon="@Icons.Material.Filled.Paid"
+            <MudTabPanel Text="@L["Bezahlt"]" Icon="@Icons.Material.Filled.Paid"
                          BadgeData="@_paidCount" BadgeColor="Color.Success" />
-            <MudTabPanel Text="Teilbezahlt" Icon="@Icons.Material.Filled.Payments"
+            <MudTabPanel Text="@L["Teilbezahlt"]" Icon="@Icons.Material.Filled.Payments"
                          BadgeData="@_partiallyPaidCount" BadgeColor="Color.Warning" />
-            <MudTabPanel Text="Überfällig" Icon="@Icons.Material.Filled.Warning"
+            <MudTabPanel Text="@L["Überfällig"]" Icon="@Icons.Material.Filled.Warning"
                          BadgeData="@_overdueCount" BadgeColor="Color.Error" />
         </MudTabs>
 
         <!-- Filter -->
         <MudGrid Class="mb-4">
             <MudItem xs="12" sm="6" md="2">
-                <MudSelect T="string" Label="Status" Value="_statusFilter" ValueChanged="OnStatusFilterChanged"
+                <MudSelect T="string" Label="@L["Status"]" Value="_statusFilter" ValueChanged="OnStatusFilterChanged"
                           Clearable="true" Variant="Variant.Outlined" Margin="Margin.Dense">
-                    <MudSelectItem T="string" Value="@("Draft")">Entwurf</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Booked")">Verbucht</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Paid")">Bezahlt</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("PartiallyPaid")">Teilbezahlt</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Draft")">@L["Entwurf"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Booked")">@L["Verbucht"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Paid")">@L["Bezahlt"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("PartiallyPaid")">@L["Teilbezahlt"]</MudSelectItem>
                 </MudSelect>
             </MudItem>
             <MudItem xs="12" sm="6" md="@(_actaAvailable ? 2 : 3)">
-                <MudSelect T="Guid?" Label="Lieferant" Value="_supplierFilter" ValueChanged="OnSupplierFilterChanged"
+                <MudSelect T="Guid?" Label="@L["Lieferant"]" Value="_supplierFilter" ValueChanged="OnSupplierFilterChanged"
                           Clearable="true" Variant="Variant.Outlined" Margin="Margin.Dense">
                     @foreach (var supplier in _suppliers)
                     {
@@ -70,30 +70,30 @@
                 </MudSelect>
             </MudItem>
             <MudItem xs="12" sm="6" md="2">
-                <MudSelect T="string" Label="Kategorie" Value="_categoryFilter" ValueChanged="OnCategoryFilterChanged"
+                <MudSelect T="string" Label="@L["Kategorie"]" Value="_categoryFilter" ValueChanged="OnCategoryFilterChanged"
                           Clearable="true" Variant="Variant.Outlined" Margin="Margin.Dense">
-                    <MudSelectItem T="string" Value="@("Material")">Material / Waren</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Subcontractor")">Subunternehmer</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Wages")">Löhne & Gehälter</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("SocialSecurity")">Sozialversicherung</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Rent")">Miete</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Utilities")">Nebenkosten</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Vehicle")">Kfz-Kosten</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Travel")">Reisekosten</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Marketing")">Marketing & Werbung</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Office")">Büromaterial</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Software")">Software & Lizenzen</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Phone")">Telefon & Internet</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Insurance")">Versicherungen</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Fees")">Beiträge & Gebühren</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Machinery")">Maschinen, Werkzeuge & Ersatzteile</MudSelectItem>
-                    <MudSelectItem T="string" Value="@("Other")">Sonstige Kosten</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Material")">@L["Material / Waren"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Subcontractor")">@L["Subunternehmer"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Wages")">@L["Löhne & Gehälter"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("SocialSecurity")">@L["Sozialversicherung"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Rent")">@L["Miete"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Utilities")">@L["Nebenkosten"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Vehicle")">@L["Kfz-Kosten"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Travel")">@L["Reisekosten"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Marketing")">@L["Marketing & Werbung"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Office")">@L["Büromaterial"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Software")">@L["Software & Lizenzen"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Phone")">@L["Telefon & Internet"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Insurance")">@L["Versicherungen"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Fees")">@L["Beiträge & Gebühren"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Machinery")">@L["Maschinen, Werkzeuge & Ersatzteile"]</MudSelectItem>
+                    <MudSelectItem T="string" Value="@("Other")">@L["Sonstige Kosten"]</MudSelectItem>
                 </MudSelect>
             </MudItem>
             @if (_actaAvailable)
             {
                 <MudItem xs="12" sm="6" md="2">
-                    <MudSelect T="Guid?" Label="Projekt" Value="_projectFilter" ValueChanged="OnProjectFilterChanged"
+                    <MudSelect T="Guid?" Label="@L["Projekt"]" Value="_projectFilter" ValueChanged="OnProjectFilterChanged"
                               Clearable="true" Variant="Variant.Outlined" Margin="Margin.Dense">
                         @foreach (var project in _projects)
                         {
@@ -105,12 +105,12 @@
                 </MudItem>
             }
             <MudItem xs="6" sm="3" md="2">
-                <MudDatePicker Date="_dateFrom" Label="Von" DateFormat="dd.MM.yyyy"
+                <MudDatePicker Date="_dateFrom" Label="@L["Von"]" DateFormat="dd.MM.yyyy"
                               Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true"
                               DateChanged="OnDateFromChanged" />
             </MudItem>
             <MudItem xs="6" sm="3" md="2">
-                <MudDatePicker Date="_dateTo" Label="Bis" DateFormat="dd.MM.yyyy"
+                <MudDatePicker Date="_dateTo" Label="@L["Bis"]" DateFormat="dd.MM.yyyy"
                               Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true"
                               DateChanged="OnDateToChanged" />
             </MudItem>
@@ -119,27 +119,27 @@
         <!-- Tabelle -->
         <MudTable Items="@_documents" Hover="true" Breakpoint="Breakpoint.Sm"
                  Loading="@_loading" LoadingProgressColor="Color.Info"
-                 RowsPerPage="50" SortLabel="Sortieren nach"
+                 RowsPerPage="50" SortLabel="@L["Sortieren nach"]"
                  OnRowClick="@(args => ViewDocument(args.Item!.Id))" T="DocumentDto" RowClass="cursor-pointer">
             <HeaderContent>
-                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.DocumentNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">Belegnr.</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.SupplierName)" InitialDirection="@_sort.InitialDirectionFor("supplier")" SortDirectionChanged="@(d => _sort.Update("supplier", d))">Lieferant</MudTableSortLabel></MudTh>
-                <MudTh>Rechnungsnr.</MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.InvoiceDate)" InitialDirection="@_sort.InitialDirectionFor("date", SortDirection.Descending)" SortDirectionChanged="@(d => _sort.Update("date", d))">Datum</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.AmountGross)" InitialDirection="@_sort.InitialDirectionFor("amount")" SortDirectionChanged="@(d => _sort.Update("amount", d))">Brutto</MudTableSortLabel></MudTh>
-                <MudTh>Kategorie</MudTh>
-                <MudTh>Status</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.DocumentNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">@L["Belegnr."]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.SupplierName)" InitialDirection="@_sort.InitialDirectionFor("supplier")" SortDirectionChanged="@(d => _sort.Update("supplier", d))">@L["Lieferant"]</MudTableSortLabel></MudTh>
+                <MudTh>@L["Rechnungsnr."]</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.InvoiceDate)" InitialDirection="@_sort.InitialDirectionFor("date", SortDirection.Descending)" SortDirectionChanged="@(d => _sort.Update("date", d))">@L["Datum"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<DocumentDto, object>(x => x.AmountGross)" InitialDirection="@_sort.InitialDirectionFor("amount")" SortDirectionChanged="@(d => _sort.Update("amount", d))">@L["Brutto"]</MudTableSortLabel></MudTh>
+                <MudTh>@L["Kategorie"]</MudTh>
+                <MudTh>@L["Status"]</MudTh>
                 @if (_actaAvailable)
                 {
-                    <MudTh>Projekt</MudTh>
+                    <MudTh>@L["Projekt"]</MudTh>
                 }
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
-                <MudTd DataLabel="Belegnr.">@context.DocumentNumber</MudTd>
-                <MudTd DataLabel="Lieferant">@context.SupplierName</MudTd>
-                <MudTd DataLabel="Rechnungsnr.">@context.InvoiceNumber</MudTd>
-                <MudTd DataLabel="Datum">
+                <MudTd DataLabel="@L["Belegnr."]">@context.DocumentNumber</MudTd>
+                <MudTd DataLabel="@L["Lieferant"]">@context.SupplierName</MudTd>
+                <MudTd DataLabel="@L["Rechnungsnr."]">@context.InvoiceNumber</MudTd>
+                <MudTd DataLabel="@L["Datum"]">
                     @{
                         var isOverdue = context.IsOverdue;
                     }
@@ -149,19 +149,19 @@
                     @if (isOverdue)
                     {
                         <MudIcon Icon="@Icons.Material.Filled.Warning" Color="Color.Error" Size="Size.Small"
-                                Title="Überfällig" />
+                                Title="@L["Überfällig"]" />
                     }
                 </MudTd>
-                <MudTd DataLabel="Brutto">
+                <MudTd DataLabel="@L["Brutto"]">
                     <MudText Typo="Typo.body2">@context.AmountGross.ToString("N2", _culture) €</MudText>
                 </MudTd>
-                <MudTd DataLabel="Kategorie">
+                <MudTd DataLabel="@L["Kategorie"]">
                     <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined"
                             Color="@GetCategoryColor(context.Category)">
                         @GetCategoryText(context.Category)
                     </MudChip>
                 </MudTd>
-                <MudTd DataLabel="Status">
+                <MudTd DataLabel="@L["Status"]">
                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                         <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Status)">
                             @GetStatusText(context.Status)
@@ -169,14 +169,14 @@
                         @if (context.Status == "PartiallyPaid")
                         {
                             <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                · noch @context.RemainingAmount.ToString("N2", _culture) €
+                                @L["· noch {0} €", context.RemainingAmount.ToString("N2", _culture)]
                             </MudText>
                         }
                     </MudStack>
                 </MudTd>
                 @if (_actaAvailable)
                 {
-                    <MudTd DataLabel="Projekt">
+                    <MudTd DataLabel="@L["Projekt"]">
                         @if (context.ProjectAllocations.Count > 0)
                         {
                             @string.Join(", ", context.ProjectAllocations.Select(a => GetProjectName(a.ProjectId)))
@@ -187,15 +187,15 @@
                         }
                     </MudTd>
                 }
-                <MudTd DataLabel="Aktionen" Style="text-align: right" @onclick:stopPropagation="true">
-                    <MudTooltip Text="Anzeigen">
+                <MudTd DataLabel="@L["Aktionen"]" Style="text-align: right" @onclick:stopPropagation="true">
+                    <MudTooltip Text="@L["Anzeigen"]">
                         <MudIconButton Icon="@Icons.Material.Filled.Visibility"
                                       Color="Color.Info" Size="Size.Small"
                                       OnClick="@(() => ViewDocument(context.Id))" />
                     </MudTooltip>
                     @if (context.Status is "Booked")
                     {
-                        <MudTooltip Text="Als bezahlt markieren">
+                        <MudTooltip Text="@L["Als bezahlt markieren"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Paid"
                                           Color="Color.Success" Size="Size.Small"
                                           OnClick="@(() => MarkAsPaidFromList(context))" />
@@ -203,12 +203,12 @@
                     }
                     @if (context.Status == "Draft")
                     {
-                        <MudTooltip Text="Bearbeiten">
+                        <MudTooltip Text="@L["Bearbeiten"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                           Color="Color.Primary" Size="Size.Small"
                                           OnClick="@(() => EditDocument(context.Id))" />
                         </MudTooltip>
-                        <MudTooltip Text="Löschen">
+                        <MudTooltip Text="@L["Löschen"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Delete"
                                           Color="Color.Error" Size="Size.Small"
                                           OnClick="@(() => DeleteDocument(context))" />
@@ -220,11 +220,11 @@
                 <MudText Typo="Typo.body1" Align="Align.Center" Class="pa-4">
                     @if (_loading)
                     {
-                        <text>Lade Belege...</text>
+                        <text>@L["Lade Belege..."]</text>
                     }
                     else
                     {
-                        <text>Keine Belege gefunden.</text>
+                        <text>@L["Keine Belege gefunden."]</text>
                     }
                 </MudText>
             </NoRecordsContent>
@@ -239,15 +239,15 @@
             <MudDivider Class="my-2" />
             <MudStack Row="true" Justify="Justify.FlexEnd" Spacing="6" Class="pa-2">
                 <MudStack AlignItems="AlignItems.End">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Gesamt Netto</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Gesamt Netto"]</MudText>
                     <MudText Typo="Typo.subtitle2">@_totalNet.ToString("N2", _culture) €</MudText>
                 </MudStack>
                 <MudStack AlignItems="AlignItems.End">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Gesamt MwSt</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Gesamt MwSt"]</MudText>
                     <MudText Typo="Typo.subtitle2">@_totalTax.ToString("N2", _culture) €</MudText>
                 </MudStack>
                 <MudStack AlignItems="AlignItems.End">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Gesamt Brutto</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Gesamt Brutto"]</MudText>
                     <MudText Typo="Typo.subtitle1"><b>@_totalGross.ToString("N2", _culture) €</b></MudText>
                 </MudStack>
             </MudStack>
@@ -328,7 +328,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden der Lieferanten: {ex.Message}", Severity.Warning);
+            Snackbar.Add(L["Fehler beim Laden der Lieferanten: {0}", ex.Message], Severity.Warning);
         }
     }
 
@@ -393,7 +393,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -517,13 +517,13 @@
     {
         var parameters = new DialogParameters<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Beleg löschen" },
-            { x => x.ContentText, $"Möchten Sie den Beleg '{document.DocumentNumber}' wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Beleg löschen"] },
+            { x => x.ContentText, L["Möchten Sie den Beleg '{0}' wirklich löschen?", document.DocumentNumber] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -531,12 +531,12 @@
             try
             {
                 await DocumentService.DeleteAsync(document.Id);
-                Snackbar.Add($"Beleg '{document.DocumentNumber}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Beleg '{0}' wurde gelöscht.", document.DocumentNumber], Severity.Success);
                 await LoadDocumentsAsync();
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }
@@ -555,7 +555,7 @@
         };
 
         var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Recepta.Shared.Dialogs.MarkAsPaidDialog>(
-            "Als bezahlt markieren", parameters);
+            L["Als bezahlt markieren"], parameters);
         var result = await dialog.Result;
         if (result is null || result.Canceled) return;
 
@@ -573,13 +573,13 @@
                 : document.AmountGross;
 
             await PaymentService.ZahlungErfassenAsync(document.Id, betrag, data.PaymentDate, null);
-            Snackbar.Add($"Beleg '{document.DocumentNumber}' als bezahlt markiert.", Severity.Success);
+            Snackbar.Add(L["Beleg '{0}' als bezahlt markiert.", document.DocumentNumber], Severity.Success);
             await LoadDocumentsAsync();
             await LoadCountsAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -589,12 +589,12 @@
         return _projectNames.TryGetValue(projectId, out var name) ? name : projectId.ToString()[..8];
     }
 
-    private static string GetStatusText(string status) => status switch
+    private string GetStatusText(string status) => status switch
     {
-        "Draft" => "Entwurf",
-        "Booked" => "Verbucht",
-        "Paid" => "Bezahlt",
-        "PartiallyPaid" => "Teilbezahlt",
+        "Draft" => L["Entwurf"],
+        "Booked" => L["Verbucht"],
+        "Paid" => L["Bezahlt"],
+        "PartiallyPaid" => L["Teilbezahlt"],
         _ => status
     };
 
@@ -607,24 +607,24 @@
         _ => Color.Default
     };
 
-    private static string GetCategoryText(string category) => category switch
+    private string GetCategoryText(string category) => category switch
     {
-        "Material" => "Material / Waren",
-        "Subcontractor" => "Subunternehmer",
-        "Wages" => "Löhne & Gehälter",
-        "SocialSecurity" => "Sozialversicherung",
-        "Rent" => "Miete",
-        "Utilities" => "Nebenkosten",
-        "Vehicle" => "Kfz-Kosten",
-        "Travel" => "Reisekosten",
-        "Marketing" => "Marketing & Werbung",
-        "Office" => "Büromaterial",
-        "Software" => "Software & Lizenzen",
-        "Phone" => "Telefon & Internet",
-        "Insurance" => "Versicherungen",
-        "Fees" => "Beiträge & Gebühren",
-        "Machinery" => "Maschinen, Werkzeuge & Ersatzteile",
-        "Other" => "Sonstige Kosten",
+        "Material" => L["Material / Waren"],
+        "Subcontractor" => L["Subunternehmer"],
+        "Wages" => L["Löhne & Gehälter"],
+        "SocialSecurity" => L["Sozialversicherung"],
+        "Rent" => L["Miete"],
+        "Utilities" => L["Nebenkosten"],
+        "Vehicle" => L["Kfz-Kosten"],
+        "Travel" => L["Reisekosten"],
+        "Marketing" => L["Marketing & Werbung"],
+        "Office" => L["Büromaterial"],
+        "Software" => L["Software & Lizenzen"],
+        "Phone" => L["Telefon & Internet"],
+        "Insurance" => L["Versicherungen"],
+        "Fees" => L["Beiträge & Gebühren"],
+        "Machinery" => L["Maschinen, Werkzeuge & Ersatzteile"],
+        "Other" => L["Sonstige Kosten"],
         _ => category
     };
 

@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Kuestencode.Werkbank.Recepta.Domain.Enums;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Recepta.Domain.Entities;
 
@@ -14,7 +15,7 @@ public class Document
     /// <summary>
     /// Interne Belegnummer.
     /// </summary>
-    [Required(ErrorMessage = "Belegnummer ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BelegnummerIstErforderlich))]
     [MaxLength(50)]
     public string DocumentNumber { get; set; } = string.Empty;
 
@@ -26,7 +27,7 @@ public class Document
     /// <summary>
     /// Rechnungsnummer des Lieferanten.
     /// </summary>
-    [Required(ErrorMessage = "Rechnungsnummer ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.RechnungsnummerIstErforderlich))]
     [MaxLength(100)]
     public string InvoiceNumber { get; set; } = string.Empty;
 

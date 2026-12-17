@@ -53,7 +53,7 @@ public partial class RestoreDialog
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Backups konnten nicht geladen werden: {ex.Message}";
+            _errorMessage = L["Backups konnten nicht geladen werden: {0}", ex.Message];
             _files = new List<BackupFileInfo>();
         }
         finally
@@ -77,14 +77,14 @@ public partial class RestoreDialog
 
             if (!Guid.TryParse(userId, out var id))
             {
-                _errorMessage = "Aktueller Benutzer konnte nicht ermittelt werden.";
+                _errorMessage = L["Aktueller Benutzer konnte nicht ermittelt werden."];
                 return;
             }
 
             var member = await DbContext.TeamMembers.FirstOrDefaultAsync(m => m.Id == id && m.IsActive);
             if (member?.PasswordHash == null || !PasswordService.VerifyPassword(member.PasswordHash, _confirmPassword))
             {
-                _errorMessage = "Passwort ist falsch.";
+                _errorMessage = L["Passwort ist falsch."];
                 return;
             }
 

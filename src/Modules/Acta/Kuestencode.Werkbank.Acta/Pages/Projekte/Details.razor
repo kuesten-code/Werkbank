@@ -18,7 +18,7 @@
 @inject Kuestencode.Werkbank.Acta.Services.IStundensatzService StundensatzService
 @inject IFakturaApiClient FakturaClient
 
-<PageTitle>Projekt Details - Küstencode Acta</PageTitle>
+<PageTitle>@L["Projekt Details - Küstencode Acta"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     @if (_loading)
@@ -27,7 +27,7 @@
     }
     else if (_project == null)
     {
-        <MudAlert Severity="Severity.Error">Projekt nicht gefunden.</MudAlert>
+        <MudAlert Severity="Severity.Error">@L["Projekt nicht gefunden."]</MudAlert>
     }
     else
     {
@@ -47,36 +47,36 @@
             <!-- Tabs -->
             <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-4">
                 <!-- Tab 1: Stammdaten -->
-                <MudTabPanel Text="Stammdaten" Icon="@Icons.Material.Filled.Info">
+                <MudTabPanel Text="@L["Stammdaten"]" Icon="@Icons.Material.Filled.Info">
                     <MudGrid>
                         <!-- Projektdaten -->
                         <MudItem xs="12" md="6">
-                            <MudText Typo="Typo.h6" GutterBottom="true">Projektdaten</MudText>
+                            <MudText Typo="Typo.h6" GutterBottom="true">@L["Projektdaten"]</MudText>
                             <MudSimpleTable Dense="true">
                                 <tbody>
                                     <tr>
-                                        <td><strong>Projektnummer:</strong></td>
+                                        <td><strong>@L["Projektnummer:"]</strong></td>
                                         <td><strong>@_project.ProjectNumber</strong></td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Status:</strong></td>
+                                        <td><strong>@L["Status:"]</strong></td>
                                         <td><ProjectStatusBadge Status="@_project.Status" /></td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Erstellt am:</strong></td>
+                                        <td><strong>@L["Erstellt am:"]</strong></td>
                                         <td>@_project.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                                     </tr>
                                     @if (_project.StartDate.HasValue)
                                     {
                                         <tr>
-                                            <td><strong>Startdatum:</strong></td>
+                                            <td><strong>@L["Startdatum:"]</strong></td>
                                             <td>@_project.StartDate.Value.ToString("dd.MM.yyyy")</td>
                                         </tr>
                                     }
                                     @if (_project.TargetDate.HasValue)
                                     {
                                         <tr>
-                                            <td><strong>Zieldatum:</strong></td>
+                                            <td><strong>@L["Zieldatum:"]</strong></td>
                                             <td>
                                                 @{
                                                     var isOverdue = _project.TargetDate.Value < DateOnly.FromDateTime(DateTime.Today)
@@ -86,7 +86,7 @@
                                                     @_project.TargetDate.Value.ToString("dd.MM.yyyy")
                                                     @if (isOverdue)
                                                     {
-                                                        <text> (überfällig)</text>
+                                                        <text> @L["(überfällig)"]</text>
                                                     }
                                                 </MudText>
                                             </td>
@@ -95,14 +95,14 @@
                                     @if (_project.CompletedAt.HasValue)
                                     {
                                         <tr>
-                                            <td><strong>Abgeschlossen am:</strong></td>
+                                            <td><strong>@L["Abgeschlossen am:"]</strong></td>
                                             <td>@_project.CompletedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                                         </tr>
                                     }
                                     @if (_project.BudgetNet.HasValue)
                                     {
                                         <tr>
-                                            <td><strong>Budget (netto):</strong></td>
+                                            <td><strong>@L["Budget (netto):"]</strong></td>
                                             <td>@_project.BudgetNet.Value.ToString("C2", _culture)</td>
                                         </tr>
                                     }
@@ -112,7 +112,7 @@
 
                         <!-- Kundendaten -->
                         <MudItem xs="12" md="6">
-                            <MudText Typo="Typo.h6" GutterBottom="true">Kunde</MudText>
+                            <MudText Typo="Typo.h6" GutterBottom="true">@L["Kunde"]</MudText>
                             @if (_customer != null)
                             {
                                 <MudText Typo="Typo.body1"><strong>@_customer.Name</strong></MudText>
@@ -126,7 +126,7 @@
                             }
                             else
                             {
-                                <MudText Color="Color.Secondary">Kunde nicht gefunden</MudText>
+                                <MudText Color="Color.Secondary">@L["Kunde nicht gefunden"]</MudText>
                             }
                         </MudItem>
 
@@ -134,7 +134,7 @@
                         @if (!string.IsNullOrWhiteSpace(_project.Address) || !string.IsNullOrWhiteSpace(_project.City))
                         {
                             <MudItem xs="12" md="6">
-                                <MudText Typo="Typo.h6" GutterBottom="true">Projektadresse</MudText>
+                                <MudText Typo="Typo.h6" GutterBottom="true">@L["Projektadresse"]</MudText>
                                 @if (!string.IsNullOrWhiteSpace(_project.Address))
                                 {
                                     <MudText Typo="Typo.body2">@_project.Address</MudText>
@@ -150,7 +150,7 @@
                         @if (!string.IsNullOrWhiteSpace(_project.Description))
                         {
                             <MudItem xs="12" Class="mt-4">
-                                <MudText Typo="Typo.h6" GutterBottom="true">Beschreibung</MudText>
+                                <MudText Typo="Typo.h6" GutterBottom="true">@L["Beschreibung"]</MudText>
                                 <MudPaper Class="pa-3" Elevation="0">
                                     <MudText Typo="Typo.body2" Style="white-space: pre-line;">@_project.Description</MudText>
                                 </MudPaper>
@@ -159,10 +159,10 @@
 
                         <!-- Verrechnungssätze -->
                         <MudItem xs="12" md="6">
-                            <MudText Typo="Typo.h6" GutterBottom="true">Verrechnungssätze</MudText>
+                            <MudText Typo="Typo.h6" GutterBottom="true">@L["Verrechnungssätze"]</MudText>
                             @if (_verfuegbareRollen.Count == 0)
                             {
-                                <MudText Color="Color.Secondary" Typo="Typo.body2">Keine Abrechnungsrollen konfiguriert.</MudText>
+                                <MudText Color="Color.Secondary" Typo="Typo.body2">@L["Keine Abrechnungsrollen konfiguriert."]</MudText>
                             }
                             else
                             {
@@ -186,21 +186,21 @@
                             <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
                                        Class="mt-2" OnClick="SaveStundensaetzeAsync"
                                        Disabled="@(_isSavingStundensaetze || _stundensatzEingaben.Count == 0)">
-                                Speichern
+                                @L["Speichern"]
                             </MudButton>
                         </MudItem>
                     </MudGrid>
                 </MudTabPanel>
 
                 <!-- Tab 2: Aufgaben -->
-                <MudTabPanel Text="Aufgaben" Icon="@Icons.Material.Filled.Checklist" BadgeData="@(_project.OpenTasksCount + _project.CompletedTasksCount)" BadgeColor="Color.Primary">
+                <MudTabPanel Text="@L["Aufgaben"]" Icon="@Icons.Material.Filled.Checklist" BadgeData="@(_project.OpenTasksCount + _project.CompletedTasksCount)" BadgeColor="Color.Primary">
                     <ProjectTaskList ProjectId="@_project.Id"
                                     Disabled="@(!_project.IsEditable)"
                                     OnTasksChanged="RefreshProjectAsync" />
                 </MudTabPanel>
 
                 <!-- Tab 3: Übersicht (Placeholder) -->
-                <MudTabPanel Text="Übersicht" Icon="@Icons.Material.Filled.Dashboard">
+                <MudTabPanel Text="@L["Übersicht"]" Icon="@Icons.Material.Filled.Dashboard">
                     @if (_fakturaAvailable || _receptaAvailable || _rapportAvailable)
                     {
                         var einnahmen = _projectInvoices?.TotalPaidNet ?? 0m;
@@ -212,29 +212,29 @@
                         <MudPaper Class="pa-3 mb-4" Elevation="1">
                             <MudGrid>
                                 <MudItem xs="12" sm="4" Class="d-flex flex-column align-center">
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Einnahmen (netto)</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Einnahmen (netto)"]</MudText>
                                     <MudText Typo="Typo.h6" Color="Color.Success">@einnahmen.ToString("N2", _culture) €</MudText>
                                     @if (fakturiert != einnahmen)
                                     {
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">von @fakturiert.ToString("N2", _culture) € fakturiert</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@L["von {0} € fakturiert", fakturiert.ToString("N2", _culture)]</MudText>
                                     }
                                 </MudItem>
                                 <MudItem xs="12" sm="4" Class="d-flex flex-column align-center">
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Ausgaben (netto)</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Ausgaben (netto)"]</MudText>
                                     <MudText Typo="Typo.h6" Color="Color.Error">@ausgaben.ToString("N2", _culture) €</MudText>
                                     @if (arbeit > 0 && material > 0)
                                     {
                                         <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                            Material @material.ToString("N2", _culture) € + Arbeit @arbeit.ToString("N2", _culture) €
+                                            @L["Material {0} € + Arbeit {1} €", material.ToString("N2", _culture), arbeit.ToString("N2", _culture)]
                                         </MudText>
                                     }
                                     else if (arbeit > 0)
                                     {
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">davon Arbeit @arbeit.ToString("N2", _culture) €</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@L["davon Arbeit {0} €", arbeit.ToString("N2", _culture)]</MudText>
                                     }
                                 </MudItem>
                                 <MudItem xs="12" sm="4" Class="d-flex flex-column align-center">
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Saldo (netto)</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Saldo (netto)"]</MudText>
                                     <MudText Typo="Typo.h6" Color="@(saldo >= 0 ? Color.Success : Color.Error)">
                                         @(saldo >= 0 ? "+" : "")@saldo.ToString("N2", _culture) €
                                     </MudText>
@@ -247,10 +247,10 @@
                             <MudPaper Class="pa-4 d-flex flex-column align-center justify-center" Elevation="2" Style="height: 100%;">
                                 <MudIcon Icon="@Icons.Material.Filled.TaskAlt" Size="Size.Large" Color="Color.Success" />
                                 <MudText Typo="Typo.h4" Class="mt-2">@_project.CompletedTasksCount / @_project.Tasks.Count</MudText>
-                                <MudText Typo="Typo.body2">Aufgaben erledigt</MudText>
+                                <MudText Typo="Typo.body2">@L["Aufgaben erledigt"]</MudText>
                                 <MudProgressLinear Color="@GetProgressColor(_project.ProgressPercent)"
                                                   Value="@_project.ProgressPercent" Class="mt-2" Style="width: 100%;" />
-                                <MudText Typo="Typo.caption">@_project.ProgressPercent% abgeschlossen</MudText>
+                                <MudText Typo="Typo.caption">@L["{0}% abgeschlossen", _project.ProgressPercent]</MudText>
                             </MudPaper>
                         </MudItem>
 
@@ -258,7 +258,7 @@
                             <MudPaper Class="pa-4 d-flex flex-column align-center justify-center" Elevation="2" Style="height: 100%;">
                                 <MudIcon Icon="@Icons.Material.Filled.Euro" Size="Size.Large" Color="Color.Primary" />
                                 <MudText Typo="Typo.h4" Class="mt-2">@(_project.BudgetNet?.ToString("N0", _culture) ?? "-") €</MudText>
-                                <MudText Typo="Typo.body2">Budget (netto)</MudText>
+                                <MudText Typo="Typo.body2">@L["Budget (netto)"]</MudText>
                             </MudPaper>
                         </MudItem>
 
@@ -269,21 +269,21 @@
                         <MudPaper Class="pa-4 mt-4" Elevation="1">
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-3">
                                 <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" />
-                                <MudText Typo="Typo.h6">Bereits berechnet</MudText>
+                                <MudText Typo="Typo.h6">@L["Bereits berechnet"]</MudText>
                             </MudStack>
 
                             @if (_projektAbrechnung.BerechnetePositionen.Count > 0)
                             {
                                 var berechneteStunden = _projektAbrechnung.BerechnetePositionen.Sum(p => p.Stunden);
                                 var berechneteArbeit = _projektAbrechnung.BerechnetePositionen.Sum(p => p.Betrag);
-                                <MudText Typo="Typo.subtitle2" Class="mb-1">Arbeitsstunden</MudText>
+                                <MudText Typo="Typo.subtitle2" Class="mb-1">@L["Arbeitsstunden"]</MudText>
                                 <MudSimpleTable Dense="true" Class="mb-4">
                                     <thead>
                                         <tr>
                                             <th></th>
-                                            <th style="text-align:right">Stunden</th>
-                                            <th style="text-align:right">Satz</th>
-                                            <th style="text-align:right">Betrag</th>
+                                            <th style="text-align:right">@L["Stunden"]</th>
+                                            <th style="text-align:right">@L["Satz"]</th>
+                                            <th style="text-align:right">@L["Betrag"]</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -291,14 +291,14 @@
                                         {
                                             <tr>
                                                 <td>@pos.RolleName</td>
-                                                <td style="text-align:right">@pos.Stunden.ToString("N1", _culture) h</td>
+                                                <td style="text-align:right">@L["{0} h", pos.Stunden.ToString("N1", _culture)]</td>
                                                 <td style="text-align:right">@(pos.Stundensatz > 0 ? pos.Stundensatz.ToString("N2", _culture) + " €" : "–")</td>
                                                 <td style="text-align:right">@(pos.Stundensatz > 0 ? pos.Betrag.ToString("N2", _culture) + " €" : "–")</td>
                                             </tr>
                                         }
                                         <tr style="border-top: 1px solid rgba(0,0,0,0.12);">
-                                            <td><strong>Gesamt</strong></td>
-                                            <td style="text-align:right"><strong>@berechneteStunden.ToString("N1", _culture) h</strong></td>
+                                            <td><strong>@L["Gesamt"]</strong></td>
+                                            <td style="text-align:right"><strong>@L["{0} h", berechneteStunden.ToString("N1", _culture)]</strong></td>
                                             <td></td>
                                             <td style="text-align:right"><strong>@berechneteArbeit.ToString("N2", _culture) €</strong></td>
                                         </tr>
@@ -308,14 +308,14 @@
 
                             @if (_projektAbrechnung.MaterialBerechnedNetto > 0)
                             {
-                                <MudText Typo="Typo.subtitle2" Class="mb-1">Material und externe Aufwände</MudText>
+                                <MudText Typo="Typo.subtitle2" Class="mb-1">@L["Material und externe Aufwände"]</MudText>
                                 <MudSimpleTable Dense="true">
                                     <thead>
                                         <tr>
-                                            <th>Belegnr.</th>
-                                            <th>Lieferant</th>
-                                            <th style="text-align:right">Netto</th>
-                                            <th style="text-align:right">Brutto</th>
+                                            <th>@L["Belegnr."]</th>
+                                            <th>@L["Lieferant"]</th>
+                                            <th style="text-align:right">@L["Netto"]</th>
+                                            <th style="text-align:right">@L["Brutto"]</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -331,7 +331,7 @@
                                                 </tr>
                                             }
                                             <tr style="border-top: 1px solid rgba(0,0,0,0.12);">
-                                                <td><strong>Gesamt</strong></td>
+                                                <td><strong>@L["Gesamt"]</strong></td>
                                                 <td></td>
                                                 <td style="text-align:right"><strong>@_projektAbrechnung.MaterialBerechnedNetto.ToString("N2", _culture) €</strong></td>
                                                 <td style="text-align:right"><strong>@_projektAbrechnung.MaterialBerechnedBrutto.ToString("N2", _culture) €</strong></td>
@@ -340,7 +340,7 @@
                                         else
                                         {
                                             <tr>
-                                                <td colspan="2">Material und ext. Aufwände</td>
+                                                <td colspan="2">@L["Material und ext. Aufwände"]</td>
                                                 <td style="text-align:right">@_projektAbrechnung.MaterialBerechnedNetto.ToString("N2", _culture) €</td>
                                                 <td style="text-align:right">@_projektAbrechnung.MaterialBerechnedBrutto.ToString("N2", _culture) €</td>
                                             </tr>
@@ -358,15 +358,15 @@
                         <MudPaper Class="pa-4 mt-4" Elevation="2">
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-3">
                                 <MudIcon Icon="@Icons.Material.Filled.AccessTime" Color="Color.Info" />
-                                <MudText Typo="Typo.h6">Offene Arbeitsstunden</MudText>
+                                <MudText Typo="Typo.h6">@L["Offene Arbeitsstunden"]</MudText>
                             </MudStack>
                             <MudSimpleTable Dense="true">
                                 <thead>
                                     <tr>
                                         <th></th>
-                                        <th style="text-align:right">Stunden</th>
-                                        <th style="text-align:right">Satz</th>
-                                        <th style="text-align:right">Betrag</th>
+                                        <th style="text-align:right">@L["Stunden"]</th>
+                                        <th style="text-align:right">@L["Satz"]</th>
+                                        <th style="text-align:right">@L["Betrag"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -374,7 +374,7 @@
                                     {
                                         <tr>
                                             <td>@pos.RolleName</td>
-                                            <td style="text-align:right">@pos.Stunden.ToString("N1", _culture) h</td>
+                                            <td style="text-align:right">@L["{0} h", pos.Stunden.ToString("N1", _culture)]</td>
                                             <td style="text-align:right">
                                                 @if (pos.Stundensatz > 0)
                                                 {
@@ -382,7 +382,7 @@
                                                 }
                                                 else if (pos.Stunden > 0)
                                                 {
-                                                    <MudText Color="Color.Warning" Typo="Typo.caption">Kein Satz hinterlegt</MudText>
+                                                    <MudText Color="Color.Warning" Typo="Typo.caption">@L["Kein Satz hinterlegt"]</MudText>
                                                 }
                                                 else
                                                 {
@@ -402,8 +402,8 @@
                                         </tr>
                                     }
                                     <tr style="border-top: 1px solid rgba(0,0,0,0.12);">
-                                        <td><strong>Gesamt</strong></td>
-                                        <td style="text-align:right"><strong>@gesamtStunden.ToString("N1", _culture) h</strong></td>
+                                        <td><strong>@L["Gesamt"]</strong></td>
+                                        <td style="text-align:right"><strong>@L["{0} h", gesamtStunden.ToString("N1", _culture)]</strong></td>
                                         <td></td>
                                         <td style="text-align:right"><strong>@arbeitNetto.ToString("N2", _culture) €</strong></td>
                                     </tr>
@@ -417,15 +417,15 @@
                         <MudPaper Class="pa-4 mt-4" Elevation="2">
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-3">
                                 <MudIcon Icon="@Icons.Material.Filled.Payments" Color="Color.Error" />
-                                <MudText Typo="Typo.h6">Arbeitszeitkosten</MudText>
+                                <MudText Typo="Typo.h6">@L["Arbeitszeitkosten"]</MudText>
                             </MudStack>
                             <MudSimpleTable Dense="true">
                                 <thead>
                                     <tr>
-                                        <th>Mitarbeiter</th>
-                                        <th style="text-align:right">Stunden</th>
-                                        <th style="text-align:right">Kostensatz</th>
-                                        <th style="text-align:right">Kosten</th>
+                                        <th>@L["Mitarbeiter (Mehrzahl)"]</th>
+                                        <th style="text-align:right">@L["Stunden"]</th>
+                                        <th style="text-align:right">@L["Kostensatz"]</th>
+                                        <th style="text-align:right">@L["Kosten"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -433,7 +433,7 @@
                                     {
                                         <tr>
                                             <td>@pos.MitarbeiterName</td>
-                                            <td style="text-align:right">@pos.Stunden.ToString("N1", _culture) h</td>
+                                            <td style="text-align:right">@L["{0} h", pos.Stunden.ToString("N1", _culture)]</td>
                                             <td style="text-align:right">
                                                 @if (pos.Kostensatz > 0)
                                                 {
@@ -441,15 +441,15 @@
                                                 }
                                                 else
                                                 {
-                                                    <MudText Color="Color.Warning" Typo="Typo.caption">Kein Kostensatz hinterlegt</MudText>
+                                                    <MudText Color="Color.Warning" Typo="Typo.caption">@L["Kein Kostensatz hinterlegt"]</MudText>
                                                 }
                                             </td>
                                             <td style="text-align:right">@pos.Betrag.ToString("N2", _culture) €</td>
                                         </tr>
                                     }
                                     <tr style="border-top: 1px solid rgba(0,0,0,0.12);">
-                                        <td><strong>Gesamt</strong></td>
-                                        <td style="text-align:right"><strong>@_projektAbrechnung.Arbeitskosten.Sum(p => p.Stunden).ToString("N1", _culture) h</strong></td>
+                                        <td><strong>@L["Gesamt"]</strong></td>
+                                        <td style="text-align:right"><strong>@L["{0} h", _projektAbrechnung.Arbeitskosten.Sum(p => p.Stunden).ToString("N1", _culture)]</strong></td>
                                         <td></td>
                                         <td style="text-align:right"><strong>@_projektAbrechnung.ArbeitszeitkostenNetto.ToString("N2", _culture) €</strong></td>
                                     </tr>
@@ -465,15 +465,15 @@
                         <MudPaper Class="pa-4 mt-3" Elevation="2">
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-2">
                                 <MudIcon Icon="@Icons.Material.Filled.ReceiptLong" Color="Color.Warning" />
-                                <MudText Typo="Typo.h6">Material und externe Aufwände</MudText>
+                                <MudText Typo="Typo.h6">@L["Material und externe Aufwände"]</MudText>
                             </MudStack>
                             <MudSimpleTable Dense="true">
                                 <thead>
                                     <tr>
-                                        <th>Belegnr.</th>
-                                        <th>Lieferant</th>
-                                        <th style="text-align:right">Netto</th>
-                                        <th style="text-align:right">Brutto</th>
+                                        <th>@L["Belegnr."]</th>
+                                        <th>@L["Lieferant"]</th>
+                                        <th style="text-align:right">@L["Netto"]</th>
+                                        <th style="text-align:right">@L["Brutto"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -487,7 +487,7 @@
                                         </tr>
                                     }
                                     <tr style="border-top: 1px solid rgba(0,0,0,0.12);">
-                                        <td><strong>Gesamt</strong></td>
+                                        <td><strong>@L["Gesamt"]</strong></td>
                                         <td></td>
                                         <td style="text-align:right"><strong>@_projektAbrechnung.MaterialNetto.ToString("N2", _culture) €</strong></td>
                                         <td style="text-align:right"><strong>@_projektAbrechnung.MaterialBrutto.ToString("N2", _culture) €</strong></td>
@@ -501,7 +501,7 @@
                     {
                         <MudPaper Class="pa-4 mt-3" Elevation="2">
                             <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
-                                <MudText Typo="Typo.h6">Abrechnungssumme (netto)</MudText>
+                                <MudText Typo="Typo.h6">@L["Abrechnungssumme (netto)"]</MudText>
                                 <MudText Typo="Typo.h5" Color="Color.Primary">
                                     @_projektAbrechnung.GesamtNetto.ToString("N2", _culture) €
                                 </MudText>
@@ -516,7 +516,7 @@
                                        StartIcon="@Icons.Material.Filled.Receipt"
                                        Disabled="@_isCreatingRechnung"
                                        OnClick="CreateRechnungAsync">
-                                Rechnung erstellen
+                                @L["Rechnung erstellen"]
                             </MudButton>
                         </MudStack>
                     }
@@ -525,64 +525,64 @@
                 @* Tab 4: Belege (Recepta und/oder Faktura) *@
                 @if (_receptaAvailable || _fakturaAvailable)
                 {
-                    <MudTabPanel Text="Belege" Icon="@Icons.Material.Filled.ReceiptLong"
+                    <MudTabPanel Text="@L["Belege"]" Icon="@Icons.Material.Filled.ReceiptLong"
                                 BadgeData="@((_projectExpenses?.DocumentCount ?? 0) + (_projectInvoices?.InvoiceCount ?? 0))" BadgeColor="Color.Warning">
                         <MudExpansionPanels MultiExpansion="true">
 
                             @* Panel 1: Ausgaben (Recepta) *@
                             @if (_receptaAvailable)
                             {
-                                <MudExpansionPanel Text="@($"Belege – Ausgaben ({_projectExpenses?.DocumentCount ?? 0})")" Expanded="true">
+                                <MudExpansionPanel Text="@(L["Belege – Ausgaben ({0})", _projectExpenses?.DocumentCount ?? 0])" Expanded="true">
                                     @if (_projectExpenses == null || _projectExpenses.Documents.Count == 0)
                                     {
                                         <MudText Typo="Typo.body1" Color="Color.Secondary" Class="pa-4" Align="Align.Center">
-                                            Keine Belege diesem Projekt zugeordnet.
+                                            @L["Keine Belege diesem Projekt zugeordnet."]
                                         </MudText>
                                     }
                                     else
                                     {
                                         <MudTable Items="@_projectExpenses.Documents" Dense="true" Hover="true" Breakpoint="Breakpoint.Sm">
                                             <HeaderContent>
-                                                <MudTh>Belegnr.</MudTh>
-                                                <MudTh>Lieferant</MudTh>
-                                                <MudTh>Rechnungsnr.</MudTh>
-                                                <MudTh>Datum</MudTh>
-                                                <MudTh>Kategorie</MudTh>
-                                                <MudTh>Status</MudTh>
-                                                <MudTh Style="text-align: right;">Netto</MudTh>
-                                                <MudTh Style="text-align: right;">Brutto</MudTh>
+                                                <MudTh>@L["Belegnr."]</MudTh>
+                                                <MudTh>@L["Lieferant"]</MudTh>
+                                                <MudTh>@L["Rechnungsnr."]</MudTh>
+                                                <MudTh>@L["Datum"]</MudTh>
+                                                <MudTh>@L["Kategorie"]</MudTh>
+                                                <MudTh>@L["Status"]</MudTh>
+                                                <MudTh Style="text-align: right;">@L["Netto"]</MudTh>
+                                                <MudTh Style="text-align: right;">@L["Brutto"]</MudTh>
                                             </HeaderContent>
                                             <RowTemplate>
-                                                <MudTd DataLabel="Belegnr.">
+                                                <MudTd DataLabel="@L["Belegnr."]">
                                                     <MudLink Href="@($"/recepta/belege/{context.Id}")">@context.DocumentNumber</MudLink>
                                                 </MudTd>
-                                                <MudTd DataLabel="Lieferant">@context.SupplierName</MudTd>
-                                                <MudTd DataLabel="Rechnungsnr.">@context.InvoiceNumber</MudTd>
-                                                <MudTd DataLabel="Datum">@context.InvoiceDate.ToString("dd.MM.yyyy")</MudTd>
-                                                <MudTd DataLabel="Kategorie">
+                                                <MudTd DataLabel="@L["Lieferant"]">@context.SupplierName</MudTd>
+                                                <MudTd DataLabel="@L["Rechnungsnr."]">@context.InvoiceNumber</MudTd>
+                                                <MudTd DataLabel="@L["Datum"]">@context.InvoiceDate.ToString("dd.MM.yyyy")</MudTd>
+                                                <MudTd DataLabel="@L["Kategorie"]">
                                                     <MudChip T="string" Size="Size.Small" Color="@GetCategoryColor(context.Category)">
                                                         @GetCategoryText(context.Category)
                                                     </MudChip>
                                                 </MudTd>
-                                                <MudTd DataLabel="Status">
+                                                <MudTd DataLabel="@L["Status"]">
                                                     <MudChip T="string" Size="Size.Small" Color="@GetDocumentStatusColor(context.Status)">
                                                         @GetDocumentStatusText(context.Status)
                                                     </MudChip>
                                                 </MudTd>
-                                                <MudTd DataLabel="Netto" Style="text-align: right;">
+                                                <MudTd DataLabel="@L["Netto"]" Style="text-align: right;">
                                                     @((context.AllocatedNet ?? context.AmountNet).ToString("N2", _culture)) €
                                                     @if (context.AllocatedNet.HasValue && context.AllocatedNet != context.AmountNet)
                                                     {
-                                                        <MudTooltip Text="@($"Gesamtbetrag: {context.AmountNet.ToString("N2", _culture)} €")">
+                                                        <MudTooltip Text="@(L["Gesamtbetrag: {0} €", context.AmountNet.ToString("N2", _culture)])">
                                                             <MudIcon Icon="@Icons.Material.Filled.CallSplit" Size="Size.Small" Color="Color.Secondary" Class="ml-1" />
                                                         </MudTooltip>
                                                     }
                                                 </MudTd>
-                                                <MudTd DataLabel="Brutto" Style="text-align: right;">
+                                                <MudTd DataLabel="@L["Brutto"]" Style="text-align: right;">
                                                     @((context.AllocatedGross ?? context.AmountGross).ToString("N2", _culture)) €
                                                     @if (context.AllocatedGross.HasValue && context.AllocatedGross != context.AmountGross)
                                                     {
-                                                        <MudTooltip Text="@($"Gesamtbetrag: {context.AmountGross.ToString("N2", _culture)} €")">
+                                                        <MudTooltip Text="@(L["Gesamtbetrag: {0} €", context.AmountGross.ToString("N2", _culture)])">
                                                             <MudIcon Icon="@Icons.Material.Filled.CallSplit" Size="Size.Small" Color="Color.Secondary" Class="ml-1" />
                                                         </MudTooltip>
                                                     }
@@ -592,10 +592,10 @@
                                         <MudPaper Class="pa-3 mt-2" Elevation="0">
                                             <MudStack Row="true" Justify="Justify.FlexEnd" Spacing="4">
                                                 <MudText Typo="Typo.subtitle2">
-                                                    Gesamt Netto: <strong>@_projectExpenses.TotalNet.ToString("N2", _culture) €</strong>
+                                                    @L["Gesamt Netto:"] <strong>@_projectExpenses.TotalNet.ToString("N2", _culture) €</strong>
                                                 </MudText>
                                                 <MudText Typo="Typo.subtitle2">
-                                                    Gesamt Brutto: <strong>@_projectExpenses.TotalGross.ToString("N2", _culture) €</strong>
+                                                    @L["Gesamt Brutto:"] <strong>@_projectExpenses.TotalGross.ToString("N2", _culture) €</strong>
                                                 </MudText>
                                             </MudStack>
                                         </MudPaper>
@@ -606,49 +606,49 @@
                             @* Panel 2: Ausgang – Rechnungen (Faktura) *@
                             @if (_fakturaAvailable)
                             {
-                                <MudExpansionPanel Text="@($"Ausgang – Rechnungen ({_projectInvoices?.InvoiceCount ?? 0})")" Expanded="true">
+                                <MudExpansionPanel Text="@(L["Ausgang – Rechnungen ({0})", _projectInvoices?.InvoiceCount ?? 0])" Expanded="true">
                                     @if (_projectInvoices == null || _projectInvoices.Invoices.Count == 0)
                                     {
                                         <MudText Typo="Typo.body1" Color="Color.Secondary" Class="pa-4" Align="Align.Center">
-                                            Keine Rechnungen diesem Projekt zugeordnet.
+                                            @L["Keine Rechnungen diesem Projekt zugeordnet."]
                                         </MudText>
                                     }
                                     else
                                     {
                                         <MudTable Items="@_projectInvoices.Invoices" Dense="true" Hover="true" Breakpoint="Breakpoint.Sm">
                                             <HeaderContent>
-                                                <MudTh>Rechnungsnr.</MudTh>
-                                                <MudTh>Datum</MudTh>
-                                                <MudTh>Status</MudTh>
-                                                <MudTh Style="text-align: right;">Netto</MudTh>
-                                                <MudTh Style="text-align: right;">Brutto</MudTh>
-                                                <MudTh Style="text-align: right;">Bezahlt (brutto)</MudTh>
+                                                <MudTh>@L["Rechnungsnr."]</MudTh>
+                                                <MudTh>@L["Datum"]</MudTh>
+                                                <MudTh>@L["Status"]</MudTh>
+                                                <MudTh Style="text-align: right;">@L["Netto"]</MudTh>
+                                                <MudTh Style="text-align: right;">@L["Brutto"]</MudTh>
+                                                <MudTh Style="text-align: right;">@L["Bezahlt (brutto)"]</MudTh>
                                             </HeaderContent>
                                             <RowTemplate>
-                                                <MudTd DataLabel="Rechnungsnr.">
+                                                <MudTd DataLabel="@L["Rechnungsnr."]">
                                                     <MudLink Href="@($"/faktura/invoices/details/{context.Id}")">@context.InvoiceNumber</MudLink>
                                                 </MudTd>
-                                                <MudTd DataLabel="Datum">@context.InvoiceDate.ToString("dd.MM.yyyy")</MudTd>
-                                                <MudTd DataLabel="Status">
+                                                <MudTd DataLabel="@L["Datum"]">@context.InvoiceDate.ToString("dd.MM.yyyy")</MudTd>
+                                                <MudTd DataLabel="@L["Status"]">
                                                     <MudChip T="string" Size="Size.Small" Color="@GetInvoiceStatusColor(context.Status)">
                                                         @GetInvoiceStatusText(context.Status)
                                                     </MudChip>
                                                 </MudTd>
-                                                <MudTd DataLabel="Netto" Style="text-align: right;">@context.TotalNetAfterDiscount.ToString("N2", _culture) €</MudTd>
-                                                <MudTd DataLabel="Brutto" Style="text-align: right;">@context.TotalGross.ToString("N2", _culture) €</MudTd>
-                                                <MudTd DataLabel="Bezahlt (brutto)" Style="text-align: right;">@context.TotalPaid.ToString("N2", _culture) €</MudTd>
+                                                <MudTd DataLabel="@L["Netto"]" Style="text-align: right;">@context.TotalNetAfterDiscount.ToString("N2", _culture) €</MudTd>
+                                                <MudTd DataLabel="@L["Brutto"]" Style="text-align: right;">@context.TotalGross.ToString("N2", _culture) €</MudTd>
+                                                <MudTd DataLabel="@L["Bezahlt (brutto)"]" Style="text-align: right;">@context.TotalPaid.ToString("N2", _culture) €</MudTd>
                                             </RowTemplate>
                                         </MudTable>
                                         <MudPaper Class="pa-3 mt-2" Elevation="0">
                                             <MudStack Row="true" Justify="Justify.FlexEnd" Spacing="4">
                                                 <MudText Typo="Typo.subtitle2">
-                                                    Gesamt Netto: <strong>@_projectInvoices.TotalNet.ToString("N2", _culture) €</strong>
+                                                    @L["Gesamt Netto:"] <strong>@_projectInvoices.TotalNet.ToString("N2", _culture) €</strong>
                                                 </MudText>
                                                 <MudText Typo="Typo.subtitle2">
-                                                    Gesamt Brutto: <strong>@_projectInvoices.TotalGross.ToString("N2", _culture) €</strong>
+                                                    @L["Gesamt Brutto:"] <strong>@_projectInvoices.TotalGross.ToString("N2", _culture) €</strong>
                                                 </MudText>
                                                 <MudText Typo="Typo.subtitle2">
-                                                    Bezahlt Brutto: <strong>@_projectInvoices.TotalPaidGross.ToString("N2", _culture) €</strong>
+                                                    @L["Bezahlt Brutto:"] <strong>@_projectInvoices.TotalPaidGross.ToString("N2", _culture) €</strong>
                                                 </MudText>
                                             </MudStack>
                                         </MudPaper>
@@ -667,7 +667,7 @@
                 <MudButton Variant="Variant.Filled" Color="Color.Default"
                           StartIcon="@Icons.Material.Filled.ArrowBack"
                           OnClick="@(() => NavigationManager.NavigateTo(Kuestencode.Shared.UI.Pages.TabbedListPageBase.BackUrl("/acta/projekte", _fromFilter, _fromSearch)))">
-                    Zurück zur Übersicht
+                    @L["Zurück zur Übersicht"]
                 </MudButton>
 
                 <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
@@ -678,7 +678,7 @@
                                   Color="@GetTransitionButtonColor(transition.TargetStatus)"
                                   StartIcon="@GetTransitionIcon(transition.TargetStatus)"
                                   OnClick="@(() => ExecuteTransition(transition.TargetStatus, transition.ActionName))">
-                            @transition.ActionName
+                            @L[transition.ActionName]
                         </MudButton>
                     }
 
@@ -688,7 +688,7 @@
                         <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                   StartIcon="@Icons.Material.Filled.Edit"
                                   OnClick="EditProject">
-                            Bearbeiten
+                            @L["Bearbeiten"]
                         </MudButton>
                     }
 
@@ -698,7 +698,7 @@
                         <MudButton Variant="Variant.Outlined" Color="Color.Error"
                                   StartIcon="@Icons.Material.Filled.Delete"
                                   OnClick="DeleteProject">
-                            Löschen
+                            @L["Löschen"]
                         </MudButton>
                     }
                 </MudStack>
@@ -798,7 +798,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -814,7 +814,7 @@
 
         if (_customer == null)
         {
-            Snackbar.Add("Das Projekt hat keinen Kunden. Bitte zuerst einen Kunden zuweisen.", Severity.Error);
+            Snackbar.Add(L["Das Projekt hat keinen Kunden. Bitte zuerst einen Kunden zuweisen."], Severity.Error);
             return;
         }
 
@@ -822,11 +822,11 @@
         var abrechenbar = _projektAbrechnung.Positionen.Where(p => p.Stunden > 0 && p.Stundensatz > 0).ToList();
 
         foreach (var pos in _projektAbrechnung.Positionen.Where(p => p.Stunden > 0 && p.Stundensatz == 0))
-            Snackbar.Add($"{pos.RolleName}-Stunden werden nicht abgerechnet – kein Stundensatz hinterlegt. Bitte in den Stammdaten ergänzen.", Severity.Warning);
+            Snackbar.Add(L["{0}-Stunden werden nicht abgerechnet – kein Stundensatz hinterlegt. Bitte in den Stammdaten ergänzen.", pos.RolleName], Severity.Warning);
 
         if (!abrechenbar.Any() && !hatMaterial)
         {
-            Snackbar.Add("Keine abrechenbaren Positionen vorhanden.", Severity.Warning);
+            Snackbar.Add(L["Keine abrechenbaren Positionen vorhanden."], Severity.Warning);
             return;
         }
 
@@ -836,7 +836,7 @@
             { x => x.Abrechnung, _projektAbrechnung }
         };
         var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.RechnungErstellenDialog>(
-            "Rechnung erstellen", parameters, new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true });
+            L["Rechnung erstellen"], parameters, new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true });
         var result = await dialog.Result;
 
         if (result == null || result.Canceled) return;
@@ -897,7 +897,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Erstellen der Rechnung: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Erstellen der Rechnung: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -914,12 +914,12 @@
             var parsed = ParseStundensatz(eingabe.WertText);
             if (parsed is null)
             {
-                Snackbar.Add($"'{eingabe.WertText}' ist kein gültiger Stundensatz.", Severity.Warning);
+                Snackbar.Add(L["'{0}' ist kein gültiger Stundensatz.", eingabe.WertText], Severity.Warning);
                 return;
             }
             if (parsed <= 0)
             {
-                Snackbar.Add("Stundensatz muss größer als 0 sein.", Severity.Warning);
+                Snackbar.Add(L["Stundensatz muss größer als 0 sein."], Severity.Warning);
                 return;
             }
         }
@@ -941,11 +941,11 @@
             if (_rapportAvailable || _receptaAvailable)
                 _projektAbrechnung = await StundensatzService.GetProjektAbrechnungAsync(_project.Id);
 
-            Snackbar.Add("Verrechnungssätze gespeichert.", Severity.Success);
+            Snackbar.Add(L["Verrechnungssätze gespeichert."], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Speichern: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Speichern: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -1015,14 +1015,14 @@
         _ => Color.Default
     };
 
-    private static string GetInvoiceStatusText(string status) => status switch
+    private string GetInvoiceStatusText(string status) => status switch
     {
-        "Draft" => "Entwurf",
-        "Sent" => "Versendet",
-        "Paid" => "Bezahlt",
-        "PartiallyPaid" => "Teilbezahlt",
-        "Overdue" => "Überfällig",
-        "Cancelled" => "Storniert",
+        "Draft" => L["Entwurf"],
+        "Sent" => L["Versendet"],
+        "Paid" => L["Bezahlt"],
+        "PartiallyPaid" => L["Teilbezahlt"],
+        "Overdue" => L["Überfällig"],
+        "Cancelled" => L["Storniert"],
         _ => status
     };
 
@@ -1039,15 +1039,16 @@
     {
         if (_project == null) return;
 
+        var actionLabel = L[actionName].Value;
         var parameters = new DialogParameters<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, actionName },
-            { x => x.ContentText, $"Möchten Sie das Projekt '{_project.Name}' wirklich {actionName.ToLower()}?" },
-            { x => x.ButtonText, actionName },
+            { x => x.Title, actionLabel },
+            { x => x.ContentText, L["Möchten Sie das Projekt '{0}' wirklich {1}?", _project.Name, actionLabel.ToLower()] },
+            { x => x.ButtonText, actionLabel },
             { x => x.Color, GetTransitionButtonColor(targetStatus) }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>(actionName, parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>(actionLabel, parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -1055,29 +1056,29 @@
             try
             {
                 await ProjectService.ChangeStatusAsync(_project.Id, targetStatus);
-                Snackbar.Add($"Projekt wurde erfolgreich {GetPastTense(actionName)}.", Severity.Success);
+                Snackbar.Add(GetSuccessMessage(actionName), Severity.Success);
                 await LoadDataAsync();
             }
             catch (InvalidOperationException ex)
             {
-                Snackbar.Add($"Statusübergang nicht möglich: {ex.Message}", Severity.Warning);
+                Snackbar.Add(L["Statusübergang nicht möglich: {0}", ex.Message], Severity.Warning);
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
             }
         }
     }
 
-    private string GetPastTense(string action) => action switch
+    private string GetSuccessMessage(string action) => action switch
     {
-        "Freigeben" => "freigegeben",
-        "Pausieren" => "pausiert",
-        "Fortsetzen" => "fortgesetzt",
-        "Abschließen" => "abgeschlossen",
-        "Reaktivieren" => "reaktiviert",
-        "Archivieren" => "archiviert",
-        _ => action.ToLower()
+        "Freigeben" => L["Projekt wurde erfolgreich freigegeben."],
+        "Pausieren" => L["Projekt wurde erfolgreich pausiert."],
+        "Fortsetzen" => L["Projekt wurde erfolgreich fortgesetzt."],
+        "Abschließen" => L["Projekt wurde erfolgreich abgeschlossen."],
+        "Reaktivieren" => L["Projekt wurde erfolgreich reaktiviert."],
+        "Archivieren" => L["Projekt wurde erfolgreich archiviert."],
+        _ => L["Projektstatus wurde erfolgreich geändert."]
     };
 
     private void EditProject()
@@ -1091,13 +1092,13 @@
 
         var parameters = new DialogParameters<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Projekt löschen" },
-            { x => x.ContentText, $"Möchten Sie das Projekt '{_project.Name}' wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Projekt löschen"] },
+            { x => x.ContentText, L["Möchten Sie das Projekt '{0}' wirklich löschen?", _project.Name] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Acta.Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -1105,12 +1106,12 @@
             try
             {
                 await ProjectService.DeleteAsync(_project.Id);
-                Snackbar.Add($"Projekt '{_project.Name}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Projekt '{0}' wurde gelöscht.", _project.Name], Severity.Success);
                 NavigationManager.NavigateTo(Kuestencode.Shared.UI.Pages.TabbedListPageBase.BackUrl("/acta/projekte", _fromFilter, _fromSearch));
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }
@@ -1124,11 +1125,11 @@
         _ => Color.Default
     };
 
-    private static string GetDocumentStatusText(string status) => status switch
+    private string GetDocumentStatusText(string status) => status switch
     {
-        "Draft" => "Entwurf",
-        "Booked" => "Verbucht",
-        "Paid" => "Bezahlt",
+        "Draft" => L["Entwurf"],
+        "Booked" => L["Verbucht"],
+        "Paid" => L["Bezahlt"],
         _ => status
     };
 
@@ -1141,13 +1142,13 @@
         _ => Color.Default
     };
 
-    private static string GetCategoryText(string category) => category switch
+    private string GetCategoryText(string category) => category switch
     {
-        "Material" => "Material",
-        "Subcontractor" => "Fremdleistung",
-        "Office" => "Büro",
-        "Travel" => "Reise",
-        "Other" => "Sonstig",
+        "Material" => L["Material"],
+        "Subcontractor" => L["Fremdleistung"],
+        "Office" => L["Büro"],
+        "Travel" => L["Reise"],
+        "Other" => L["Sonstig"],
         _ => category
     };
 

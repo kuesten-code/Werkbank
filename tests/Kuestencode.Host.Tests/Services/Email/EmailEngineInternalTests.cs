@@ -1,4 +1,5 @@
 using FluentAssertions;
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Core.Models;
 using Kuestencode.Werkbank.Host.Services;
@@ -42,5 +43,21 @@ public class EmailEngineInternalTests
         });
 
         (await _engine.SendInternalEmailAsync("ich@example.com", "Betreff", "<p>x</p>", "x")).Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task SendEmailAsync_EnglischSmtpNichtErreichbar_BautMailUndLiefertFalse()
+    {
+        _companyService.Setup(c => c.GetCompanyAsync()).ReturnsAsync(new Company
+        {
+            OwnerFullName = "Erika Musterfrau",
+            EmailSenderEmail = "hub@example.com",
+            SmtpHost = "127.0.0.1",
+            SmtpPort = 1,
+            SmtpUsername = "user",
+            SmtpPassword = "pass"
+        });
+
+        (await _engine.SendEmailAsync("buyer@acme.co.uk", "Invoice", "<p>x</p>", language: DocumentLanguage.English)).Should().BeFalse();
     }
 }

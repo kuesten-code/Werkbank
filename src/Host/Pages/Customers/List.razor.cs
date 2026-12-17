@@ -45,7 +45,7 @@ public partial class List
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden der Kunden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden der Kunden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -67,12 +67,12 @@ public partial class List
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Möchten Sie den Kunden '{customer.Name}' wirklich löschen?" },
-            { x => x.ConfirmButtonText, "Löschen" },
+            { x => x.ContentText, L["Möchten Sie den Kunden '{0}' wirklich löschen?", customer.Name] },
+            { x => x.ConfirmButtonText, L["Löschen"] },
             { x => x.ConfirmButtonColor, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Kunde löschen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Kunde löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -80,12 +80,12 @@ public partial class List
             try
             {
                 await CustomerService.DeleteAsync(customer.Id);
-                Snackbar.Add(message: $"Kunde '{customer.Name}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(message: L["Kunde '{0}' wurde gelöscht.", customer.Name], Severity.Success);
                 await LoadCustomers();
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }

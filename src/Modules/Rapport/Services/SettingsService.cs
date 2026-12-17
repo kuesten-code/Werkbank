@@ -116,6 +116,8 @@ public class SettingsService
         target.PdfAccentColor = source.PdfAccentColor;
         target.PdfHeaderText = source.PdfHeaderText;
         target.PdfFooterText = source.PdfFooterText;
+        target.PdfHeaderTextEn = source.PdfHeaderTextEn;
+        target.PdfFooterTextEn = source.PdfFooterTextEn;
     }
 
     private static bool IsColor(string value)

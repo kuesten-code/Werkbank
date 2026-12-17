@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Kuestencode.Werkbank.Acta.Domain.Enums;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Acta.Domain.Entities;
 
@@ -14,14 +15,14 @@ public class Project
     /// <summary>
     /// Eindeutige Projektnummer.
     /// </summary>
-    [Required(ErrorMessage = "Projektnummer ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.ProjektnummerIstErforderlich))]
     [MaxLength(50)]
     public string ProjectNumber { get; set; } = string.Empty;
 
     /// <summary>
     /// Name des Projekts.
     /// </summary>
-    [Required(ErrorMessage = "Projektname ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.ProjektnameIstErforderlich))]
     [MaxLength(200)]
     public string Name { get; set; } = string.Empty;
 

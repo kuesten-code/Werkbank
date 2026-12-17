@@ -43,6 +43,8 @@ public record CompanyDto
     public string EmailAccentColor { get; init; } = "#3FA796";
     public string? EmailGreeting { get; init; }
     public string? EmailClosing { get; init; }
+    public string? EmailGreetingEn { get; init; }
+    public string? EmailClosingEn { get; init; }
 
     // PDF Design
     public string PdfLayout { get; init; } = "Klar";
@@ -54,6 +56,12 @@ public record CompanyDto
     public string? PdfCreditNoteHeaderText { get; init; }
     public string? PdfCreditNoteFooterText { get; init; }
     public string? PdfCreditNotePaymentNotice { get; init; }
+    public string? PdfHeaderTextEn { get; init; }
+    public string? PdfFooterTextEn { get; init; }
+    public string? PdfPaymentNoticeEn { get; init; }
+    public string? PdfCreditNoteHeaderTextEn { get; init; }
+    public string? PdfCreditNoteFooterTextEn { get; init; }
+    public string? PdfCreditNotePaymentNoticeEn { get; init; }
     public List<AdditionalBankAccountDto> AdditionalBankAccounts { get; init; } = [];
 }
 
@@ -125,6 +133,8 @@ public record UpdateCompanyRequest
     public string? EmailAccentColor { get; init; }
     public string? EmailGreeting { get; init; }
     public string? EmailClosing { get; init; }
+    public string? EmailGreetingEn { get; init; }
+    public string? EmailClosingEn { get; init; }
 
     // PDF Design
     public string? PdfLayout { get; init; }
@@ -136,6 +146,12 @@ public record UpdateCompanyRequest
     public string? PdfCreditNoteHeaderText { get; init; }
     public string? PdfCreditNoteFooterText { get; init; }
     public string? PdfCreditNotePaymentNotice { get; init; }
+    public string? PdfHeaderTextEn { get; init; }
+    public string? PdfFooterTextEn { get; init; }
+    public string? PdfPaymentNoticeEn { get; init; }
+    public string? PdfCreditNoteHeaderTextEn { get; init; }
+    public string? PdfCreditNoteFooterTextEn { get; init; }
+    public string? PdfCreditNotePaymentNoticeEn { get; init; }
     public List<UpdateAdditionalBankAccountRequest> AdditionalBankAccounts { get; init; } = [];
 }
 

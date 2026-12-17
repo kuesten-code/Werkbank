@@ -2,23 +2,23 @@
 @inherits LocatioKomponente
 @inject IVeraeusserungsgewinnService GewinnService
 
-<PageTitle>Locatio – Veräußerungsgewinn</PageTitle>
+<PageTitle>@L["Locatio – Veräußerungsgewinn"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
-    <MudText Typo="Typo.h4" Class="mb-2">Veräußerungsgewinn (Überschlag)</MudText>
+    <MudText Typo="Typo.h4" Class="mb-2">@L["Veräußerungsgewinn (Überschlag)"]</MudText>
 
-    <MudAlert Severity="Severity.Warning" Class="mb-4">@VeraeusserungsgewinnExport.Hinweis Es erfolgt keine Buchung in Saldo.</MudAlert>
+    <MudAlert Severity="Severity.Warning" Class="mb-4">@L["{0} Es erfolgt keine Buchung in Saldo.", VeraeusserungsgewinnExport.Hinweis]</MudAlert>
 
     @if (_gewinn == null)
     {
-        <MudText Color="Color.Secondary">Objekt nicht gefunden.</MudText>
+        <MudText Color="Color.Secondary">@L["Objekt nicht gefunden."]</MudText>
     }
     else
     {
         @if (_gewinn.UnterZehnJahren)
         {
             <MudAlert Severity="Severity.Error" Class="mb-4">
-                Haltedauer unter 10 Jahren: Der Verkauf kann ein steuerpflichtiges privates Veräußerungsgeschäft (§ 23 EStG) sein.
+                @L["Haltedauer unter 10 Jahren: Der Verkauf kann ein steuerpflichtiges privates Veräußerungsgeschäft (§ 23 EStG) sein."]
             </MudAlert>
         }
 
@@ -38,7 +38,7 @@
 
         <MudStack Row="true" Spacing="2" Class="mt-4">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.PictureAsPdf"
-                       OnClick="@(() => Herunterladen($"api/locatio/veraeusserungsgewinn/{Art}/{Id}.pdf"))">PDF für Steuerberater</MudButton>
+                       OnClick="@(() => Herunterladen($"api/locatio/veraeusserungsgewinn/{Art}/{Id}.pdf"))">@L["PDF für Steuerberater"]</MudButton>
             <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.TableChart"
                        OnClick="@(() => Herunterladen($"api/locatio/veraeusserungsgewinn/{Art}/{Id}.csv"))">CSV</MudButton>
         </MudStack>

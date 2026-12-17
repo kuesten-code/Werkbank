@@ -16,10 +16,10 @@
 @inject ISnackbar Snackbar
 @inject IJSRuntime JSRuntime
 
-<PageTitle>Einstellungen - Küstencode Rapport</PageTitle>
+<PageTitle>@L["Einstellungen - Küstencode Rapport"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Einstellungen</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Einstellungen"]</MudText>
 
     @if (_loading)
     {
@@ -31,10 +31,10 @@
             <DataAnnotationsValidator />
 
             <MudExpansionPanels MultiExpansion="true">
-                <MudExpansionPanel Text="Allgemein" Expanded="true">
+                <MudExpansionPanel Text="@L["Allgemein"]" Expanded="true">
                     <MudGrid Class="mt-2">
                         <MudItem xs="12" md="6">
-                            <MudSelect T="DayOfWeek" Label="Wochenbeginn" @bind-Value="_settings.StartOfWeek">
+                            <MudSelect T="DayOfWeek" Label="@L["Wochenbeginn"]" @bind-Value="_settings.StartOfWeek">
                                 @foreach (var day in _weekDays)
                                 {
                                     <MudSelectItem Value="@day">@GetDayName(day)</MudSelectItem>
@@ -51,51 +51,51 @@
                     </MudGrid>
                 </MudExpansionPanel>
 
-                <MudExpansionPanel Text="Zeiterfassung">
+                <MudExpansionPanel Text="@L["Zeiterfassung"]">
                     <MudGrid Class="mt-2">
                         <MudItem xs="12" md="6">
-                            <MudSelect T="int" Label="Rundung" @bind-Value="_settings.RoundingMinutes">
-                                <MudSelectItem Value="0">Keine Rundung</MudSelectItem>
-                                <MudSelectItem Value="5">Auf 5 Minuten runden</MudSelectItem>
-                                <MudSelectItem Value="15">Auf 15 Minuten runden</MudSelectItem>
-                                <MudSelectItem Value="30">Auf 30 Minuten runden</MudSelectItem>
+                            <MudSelect T="int" Label="@L["Rundung"]" @bind-Value="_settings.RoundingMinutes">
+                                <MudSelectItem Value="0">@L["Keine Rundung"]</MudSelectItem>
+                                <MudSelectItem Value="5">@L["Auf 5 Minuten runden"]</MudSelectItem>
+                                <MudSelectItem Value="15">@L["Auf 15 Minuten runden"]</MudSelectItem>
+                                <MudSelectItem Value="30">@L["Auf 30 Minuten runden"]</MudSelectItem>
                             </MudSelect>
                         </MudItem>
                         <MudItem xs="12" md="6">
-                            <MudCheckBox @bind-Value="_autoStopEnabled" Label="Timer automatisch stoppen" />
+                            <MudCheckBox @bind-Value="_autoStopEnabled" Label="@L["Timer automatisch stoppen"]" />
                             @if (_autoStopEnabled)
                             {
-                                <MudNumericField T="int?" Label="Auto-Stop nach (Stunden)" Variant="Variant.Outlined"
+                                <MudNumericField T="int?" Label="@L["Auto-Stop nach (Stunden)"]" Variant="Variant.Outlined"
                                                  @bind-Value="_autoStopHours" Min="1" Step="1" />
                             }
                         </MudItem>
                         <MudItem xs="12">
-                            <MudCheckBox @bind-Value="_settings.EnableSounds" Label="Sounds aktivieren" />
+                            <MudCheckBox @bind-Value="_settings.EnableSounds" Label="@L["Sounds aktivieren"]" />
                         </MudItem>
                     </MudGrid>
                 </MudExpansionPanel>
 
-                <MudExpansionPanel Text="Erweitert">
+                <MudExpansionPanel Text="@L["Erweitert"]">
                     <MudStack Spacing="2">
                         <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="ExportAllEntriesAsync">
-                            Daten exportieren (CSV)
+                            @L["Daten exportieren (CSV)"]
                         </MudButton>
 
                         <MudFileUpload T="IReadOnlyList<IBrowserFile>" Accept=".csv" FilesChanged="ImportEntriesAsync">
                             <ActivatorContent>
-                                <MudButton Variant="Variant.Outlined" Color="Color.Primary">Daten importieren (CSV)</MudButton>
+                                <MudButton Variant="Variant.Outlined" Color="Color.Primary">@L["Daten importieren (CSV)"]</MudButton>
                             </ActivatorContent>
                         </MudFileUpload>
 
                         <MudDivider Class="my-2" />
 
-                        <MudText Typo="Typo.subtitle2">Alle Daten löschen</MudText>
-                        <MudCheckBox @bind-Value="_confirmDelete1" Label="Ich verstehe, dass alle Zeiteinträge gelöscht werden." />
-                        <MudCheckBox @bind-Value="_confirmDelete2" Label="Dieser Vorgang ist nicht rückgängig zu machen." />
-                        <MudCheckBox @bind-Value="_confirmDelete3" Label="Ich habe ein Backup erstellt." />
-                        <MudTextField Label="Zum Bestätigen LÖSCHEN eingeben" @bind-Value="_deletePhrase" />
+                        <MudText Typo="Typo.subtitle2">@L["Alle Daten löschen"]</MudText>
+                        <MudCheckBox @bind-Value="_confirmDelete1" Label="@L["Ich verstehe, dass alle Zeiteinträge gelöscht werden."]" />
+                        <MudCheckBox @bind-Value="_confirmDelete2" Label="@L["Dieser Vorgang ist nicht rückgängig zu machen."]" />
+                        <MudCheckBox @bind-Value="_confirmDelete3" Label="@L["Ich habe ein Backup erstellt."]" />
+                        <MudTextField Label="@L["Zum Bestätigen LÖSCHEN eingeben"]" @bind-Value="_deletePhrase" />
                         <MudButton Variant="Variant.Filled" Color="Color.Error" Disabled="@(!CanDeleteAll)" OnClick="DeleteAllEntriesAsync">
-                            Alle Daten löschen
+                            @L["Alle Daten löschen"]
                         </MudButton>
                     </MudStack>
                 </MudExpansionPanel>
@@ -104,16 +104,16 @@
             <MudDivider Class="my-4" />
 
             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                <MudButton Variant="Variant.Text" OnClick="ResetAsync">Auf Standard zurücksetzen</MudButton>
+                <MudButton Variant="Variant.Text" OnClick="ResetAsync">@L["Auf Standard zurücksetzen"]</MudButton>
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@_saving" OnClick="SaveAsync">
                     @if (_saving)
                     {
                         <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
-                        <span class="ml-2">Speichern...</span>
+                        <span class="ml-2">@L["Speichern..."]</span>
                     }
                     else
                     {
-                        <span>Speichern</span>
+                        <span>@L["Speichern"]</span>
                     }
                 </MudButton>
             </MudStack>
@@ -190,11 +190,11 @@
             }
 
             await SettingsService.UpdateSettingsAsync(_settings);
-            Snackbar.Add("Einstellungen gespeichert.", Severity.Success);
+            Snackbar.Add(L["Einstellungen gespeichert."], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Speichern: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Speichern: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -208,10 +208,10 @@
         _settings = await SettingsService.GetSettingsAsync();
         _autoStopEnabled = _settings.AutoStopTimerAfterHours.HasValue;
         _autoStopHours = _settings.AutoStopTimerAfterHours;
-        Snackbar.Add("Einstellungen zurückgesetzt.", Severity.Info);
+        Snackbar.Add(L["Einstellungen zurückgesetzt."], Severity.Info);
     }
 
-    private bool CanDeleteAll => _confirmDelete1 && _confirmDelete2 && _confirmDelete3 && string.Equals(_deletePhrase, "LÖSCHEN", StringComparison.OrdinalIgnoreCase);
+    private bool CanDeleteAll => _confirmDelete1 && _confirmDelete2 && _confirmDelete3 && string.Equals(_deletePhrase, L["Bestätigungswort Löschen"], StringComparison.OrdinalIgnoreCase);
 
     private async Task ExportAllEntriesAsync()
     {
@@ -219,7 +219,7 @@
         var entries = await dbContext.TimeEntries.AsNoTracking().OrderBy(e => e.StartTime).ToListAsync();
         if (entries.Count == 0)
         {
-            Snackbar.Add("Keine Daten zum Export.", Severity.Info);
+            Snackbar.Add(L["Keine Daten zum Export."], Severity.Info);
             return;
         }
 
@@ -258,7 +258,7 @@
             var lines = content.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
             if (lines.Length <= 1)
             {
-                Snackbar.Add("Keine gültigen Daten gefunden.", Severity.Warning);
+                Snackbar.Add(L["Keine gültigen Daten gefunden."], Severity.Warning);
                 return;
             }
 
@@ -317,16 +317,16 @@
             if (imported > 0)
             {
                 await dbContext.SaveChangesAsync();
-                Snackbar.Add($"{imported} Einträge importiert.", Severity.Success);
+                Snackbar.Add(L["{0} Einträge importiert.", imported], Severity.Success);
             }
             else
             {
-                Snackbar.Add("Keine Einträge importiert.", Severity.Info);
+                Snackbar.Add(L["Keine Einträge importiert."], Severity.Info);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Import fehlgeschlagen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Import fehlgeschlagen: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -338,19 +338,19 @@
             var count = await dbContext.TimeEntries.CountAsync();
             if (count == 0)
             {
-                Snackbar.Add("Keine Daten vorhanden.", Severity.Info);
+                Snackbar.Add(L["Keine Daten vorhanden."], Severity.Info);
                 return;
             }
 
             await dbContext.Database.ExecuteSqlRawAsync("DELETE FROM rapport.\"TimeEntries\"");
-            Snackbar.Add("Alle Zeiteinträge wurden gelöscht.", Severity.Warning);
+            Snackbar.Add(L["Alle Zeiteinträge wurden gelöscht."], Severity.Warning);
 
             _confirmDelete1 = _confirmDelete2 = _confirmDelete3 = false;
             _deletePhrase = null;
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Löschen fehlgeschlagen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Löschen fehlgeschlagen: {0}", ex.Message], Severity.Error);
         }
     }
 

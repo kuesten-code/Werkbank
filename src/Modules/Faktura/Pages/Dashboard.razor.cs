@@ -112,13 +112,16 @@ public partial class Dashboard
         var timeSpan = DateTime.Now - date;
 
         if (timeSpan.TotalMinutes < 1)
-            return "Gerade eben";
+            return L["gerade eben"];
         if (timeSpan.TotalMinutes < 60)
-            return $"vor {(int)timeSpan.TotalMinutes} Min.";
+            return L["vor {0} Min.", (int)timeSpan.TotalMinutes];
         if (timeSpan.TotalHours < 24)
-            return $"vor {(int)timeSpan.TotalHours} Std.";
+            return L["vor {0} Std.", (int)timeSpan.TotalHours];
         if (timeSpan.TotalDays < 7)
-            return $"vor {(int)timeSpan.TotalDays} Tag{((int)timeSpan.TotalDays > 1 ? "en" : "")}";
+        {
+            var days = (int)timeSpan.TotalDays;
+            return days == 1 ? L["vor 1 Tag"] : L["vor {0} Tagen", days];
+        }
 
         return date.ToString("dd.MM.yyyy");
     }

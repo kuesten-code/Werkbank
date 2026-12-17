@@ -6,37 +6,39 @@
 <MudDialog>
     <DialogContent>
         <MudStack Spacing="3">
-            <MudText>Tätigkeitsnachweis @if (!string.IsNullOrWhiteSpace(CustomerName)) { <strong>@CustomerName</strong> } per E-Mail versenden</MudText>
+            <MudText>@(string.IsNullOrWhiteSpace(CustomerName) ? L["Tätigkeitsnachweis per E-Mail versenden"] : L["Tätigkeitsnachweis {0} per E-Mail versenden", CustomerName])</MudText>
+
+            <DocumentLanguageHint Language="DocumentLanguage" />
 
             <MudTextField @bind-Value="_recipientEmail"
-                          Label="Empfänger E-Mail"
+                          Label="@L["Empfänger E-Mail"]"
                           Variant="Variant.Outlined"
                           Required="true"
                           Validation="@(new Func<string, string?>(ValidateEmail))"
                           Immediate="true" />
 
             <MudTextField @bind-Value="_customMessage"
-                          Label="Persönliche Nachricht (optional)"
+                          Label="@L["Persönliche Nachricht (optional)"]"
                           Variant="Variant.Outlined"
                           Lines="4"
-                          Placeholder="Fügen Sie hier eine persönliche Nachricht ein (optional)" />
+                          Placeholder="@L["Fügen Sie hier eine persönliche Nachricht ein (optional)"]" />
 
             <MudExpansionPanels>
-                <MudExpansionPanel Text="Weitere Empfänger (optional)" Expanded="@_hasAdditionalRecipients">
+                <MudExpansionPanel Text="@L["Weitere Empfänger (optional)"]" Expanded="@_hasAdditionalRecipients">
                     <MudStack Spacing="2">
                         <MudTextField @bind-Value="_ccEmails"
-                                      Label="CC (Kopie)"
+                                      Label="@L["CC (Kopie)"]"
                                       Variant="Variant.Outlined"
-                                      Placeholder="email1@beispiel.de, email2@beispiel.de"
-                                      HelperText="Mehrere Adressen mit Komma trennen"
+                                      Placeholder="@L["email1@beispiel.de, email2@beispiel.de"]"
+                                      HelperText="@L["Mehrere Adressen mit Komma trennen"]"
                                       Validation="@(new Func<string, string?>(ValidateEmailList))"
                                       Immediate="false" />
 
                         <MudTextField @bind-Value="_bccEmails"
-                                      Label="BCC (Blindkopie)"
+                                      Label="@L["BCC (Blindkopie)"]"
                                       Variant="Variant.Outlined"
-                                      Placeholder="email@beispiel.de"
-                                      HelperText="Empfänger sehen diese Adressen nicht"
+                                      Placeholder="@L["email@beispiel.de"]"
+                                      HelperText="@L["Empfänger sehen diese Adressen nicht"]"
                                       Validation="@(new Func<string, string?>(ValidateEmailList))"
                                       Immediate="false" />
                     </MudStack>
@@ -44,14 +46,14 @@
             </MudExpansionPanels>
 
             <MudRadioGroup @bind-Value="_selectedFormat" T="TimesheetAttachmentFormat">
-                <MudText Typo="Typo.subtitle2" Class="mb-2">Anhang-Format:</MudText>
+                <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Anhang-Format:"]</MudText>
 
                 <MudRadio Value="@TimesheetAttachmentFormat.Pdf" Color="Color.Primary">
                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                         <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Size="Size.Small" />
                         <MudText>PDF</MudText>
                     </MudStack>
-                    <MudText Typo="Typo.caption" Class="ml-6">Standard-Tätigkeitsnachweis als PDF</MudText>
+                    <MudText Typo="Typo.caption" Class="ml-6">@L["Standard-Tätigkeitsnachweis als PDF"]</MudText>
                 </MudRadio>
 
                 <MudRadio Value="@TimesheetAttachmentFormat.Csv" Color="Color.Primary">
@@ -59,24 +61,24 @@
                         <MudIcon Icon="@Icons.Material.Filled.TableView" Size="Size.Small" />
                         <MudText>CSV</MudText>
                     </MudStack>
-                    <MudText Typo="Typo.caption" Class="ml-6">Tabellarischer Export als CSV</MudText>
+                    <MudText Typo="Typo.caption" Class="ml-6">@L["Tabellarischer Export als CSV"]</MudText>
                 </MudRadio>
             </MudRadioGroup>
 
             <MudAlert Severity="Severity.Info" Dense="true">
                 @if (_selectedFormat == TimesheetAttachmentFormat.Pdf)
                 {
-                    <text>Der Tätigkeitsnachweis wird als PDF-Anhang versendet.</text>
+                    <text>@L["Der Tätigkeitsnachweis wird als PDF-Anhang versendet."]</text>
                 }
                 else
                 {
-                    <text>Der Tätigkeitsnachweis wird als CSV-Anhang versendet.</text>
+                    <text>@L["Der Tätigkeitsnachweis wird als CSV-Anhang versendet."]</text>
                 }
             </MudAlert>
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel" Variant="Variant.Text">@L["Abbrechen"]</MudButton>
         <MudButton OnClick="Send"
                    Variant="Variant.Filled"
                    Color="Color.Primary"
@@ -85,11 +87,11 @@
             @if (_sending)
             {
                 <MudProgressCircular Size="Size.Small" Indeterminate="true" />
-                <span class="ml-2">Wird versendet...</span>
+                <span class="ml-2">@L["Wird versendet..."]</span>
             }
             else
             {
-                <span>Versenden</span>
+                <span>@L["Versenden"]</span>
             }
         </MudButton>
     </DialogActions>
@@ -104,6 +106,9 @@
 
     [Parameter]
     public string? CustomerEmail { get; set; }
+
+    [Parameter]
+    public DocumentLanguage DocumentLanguage { get; set; }
 
     [Parameter]
     public EventCallback<(string Email, string? Message, TimesheetAttachmentFormat Format, string? CcEmails, string? BccEmails)> OnSend { get; set; }
@@ -168,7 +173,7 @@
             if (completed != sendTask)
             {
                 Logger.LogWarning("TimesheetSendDialog: send timeout");
-                Snackbar.Add("E-Mail-Versand dauert zu lange. Bitte SMTP-Host/Port/SSL prüfen.", Severity.Warning);
+                Snackbar.Add(L["E-Mail-Versand dauert zu lange. Bitte SMTP-Host/Port/SSL prüfen."], Severity.Warning);
                 _sending = false;
                 StateHasChanged();
                 return;
@@ -180,7 +185,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "TimesheetSendDialog: send failed");
-            Snackbar.Add($"Fehler beim Versenden der E-Mail: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Versenden der E-Mail: {0}", ex.Message], Severity.Error);
             _sending = false;
             StateHasChanged();
         }
@@ -190,12 +195,12 @@
     {
         if (string.IsNullOrWhiteSpace(email))
         {
-            return "E-Mail-Adresse ist erforderlich";
+            return L["E-Mail-Adresse ist erforderlich"];
         }
 
         if (!IsValidEmail(email))
         {
-            return "Ungültige E-Mail-Adresse";
+            return L["Ungültige E-Mail-Adresse"];
         }
 
         return null;
@@ -216,7 +221,7 @@
         {
             if (!IsValidEmail(email))
             {
-                return $"Ungültige E-Mail-Adresse: {email}";
+                return L["Ungültige E-Mail-Adresse: {0}", email];
             }
         }
 

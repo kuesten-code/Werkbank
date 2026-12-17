@@ -1,6 +1,6 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
-using System.Globalization;
 
 namespace Kuestencode.Faktura.Services.Pdf;
 
@@ -9,8 +9,6 @@ namespace Kuestencode.Faktura.Services.Pdf;
 /// </summary>
 public class PdfTemplateEngine
 {
-    private readonly CultureInfo _germanCulture = new CultureInfo("de-DE");
-
     /// <summary>
     /// Replaces placeholders in template text with actual invoice and company data.
     /// </summary>
@@ -26,13 +24,14 @@ public class PdfTemplateEngine
         var firmenname = !string.IsNullOrEmpty(company.BusinessName)
             ? company.BusinessName
             : company.OwnerFullName;
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
 
         return text
             .Replace("{{Firmenname}}", firmenname)
             .Replace("{{Rechnungsnummer}}", invoice.InvoiceNumber)
-            .Replace("{{Rechnungsdatum}}", invoice.InvoiceDate.ToString("dd.MM.yyyy", _germanCulture))
-            .Replace("{{Faelligkeitsdatum}}", invoice.DueDate?.ToString("dd.MM.yyyy", _germanCulture) ?? "")
-            .Replace("{{Rechnungsbetrag}}", invoice.TotalGross.ToString("C2", _germanCulture))
+            .Replace("{{Rechnungsdatum}}", t.Date(invoice.InvoiceDate))
+            .Replace("{{Faelligkeitsdatum}}", invoice.DueDate.HasValue ? t.Date(invoice.DueDate.Value) : "")
+            .Replace("{{Rechnungsbetrag}}", t.Money(invoice.TotalGross))
             .Replace("{{Kundenname}}", invoice.Customer?.Name ?? "");
     }
 }

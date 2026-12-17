@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Rapport;
 using Kuestencode.Rapport.Services;
@@ -24,10 +23,6 @@ public class ProgramApi
         // QuestPDF License configuration
         QuestPDF.Settings.License = LicenseType.Community;
 
-        // Deutsche Lokalisierung für MudBlazor DatePicker etc.
-        var culture = new CultureInfo("de-DE");
-        CultureInfo.DefaultThreadCurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
 
         var builder = WebApplication.CreateBuilder(args);
         builder.WebHost.UseStaticWebAssets();
@@ -49,7 +44,7 @@ public class ProgramApi
 
         // Add MudBlazor
         builder.Services.AddMudServices();
-        builder.Services.AddSingleton<MudBlazor.MudLocalizer, Kuestencode.Shared.UI.GermanMudLocalizer>();
+        builder.Services.AddWerkbankLocalization();
 
         // Add Controllers for API
         builder.Services.AddControllers();
@@ -145,6 +140,7 @@ public class ProgramApi
 
         app.UseWerkbankSecurityHeaders();
         app.UseStaticFiles();
+        app.UseWerkbankLocalization();
 
         // Add Health Check Tracker Middleware
         app.UseModuleHealthMonitor();

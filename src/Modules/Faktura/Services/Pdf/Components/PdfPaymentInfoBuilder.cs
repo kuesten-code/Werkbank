@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Services.Pdf.Components;
@@ -26,27 +27,28 @@ public class PdfPaymentInfoBuilder
     /// </summary>
     public void Render(IContainer container, Invoice invoice, Company company, bool bold = false)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         container.PaddingTop(20).Row(paymentRow =>
         {
             // Left side: Payment information
             paymentRow.RelativeItem().Column(paymentColumn =>
             {
-                RenderPaymentNotice(paymentColumn, invoice, company, bold);
-                RenderBankDetails(paymentColumn, invoice, company);
+                RenderPaymentNotice(paymentColumn, invoice, company, t, bold);
+                RenderBankDetails(paymentColumn, invoice, company, t);
             });
 
             // Right side: QR Code
-            RenderQRCode(paymentRow, invoice, company);
+            RenderQRCode(paymentRow, invoice, company, t);
         });
     }
 
-    private void RenderPaymentNotice(ColumnDescriptor paymentColumn, Invoice invoice, Company company, bool bold)
+    private void RenderPaymentNotice(ColumnDescriptor paymentColumn, Invoice invoice, Company company, DocumentLocalizer t, bool bold)
     {
         string noticeText;
 
         var paymentNotice = invoice.Type == InvoiceType.CreditNote
-            ? company.PdfCreditNotePaymentNotice
-            : company.PdfPaymentNotice;
+            ? t.Choose(company.PdfCreditNotePaymentNotice, company.PdfCreditNotePaymentNoticeEn)
+            : t.Choose(company.PdfPaymentNotice, company.PdfPaymentNoticeEn);
 
         if (!string.IsNullOrWhiteSpace(paymentNotice))
         {
@@ -55,8 +57,8 @@ public class PdfPaymentInfoBuilder
         else
         {
             noticeText = invoice.DueDate.HasValue
-                ? $"Bitte überweisen Sie den Betrag bis zum {invoice.DueDate.Value:dd.MM.yyyy} auf folgendes Konto:"
-                : "Bitte überweisen Sie den Betrag auf folgendes Konto:";
+                ? t["Bitte überweisen Sie den Betrag bis zum {0} auf folgendes Konto:", t.Date(invoice.DueDate.Value)]
+                : t["Bitte überweisen Sie den Betrag auf folgendes Konto:"];
         }
 
         var textStyle = paymentColumn.Item().Text(noticeText).FontSize(10);
@@ -69,11 +71,11 @@ public class PdfPaymentInfoBuilder
         }
     }
 
-    private void RenderBankDetails(ColumnDescriptor paymentColumn, Invoice invoice, Company company)
+    private static void RenderBankDetails(ColumnDescriptor paymentColumn, Invoice invoice, Company company, DocumentLocalizer t)
     {
         paymentColumn.Item().PaddingTop(8).Column(bankColumn =>
         {
-            bankColumn.Item().Text($"Bankname: {company.BankName}").FontSize(9);
+            bankColumn.Item().Text(t["Bankname: {0}", company.BankName]).FontSize(9);
             bankColumn.Item().Text($"IBAN: {company.BankAccount}").FontSize(9);
 
             if (!string.IsNullOrEmpty(company.Bic))
@@ -85,19 +87,19 @@ public class PdfPaymentInfoBuilder
                 ? company.AccountHolder
                 : company.OwnerFullName;
 
-            bankColumn.Item().Text($"Kontoinhaber: {accountHolder}").FontSize(9);
-            bankColumn.Item().PaddingTop(3).Text($"Verwendungszweck: {invoice.InvoiceNumber}")
+            bankColumn.Item().Text(t["Kontoinhaber: {0}", accountHolder]).FontSize(9);
+            bankColumn.Item().PaddingTop(3).Text(t["Verwendungszweck: {0}", invoice.InvoiceNumber])
                 .FontSize(9).Bold();
         });
     }
 
-    private void RenderQRCode(RowDescriptor paymentRow, Invoice invoice, Company company)
+    private void RenderQRCode(RowDescriptor paymentRow, Invoice invoice, Company company, DocumentLocalizer t)
     {
         paymentRow.ConstantItem(100).AlignRight().Column(qrColumn =>
         {
             var qrCodeBytes = _qrCodeGenerator.GenerateGiroCodeQR(invoice, company);
             qrColumn.Item().Width(80).Height(80).Image(qrCodeBytes);
-            qrColumn.Item().PaddingTop(3).Text("QR-Code für Überweisung")
+            qrColumn.Item().PaddingTop(3).Text(t["QR-Code für Überweisung"])
                 .FontSize(7)
                 .FontColor(TextSecondaryColor)
                 .AlignCenter();

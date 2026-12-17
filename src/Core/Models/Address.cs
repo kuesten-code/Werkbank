@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Core.Models;
 
@@ -8,19 +9,19 @@ namespace Kuestencode.Core.Models;
 /// </summary>
 public class Address
 {
-    [Required(ErrorMessage = "Adresse ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.AdresseIstErforderlich))]
     [MaxLength(500)]
     public string Street { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "PLZ ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PLZIstErforderlich))]
     [MaxLength(10)]
     public string PostalCode { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Stadt ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.StadtIstErforderlich))]
     [MaxLength(100)]
     public string City { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Land ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.LandIstErforderlich))]
     [MaxLength(100)]
     public string Country { get; set; } = "Deutschland";
 

@@ -1,11 +1,11 @@
 <MudTable T="Mieteingang" Items="Eingaenge" Dense="true" Hover="true" Elevation="0">
     <HeaderContent>
-        <MudTh>Zahlungsdatum</MudTh>
-        <MudTh>Monat</MudTh>
-        <MudTh>Einheit</MudTh>
-        <MudTh Style="text-align:right">Netto</MudTh>
-        <MudTh Style="text-align:right">USt</MudTh>
-        <MudTh Style="text-align:right">Brutto</MudTh>
+        <MudTh>@L["Zahlungsdatum"]</MudTh>
+        <MudTh>@L["Monat"]</MudTh>
+        <MudTh>@L["Einheit"]</MudTh>
+        <MudTh Style="text-align:right">@L["Netto"]</MudTh>
+        <MudTh Style="text-align:right">@L["USt"]</MudTh>
+        <MudTh Style="text-align:right">@L["Brutto"]</MudTh>
         <MudTh></MudTh>
     </HeaderContent>
     <RowTemplate>
@@ -21,10 +21,10 @@
         </MudTd>
     </RowTemplate>
     <NoRecordsContent>
-        <MudText Color="Color.Secondary">Keine Mieteingänge im gewählten Jahr.</MudText>
+        <MudText Color="Color.Secondary">@L["Keine Mieteingänge im gewählten Jahr."]</MudText>
     </NoRecordsContent>
     <FooterContent>
-        <MudTd colspan="3"><strong>Summe</strong></MudTd>
+        <MudTd colspan="3"><strong>@L["Summe"]</strong></MudTd>
         <MudTd Style="text-align:right"><strong>@Eingaenge.Sum(e => e.Netto).ToString("C")</strong></MudTd>
         <MudTd Style="text-align:right"><strong>@Eingaenge.Sum(e => e.Ust).ToString("C")</strong></MudTd>
         <MudTd Style="text-align:right"><strong>@Eingaenge.Sum(e => e.Brutto).ToString("C")</strong></MudTd>

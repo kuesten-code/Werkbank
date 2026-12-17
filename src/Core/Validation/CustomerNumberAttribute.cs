@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Core.Validation;
 
@@ -13,21 +14,22 @@ public partial class CustomerNumberAttribute : ValidationAttribute
 
     public CustomerNumberAttribute()
     {
-        ErrorMessage = "Die Kundennummer muss im Format 'K00001' sein.";
+        ErrorMessageResourceType = typeof(ValidationMessages);
+        ErrorMessageResourceName = nameof(ValidationMessages.DieKundennummerMussImFormatK00001Sein);
     }
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
     {
         if (value == null || string.IsNullOrWhiteSpace(value.ToString()))
         {
-            return new ValidationResult("Kundennummer ist erforderlich.");
+            return new ValidationResult(ValidationMessages.KundennummerIstErforderlich);
         }
 
         var customerNumber = value.ToString()!;
 
         if (!CustomerNumberRegex().IsMatch(customerNumber))
         {
-            return new ValidationResult(ErrorMessage);
+            return new ValidationResult(ErrorMessageString);
         }
 
         return ValidationResult.Success;

@@ -13,13 +13,13 @@
 @inject ISnackbar Snackbar
 @inject IJSRuntime JS
 
-<PageTitle>Einstellungen | Sicherheit - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | Sicherheit - Küstencode Werkbank"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Small" Class="mt-4">
     <MudPaper Elevation="2" Class="pa-4">
-        <MudText Typo="Typo.h4" GutterBottom="true">Einstellungen | Sicherheit</MudText>
+        <MudText Typo="Typo.h4" GutterBottom="true">@L["Einstellungen | Sicherheit"]</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-            Verwalte die Zwei-Faktor-Authentifizierung für deinen Account.
+            @L["Verwalte die Zwei-Faktor-Authentifizierung für deinen Account."]
         </MudText>
 
         @if (_loading)
@@ -28,20 +28,20 @@
         }
         else if (_member == null)
         {
-            <MudAlert Severity="Severity.Error">Benutzer nicht gefunden.</MudAlert>
+            <MudAlert Severity="Severity.Error">@L["Benutzer nicht gefunden."]</MudAlert>
         }
         else if (_member.MfaEnabled)
         {
             <MudAlert Severity="Severity.Success" Class="mb-4">
-                <strong>MFA ist aktiv.</strong> Dein Account ist durch einen Authenticator-Code geschützt.
+                <strong>@L["MFA ist aktiv."]</strong> @L["Dein Account ist durch einen Authenticator-Code geschützt."]
             </MudAlert>
 
             @if (_showDisableForm)
             {
                 <MudText Typo="Typo.body2" Class="mb-3">
-                    Zur Bestätigung gib dein Passwort ein:
+                    @L["Zur Bestätigung gib dein Passwort ein:"]
                 </MudText>
-                <MudTextField Label="Passwort"
+                <MudTextField Label="@L["Passwort"]"
                              @bind-Value="_disablePassword"
                              InputType="InputType.Password"
                              Variant="Variant.Outlined"
@@ -55,11 +55,11 @@
                 <MudStack Row="true" Spacing="2">
                     <MudButton Variant="Variant.Filled" Color="Color.Error"
                               OnClick="HandleDisable" Disabled="@_saving">
-                        MFA deaktivieren
+                        @L["MFA deaktivieren"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined"
                               OnClick="@(() => { _showDisableForm = false; _errorMessage = null; })">
-                        Abbrechen
+                        @L["Abbrechen"]
                     </MudButton>
                 </MudStack>
             }
@@ -67,28 +67,28 @@
             {
                 <MudButton Variant="Variant.Outlined" Color="Color.Error"
                           OnClick="@(() => _showDisableForm = true)">
-                    MFA deaktivieren
+                    @L["MFA deaktivieren"]
                 </MudButton>
             }
         }
         else
         {
             <MudAlert Severity="Severity.Info" Class="mb-4">
-                MFA ist deaktiviert. Aktiviere die Zwei-Faktor-Authentifizierung für mehr Sicherheit.
+                @L["MFA ist deaktiviert. Aktiviere die Zwei-Faktor-Authentifizierung für mehr Sicherheit."]
             </MudAlert>
 
             @if (_setupSecret == null)
             {
                 <MudButton Variant="Variant.Filled" Color="Color.Primary"
                           OnClick="HandleStartSetup">
-                    MFA einrichten
+                    @L["MFA einrichten"]
                 </MudButton>
             }
             else
             {
-                <MudText Typo="Typo.subtitle1" Class="mb-2"><strong>Schritt 1:</strong> QR-Code scannen</MudText>
+                <MudText Typo="Typo.subtitle1" Class="mb-2"><strong>@L["Schritt 1:"]</strong> @L["QR-Code scannen"]</MudText>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                    Öffne deine Authenticator-App (Google Authenticator, Authy o.ä.) und scanne den QR-Code.
+                    @L["Öffne deine Authenticator-App (Google Authenticator, Authy o.ä.) und scanne den QR-Code."]
                 </MudText>
 
                 <div class="d-flex justify-center mb-3">
@@ -96,9 +96,9 @@
                 </div>
 
                 <MudExpansionPanels Class="mb-4">
-                    <MudExpansionPanel Text="Code manuell eingeben">
+                    <MudExpansionPanel Text="@L["Code manuell eingeben"]">
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-1">
-                            Schlüssel (Base32):
+                            @L["Schlüssel (Base32):"]
                         </MudText>
                         <MudText Typo="Typo.body1" Style="font-family: monospace; word-break: break-all;">
                             @_setupSecret
@@ -106,12 +106,12 @@
                     </MudExpansionPanel>
                 </MudExpansionPanels>
 
-                <MudText Typo="Typo.subtitle1" Class="mb-2"><strong>Schritt 2:</strong> Code bestätigen</MudText>
+                <MudText Typo="Typo.subtitle1" Class="mb-2"><strong>@L["Schritt 2:"]</strong> @L["Code bestätigen"]</MudText>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                    Gib den 6-stelligen Code aus der App ein, um die Einrichtung abzuschließen.
+                    @L["Gib den 6-stelligen Code aus der App ein, um die Einrichtung abzuschließen."]
                 </MudText>
 
-                <MudTextField Label="Authentifizierungscode"
+                <MudTextField Label="@L["Authentifizierungscode"]"
                              @bind-Value="_verifyCode"
                              InputType="InputType.Text"
                              Variant="Variant.Outlined"
@@ -131,16 +131,16 @@
                         @if (_saving)
                         {
                             <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
-                            <span>Aktiviere...</span>
+                            <span>@L["Aktiviere..."]</span>
                         }
                         else
                         {
-                            <span>MFA aktivieren</span>
+                            <span>@L["MFA aktivieren"]</span>
                         }
                     </MudButton>
                     <MudButton Variant="Variant.Outlined"
                               OnClick="@(() => { _setupSecret = null; _qrCodeSvg = null; _errorMessage = null; })">
-                        Abbrechen
+                        @L["Abbrechen"]
                     </MudButton>
                 </MudStack>
             }
@@ -150,10 +150,9 @@
         {
             <MudDivider Class="my-6" />
             <MudAlert Severity="Severity.Warning" Class="mb-3">
-                <strong>Wichtig:</strong> Speichere diese Wiederherstellungscodes sicher. Sie werden nur einmal angezeigt.
-                Jeder Code kann einmalig zum Anmelden verwendet werden, falls du keinen Zugriff auf die Authenticator-App hast.
+                <strong>@L["Wichtig:"]</strong> @L["Speichere diese Wiederherstellungscodes sicher. Sie werden nur einmal angezeigt. Jeder Code kann einmalig zum Anmelden verwendet werden, falls du keinen Zugriff auf die Authenticator-App hast."]
             </MudAlert>
-            <MudText Typo="Typo.subtitle1" Class="mb-2">Wiederherstellungscodes</MudText>
+            <MudText Typo="Typo.subtitle1" Class="mb-2">@L["Wiederherstellungscodes"]</MudText>
             <MudPaper Outlined="true" Class="pa-3 mb-3">
                 @foreach (var recoveryCode in _recoveryCodes)
                 {
@@ -162,7 +161,7 @@
             </MudPaper>
             <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.ContentCopy"
                       OnClick="CopyRecoveryCodes">
-                Codes kopieren
+                @L["Codes kopieren"]
             </MudButton>
         }
     </MudPaper>
@@ -209,7 +208,7 @@
     {
         if (string.IsNullOrWhiteSpace(_verifyCode))
         {
-            _errorMessage = "Bitte Code aus der Authenticator-App eingeben.";
+            _errorMessage = L["Bitte Code aus der Authenticator-App eingeben."];
             return;
         }
 
@@ -219,7 +218,7 @@
         {
             if (!TotpService.VerifyCode(_setupSecret!, _verifyCode.Trim()))
             {
-                _errorMessage = "Ungültiger Code. Bitte erneut versuchen.";
+                _errorMessage = L["Ungültiger Code. Bitte erneut versuchen."];
                 return;
             }
 
@@ -237,7 +236,7 @@
             _setupSecret = null;
             _qrCodeSvg = null;
             _verifyCode = string.Empty;
-            Snackbar.Add("MFA erfolgreich aktiviert.", Severity.Success);
+            Snackbar.Add(L["MFA erfolgreich aktiviert."], Severity.Success);
         }
         finally
         {
@@ -254,7 +253,7 @@
             if (string.IsNullOrEmpty(_member!.PasswordHash) ||
                 !PasswordService.VerifyPassword(_member.PasswordHash, _disablePassword))
             {
-                _errorMessage = "Falsches Passwort.";
+                _errorMessage = L["Falsches Passwort."];
                 return;
             }
 
@@ -265,7 +264,7 @@
 
             _showDisableForm = false;
             _disablePassword = string.Empty;
-            Snackbar.Add("MFA deaktiviert.", Severity.Info);
+            Snackbar.Add(L["MFA deaktiviert."], Severity.Info);
         }
         finally
         {
@@ -277,6 +276,6 @@
     {
         if (_recoveryCodes == null) return;
         await JS.InvokeVoidAsync("navigator.clipboard.writeText", string.Join("\n", _recoveryCodes));
-        Snackbar.Add("Codes in die Zwischenablage kopiert.", Severity.Success);
+        Snackbar.Add(L["Codes in die Zwischenablage kopiert."], Severity.Success);
     }
 }

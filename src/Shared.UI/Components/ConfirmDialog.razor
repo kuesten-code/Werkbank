@@ -5,12 +5,12 @@
             {
                 <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                     <MudIcon Icon="@Icon" Color="@IconColor" Size="Size.Large" />
-                    <MudText Typo="Typo.body1">@ContentText</MudText>
+                    <MudText Typo="Typo.body1">@DisplayedContentText</MudText>
                 </MudStack>
             }
             else
             {
-                <MudText Typo="Typo.body1">@ContentText</MudText>
+                <MudText Typo="Typo.body1">@DisplayedContentText</MudText>
             }
 
             @if (!string.IsNullOrEmpty(WarningText))
@@ -22,12 +22,12 @@
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text">@CancelButtonText</MudButton>
+        <MudButton OnClick="Cancel" Variant="Variant.Text">@(CancelButtonText ?? L["Abbrechen"])</MudButton>
         <MudButton OnClick="Confirm"
                    Variant="Variant.Filled"
                    Color="@ConfirmButtonColor"
                    StartIcon="@ConfirmButtonIcon">
-            @ConfirmButtonText
+            @(ConfirmButtonText ?? L["Bestätigen"])
         </MudButton>
     </DialogActions>
 </MudDialog>
@@ -37,7 +37,7 @@
     public IMudDialogInstance MudDialog { get; set; } = null!;
 
     [Parameter]
-    public string ContentText { get; set; } = "Möchten Sie fortfahren?";
+    public string? ContentText { get; set; }
 
     [Parameter]
     public string? WarningText { get; set; }
@@ -49,7 +49,7 @@
     public Color IconColor { get; set; } = Color.Default;
 
     [Parameter]
-    public string ConfirmButtonText { get; set; } = "Bestätigen";
+    public string? ConfirmButtonText { get; set; }
 
     [Parameter]
     public string? ConfirmButtonIcon { get; set; }
@@ -58,7 +58,9 @@
     public Color ConfirmButtonColor { get; set; } = Color.Primary;
 
     [Parameter]
-    public string CancelButtonText { get; set; } = "Abbrechen";
+    public string? CancelButtonText { get; set; }
+
+    private string DisplayedContentText => ContentText ?? L["Möchten Sie fortfahren?"];
 
     private void Cancel() => MudDialog.Cancel();
 

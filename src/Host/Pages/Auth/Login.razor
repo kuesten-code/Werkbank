@@ -7,16 +7,16 @@
 @inject IJSRuntime JSRuntime
 @inject ISnackbar Snackbar
 
-<PageTitle>Anmelden - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Anmelden - Küstencode Werkbank"]</PageTitle>
 
 <link rel="stylesheet" href="/css/auth.css?v=2" />
 
 <div class="auth-container">
     <MudPaper Elevation="4" Class="auth-card pa-6">
         <MudStack AlignItems="AlignItems.Center" Spacing="2" Class="mb-4">
-            <MudImage Src="/company/logos/logo_no_name.png" Alt="Küstencode Werkbank Logo" Width="100" Class="mb-1" />
-            <MudText Typo="Typo.h4" Color="Color.Primary">Küstencode Werkbank</MudText>
-            <MudText Typo="Typo.h6">Anmelden</MudText>
+            <MudImage Src="/company/logos/logo_no_name.png" Alt="@L["Küstencode Werkbank Logo"]" Width="100" Class="mb-1" />
+            <MudText Typo="Typo.h4" Color="Color.Primary">@L["Küstencode Werkbank"]</MudText>
+            <MudText Typo="Typo.h6">@L["Anmelden"]</MudText>
         </MudStack>
 
         @if (!string.IsNullOrEmpty(_errorMessage))
@@ -27,9 +27,9 @@
         @if (_lockedForMinutes.HasValue)
         {
             <MudAlert Severity="Severity.Warning" Class="mb-4">
-                <strong>Account gesperrt</strong>
+                <strong>@L["Account gesperrt"]</strong>
                 <br />
-                Noch @_lockedForMinutes Minuten bis zur nächsten Anmeldung.
+                @L["Noch {0} Minuten bis zur nächsten Anmeldung.", _lockedForMinutes]
             </MudAlert>
         }
 
@@ -37,7 +37,7 @@
             <DataAnnotationsValidator />
 
             <MudTextField @ref="_emailField"
-                         Label="E-Mail"
+                         Label="@L["E-Mail"]"
                          @bind-Value="_model.Email"
                          For="@(() => _model.Email)"
                          InputType="InputType.Email"
@@ -48,7 +48,7 @@
                          Immediate="true"
                          @onkeydown="@((e) => HandleKeyDown(e, "email"))" />
 
-            <MudTextField Label="Passwort"
+            <MudTextField Label="@L["Passwort"]"
                          @bind-Value="_model.Password"
                          For="@(() => _model.Password)"
                          InputType="@_passwordInputType"
@@ -62,7 +62,7 @@
                          @onkeydown="@((e) => HandleKeyDown(e, "password"))" />
 
             <MudCheckBox @bind-Value="_model.RememberMe"
-                        Label="Angemeldet bleiben (30 Tage)"
+                        Label="@L["Angemeldet bleiben (30 Tage)"]"
                         Color="Color.Primary"
                         Disabled="@(_loading || _lockedForMinutes.HasValue)"
                         Class="mb-4" />
@@ -77,17 +77,17 @@
                 @if (_loading)
                 {
                     <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
-                    <span>Anmeldung...</span>
+                    <span>@L["Anmeldung..."]</span>
                 }
                 else
                 {
-                    <span>Anmelden</span>
+                    <span>@L["Anmelden"]</span>
                 }
             </MudButton>
 
             <MudText Align="Align.Center">
                 <MudLink Href="/forgot-password" Typo="Typo.body2" Color="Color.Secondary">
-                    Passwort vergessen?
+                    @L["Passwort vergessen?"]
                 </MudLink>
             </MudText>
         </EditForm>
@@ -172,9 +172,7 @@
                 return;
             }
 
-            _errorMessage = payload.RootElement.TryGetProperty("error", out var errorElement)
-                ? errorElement.GetString() ?? "Anmeldung fehlgeschlagen."
-                : "Anmeldung fehlgeschlagen.";
+            _errorMessage = LoginErrorMessage(payload.RootElement);
 
             if (payload.RootElement.TryGetProperty("lockedForMinutes", out var lockElement) &&
                 lockElement.ValueKind == JsonValueKind.Number)
@@ -184,7 +182,7 @@
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler bei der Anmeldung: {ex.Message}";
+            _errorMessage = L["Fehler bei der Anmeldung: {0}", ex.Message];
         }
         finally
         {
@@ -192,13 +190,23 @@
         }
     }
 
+    private string LoginErrorMessage(JsonElement payload)
+    {
+        if (payload.TryGetProperty("lockedForMinutes", out var locked) && locked.ValueKind == JsonValueKind.Number)
+            return L["Account für {0} Minuten gesperrt. Bitte warten.", locked.GetInt32()];
+        if (payload.TryGetProperty("remainingAttempts", out var remaining) && remaining.ValueKind == JsonValueKind.Number)
+            return L["E-Mail oder Passwort falsch. Noch {0} Versuche.", remaining.GetInt32()];
+        var error = payload.TryGetProperty("error", out var errorElement) ? errorElement.GetString() : null;
+        return L[error ?? "Anmeldung fehlgeschlagen."];
+    }
+
     private class LoginModel
     {
-        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "E-Mail ist erforderlich")]
-        [System.ComponentModel.DataAnnotations.EmailAddress(ErrorMessage = "Ungültige E-Mail-Adresse")]
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EMailIstErforderlich))]
+        [System.ComponentModel.DataAnnotations.EmailAddress(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.UngueltigeEMailAdresse))]
         public string Email { get; set; } = string.Empty;
 
-        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Passwort ist erforderlich")]
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PasswortIstErforderlich))]
         public string Password { get; set; } = string.Empty;
 
         public bool RememberMe { get; set; }

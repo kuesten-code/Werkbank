@@ -2,7 +2,7 @@
 @using Kuestencode.Core.Interfaces
 
 <MudAutocomplete T="Customer"
-                 Label="@Label"
+                 Label="@(Label ?? L["Kunde"])"
                  @bind-Value="BoundCustomer"
                  SearchFunc="SearchCustomers"
                  ToStringFunc="@(c => c?.Name ?? string.Empty)"
@@ -10,7 +10,7 @@
                  Dense="@Dense"
                  Disabled="@Disabled"
                  Required="@Required"
-                 RequiredError="@RequiredError"
+                 RequiredError="@(RequiredError ?? L["Kunde ist erforderlich"])"
                  Clearable="true"
                  ResetValueOnEmptyText="true"
                  CoerceText="true"
@@ -28,7 +28,7 @@
         </MudStack>
     </ItemTemplate>
     <NoItemsTemplate>
-        <MudText Typo="Typo.body2" Class="pa-2">Keine Kunden gefunden</MudText>
+        <MudText Typo="Typo.body2" Class="pa-2">@L["Keine Kunden gefunden"]</MudText>
     </NoItemsTemplate>
 </MudAutocomplete>
 @if (!Disabled)
@@ -38,7 +38,7 @@
 
 @code {
     [Parameter]
-    public string Label { get; set; } = "Kunde";
+    public string? Label { get; set; }
 
     [Parameter]
     public Customer? SelectedCustomer { get; set; }
@@ -56,7 +56,7 @@
     public bool Required { get; set; } = false;
 
     [Parameter]
-    public string RequiredError { get; set; } = "Kunde ist erforderlich";
+    public string? RequiredError { get; set; }
 
     [Parameter]
     public IEnumerable<Customer> Customers { get; set; } = Enumerable.Empty<Customer>();

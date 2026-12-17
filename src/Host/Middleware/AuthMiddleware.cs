@@ -149,7 +149,7 @@ public class AuthMiddleware
     /// Ohne diesen Check würden proxied Modul-API-Aufrufe fälschlich als "Page-Request"
     /// durchgelassen, wenn kein Token vorhanden ist (siehe fehlende [RequireRole]-Absicherung).
     /// </summary>
-    private static bool IsApiPath(string path) =>
+    internal static bool IsApiPath(string path) =>
         path.Contains("/api/", StringComparison.OrdinalIgnoreCase);
 
     private static bool IsPublicPath(string path)

@@ -54,6 +54,9 @@ namespace Kuestencode.Rapport.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
 
+                    b.Property<int>("DocumentLanguage")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Email")
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
@@ -123,7 +126,15 @@ namespace Kuestencode.Rapport.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
+                    b.Property<string>("PdfFooterTextEn")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<string>("PdfHeaderText")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("PdfHeaderTextEn")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 

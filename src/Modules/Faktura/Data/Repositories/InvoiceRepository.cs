@@ -254,20 +254,7 @@ public class InvoiceRepository : Repository<Invoice>, IInvoiceRepository
         var customerDto = await _hostApiClient.GetCustomerAsync(invoice.CustomerId);
         if (customerDto != null)
         {
-            invoice.Customer = new Core.Models.Customer
-            {
-                Id = customerDto.Id,
-                CustomerNumber = customerDto.CustomerNumber,
-                Name = customerDto.Name,
-                Address = customerDto.Address,
-                PostalCode = customerDto.PostalCode,
-                City = customerDto.City,
-                Country = customerDto.Country,
-                Email = customerDto.Email,
-                Phone = customerDto.Phone,
-                Notes = customerDto.Notes,
-                Salutation = customerDto.Salutation
-            };
+            invoice.Customer = customerDto.ToCustomer();
         }
     }
 
@@ -282,20 +269,7 @@ public class InvoiceRepository : Repository<Invoice>, IInvoiceRepository
         var allCustomerDtos = await _hostApiClient.GetAllCustomersAsync();
         var customerDict = allCustomerDtos
             .Where(c => customerIds.Contains(c.Id))
-            .ToDictionary(c => c.Id, c => new Core.Models.Customer
-            {
-                Id = c.Id,
-                CustomerNumber = c.CustomerNumber,
-                Name = c.Name,
-                Address = c.Address,
-                PostalCode = c.PostalCode,
-                City = c.City,
-                Country = c.Country,
-                Email = c.Email,
-                Phone = c.Phone,
-                Notes = c.Notes,
-                Salutation = c.Salutation
-            });
+            .ToDictionary(c => c.Id, HostDtoMappings.ToCustomer);
 
         foreach (var invoice in invoices)
         {

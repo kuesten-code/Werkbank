@@ -1,11 +1,12 @@
 @page "/"
 @using Microsoft.AspNetCore.Components.Web
+@inject Microsoft.Extensions.Localization.IStringLocalizer<Kuestencode.Shared.UI.Localization.Strings> L
 @using Kuestencode.Werkbank.Host
 @namespace Kuestencode.Werkbank.Host.Pages
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 <!DOCTYPE html>
-<html lang="de">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,12 +24,12 @@
 
     <div id="blazor-error-ui">
         <environment include="Staging,Production">
-            Ein Fehler ist aufgetreten. Diese Anwendung reagiert möglicherweise nicht mehr, bis sie neu geladen wird.
+            @L["Ein Fehler ist aufgetreten. Diese Anwendung reagiert möglicherweise nicht mehr, bis sie neu geladen wird."]
         </environment>
         <environment include="Development">
-            Ein unbehandelter Fehler ist aufgetreten. Details finden Sie in der Browser-Konsole.
+            @L["Ein unbehandelter Fehler ist aufgetreten. Details finden Sie in der Browser-Konsole."]
         </environment>
-        <a href="" class="reload">Neu laden</a>
+        <a href="" class="reload">@L["Neu laden"]</a>
         <a class="dismiss">🗙</a>
     </div>
 

@@ -15,7 +15,7 @@
 @inject IJSRuntime JSRuntime
 @inject IDialogService DialogService
 
-<PageTitle>Faktura-Details - Küstencode Faktura</PageTitle>
+<PageTitle>@L["Faktura-Details - Küstencode Faktura"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     @if (_loading)
@@ -24,13 +24,13 @@
     }
     else if (_invoice == null)
     {
-        <MudAlert Severity="Severity.Error">Rechnung nicht gefunden.</MudAlert>
+        <MudAlert Severity="Severity.Error">@L["Rechnung nicht gefunden."]</MudAlert>
     }
     else
     {
         <MudPaper Class="pa-4">
             <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
-                <MudText Typo="Typo.h4">Rechnung @_invoice.InvoiceNumber</MudText>
+                <MudText Typo="Typo.h4">@L["Rechnung {0}", _invoice.InvoiceNumber]</MudText>
                 <MudStack AlignItems="AlignItems.End" Spacing="0">
                     <MudChip T="string" Size="Size.Large" Color="@GetStatusColor(_invoice.Status)">
                         @GetStatusText(_invoice.Status)
@@ -38,7 +38,7 @@
                     @if (_invoice.PaidDate.HasValue)
                     {
                         <MudText Typo="Typo.caption" Color="Color.Secondary">
-                            Bezahlt am @_invoice.PaidDate.Value.ToString("dd.MM.yyyy")
+                            @L["Bezahlt am {0}", _invoice.PaidDate.Value.ToString("dd.MM.yyyy")]
                         </MudText>
                     }
                 </MudStack>
@@ -47,29 +47,28 @@
             @if (_invoice.IsImported)
             {
                 <MudAlert Severity="Severity.Info" Class="mb-4">
-                    Altrechnung aus dem Vorsystem. Die Position bildet nur die Summen ab – maßgeblich ist das
-                    Original-PDF, das bei Drucken, Download und E-Mail verwendet wird.
+                    @L["Altrechnung aus dem Vorsystem. Die Position bildet nur die Summen ab – maßgeblich ist das Original-PDF, das bei Drucken, Download und E-Mail verwendet wird."]
                 </MudAlert>
             }
 
             <MudGrid>
                 <!-- Kopfdaten -->
                 <MudItem xs="12" md="6">
-                    <MudText Typo="Typo.h6" GutterBottom="true">Rechnungsdaten</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@L["Rechnungsdaten"]</MudText>
                     <MudSimpleTable Dense="true">
                         <tbody>
                             <tr>
-                                <td><strong>Rechnungsnummer:</strong></td>
+                                <td><strong>@L["Rechnungsnummer:"]</strong></td>
                                 <td><strong>@_invoice.InvoiceNumber</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Rechnungsdatum:</strong></td>
+                                <td><strong>@L["Rechnungsdatum:"]</strong></td>
                                 <td>@_invoice.InvoiceDate.ToString("dd.MM.yyyy")</td>
                             </tr>
                             @if (_invoice.ServicePeriodStart.HasValue || _invoice.ServicePeriodEnd.HasValue)
                             {
                                 <tr>
-                                    <td><strong>Leistungszeitraum:</strong></td>
+                                    <td><strong>@L["Leistungszeitraum:"]</strong></td>
                                     <td>
                                         @if (_invoice.ServicePeriodStart.HasValue && _invoice.ServicePeriodEnd.HasValue)
                                         {
@@ -89,26 +88,26 @@
                             @if (_invoice.DueDate.HasValue)
                             {
                                 <tr>
-                                    <td><strong>Fälligkeitsdatum:</strong></td>
+                                    <td><strong>@L["Fälligkeitsdatum:"]</strong></td>
                                     <td>@_invoice.DueDate.Value.ToString("dd.MM.yyyy")</td>
                                 </tr>
                             }
                             @if (_invoice.RevisedDueDate.HasValue)
                             {
                                 <tr>
-                                    <td><strong>Neues Zahlungsziel:</strong></td>
+                                    <td><strong>@L["Neues Zahlungsziel:"]</strong></td>
                                     <td>@_invoice.RevisedDueDate.Value.ToString("dd.MM.yyyy")</td>
                                 </tr>
                             }
                             @if (SkontoTerms.Describe(_invoice) is { } skontoTerms)
                             {
                                 <tr>
-                                    <td><strong>Skonto:</strong></td>
+                                    <td><strong>@L["Skonto:"]</strong></td>
                                     <td>
                                         @skontoTerms
                                         @if (_invoice.SkontoApplied)
                                         {
-                                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Class="ml-2">gewährt</MudChip>
+                                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Class="ml-2">@L["gewährt"]</MudChip>
                                         }
                                     </td>
                                 </tr>
@@ -116,14 +115,14 @@
                             @if (_invoice.PaidDate.HasValue)
                             {
                                 <tr>
-                                    <td><strong>Bezahlt am:</strong></td>
+                                    <td><strong>@L["Bezahlt am:"]</strong></td>
                                     <td>@_invoice.PaidDate.Value.ToString("dd.MM.yyyy")</td>
                                 </tr>
                             }
                             @if (!string.IsNullOrWhiteSpace(_invoice.ProjectName))
                             {
                                 <tr>
-                                    <td><strong>Projekt:</strong></td>
+                                    <td><strong>@L["Projekt:"]</strong></td>
                                     <td>@_invoice.ProjectName</td>
                                 </tr>
                             }
@@ -133,7 +132,7 @@
 
                 <!-- Kundendaten -->
                 <MudItem xs="12" md="6">
-                    <MudText Typo="Typo.h6" GutterBottom="true">Kunde</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@L["Kunde"]</MudText>
                     @if (_invoice.Customer != null)
                     {
                         <MudText Typo="Typo.body1"><strong>@_invoice.Customer.Name</strong></MudText>
@@ -150,26 +149,26 @@
                             <MudDivider Class="my-2" />
                             @if (_invoice.EmailSendCount > 0 && _invoice.EmailSentAt.HasValue)
                             {
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    @(_invoice.EmailSendCount == 1 ? "Per E-Mail versendet" : $"{_invoice.EmailSendCount}× per E-Mail versendet")
+                                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block">
+                                    @(_invoice.EmailSendCount == 1 ? L["Per E-Mail versendet"] : L["{0}× per E-Mail versendet", _invoice.EmailSendCount])
                                 </MudText>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    Zuletzt: @_invoice.EmailSentAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm") Uhr
+                                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block">
+                                    @L["Zuletzt: {0} Uhr", _invoice.EmailSentAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")]
                                 </MudText>
                                 @if (!string.IsNullOrWhiteSpace(_invoice.EmailSentTo))
                                 {
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                        An: @_invoice.EmailSentTo
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block">
+                                        @L["An: {0}", _invoice.EmailSentTo]
                                     </MudText>
                                 }
                             }
                             @if (_invoice.PrintCount > 0 && _invoice.PrintedAt.HasValue)
                             {
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    @(_invoice.PrintCount == 1 ? "Gedruckt" : $"{_invoice.PrintCount}× gedruckt")
+                                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block">
+                                    @(_invoice.PrintCount == 1 ? L["Gedruckt"] : L["{0}× gedruckt", _invoice.PrintCount])
                                 </MudText>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    Zuletzt: @_invoice.PrintedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm") Uhr
+                                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block">
+                                    @L["Zuletzt: {0} Uhr", _invoice.PrintedAt.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")]
                                 </MudText>
                             }
                         }
@@ -178,16 +177,16 @@
 
                 <!-- Positionen -->
                 <MudItem xs="12" Class="mt-4">
-                    <MudText Typo="Typo.h6" GutterBottom="true">Positionen</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@L["Positionen"]</MudText>
                     <MudSimpleTable Dense="true" Hover="true" Bordered="true" Elevation="0">
                         <thead>
                             <tr>
-                                <th style="width: 60px">Pos.</th>
-                                <th>Beschreibung</th>
-                                <th style="width: 90px">Einheit</th>
-                                <th style="width: 100px; text-align: right">Menge</th>
-                                <th style="width: 130px; text-align: right">Einzelpreis</th>
-                                <th style="width: 120px; text-align: right">Gesamt</th>
+                                <th style="width: 60px">@L["Pos."]</th>
+                                <th>@L["Beschreibung"]</th>
+                                <th style="width: 90px">@L["Einheit"]</th>
+                                <th style="width: 100px; text-align: right">@L["Menge"]</th>
+                                <th style="width: 130px; text-align: right">@L["Einzelpreis"]</th>
+                                <th style="width: 120px; text-align: right">@L["Gesamt"]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -221,7 +220,7 @@
                                 {
                                     <tr style="background-color: var(--mud-palette-background-grey);">
                                         <td colspan="5" style="text-align: right; font-style: italic; padding: 4px 8px; color: var(--mud-palette-text-secondary);">
-                                            Zwischensumme:
+                                            @L["Zwischensumme:"]
                                         </td>
                                         <td style="text-align: right; font-weight: 600; padding: 4px 8px; border-top: 1px solid var(--mud-palette-divider);">
                                             @itemGruppe.Items.Sum(i => i.TotalNet).ToString("C2", _culture)
@@ -240,20 +239,20 @@
                         <MudText Typo="Typo.h6" GutterBottom="true">Abschl&auml;ge</MudText>
                         <MudTable Items="@_invoice.DownPayments" Dense="true" Hover="true" Elevation="0">
                             <HeaderContent>
-                                <MudTh>Beschreibung</MudTh>
-                                <MudTh Style="text-align: right">Netto</MudTh>
-                                <MudTh Style="text-align: right">MwSt.</MudTh>
-                                <MudTh Style="text-align: right">Brutto</MudTh>
-                                <MudTh Style="text-align: right">Datum</MudTh>
+                                <MudTh>@L["Beschreibung"]</MudTh>
+                                <MudTh Style="text-align: right">@L["Netto"]</MudTh>
+                                <MudTh Style="text-align: right">@L["MwSt."]</MudTh>
+                                <MudTh Style="text-align: right">@L["Brutto"]</MudTh>
+                                <MudTh Style="text-align: right">@L["Datum"]</MudTh>
                             </HeaderContent>
                             <RowTemplate Context="downPayment">
-                                <MudTd DataLabel="Beschreibung">
+                                <MudTd DataLabel="@L["Beschreibung"]">
                                     <MudText Style="white-space: pre-line;">@downPayment.Description</MudText>
                                 </MudTd>
-                                <MudTd DataLabel="Netto" Style="text-align: right">@downPayment.NetAmount.ToString("C2", _culture)</MudTd>
-                                <MudTd DataLabel="MwSt." Style="text-align: right">@downPayment.VatAmount.ToString("C2", _culture) (@downPayment.VatRate.ToString("0.##", _culture) %)</MudTd>
-                                <MudTd DataLabel="Brutto" Style="text-align: right">@downPayment.Amount.ToString("C2", _culture)</MudTd>
-                                <MudTd DataLabel="Datum" Style="text-align: right">
+                                <MudTd DataLabel="@L["Netto"]" Style="text-align: right">@downPayment.NetAmount.ToString("C2", _culture)</MudTd>
+                                <MudTd DataLabel="@L["MwSt."]" Style="text-align: right">@downPayment.VatAmount.ToString("C2", _culture) (@downPayment.VatRate.ToString("0.##", _culture) %)</MudTd>
+                                <MudTd DataLabel="@L["Brutto"]" Style="text-align: right">@downPayment.Amount.ToString("C2", _culture)</MudTd>
+                                <MudTd DataLabel="@L["Datum"]" Style="text-align: right">
                                     @(downPayment.PaymentDate.HasValue ? downPayment.PaymentDate.Value.ToString("dd.MM.yyyy") : "-")
                                 </MudTd>
                             </RowTemplate>
@@ -276,8 +275,8 @@
                         <MudSimpleTable Dense="true" Hover="true" Bordered="true">
                             <thead>
                                 <tr>
-                                    <th>Datei</th>
-                                    <th>Typ</th>
+                                    <th>@L["Datei"]</th>
+                                    <th>@L["Typ"]</th>
                                     <th>Gr&ouml;&szlig;e</th>
                                 </tr>
                             </thead>
@@ -300,24 +299,24 @@
                     <MudPaper Elevation="2" Class="pa-4" Style="max-width: 400px; margin-left: auto;">
                         <MudStack Spacing="2">
                             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                <MudText>Nettosumme:</MudText>
+                                <MudText>@L["Nettosumme:"]</MudText>
                                 <MudText>@_invoice.TotalNet.ToString("C2", _culture)</MudText>
                             </MudStack>
                             @if (_invoice.DiscountAmount > 0)
                             {
                                 <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                    <MudText>Rabatt @(_invoice.DiscountType == DiscountType.Percentage ? $"({_invoice.DiscountValue}%)" : ""):</MudText>
+                                    <MudText>@L["Rabatt {0}:", _invoice.DiscountType == DiscountType.Percentage ? $"({_invoice.DiscountValue}%)" : ""]</MudText>
                                     <MudText Color="Color.Success">-@_invoice.DiscountAmount.ToString("C2", _culture)</MudText>
                                 </MudStack>
                                 <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                    <MudText>Zwischensumme:</MudText>
+                                    <MudText>@L["Zwischensumme:"]</MudText>
                                     <MudText>@_invoice.TotalNetAfterDiscount.ToString("C2", _culture)</MudText>
                                 </MudStack>
                             }
                             <VatSummaryRows Invoice="_invoice" IsKleinunternehmer="@(_company?.IsKleinunternehmer == true)" />
                             <MudDivider />
                             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                <MudText Typo="Typo.subtitle1">Bruttosumme:</MudText>
+                                <MudText Typo="Typo.subtitle1">@L["Bruttosumme:"]</MudText>
                                 <MudText Typo="Typo.subtitle1">@_invoice.TotalGross.ToString("C2", _culture)</MudText>
                             </MudStack>
                             @if (_invoice.TotalDownPayments > 0)
@@ -328,14 +327,14 @@
                                 </MudStack>
                                 <MudDivider DividerType="DividerType.FullWidth" Style="border-width: 2px;" />
                                 <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                    <MudText Typo="Typo.h6">Zu zahlen:</MudText>
+                                    <MudText Typo="Typo.h6">@L["Zu zahlen:"]</MudText>
                                     <MudText Typo="Typo.h6">@_invoice.AmountDue.ToString("C2", _culture)</MudText>
                                 </MudStack>
                             }
                             @if (_company?.IsKleinunternehmer == true)
                             {
                                 <MudAlert Severity="Severity.Info" Dense="true" Class="mt-2">
-                                    §19 UStG - Kleinunternehmer (keine MwSt)
+                                    @L["§19 UStG - Kleinunternehmer (keine MwSt)"]
                                 </MudAlert>
                             }
                         </MudStack>
@@ -347,13 +346,13 @@
                 {
                     <MudItem xs="12" Class="mt-4">
                         <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-2">
-                            <MudText Typo="Typo.h6">Zahlungen</MudText>
+                            <MudText Typo="Typo.h6">@L["Zahlungen"]</MudText>
                             @if (_invoice.Status != InvoiceStatus.Paid && _invoice.Status != InvoiceStatus.Cancelled)
                             {
                                 <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                                            StartIcon="@Icons.Material.Filled.AddCircleOutline"
                                            OnClick="OpenZahlungModal">
-                                    Zahlung erfassen
+                                    @L["Zahlung erfassen"]
                                 </MudButton>
                             }
                         </MudStack>
@@ -362,15 +361,15 @@
                         {
                             <MudTable Items="@_invoice.Payments" Dense="true" Hover="true" Elevation="0">
                                 <HeaderContent>
-                                    <MudTh>Datum</MudTh>
-                                    <MudTh Style="text-align: right">Betrag</MudTh>
-                                    <MudTh>Notiz</MudTh>
+                                    <MudTh>@L["Datum"]</MudTh>
+                                    <MudTh Style="text-align: right">@L["Betrag"]</MudTh>
+                                    <MudTh>@L["Notiz"]</MudTh>
                                     <MudTh Style="text-align: right"></MudTh>
                                 </HeaderContent>
                                 <RowTemplate Context="zahlung">
-                                    <MudTd DataLabel="Datum">@zahlung.PaymentDate.ToLocalTime().ToString("dd.MM.yyyy")</MudTd>
-                                    <MudTd DataLabel="Betrag" Style="text-align: right">@zahlung.Amount.ToString("C2", _culture)</MudTd>
-                                    <MudTd DataLabel="Notiz">@zahlung.Notes</MudTd>
+                                    <MudTd DataLabel="@L["Datum"]">@zahlung.PaymentDate.ToLocalTime().ToString("dd.MM.yyyy")</MudTd>
+                                    <MudTd DataLabel="@L["Betrag"]" Style="text-align: right">@zahlung.Amount.ToString("C2", _culture)</MudTd>
+                                    <MudTd DataLabel="@L["Notiz"]">@zahlung.Notes</MudTd>
                                     <MudTd Style="text-align: right">
                                         @if (_invoice.Status != InvoiceStatus.Cancelled)
                                         {
@@ -385,15 +384,15 @@
                                     <MudTh Style="text-align: right">
                                         @if (_invoice.GrantedSkonto != 0)
                                         {
-                                            <MudText Typo="Typo.body2">Skonto gewährt: @_invoice.GrantedSkonto.ToString("C2", _culture)</MudText>
+                                            <MudText Typo="Typo.body2">@L["Skonto gewährt: {0}", _invoice.GrantedSkonto.ToString("C2", _culture)]</MudText>
                                         }
                                         @if (_invoice.RemainingAmount <= 0)
                                         {
-                                            <MudText Color="Color.Success"><strong>Vollständig bezahlt</strong></MudText>
+                                            <MudText Color="Color.Success"><strong>@L["Vollständig bezahlt"]</strong></MudText>
                                         }
                                         else
                                         {
-                                            <MudText><strong>Offen: @_invoice.RemainingAmount.ToString("C2", _culture)</strong></MudText>
+                                            <MudText><strong>@L["Offen: {0}", _invoice.RemainingAmount.ToString("C2", _culture)]</strong></MudText>
                                         }
                                     </MudTh>
                                     <MudTh></MudTh>
@@ -403,7 +402,7 @@
                         }
                         else
                         {
-                            <MudText Typo="Typo.body2" Color="Color.Secondary">Noch keine Zahlungen erfasst.</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Noch keine Zahlungen erfasst."]</MudText>
                         }
                     </MudItem>
                 }
@@ -412,7 +411,7 @@
                 @if (!string.IsNullOrWhiteSpace(_invoice.Notes))
                 {
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" GutterBottom="true">Notizen</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@L["Notizen"]</MudText>
                         <MudPaper Class="pa-3" Elevation="0">
                             <MudText Typo="Typo.body2">@_invoice.Notes</MudText>
                         </MudPaper>
@@ -423,15 +422,15 @@
                 {
                     <MudItem xs="12" Class="mt-4">
                         <MudExpansionPanels>
-                            <MudExpansionPanel Text="@($"Änderungshistorie ({_auditLog.Count})")">
+                            <MudExpansionPanel Text="@(L["Änderungshistorie ({0})", _auditLog.Count])">
                                 <MudTable Items="@_auditLog" Dense="true" Hover="true">
                                     <HeaderContent>
-                                        <MudTh>Zeitpunkt</MudTh>
-                                        <MudTh>Aktion</MudTh>
-                                        <MudTh>Feld</MudTh>
-                                        <MudTh>Alter Wert</MudTh>
-                                        <MudTh>Neuer Wert</MudTh>
-                                        <MudTh>Nutzer</MudTh>
+                                        <MudTh>@L["Zeitpunkt"]</MudTh>
+                                        <MudTh>@L["Aktion"]</MudTh>
+                                        <MudTh>@L["Feld"]</MudTh>
+                                        <MudTh>@L["Alter Wert"]</MudTh>
+                                        <MudTh>@L["Neuer Wert"]</MudTh>
+                                        <MudTh>@L["Nutzer"]</MudTh>
                                     </HeaderContent>
                                     <RowTemplate>
                                         <MudTd>@context.ChangedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</MudTd>
@@ -453,7 +452,7 @@
                         <MudButton Variant="Variant.Filled" Color="Color.Default"
                                   StartIcon="@Icons.Material.Filled.ArrowBack"
                                   OnClick="@(() => NavigationManager.NavigateTo(Kuestencode.Shared.UI.Pages.TabbedListPageBase.BackUrl("/faktura/invoices", _fromFilter, _fromSearch)))">
-                            Zurück zur Übersicht
+                            @L["Zurück zur Übersicht"]
                         </MudButton>
 
                         <MudStack Row="true" Spacing="2">
@@ -462,7 +461,7 @@
                                 <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                           StartIcon="@Icons.Material.Filled.Edit"
                                           OnClick="@(() => NavigationManager.NavigateTo($"/faktura/invoices/edit/{_invoice.Id}"))">
-                                    Bearbeiten
+                                    @L["Bearbeiten"]
                                 </MudButton>
                             }
 
@@ -471,7 +470,7 @@
                                 <MudButton Variant="Variant.Filled" Color="Color.Success"
                                           StartIcon="@Icons.Material.Filled.CheckCircle"
                                           OnClick="OpenMarkAsPaidDialog">
-                                    Als beglichen markieren
+                                    @L["Als beglichen markieren"]
                                 </MudButton>
                             }
 
@@ -480,7 +479,7 @@
                                 <MudButton Variant="Variant.Outlined" Color="Color.Secondary"
                                           StartIcon="@Icons.Material.Filled.Undo"
                                           OnClick="CreateCreditNote">
-                                    Gutschrift erstellen
+                                    @L["Gutschrift erstellen"]
                                 </MudButton>
                             }
 
@@ -489,7 +488,7 @@
                                 <MudButton Variant="Variant.Outlined" Color="Color.Error"
                                           StartIcon="@Icons.Material.Filled.Cancel"
                                           OnClick="CancelInvoice">
-                                    Stornieren
+                                    @L["Stornieren"]
                                 </MudButton>
                             }
 
@@ -498,7 +497,7 @@
                                           Color="Color.Primary"
                                           StartIcon="@Icons.Material.Filled.Print"
                                           OnClick="PrintAndConfirm">
-                                    Drucken
+                                    @L["Drucken"]
                                 </MudButton>
 
                                 @if (_isEmailConfigured)
@@ -508,14 +507,14 @@
                                             StartIcon="@Icons.Material.Filled.Email"
                                             OnClick="OpenEmailDialog"
                                             Disabled="@(string.IsNullOrWhiteSpace(_invoice.Customer?.Email))">
-                                        Per E-Mail versenden
+                                        @L["Per E-Mail versenden"]
                                     </MudButton>
                                 }
                                 else
                                 {
                                     <MudAlert Severity="Severity.Info" Dense="true" Class="mt-2">
-                                        E-Mail-Versand nicht konfiguriert.
-                                        <MudLink Href="/settings/email">Jetzt einrichten</MudLink>
+                                        @L["E-Mail-Versand nicht konfiguriert."]
+                                        <MudLink Href="/settings/email">@L["Jetzt einrichten"]</MudLink>
                                     </MudAlert>
                                 }
                             }
@@ -524,13 +523,13 @@
                             <MudMenu Icon="@Icons.Material.Filled.Download"
                                     Variant="Variant.Outlined"
                                     Color="Color.Primary"
-                                    Label="Download"
+                                    Label="@L["Download"]"
                                     Disabled="@_downloading"
                                     EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
                                 <MudMenuItem OnClick="DownloadPdf">
                                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                                         <MudIcon Icon="@Icons.Material.Filled.PictureAsPdf" Size="Size.Small" />
-                                        <MudText>PDF (Normal)</MudText>
+                                        <MudText>@L["PDF (Normal)"]</MudText>
                                     </MudStack>
                                 </MudMenuItem>
                                 @if (!_invoice.IsImported)
@@ -538,13 +537,13 @@
                                     <MudMenuItem OnClick="DownloadZugferdPdf">
                                         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                                             <MudIcon Icon="@Icons.Material.Filled.IntegrationInstructions" Size="Size.Small" />
-                                            <MudText>PDF (ZUGFeRD)</MudText>
+                                            <MudText>@L["PDF (ZUGFeRD)"]</MudText>
                                         </MudStack>
                                     </MudMenuItem>
                                     <MudMenuItem OnClick="DownloadXRechnung">
                                         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                                             <MudIcon Icon="@Icons.Material.Filled.Code" Size="Size.Small" />
-                                            <MudText>XRechnung (XML)</MudText>
+                                            <MudText>@L["XRechnung (XML)"]</MudText>
                                         </MudStack>
                                     </MudMenuItem>
                                 }
@@ -555,7 +554,7 @@
                                 <MudButton Variant="Variant.Outlined" Color="Color.Error"
                                           StartIcon="@Icons.Material.Filled.Delete"
                                           OnClick="DeleteImportedInvoice">
-                                    Löschen
+                                    @L["Löschen"]
                                 </MudButton>
                             }
                         </MudStack>
@@ -569,12 +568,12 @@
             <MudOverlay Visible="true" DarkBackground="true" ZIndex="1200" />
             <MudPaper Style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1300; min-width: 360px;"
                       Elevation="8" Class="pa-6">
-                <MudText Typo="Typo.h6" GutterBottom="true">Zahlung erfassen</MudText>
+                <MudText Typo="Typo.h6" GutterBottom="true">@L["Zahlung erfassen"]</MudText>
                 <MudStack Spacing="3">
-                    <MudDatePicker Label="Datum" @bind-Date="_zahlungDatum"
+                    <MudDatePicker Label="@L["Datum"]" @bind-Date="_zahlungDatum"
                                    DateFormat="dd.MM.yyyy" Variant="Variant.Outlined"
                                    MaxDate="DateTime.Today" />
-                    <MudNumericField T="decimal" Label="Betrag (€)" @bind-Value="_zahlungBetrag"
+                    <MudNumericField T="decimal" Label="@L["Betrag (€)"]" @bind-Value="_zahlungBetrag"
                                      Variant="Variant.Outlined" Min="0.01m" Step="0.01m"
                                      Format="F2" Culture="@_culture" />
                     @if (CanGrantSkonto)
@@ -583,14 +582,14 @@
                                      Label="@SkontoCheckboxLabel" />
                         @if (_zahlungMitSkonto && _zahlungDatum > _invoice!.SkontoDeadline)
                         {
-                            <MudAlert Severity="Severity.Warning" Dense="true">Zahlung liegt nach der Skontofrist.</MudAlert>
+                            <MudAlert Severity="Severity.Warning" Dense="true">@L["Zahlung liegt nach der Skontofrist."]</MudAlert>
                         }
                     }
-                    <MudTextField Label="Notiz (optional)" @bind-Value="_zahlungNotiz"
+                    <MudTextField Label="@L["Notiz (optional)"]" @bind-Value="_zahlungNotiz"
                                   Variant="Variant.Outlined" MaxLength="500" />
                 </MudStack>
                 <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-4" Spacing="2">
-                    <MudButton Variant="Variant.Text" OnClick="CloseZahlungModal" Disabled="@_zahlungSaving">Abbrechen</MudButton>
+                    <MudButton Variant="Variant.Text" OnClick="CloseZahlungModal" Disabled="@_zahlungSaving">@L["Abbrechen"]</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                StartIcon="@Icons.Material.Filled.Save"
                                OnClick="ErfasseZahlung"
@@ -599,7 +598,7 @@
                         {
                             <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
                         }
-                        Speichern
+                        @L["Speichern"]
                     </MudButton>
                 </MudStack>
             </MudPaper>
@@ -610,21 +609,20 @@
             <MudOverlay Visible="true" DarkBackground="true" ZIndex="1200" />
             <MudPaper Style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1300; min-width: 360px; max-width: 440px;"
                       Elevation="8" Class="pa-6">
-                <MudText Typo="Typo.h6" GutterBottom="true">Neues Zahlungsziel setzen?</MudText>
+                <MudText Typo="Typo.h6" GutterBottom="true">@L["Neues Zahlungsziel setzen?"]</MudText>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-                    Die Rechnung ist teilweise bezahlt, offen sind noch @_invoice.RemainingAmount.ToString("C2", _culture).
-                    Das Fälligkeitsdatum auf der Rechnung selbst bleibt unverändert.
+                    @L["Die Rechnung ist teilweise bezahlt, offen sind noch {0}. Das Fälligkeitsdatum auf der Rechnung selbst bleibt unverändert.", _invoice.RemainingAmount.ToString("C2", _culture)]
                 </MudText>
-                <MudDatePicker Label="Neues Zahlungsziel" @bind-Date="_zahlungszielInput"
+                <MudDatePicker Label="@L["Neues Zahlungsziel"]" @bind-Date="_zahlungszielInput"
                                DateFormat="dd.MM.yyyy" Variant="Variant.Outlined"
                                MinDate="DateTime.Today" />
                 <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-4" Spacing="2">
-                    <MudButton Variant="Variant.Text" OnClick="CloseZahlungszielModal">Nein</MudButton>
+                    <MudButton Variant="Variant.Text" OnClick="CloseZahlungszielModal">@L["Nein"]</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                StartIcon="@Icons.Material.Filled.Event"
                                OnClick="SetzeZahlungsziel"
                                Disabled="@(!_zahlungszielInput.HasValue)">
-                        Setzen
+                        @L["Setzen"]
                     </MudButton>
                 </MudStack>
             </MudPaper>
@@ -635,19 +633,19 @@
             <MudOverlay Visible="true" DarkBackground="true" ZIndex="1200" />
             <MudPaper Style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1300; min-width: 340px;"
                       Elevation="8" Class="pa-6">
-                <MudText Typo="Typo.h6" GutterBottom="true">Als beglichen markieren</MudText>
+                <MudText Typo="Typo.h6" GutterBottom="true">@L["Als beglichen markieren"]</MudText>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-                    Wann wurde die Rechnung beglichen?
+                    @L["Wann wurde die Rechnung beglichen?"]
                 </MudText>
-                <MudDatePicker Label="Zahlungsdatum" @bind-Date="_paidDateInput"
+                <MudDatePicker Label="@L["Zahlungsdatum"]" @bind-Date="_paidDateInput"
                                DateFormat="dd.MM.yyyy" Variant="Variant.Outlined"
                                MaxDate="DateTime.Today" />
                 <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-4" Spacing="2">
-                    <MudButton Variant="Variant.Text" OnClick="CloseMarkAsPaidDialog">Abbrechen</MudButton>
+                    <MudButton Variant="Variant.Text" OnClick="CloseMarkAsPaidDialog">@L["Abbrechen"]</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Success"
                                StartIcon="@Icons.Material.Filled.CheckCircle"
                                OnClick="ConfirmMarkAsPaid">
-                        Speichern
+                        @L["Speichern"]
                     </MudButton>
                 </MudStack>
             </MudPaper>

@@ -8,11 +8,11 @@
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
-<PageTitle>Neuer Mitarbeiter - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Neuer Mitarbeiter - Küstencode Werkbank"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
     <MudPaper Class="pa-4">
-        <MudText Typo="Typo.h4" GutterBottom="true">Neuer Mitarbeiter</MudText>
+        <MudText Typo="Typo.h4" GutterBottom="true">@L["Neuer Mitarbeiter"]</MudText>
 
         @if (!string.IsNullOrEmpty(_errorMessage))
         {
@@ -24,7 +24,7 @@
 
             <MudGrid>
                 <MudItem xs="12">
-                    <MudTextField Label="Name" @bind-Value="_member.DisplayName"
+                    <MudTextField Label="@L["Name"]" @bind-Value="_member.DisplayName"
                                  For="@(() => _member.DisplayName)" Required="true" />
                 </MudItem>
 
@@ -33,9 +33,9 @@
                         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                             <MudIcon Icon="@Icons.Material.Filled.WifiOff" Color="@(_member.IsOffline ? Color.Warning : Color.Default)" Size="Size.Medium" />
                             <div style="flex: 1;">
-                                <MudCheckBox @bind-Value="_member.IsOffline" Label="Offline-Mitarbeiter" Color="Color.Warning" />
+                                <MudCheckBox @bind-Value="_member.IsOffline" Label="@L["Offline-Mitarbeiter"]" Color="Color.Warning" />
                                 <MudText Typo="Typo.caption" Color="Color.Secondary" Style="margin-left: 34px; margin-top: -4px; display: block;">
-                                    Kein System-Zugang.
+                                    @L["Kein System-Zugang."]
                                 </MudText>
                             </div>
                         </MudStack>
@@ -45,7 +45,7 @@
                 @if (!_member.IsOffline)
                 {
                     <MudItem xs="12">
-                        <MudTextField Label="E-Mail" @bind-Value="_member.Email"
+                        <MudTextField Label="@L["E-Mail"]" @bind-Value="_member.Email"
                                      For="@(() => _member.Email)" InputType="InputType.Email" Required="true" />
                     </MudItem>
                 }
@@ -53,18 +53,18 @@
                 @if (!_member.IsOffline)
                 {
                     <MudItem xs="12">
-                        <MudSelect T="UserRole" Label="Rolle" @bind-Value="_member.Role">
-                            <MudSelectItem T="UserRole" Value="UserRole.Admin">Admin</MudSelectItem>
-                            <MudSelectItem T="UserRole" Value="UserRole.Buero">Büro</MudSelectItem>
-                            <MudSelectItem T="UserRole" Value="UserRole.Mitarbeiter">Mitarbeiter</MudSelectItem>
+                        <MudSelect T="UserRole" Label="@L["Rolle"]" @bind-Value="_member.Role" ToStringFunc="@(role => RoleLabels.For(L, role))">
+                            <MudSelectItem T="UserRole" Value="UserRole.Admin">@RoleLabels.For(L, UserRole.Admin)</MudSelectItem>
+                            <MudSelectItem T="UserRole" Value="UserRole.Buero">@RoleLabels.For(L, UserRole.Buero)</MudSelectItem>
+                            <MudSelectItem T="UserRole" Value="UserRole.Mitarbeiter">@RoleLabels.For(L, UserRole.Mitarbeiter)</MudSelectItem>
                         </MudSelect>
                     </MudItem>
                 }
 
                 <MudItem xs="12">
-                    <MudSelect T="int?" Label="Abrechnungsrolle" @bind-Value="_member.MitarbeiterRolleId"
-                               Placeholder="Keine Rolle zugewiesen">
-                        <MudSelectItem T="int?" Value="null">— Keine —</MudSelectItem>
+                    <MudSelect T="int?" Label="@L["Abrechnungsrolle"]" @bind-Value="_member.MitarbeiterRolleId"
+                               Placeholder="@L["Keine Rolle zugewiesen"]">
+                        <MudSelectItem T="int?" Value="null">@L["— Keine —"]</MudSelectItem>
                         @foreach (var rolle in _rollen)
                         {
                             <MudSelectItem T="int?" Value="@((int?)rolle.Id)">@rolle.Name</MudSelectItem>
@@ -73,23 +73,23 @@
                 </MudItem>
 
                 <MudItem xs="12">
-                    <MudNumericField T="decimal" Label="Kostensatz (€/h)" @bind-Value="_member.Kostensatz"
+                    <MudNumericField T="decimal" Label="@L["Kostensatz (€/h)"]" @bind-Value="_member.Kostensatz"
                                      Min="0" Format="N2" HideSpinButtons="true"
-                                     HelperText="Interner Stundensatz für die Projektkalkulation (Lohn + Lohnnebenkosten)." />
+                                     HelperText="@L["Interner Stundensatz für die Projektkalkulation (Lohn + Lohnnebenkosten)."]" />
                 </MudItem>
 
                 <MudItem xs="12">
-                    <MudCheckBox @bind-Value="_member.IsActive" Label="Aktiv" />
+                    <MudCheckBox @bind-Value="_member.IsActive" Label="@L["Aktiv"]" />
                 </MudItem>
 
                 @if (!_member.IsOffline)
                 {
                     <MudItem xs="12">
-                        <MudCheckBox @bind-Value="_sendInvite" Label="Einladung direkt senden" />
+                        <MudCheckBox @bind-Value="_sendInvite" Label="@L["Einladung direkt senden"]" />
                         @if (_sendInvite)
                         {
                             <MudText Typo="Typo.caption" Color="Color.Info" Class="mt-1">
-                                Benutzer erhält eine E-Mail mit Einladungslink.
+                                @L["Benutzer erhält eine E-Mail mit Einladungslink."]
                             </MudText>
                         }
                     </MudItem>
@@ -97,17 +97,17 @@
 
                 <MudItem xs="12" Class="d-flex justify-end gap-2">
                     <MudButton Variant="Variant.Filled" Color="Color.Default"
-                              OnClick="Cancel">Abbrechen</MudButton>
+                              OnClick="Cancel">@L["Abbrechen"]</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Primary"
                               ButtonType="ButtonType.Submit" Disabled="@_saving">
                         @if (_saving)
                         {
                             <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                            <MudText Class="ms-2">Speichert...</MudText>
+                            <MudText Class="ms-2">@L["Speichert..."]</MudText>
                         }
                         else
                         {
-                            <MudText>Speichern</MudText>
+                            <MudText>@L["Speichern"]</MudText>
                         }
                     </MudButton>
                 </MudItem>
@@ -143,16 +143,16 @@
                 try
                 {
                     await InviteService.CreateInviteAsync(created.Id);
-                    Snackbar.Add("Mitarbeiter erstellt und Einladung gesendet.", Severity.Success);
+                    Snackbar.Add(L["Mitarbeiter erstellt und Einladung gesendet."], Severity.Success);
                 }
                 catch (Exception ex)
                 {
-                    Snackbar.Add($"Mitarbeiter erstellt, aber Einladung fehlgeschlagen: {ex.Message}", Severity.Warning);
+                    Snackbar.Add(L["Mitarbeiter erstellt, aber Einladung fehlgeschlagen: {0}", ex.Message], Severity.Warning);
                 }
             }
             else
             {
-                Snackbar.Add("Mitarbeiter wurde erstellt.", Severity.Success);
+                Snackbar.Add(L["Mitarbeiter wurde erstellt."], Severity.Success);
             }
 
             NavigationManager.NavigateTo("/team-members");
@@ -160,7 +160,7 @@
         catch (Exception ex)
         {
             _errorMessage = ex.Message;
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
         finally
         {

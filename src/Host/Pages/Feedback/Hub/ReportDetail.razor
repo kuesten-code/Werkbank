@@ -4,11 +4,11 @@
 @using Kuestencode.Werkbank.Host.Models.Feedback
 @using Kuestencode.Werkbank.Host.Services.Feedback
 
-<PageTitle>Meldung #@ReportId - Feedback-Hub</PageTitle>
+<PageTitle>@L["Meldung #{0} - Feedback-Hub", ReportId]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/">
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
-    <MudButton Variant="Variant.Text" Href="/feedback/hub" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-2">Zum Board</MudButton>
+    <MudButton Variant="Variant.Text" Href="/feedback/hub" StartIcon="@Icons.Material.Filled.ArrowBack" Class="mb-2">@L["Zum Board"]</MudButton>
 
     @if (_loading)
     {
@@ -16,7 +16,7 @@
     }
     else if (_report == null)
     {
-        <MudAlert Severity="Severity.Warning">Meldung #@ReportId nicht gefunden.</MudAlert>
+        <MudAlert Severity="Severity.Warning">@L["Meldung #{0} nicht gefunden.", ReportId]</MudAlert>
     }
     else
     {
@@ -30,27 +30,27 @@
                     @if (_report.DuplicateOfId.HasValue)
                     {
                         <MudAlert Severity="Severity.Info" Dense="true" Class="mt-3">
-                            Duplikat von <MudLink Href="@($"/feedback/hub/{_report.DuplicateOfId}")">Meldung #@_report.DuplicateOfId</MudLink> (für den Kunden sichtbar)
+                            @L["Duplikat von"] <MudLink Href="@($"/feedback/hub/{_report.DuplicateOfId}")">@L["Meldung #{0}", _report.DuplicateOfId]</MudLink> @L["(für den Kunden sichtbar)"]
                         </MudAlert>
                     }
                     @if (_report.HubDuplicateOfId.HasValue)
                     {
                         <MudAlert Severity="Severity.Normal" Dense="true" Icon="@Icons.Material.Filled.Link" Class="mt-3">
-                            Hub-Duplikat von <MudLink Href="@($"/feedback/hub/{_report.HubDuplicateOfId}")">Meldung #@_report.HubDuplicateOfId</MudLink> (nur intern)
+                            @L["Hub-Duplikat von"] <MudLink Href="@($"/feedback/hub/{_report.HubDuplicateOfId}")">@L["Meldung #{0}", _report.HubDuplicateOfId]</MudLink> @L["(nur intern)"]
                         </MudAlert>
                     }
 
                     @if (!string.IsNullOrEmpty(_report.Expected))
                     {
-                        <MudText Typo="Typo.subtitle2" Class="mt-4">Erwartung</MudText>
+                        <MudText Typo="Typo.subtitle2" Class="mt-4">@L["Erwartung"]</MudText>
                         <MudText Typo="Typo.body2" Style="white-space: pre-wrap;">@_report.Expected</MudText>
                     }
-                    <MudText Typo="Typo.subtitle2" Class="mt-4">@(_report.Type == FeedbackType.Bug ? "Ist-Zustand" : "Beschreibung")</MudText>
+                    <MudText Typo="Typo.subtitle2" Class="mt-4">@(_report.Type == FeedbackType.Bug ? L["Ist-Zustand"] : L["Beschreibung"])</MudText>
                     <MudText Typo="Typo.body2" Style="white-space: pre-wrap;">@_report.Actual</MudText>
 
                     @if (_report.Attachments.Count > 0)
                     {
-                        <MudText Typo="Typo.subtitle2" Class="mt-4 mb-2">Screenshots</MudText>
+                        <MudText Typo="Typo.subtitle2" Class="mt-4 mb-2">@L["Screenshots"]</MudText>
                         <MudStack Row="true" Wrap="Wrap.Wrap" Spacing="2">
                             @foreach (var attachment in _report.Attachments)
                             {
@@ -76,34 +76,34 @@
                 </MudPaper>
 
                 <MudPaper Class="pa-4">
-                    <MudText Typo="Typo.h6" Class="mb-2">Kommentare</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@L["Kommentare"]</MudText>
                     @if (_report.Comments.Count == 0)
                     {
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Noch keine Kommentare.</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Noch keine Kommentare."]</MudText>
                     }
                     @foreach (var comment in _report.Comments.OrderBy(c => c.CreatedAt))
                     {
                         <MudPaper Outlined="true" Class="pa-2 mb-2"
                                   Style="@(comment.IsInternal ? "background-color: var(--mud-palette-warning-lighten); border-left: 4px solid var(--mud-palette-warning);" : comment.Author == FeedbackCommentAuthor.Hub ? "border-left: 4px solid var(--mud-palette-primary);" : "")">
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
-                                <MudText Typo="Typo.caption"><strong>@(comment.Author == FeedbackCommentAuthor.Hub ? "Hub" : "Kunde")</strong></MudText>
+                                <MudText Typo="Typo.caption"><strong>@(comment.Author == FeedbackCommentAuthor.Hub ? L["Hub"] : L["Kunde"])</strong></MudText>
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">@comment.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</MudText>
                                 @if (comment.IsInternal)
                                 {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Warning" Icon="@Icons.Material.Filled.Lock">Intern — für den Kunden unsichtbar</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Warning" Icon="@Icons.Material.Filled.Lock">@L["Intern — für den Kunden unsichtbar"]</MudChip>
                                 }
                             </MudStack>
                             <MudText Typo="Typo.body2" Style="white-space: pre-wrap;">@comment.Text</MudText>
                         </MudPaper>
                     }
 
-                    <MudTextField @bind-Value="_commentText" Label="Kommentar" Lines="3" AutoGrow="true" Class="mt-2" />
+                    <MudTextField @bind-Value="_commentText" Label="@L["Kommentar"]" Lines="3" AutoGrow="true" Class="mt-2" />
                     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mt-2">
-                        <MudSwitch @bind-Value="_commentInternal" Color="Color.Warning" Label="Intern (nicht an den Kunden)" />
+                        <MudSwitch @bind-Value="_commentInternal" Color="Color.Warning" Label="@L["Intern (nicht an den Kunden)"]" />
                         <MudSpacer />
                         <MudButton Variant="Variant.Filled" Color="@(_commentInternal ? Color.Warning : Color.Primary)"
                                    OnClick="AddCommentAsync">
-                            @(_commentInternal ? "Intern speichern" : "An Kunden senden")
+                            @(_commentInternal ? L["Intern speichern"] : L["An Kunden senden"])
                         </MudButton>
                     </MudStack>
                 </MudPaper>
@@ -111,7 +111,7 @@
 
             <MudItem xs="12" md="4">
                 <MudPaper Class="pa-4 mb-4">
-                    <MudText Typo="Typo.h6" Class="mb-2">Status</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@L["Status"]</MudText>
                     <MudStack Spacing="1">
                         @foreach (var status in Enum.GetValues<FeedbackStatus>())
                         {
@@ -125,62 +125,62 @@
                 </MudPaper>
 
                 <MudPaper Class="pa-4 mb-4">
-                    <MudText Typo="Typo.h6" Class="mb-2">Als Duplikat markieren</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@L["Als Duplikat markieren"]</MudText>
                     <MudAutocomplete T="FeedbackReport" @bind-Value="_duplicateOriginal"
-                                     Label="@($"Original von {_report.Instance.Name}")"
+                                     Label="@(L["Original von {0}", _report.Instance.Name])"
                                      SearchFunc="SearchSameCustomerAsync" ToStringFunc="DescribeReport"
                                      Clearable="true" ResetValueOnEmptyText="true" MaxItems="50" />
                     <MudButton Variant="Variant.Outlined" OnClick="MarkAsDuplicateAsync" Class="mt-2" FullWidth="true">
-                        Als Duplikat markieren
+                        @L["Als Duplikat markieren"]
                     </MudButton>
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Die Karte wandert nach „Abgelehnt“, der Kunde sieht den Verweis.</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Die Karte wandert nach „Abgelehnt“, der Kunde sieht den Verweis."]</MudText>
                 </MudPaper>
 
                 <MudPaper Class="pa-4 mb-4">
-                    <MudText Typo="Typo.h6" Class="mb-2">Hub-Duplikat (intern)</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@L["Hub-Duplikat (intern)"]</MudText>
                     @if (_report.HubDuplicateOfId.HasValue)
                     {
                         <MudAlert Severity="Severity.Normal" Dense="true" Icon="@Icons.Material.Filled.Link" Class="mb-2">
-                            Verknüpft mit <MudLink Href="@($"/feedback/hub/{_report.HubDuplicateOfId}")">Meldung #@_report.HubDuplicateOfId</MudLink>
+                            @L["Verknüpft mit"] <MudLink Href="@($"/feedback/hub/{_report.HubDuplicateOfId}")">@L["Meldung #{0}", _report.HubDuplicateOfId]</MudLink>
                         </MudAlert>
                         <MudButton Variant="Variant.Text" Color="Color.Error" OnClick="RemoveHubDuplicateAsync" FullWidth="true">
-                            Verknüpfung lösen
+                            @L["Verknüpfung lösen"]
                         </MudButton>
                     }
                     else
                     {
                         <MudAutocomplete T="FeedbackReport" @bind-Value="_hubDuplicateOriginal"
-                                         Label="Original eines anderen Kunden"
+                                         Label="@L["Original eines anderen Kunden"]"
                                          SearchFunc="SearchOtherCustomersAsync" ToStringFunc="DescribeReportWithCustomer"
                                          Clearable="true" ResetValueOnEmptyText="true" MaxItems="50" />
                         <MudButton Variant="Variant.Outlined" OnClick="MarkAsHubDuplicateAsync" Class="mt-2" FullWidth="true">
-                            Als Hub-Duplikat verknüpfen
+                            @L["Als Hub-Duplikat verknüpfen"]
                         </MudButton>
                     }
                     @if (_hubDuplicates.Count > 0)
                     {
-                        <MudText Typo="Typo.subtitle2" Class="mt-3">Verknüpfte Meldungen anderer Kunden</MudText>
+                        <MudText Typo="Typo.subtitle2" Class="mt-3">@L["Verknüpfte Meldungen anderer Kunden"]</MudText>
                         @foreach (var duplicate in _hubDuplicates)
                         {
                             <MudLink Href="@($"/feedback/hub/{duplicate.Id}")" Class="d-block">@DescribeReportWithCustomer(duplicate)</MudLink>
                         }
                     }
                     <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2 d-block">
-                        Nur für die Bearbeitung im Hub — Status und Kundenansicht bleiben unverändert.
+                        @L["Nur für die Bearbeitung im Hub — Status und Kundenansicht bleiben unverändert."]
                     </MudText>
                 </MudPaper>
 
                 <MudPaper Class="pa-4">
-                    <MudText Typo="Typo.h6" Class="mb-2">Details</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@L["Details"]</MudText>
                     <MudSimpleTable Dense="true" Elevation="0">
                         <tbody>
-                            <tr><td>Kunde</td><td>@_report.Instance.Name</td></tr>
-                            <tr><td>Gemeldet von</td><td>@_report.ReporterName</td></tr>
-                            <tr><td>Seite</td><td style="word-break: break-all;">@_report.PageUrl</td></tr>
-                            <tr><td>Version</td><td>@_report.AppVersion</td></tr>
-                            <tr><td>Erstellt</td><td>@_report.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td></tr>
-                            <tr><td>Geändert</td><td>@_report.UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td></tr>
-                            <tr><td>Client-ID</td><td style="word-break: break-all;">@_report.ClientReportId</td></tr>
+                            <tr><td>@L["Kunde"]</td><td>@_report.Instance.Name</td></tr>
+                            <tr><td>@L["Gemeldet von"]</td><td>@_report.ReporterName</td></tr>
+                            <tr><td>@L["Seite"]</td><td style="word-break: break-all;">@_report.PageUrl</td></tr>
+                            <tr><td>@L["Version"]</td><td>@_report.AppVersion</td></tr>
+                            <tr><td>@L["Erstellt"]</td><td>@_report.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td></tr>
+                            <tr><td>@L["Geändert"]</td><td>@_report.UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td></tr>
+                            <tr><td>@L["Client-ID"]</td><td style="word-break: break-all;">@_report.ClientReportId</td></tr>
                         </tbody>
                     </MudSimpleTable>
                 </MudPaper>

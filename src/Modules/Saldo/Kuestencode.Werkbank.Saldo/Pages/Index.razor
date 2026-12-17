@@ -10,12 +10,12 @@
 @inject ISnackbar Snackbar
 @inject NavigationManager NavigationManager
 
-<PageTitle>Saldo - Übersicht</PageTitle>
+<PageTitle>@L["Saldo - Übersicht"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
-        <MudText Typo="Typo.h4">Saldo Übersicht</MudText>
+        <MudText Typo="Typo.h4">@L["Saldo Übersicht"]</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary">
             @_von.ToString("dd.MM.yyyy") – @_bis.ToString("dd.MM.yyyy")
         </MudText>
@@ -27,13 +27,13 @@
             <MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small">
                 <MudButton Color="@(_zeitraum == Zeitraum.Monat ? Color.Primary : Color.Default)"
                            Variant="@(_zeitraum == Zeitraum.Monat ? Variant.Filled : Variant.Outlined)"
-                           OnClick="@(() => SetZeitraum(Zeitraum.Monat))">Monat</MudButton>
+                           OnClick="@(() => SetZeitraum(Zeitraum.Monat))">@L["Monat"]</MudButton>
                 <MudButton Color="@(_zeitraum == Zeitraum.Quartal ? Color.Primary : Color.Default)"
                            Variant="@(_zeitraum == Zeitraum.Quartal ? Variant.Filled : Variant.Outlined)"
-                           OnClick="@(() => SetZeitraum(Zeitraum.Quartal))">Quartal</MudButton>
+                           OnClick="@(() => SetZeitraum(Zeitraum.Quartal))">@L["Quartal"]</MudButton>
                 <MudButton Color="@(_zeitraum == Zeitraum.Jahr ? Color.Primary : Color.Default)"
                            Variant="@(_zeitraum == Zeitraum.Jahr ? Variant.Filled : Variant.Outlined)"
-                           OnClick="@(() => SetZeitraum(Zeitraum.Jahr))">Jahr</MudButton>
+                           OnClick="@(() => SetZeitraum(Zeitraum.Jahr))">@L["Jahr"]</MudButton>
             </MudButtonGroup>
 
             <MudSelect @bind-Value="_ausgewaehltesJahr" T="int" Dense="true" Variant="Variant.Outlined"
@@ -76,7 +76,7 @@
     @if (_periodClose != null)
     {
         <MudAlert Severity="Severity.Info" Class="mb-4" Dense="true" Icon="@Icons.Material.Filled.Lock">
-            Zeitraum wurde am @_periodClose.ClosedAt.ToString("dd.MM.yyyy HH:mm") exportiert und abgeschlossen.
+            @L["Zeitraum wurde am {0} exportiert und abgeschlossen.", _periodClose.ClosedAt.ToString("dd.MM.yyyy HH:mm")]
         </MudAlert>
     }
 
@@ -85,7 +85,7 @@
         <MudItem xs="12" sm="6" md="4">
             <MudPaper Class="pa-4" Elevation="2" Style="border-left: 4px solid #4caf50;">
                 <MudStack Spacing="1">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">EINNAHMEN</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary" Style="text-transform: uppercase;">@L["Einnahmen"]</MudText>
                     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                         <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Color="Color.Success" Size="Size.Medium" />
                         <MudText Typo="Typo.h5" Color="Color.Success">
@@ -93,7 +93,7 @@
                         </MudText>
                     </MudStack>
                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                        @_anzahlEinnahmen Buchungen
+                        @L["{0} Buchungen", _anzahlEinnahmen]
                     </MudText>
                 </MudStack>
             </MudPaper>
@@ -102,7 +102,7 @@
         <MudItem xs="12" sm="6" md="4">
             <MudPaper Class="pa-4" Elevation="2" Style="border-left: 4px solid #f44336;">
                 <MudStack Spacing="1">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">AUSGABEN</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary" Style="text-transform: uppercase;">@L["Ausgaben"]</MudText>
                     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                         <MudIcon Icon="@Icons.Material.Filled.TrendingDown" Color="Color.Error" Size="Size.Medium" />
                         <MudText Typo="Typo.h5" Color="Color.Error">
@@ -110,7 +110,7 @@
                         </MudText>
                     </MudStack>
                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                        @_anzahlAusgaben Buchungen
+                        @L["{0} Buchungen", _anzahlAusgaben]
                     </MudText>
                 </MudStack>
             </MudPaper>
@@ -119,7 +119,7 @@
         <MudItem xs="12" sm="12" md="4">
             <MudPaper Class="pa-4" Elevation="2" Style="@GetSaldoBorderStyle(_uebersicht?.Saldo ?? 0)">
                 <MudStack Spacing="1">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">SALDO</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary" Style="text-transform: uppercase;">@L["Saldo"]</MudText>
                     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                         <MudIcon Icon="@Icons.Material.Filled.AccountBalance" Color="@((_uebersicht?.Saldo ?? 0) >= 0 ? Color.Success : Color.Error)" Size="Size.Medium" />
                         <MudText Typo="Typo.h5" Color="@((_uebersicht?.Saldo ?? 0) >= 0 ? Color.Success : Color.Error)">
@@ -129,7 +129,7 @@
                     <MudText Typo="Typo.caption" Color="@((_uebersicht?.Saldo ?? 0) >= 0 ? Color.Success : Color.Error)">
                         @if (_uebersicht != null)
                         {
-                            @_begriffe.Ergebnis(_uebersicht.Saldo)
+                            @L[_begriffe.Ergebnis(_uebersicht.Saldo)]
                         }
                     </MudText>
                 </MudStack>
@@ -143,19 +143,19 @@
         <MudGrid Class="mb-6">
             <MudItem xs="12" sm="6" md="3">
                 <MudPaper Class="pa-3" Elevation="1">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Umsatzsteuer</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Umsatzsteuer"]</MudText>
                     <MudText Typo="Typo.body1">@_uebersicht.Umsatzsteuer.ToString("C")</MudText>
                 </MudPaper>
             </MudItem>
             <MudItem xs="12" sm="6" md="3">
                 <MudPaper Class="pa-3" Elevation="1">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Vorsteuer</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Vorsteuer"]</MudText>
                     <MudText Typo="Typo.body1">@_uebersicht.Vorsteuer.ToString("C")</MudText>
                 </MudPaper>
             </MudItem>
             <MudItem xs="12" sm="6" md="3">
                 <MudPaper Class="pa-3" Elevation="1">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">USt-Zahllast</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["USt-Zahllast"]</MudText>
                     <MudText Typo="Typo.body1"
                              Color="@(_uebersicht.UstZahllast >= 0 ? Color.Default : Color.Success)">
                         @_uebersicht.UstZahllast.ToString("C")
@@ -164,7 +164,7 @@
             </MudItem>
             <MudItem xs="12" sm="6" md="3">
                 <MudPaper Class="pa-3" Elevation="1">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Zeitraum</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Zeitraum"]</MudText>
                     <MudText Typo="Typo.body2">
                         @_von.ToString("dd.MM.yy") – @_bis.ToString("dd.MM.yy")
                     </MudText>
@@ -175,13 +175,13 @@
     @if (_istKleinunternehmer)
     {
         <MudAlert Severity="Severity.Info" Class="mb-6" Dense="true">
-            Kleinunternehmer nach §19 UStG – keine Umsatzsteuer.
+            @L["Kleinunternehmer nach §19 UStG – keine Umsatzsteuer."]
         </MudAlert>
     }
 
     @* Quick-Actions *@
     <MudPaper Class="pa-4 mb-6" Elevation="1">
-        <MudText Typo="Typo.subtitle1" Class="mb-3">Aktionen</MudText>
+        <MudText Typo="Typo.subtitle1" Class="mb-3">@L["Aktionen"]</MudText>
         <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                        StartIcon="@Icons.Material.Filled.FileDownload"
@@ -190,7 +190,7 @@
                 {
                     <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
                 }
-                DATEV Export
+                @L["DATEV Export"]
             </MudButton>
 
             <MudButton Variant="Variant.Outlined" Color="Color.Primary"
@@ -200,10 +200,10 @@
                 {
                     <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
                 }
-                Belege (ZIP)
+                @L["Belege (ZIP)"]
             </MudButton>
 
-            <MudTooltip Text="@(_periodClose == null && _lastExportLogIdForPeriod == null ? "Bitte zuerst DATEV- oder Belege-Export für diesen Zeitraum durchführen." : "")">
+            <MudTooltip Text="@(_periodClose == null && _lastExportLogIdForPeriod == null ? L["Bitte zuerst DATEV- oder Belege-Export für diesen Zeitraum durchführen."] : "")">
                 <MudButton Variant="Variant.Outlined" Color="Color.Warning"
                            StartIcon="@Icons.Material.Filled.Lock"
                            OnClick="ClosePeriodAsync" Disabled="@(_closingPeriod || _periodClose != null || _lastExportLogIdForPeriod == null)">
@@ -211,7 +211,7 @@
                     {
                         <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
                     }
-                    Zeitraum abschließen
+                    @L["Zeitraum abschließen"]
                 </MudButton>
             </MudTooltip>
 
@@ -220,13 +220,13 @@
             <MudButton Variant="Variant.Text" Color="Color.Default"
                        StartIcon="@Icons.Material.Filled.ListAlt"
                        OnClick="@(() => NavigationManager.NavigateTo("/saldo/buchungen"))">
-                Buchungen
+                @L["Buchungen"]
             </MudButton>
 
             <MudButton Variant="Variant.Text" Color="Color.Default"
                        StartIcon="@Icons.Material.Filled.Analytics"
                        OnClick="@(() => NavigationManager.NavigateTo("/saldo/euer"))">
-                @_begriffe.Kurz Detail
+                @L["{0} Detail", L[_begriffe.Kurz]]
             </MudButton>
 
             @if (!_istKleinunternehmer)
@@ -234,14 +234,14 @@
                 <MudButton Variant="Variant.Text" Color="Color.Default"
                            StartIcon="@Icons.Material.Filled.Receipt"
                            OnClick="@(() => NavigationManager.NavigateTo("/saldo/ust"))">
-                    USt-Übersicht
+                    @L["USt-Übersicht"]
                 </MudButton>
             }
 
             <MudButton Variant="Variant.Text" Color="Color.Default"
                        StartIcon="@Icons.Material.Filled.History"
                        OnClick="@(() => NavigationManager.NavigateTo("/saldo/export/historie"))">
-                Export-Historie
+                @L["Export-Historie"]
             </MudButton>
         </MudStack>
     </MudPaper>
@@ -343,7 +343,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -361,11 +361,11 @@
             var fileName = $"EXTF_Buchungsstapel_{_von:yyyy}_{quartal}.csv";
             await DownloadFileAsync(bytes, fileName, "text/csv");
             _lastExportLogIdForPeriod = (await ExportService.GetLetztenExportAsync())?.Id;
-            Snackbar.Add("DATEV-Export erstellt.", Severity.Success);
+            Snackbar.Add(L["DATEV-Export erstellt."], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim DATEV-Export: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim DATEV-Export: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -383,11 +383,11 @@
             var fileName = $"Belege_{_von:yyyy}_{quartal}.zip";
             await DownloadFileAsync(bytes, fileName, "application/zip");
             _lastExportLogIdForPeriod = (await ExportService.GetLetztenExportAsync())?.Id;
-            Snackbar.Add("Belege-Export erstellt.", Severity.Success);
+            Snackbar.Add(L["Belege-Export erstellt."], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Belege-Export: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Belege-Export: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -402,11 +402,11 @@
         {
             _periodClose = await PeriodCloseService.ClosePeriodAsync(
                 _von, _bis, CurrentUserAccessor.Get().UserId, _lastExportLogIdForPeriod);
-            Snackbar.Add("Zeitraum abgeschlossen.", Severity.Success);
+            Snackbar.Add(L["Zeitraum abgeschlossen."], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Abschließen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Abschließen: {0}", ex.Message], Severity.Error);
         }
         finally
         {

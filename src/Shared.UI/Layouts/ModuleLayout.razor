@@ -21,7 +21,7 @@
         </MudStack>
         <MudSpacer />
         @AppBarContent
-        <MudTooltip Text="@(_isDarkMode ? "Hell-Modus" : "Dunkel-Modus")">
+        <MudTooltip Text="@(_isDarkMode ? L["Hell-Modus"] : L["Dunkel-Modus"])">
             <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
                            Color="Color.Inherit"
                            OnClick="@ToggleDarkMode" />

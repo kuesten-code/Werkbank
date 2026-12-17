@@ -83,7 +83,7 @@ public partial class Create
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Initialisieren: {ex.Message}";
+            _errorMessage = L["Fehler beim Initialisieren: {0}", ex.Message];
         }
     }
 
@@ -159,10 +159,10 @@ public partial class Create
     {
         if (string.IsNullOrWhiteSpace(sequence))
         {
-            return "Laufende Nummer ist erforderlich";
+            return L["Laufende Nummer ist erforderlich"];
         }
 
-        return sequence.All(char.IsDigit) ? null : "Nur Ziffern erlaubt";
+        return sequence.All(char.IsDigit) ? null : L["Nur Ziffern erlaubt"].Value;
     }
 
     private async Task<IEnumerable<Customer>> SearchCustomers(string value, CancellationToken token)
@@ -322,7 +322,7 @@ public partial class Create
 
         if (ValidateCreditNoteNumberSequence(_creditNoteNumberSequence) != null)
         {
-            _errorMessage = "Gutschriftnummer: Laufende Nummer darf nur Ziffern enthalten.";
+            _errorMessage = L["Gutschriftnummer: Laufende Nummer darf nur Ziffern enthalten."];
             return false;
         }
 
@@ -330,7 +330,7 @@ public partial class Create
         if (_selectedCustomer == null)
         {
             _customerError = true;
-            _customerErrorText = "Kunde auswählen";
+            _customerErrorText = L["Kunde auswählen"];
 
             if (_customerAuto is not null)
                 await _customerAuto.FocusAsync();
@@ -342,19 +342,19 @@ public partial class Create
         var nonHeaderItems = _invoice.Items.Where(i => !i.IsHeader).ToList();
         if (nonHeaderItems.Count == 0 || nonHeaderItems.All(i => string.IsNullOrWhiteSpace(i.Description)))
         {
-            _errorMessage = "Mindestens eine Position angeben.";
+            _errorMessage = L["Mindestens eine Position angeben."];
             return false;
         }
 
         if (nonHeaderItems.Any(i => i.Quantity <= 0))
         {
-            _errorMessage = "Menge muss > 0 sein.";
+            _errorMessage = L["Menge muss > 0 sein."];
             return false;
         }
 
         if (nonHeaderItems.Any(i => i.UnitPrice == 0))
         {
-            _errorMessage = "Einzelpreis muss größer als 0 sein.";
+            _errorMessage = L["Einzelpreis muss größer als 0 sein."];
             return false;
         }
 
@@ -365,13 +365,13 @@ public partial class Create
         // Gutschriftdatum: Pflicht
         if (_invoiceDate == null)
         {
-            _errorMessage = "Gutschriftdatum fehlt.";
+            _errorMessage = L["Gutschriftdatum fehlt."];
             return false;
         }
 
         if (_invoiceDate.Value > DateTime.Today)
         {
-            _errorMessage = "Gutschriftdatum darf nicht in der Zukunft liegen.";
+            _errorMessage = L["Gutschriftdatum darf nicht in der Zukunft liegen."];
             return false;
         }
 
@@ -403,14 +403,14 @@ public partial class Create
 
             await InvoiceService.CreateAsync(_invoice);
 
-            Snackbar.Add($"Gutschrift {_invoice.InvoiceNumber} wurde erfolgreich erstellt.",
+            Snackbar.Add(L["Gutschrift {0} wurde erfolgreich erstellt.", _invoice.InvoiceNumber],
                 Severity.Success);
 
             NavigationManager.NavigateTo("/faktura/credit-notes");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {
@@ -427,7 +427,7 @@ public partial class Create
         var isEmailConfigured = await CompanyService.IsEmailConfiguredAsync();
         if (!isEmailConfigured)
         {
-            _errorMessage = "E-Mail-Versand ist nicht konfiguriert. Bitte richten Sie zuerst die E-Mail-Einstellungen ein.";
+            _errorMessage = L["E-Mail-Versand ist nicht konfiguriert. Bitte richten Sie zuerst die E-Mail-Einstellungen ein."];
             return;
         }
 
@@ -451,14 +451,14 @@ public partial class Create
 
             var createdCreditNote = await InvoiceService.CreateAsync(_invoice);
 
-            Snackbar.Add($"Gutschrift {_invoice.InvoiceNumber} wurde erfolgreich erstellt.", Severity.Success);
+            Snackbar.Add(L["Gutschrift {0} wurde erfolgreich erstellt.", _invoice.InvoiceNumber], Severity.Success);
 
             // E-Mail-Dialog öffnen
             await OpenEmailDialog(createdCreditNote);
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
             _saving = false;
         }
     }
@@ -475,7 +475,7 @@ public partial class Create
         };
 
         var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.Small, FullWidth = true };
-        var dialog = await DialogService.ShowAsync<SendEmailDialog>("E-Mail versenden", parameters, options);
+        var dialog = await DialogService.ShowAsync<SendEmailDialog>(L["E-Mail versenden"], parameters, options);
         var result = await dialog.Result;
 
         // zurück zur Gutschriftenliste
@@ -502,20 +502,20 @@ public partial class Create
             {
                 var formatText = data.Format switch
                 {
-                    EmailAttachmentFormat.ZugferdPdf => " als ZUGFeRD-PDF",
-                    EmailAttachmentFormat.XRechnungXmlOnly => " als XRechnung-XML",
-                    EmailAttachmentFormat.XRechnungXmlAndPdf => " als XRechnung (XML + PDF)",
+                    EmailAttachmentFormat.ZugferdPdf => L[" als ZUGFeRD-PDF"],
+                    EmailAttachmentFormat.XRechnungXmlOnly => L[" als XRechnung-XML"],
+                    EmailAttachmentFormat.XRechnungXmlAndPdf => L[" als XRechnung (XML + PDF)"],
                     _ => ""
                 };
 
                 Snackbar.Add(
-                    $"Gutschrift {_invoice.InvoiceNumber}{formatText} wurde erfolgreich an {data.Email} versendet.",
+                    L["Gutschrift {0}{1} wurde erfolgreich an {2} versendet.", _invoice.InvoiceNumber, formatText, data.Email],
                     Severity.Success);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Versenden der E-Mail: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Versenden der E-Mail: {0}", ex.Message], Severity.Error);
             throw;
         }
     }
@@ -532,13 +532,13 @@ public partial class Create
             var extension = Path.GetExtension(file.Name);
             if (!AllowedAttachmentExtensions.Contains(extension))
             {
-                Snackbar.Add($"Dateityp nicht erlaubt: {file.Name}", Severity.Error);
+                Snackbar.Add(L["Dateityp nicht erlaubt: {0}", file.Name], Severity.Error);
                 continue;
             }
 
             if (file.Size > MaxAttachmentSize)
             {
-                Snackbar.Add($"Datei zu groß: {file.Name}", Severity.Error);
+                Snackbar.Add(L["Datei zu groß: {0}", file.Name], Severity.Error);
                 continue;
             }
 
@@ -559,7 +559,7 @@ public partial class Create
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Upload: {file.Name} ({ex.Message})", Severity.Error);
+                Snackbar.Add(L["Fehler beim Upload: {0} ({1})", file.Name, ex.Message], Severity.Error);
             }
         }
     }

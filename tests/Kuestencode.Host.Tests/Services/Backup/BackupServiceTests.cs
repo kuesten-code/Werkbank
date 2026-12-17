@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
+using Kuestencode.Core.Enums;
 
 namespace Kuestencode.Host.Tests.Services.Backup;
 
@@ -252,7 +253,7 @@ public class BackupServiceTests : IDisposable
             .ThrowsAsync(new InvalidOperationException("Verbindung fehlgeschlagen"));
         _emailEngine.Setup(e => e.SendEmailAsync(
                 It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(),
-                null, null, null, null, null, true))
+                null, null, null, null, null, true, DocumentLanguage.German))
             .ReturnsAsync(true);
 
         var result = await _service.RunBackupAsync();
@@ -270,7 +271,7 @@ public class BackupServiceTests : IDisposable
 
         _emailEngine.Verify(e => e.SendEmailAsync(
             "admin@example.com", "Backup fehlgeschlagen", It.IsAny<string>(),
-            null, null, null, null, null, true), Times.Once);
+            null, null, null, null, null, true, DocumentLanguage.German), Times.Once);
     }
 
     [Fact]

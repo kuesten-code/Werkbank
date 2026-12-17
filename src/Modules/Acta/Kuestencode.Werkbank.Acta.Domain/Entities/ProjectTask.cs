@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Kuestencode.Werkbank.Acta.Domain.Enums;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Acta.Domain.Entities;
 
@@ -19,7 +20,7 @@ public class ProjectTask
     /// <summary>
     /// Titel der Aufgabe.
     /// </summary>
-    [Required(ErrorMessage = "Titel ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.TitelIstErforderlich))]
     [MaxLength(500)]
     public string Title { get; set; } = string.Empty;
 

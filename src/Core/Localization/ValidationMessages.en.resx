@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Absender-E-Mail ist erforderlich" xml:space="preserve">
+    <value>Sender email is required</value>
+  </data>
+  <data name="Adresse ist erforderlich" xml:space="preserve">
+    <value>Address is required</value>
+  </data>
+  <data name="Angebotsnummer ist erforderlich" xml:space="preserve">
+    <value>Quote number is required</value>
+  </data>
+  <data name="Bankname ist erforderlich" xml:space="preserve">
+    <value>Bank name is required</value>
+  </data>
+  <data name="Belegnummer ist erforderlich" xml:space="preserve">
+    <value>Receipt number is required</value>
+  </data>
+  <data name="Benutzername ist erforderlich" xml:space="preserve">
+    <value>User name is required</value>
+  </data>
+  <data name="Beschreibung ist erforderlich" xml:space="preserve">
+    <value>Description is required</value>
+  </data>
+  <data name="Bestätigung ist erforderlich" xml:space="preserve">
+    <value>Confirmation is required</value>
+  </data>
+  <data name="Betrag ist erforderlich" xml:space="preserve">
+    <value>Amount is required</value>
+  </data>
+  <data name="Betrag muss größer als 0 sein" xml:space="preserve">
+    <value>Amount must be greater than 0</value>
+  </data>
+  <data name="Bitte geben Sie Vor- und Nachnamen ein" xml:space="preserve">
+    <value>Please enter first and last name</value>
+  </data>
+  <data name="Die Kundennummer muss im Format &#x27;K00001&#x27; sein." xml:space="preserve">
+    <value>The customer number must have the format &#x27;K00001&#x27;.</value>
+  </data>
+  <data name="Die Postleitzahl muss aus 5 Ziffern bestehen." xml:space="preserve">
+    <value>The postal code must consist of 5 digits.</value>
+  </data>
+  <data name="E-Mail ist erforderlich" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="Einzelpreis ist erforderlich" xml:space="preserve">
+    <value>Unit price is required</value>
+  </data>
+  <data name="Email ist erforderlich" xml:space="preserve">
+    <value>Email is required</value>
+  </data>
+  <data name="IBAN ist erforderlich" xml:space="preserve">
+    <value>IBAN is required</value>
+  </data>
+  <data name="Kundennummer ist erforderlich" xml:space="preserve">
+    <value>Customer number is required</value>
+  </data>
+  <data name="Land ist erforderlich" xml:space="preserve">
+    <value>Country is required</value>
+  </data>
+  <data name="Lieferantenname ist erforderlich" xml:space="preserve">
+    <value>Supplier name is required</value>
+  </data>
+  <data name="Lieferantennummer ist erforderlich" xml:space="preserve">
+    <value>Supplier number is required</value>
+  </data>
+  <data name="Menge ist erforderlich" xml:space="preserve">
+    <value>Quantity is required</value>
+  </data>
+  <data name="Mindestens 8 Zeichen" xml:space="preserve">
+    <value>At least 8 characters</value>
+  </data>
+  <data name="MwSt-Satz muss zwischen 0 und 100 liegen" xml:space="preserve">
+    <value>VAT rate must be between 0 and 100</value>
+  </data>
+  <data name="Name ist erforderlich" xml:space="preserve">
+    <value>Name is required</value>
+  </data>
+  <data name="Passwort ist erforderlich" xml:space="preserve">
+    <value>Password is required</value>
+  </data>
+  <data name="Passwörter stimmen nicht überein" xml:space="preserve">
+    <value>Passwords do not match</value>
+  </data>
+  <data name="PLZ ist erforderlich" xml:space="preserve">
+    <value>Postal code is required</value>
+  </data>
+  <data name="Port muss zwischen 1 und 65535 liegen" xml:space="preserve">
+    <value>Port must be between 1 and 65535</value>
+  </data>
+  <data name="Projektname ist erforderlich" xml:space="preserve">
+    <value>Project name is required</value>
+  </data>
+  <data name="Projektnummer ist erforderlich" xml:space="preserve">
+    <value>Project number is required</value>
+  </data>
+  <data name="Rechnungsdatum ist erforderlich" xml:space="preserve">
+    <value>Invoice date is required</value>
+  </data>
+  <data name="Rechnungsnummer ist erforderlich" xml:space="preserve">
+    <value>Invoice number is required</value>
+  </data>
+  <data name="SMTP Host ist erforderlich" xml:space="preserve">
+    <value>SMTP host is required</value>
+  </data>
+  <data name="SMTP Port ist erforderlich" xml:space="preserve">
+    <value>SMTP port is required</value>
+  </data>
+  <data name="Stadt ist erforderlich" xml:space="preserve">
+    <value>City is required</value>
+  </data>
+  <data name="Text ist erforderlich" xml:space="preserve">
+    <value>Text is required</value>
+  </data>
+  <data name="Titel ist erforderlich" xml:space="preserve">
+    <value>Title is required</value>
+  </data>
+  <data name="Ungültige E-Mail-Adresse" xml:space="preserve">
+    <value>Invalid email address</value>
+  </data>
+  <data name="Ungültige Email-Adresse" xml:space="preserve">
+    <value>Invalid email address</value>
+  </data>
+  <data name="Ungültige IBAN (Format: DE + 20 Ziffern)" xml:space="preserve">
+    <value>Invalid IBAN (format: DE + 20 digits)</value>
+  </data>
+  <data name="Ungültige URL" xml:space="preserve">
+    <value>Invalid URL</value>
+  </data>
+  <data name="Vollständiger Name ist erforderlich" xml:space="preserve">
+    <value>Full name is required</value>
+  </data>
+</root>

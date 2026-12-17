@@ -3,7 +3,7 @@
 @inject ICustomerService CustomerService
 
 <MudAutocomplete T="Customer"
-    Label="@Label"
+    Label="@(Label ?? L["Kunde auswählen"])"
     Value="SelectedCustomer"
     ValueChanged="OnCustomerSelected"
     SearchFunc="@SearchCustomersAsync"
@@ -39,7 +39,7 @@
     public EventCallback<Customer?> SelectedCustomerChanged { get; set; }
 
     [Parameter]
-    public string Label { get; set; } = "Kunde auswählen";
+    public string? Label { get; set; }
 
     [Parameter]
     public bool Required { get; set; } = true;
@@ -82,7 +82,7 @@
         catch (Exception)
         {
             _hasError = true;
-            _errorText = "Fehler beim Laden der Kunden";
+            _errorText = L["Fehler beim Laden der Kunden"];
             return [];
         }
     }

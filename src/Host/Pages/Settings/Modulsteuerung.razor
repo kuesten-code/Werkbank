@@ -5,14 +5,13 @@
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
-<PageTitle>Einstellungen | Modulsteuerung - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | Modulsteuerung - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Einstellungen | Modulsteuerung</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Einstellungen | Modulsteuerung"]</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-        Nicht benötigte Module stoppen, um Arbeitsspeicher zu sparen. Gestoppte Module bleiben auch nach
-        einem Server-Neustart aus, bis sie hier wieder gestartet werden.
+        @L["Nicht benötigte Module stoppen, um Arbeitsspeicher zu sparen. Gestoppte Module bleiben auch nach einem Server-Neustart aus, bis sie hier wieder gestartet werden."]
     </MudText>
 
     @if (_errorMessage != null)
@@ -28,26 +27,26 @@
     {
         <MudTable Items="@_modules" Hover="true" Dense="true" Class="mb-4">
             <HeaderContent>
-                <MudTh>Modul</MudTh>
-                <MudTh>Status</MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh>@L["Modul"]</MudTh>
+                <MudTh>@L["Status"]</MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
                 <MudTd>@context.Module.DisplayName</MudTd>
                 <MudTd>
                     @if (context.IsRunning)
                     {
-                        <MudChip T="string" Color="Color.Success" Size="Size.Small">Läuft</MudChip>
+                        <MudChip T="string" Color="Color.Success" Size="Size.Small">@L["Läuft"]</MudChip>
                     }
                     else
                     {
-                        <MudChip T="string" Color="Color.Default" Size="Size.Small">Gestoppt</MudChip>
+                        <MudChip T="string" Color="Color.Default" Size="Size.Small">@L["Gestoppt"]</MudChip>
                     }
                 </MudTd>
                 <MudTd Style="text-align: right">
                     @if (context.IsRunning)
                     {
-                        <MudTooltip Text="Stoppen">
+                        <MudTooltip Text="@L["Stoppen"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Stop" Size="Size.Small" Color="Color.Warning"
                                            Disabled="@(_busyKey != null)"
                                            OnClick="@(() => StopAsync(context))" />
@@ -55,7 +54,7 @@
                     }
                     else
                     {
-                        <MudTooltip Text="Starten">
+                        <MudTooltip Text="@L["Starten"]">
                             <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" Size="Size.Small" Color="Color.Success"
                                            Disabled="@(_busyKey != null)"
                                            OnClick="@(() => StartAsync(context))" />
@@ -64,13 +63,13 @@
                 </MudTd>
             </RowTemplate>
             <NoRecordsContent>
-                <MudText Color="Color.Secondary">Keine steuerbaren Module gefunden.</MudText>
+                <MudText Color="Color.Secondary">@L["Keine steuerbaren Module gefunden."]</MudText>
             </NoRecordsContent>
         </MudTable>
 
         <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Refresh"
                    Disabled="@(_busyKey != null)" OnClick="LoadAsync">
-            Aktualisieren
+            @L["Aktualisieren"]
         </MudButton>
     }
 </MudContainer>

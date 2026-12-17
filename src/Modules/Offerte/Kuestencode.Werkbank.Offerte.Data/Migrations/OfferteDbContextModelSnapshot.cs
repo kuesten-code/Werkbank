@@ -204,7 +204,15 @@ namespace Kuestencode.Werkbank.Offerte.Data.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("character varying(1000)");
 
+                    b.Property<string>("PdfFooterTextEn")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
                     b.Property<string>("PdfHeaderText")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("PdfHeaderTextEn")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
@@ -219,6 +227,10 @@ namespace Kuestencode.Werkbank.Offerte.Data.Migrations
                         .HasColumnType("character varying(7)");
 
                     b.Property<string>("PdfValidityNotice")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("PdfValidityNoticeEn")
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 

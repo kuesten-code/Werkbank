@@ -7,11 +7,11 @@
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
-<PageTitle>Neues Projekt - Küstencode Acta</PageTitle>
+<PageTitle>@L["Neues Projekt - Küstencode Acta"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     <MudPaper Class="pa-4">
-        <MudText Typo="Typo.h4" GutterBottom="true">Neues Projekt</MudText>
+        <MudText Typo="Typo.h4" GutterBottom="true">@L["Neues Projekt"]</MudText>
 
         @if (!string.IsNullOrEmpty(_errorMessage))
         {
@@ -22,23 +22,23 @@
             <DataAnnotationsValidator />
 
             <!-- Kopfdaten -->
-            <MudText Typo="Typo.h6" Class="mt-4 mb-2">Stammdaten</MudText>
+            <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["Stammdaten"]</MudText>
             <MudGrid>
                 <MudItem xs="12" sm="4">
                     <MudTextField @bind-Value="_model.ProjectNumber"
-                                 Label="Projektnummer"
+                                 Label="@L["Projektnummer"]"
                                  Required="true"
-                                 RequiredError="Projektnummer ist erforderlich"
+                                 RequiredError="@L["Projektnummer ist erforderlich"]"
                                  Variant="Variant.Outlined"
                                  MaxLength="50"
                                  Immediate="true"
-                                 HelperText="Wird automatisch generiert, kann angepasst werden" />
+                                 HelperText="@L["Wird automatisch generiert, kann angepasst werden"]" />
                 </MudItem>
                 <MudItem xs="12" sm="8">
                     <MudTextField @bind-Value="_model.Name"
-                                 Label="Projektname"
+                                 Label="@L["Projektname"]"
                                  Required="true"
-                                 RequiredError="Projektname ist erforderlich"
+                                 RequiredError="@L["Projektname ist erforderlich"]"
                                  Variant="Variant.Outlined"
                                  MaxLength="200"
                                  Immediate="true" />
@@ -48,7 +48,7 @@
                 </MudItem>
                 <MudItem xs="12">
                     <MudTextField @bind-Value="_model.Description"
-                                 Label="Beschreibung (optional)"
+                                 Label="@L["Beschreibung (optional)"]"
                                  Lines="3"
                                  Variant="Variant.Outlined"
                                  MaxLength="2000" />
@@ -56,18 +56,18 @@
             </MudGrid>
 
             <!-- Projektadresse -->
-            <MudText Typo="Typo.h6" Class="mt-6 mb-2">Projektadresse (optional)</MudText>
+            <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Projektadresse (optional)"]</MudText>
             <MudGrid>
                 <MudItem xs="12">
                     <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center">
                         <MudTextField @bind-Value="_model.Address"
-                                     Label="Straße"
+                                     Label="@L["Straße"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="200"
                                      Style="flex: 1;" />
                         @if (_selectedCustomer != null)
                         {
-                            <MudTooltip Text="Adresse vom Kunden übernehmen">
+                            <MudTooltip Text="@L["Adresse vom Kunden übernehmen"]">
                                 <MudIconButton Icon="@Icons.Material.Filled.ContentCopy"
                                               Color="Color.Primary"
                                               OnClick="CopyCustomerAddress" />
@@ -83,25 +83,25 @@
                 </MudItem>
                 <MudItem xs="12" sm="8">
                     <MudTextField @bind-Value="_model.City"
-                                 Label="Ort"
+                                 Label="@L["Ort"]"
                                  Variant="Variant.Outlined"
                                  MaxLength="100" />
                 </MudItem>
             </MudGrid>
 
             <!-- Zeitraum -->
-            <MudText Typo="Typo.h6" Class="mt-6 mb-2">Zeitraum</MudText>
+            <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Zeitraum"]</MudText>
             <MudGrid>
                 <MudItem xs="12" sm="6">
                     <MudDatePicker @bind-Date="_startDate"
-                                  Label="Startdatum (optional)"
+                                  Label="@L["Startdatum (optional)"]"
                                   DateFormat="dd.MM.yyyy"
                                   Variant="Variant.Outlined"
                                   Clearable="true" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
                     <MudDatePicker @bind-Date="_targetDate"
-                                  Label="Zieldatum (optional)"
+                                  Label="@L["Zieldatum (optional)"]"
                                   DateFormat="dd.MM.yyyy"
                                   Variant="Variant.Outlined"
                                   Clearable="true" />
@@ -109,11 +109,11 @@
             </MudGrid>
 
             <!-- Budget -->
-            <MudText Typo="Typo.h6" Class="mt-6 mb-2">Budget</MudText>
+            <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Budget"]</MudText>
             <MudGrid>
                 <MudItem xs="12" sm="6">
                     <MudNumericField @bind-Value="_model.BudgetNet"
-                                    Label="Budget (netto)"
+                                    Label="@L["Budget (netto)"]"
                                     Variant="Variant.Outlined"
                                     Adornment="Adornment.End"
                                     AdornmentText="€"
@@ -126,7 +126,7 @@
             <!-- Actions -->
             <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-6 gap-2">
                 <MudButton Variant="Variant.Filled" Color="Color.Default" OnClick="Cancel">
-                    Abbrechen
+                    @L["Abbrechen"]
                 </MudButton>
 
                 <MudButton Variant="Variant.Filled" Color="Color.Primary"
@@ -135,11 +135,11 @@
                     @if (_saving)
                     {
                         <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                        <MudText Class="ms-2">Speichert...</MudText>
+                        <MudText Class="ms-2">@L["Speichert..."]</MudText>
                     }
                     else
                     {
-                        <MudText>Projekt erstellen</MudText>
+                        <MudText>@L["Projekt erstellen"]</MudText>
                     }
                 </MudButton>
             </MudStack>
@@ -165,7 +165,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Projektnummer konnte nicht generiert werden: {ex.Message}", Severity.Warning);
+            Snackbar.Add(L["Projektnummer konnte nicht generiert werden: {0}", ex.Message], Severity.Warning);
         }
     }
 
@@ -185,19 +185,19 @@
 
         if (string.IsNullOrWhiteSpace(_model.Name))
         {
-            _errorMessage = "Bitte geben Sie einen Projektnamen ein.";
+            _errorMessage = L["Bitte geben Sie einen Projektnamen ein."];
             return false;
         }
 
         if (_selectedCustomer == null)
         {
-            _errorMessage = "Bitte wählen Sie einen Kunden aus.";
+            _errorMessage = L["Bitte wählen Sie einen Kunden aus."];
             return false;
         }
 
         if (_startDate.HasValue && _targetDate.HasValue && _startDate > _targetDate)
         {
-            _errorMessage = "Das Startdatum darf nicht nach dem Zieldatum liegen.";
+            _errorMessage = L["Das Startdatum darf nicht nach dem Zieldatum liegen."];
             return false;
         }
 
@@ -218,12 +218,12 @@
             _model.TargetDate = _targetDate.HasValue ? DateOnly.FromDateTime(_targetDate.Value) : null;
 
             var project = await ProjectService.CreateAsync(_model);
-            Snackbar.Add($"Projekt '{project.Name}' wurde erstellt.", Severity.Success);
+            Snackbar.Add(L["Projekt '{0}' wurde erstellt.", project.Name], Severity.Success);
             NavigationManager.NavigateTo($"/acta/projekte/{project.Id}");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Erstellen: {ex.Message}";
+            _errorMessage = L["Fehler beim Erstellen: {0}", ex.Message];
         }
         finally
         {

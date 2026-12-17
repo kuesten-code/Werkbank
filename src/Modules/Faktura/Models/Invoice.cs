@@ -1,6 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Models;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Faktura.Models;
 
@@ -8,11 +10,11 @@ public class Invoice
 {
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Rechnungsnummer ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.RechnungsnummerIstErforderlich))]
     [MaxLength(20)]
     public string InvoiceNumber { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Rechnungsdatum ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.RechnungsdatumIstErforderlich))]
     public DateTime InvoiceDate { get; set; }
 
     public DateTime? ServicePeriodStart { get; set; }
@@ -125,7 +127,18 @@ public class Invoice
     public Invoice? RelatedInvoice { get; set; }
 
     [NotMapped]
-    public string DocumentLabel => Type == InvoiceType.CreditNote ? "Gutschrift" : "Rechnung";
+    public string DocumentLabel
+    {
+        get
+        {
+            var t = DocumentLocalizer.For(DocumentLanguage);
+            return Type == InvoiceType.CreditNote ? t["Gutschrift"] : t["Rechnung"];
+        }
+    }
+
+    // Verschickte Rechnungen sind als PDF eingefroren – ein späterer Sprachwechsel am Kunden ändert sie nicht mehr
+    [NotMapped]
+    public DocumentLanguage DocumentLanguage => Customer?.DocumentLanguage ?? DocumentLanguage.German;
 
     // Gutschriften tragen negative Positionen und Zahlungen; absoluter Rabatt und Abschläge werden als
     // positive Beträge erfasst und erst hier mit dem Belegvorzeichen verrechnet

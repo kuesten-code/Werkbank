@@ -19,7 +19,8 @@ public class SetupRedirectMiddleware
         "/_framework",
         "/css",
         "/js",
-        "/_content"
+        "/_content",
+        Kuestencode.Shared.UI.Localization.CultureSwitch.Path
     };
 
     public SetupRedirectMiddleware(RequestDelegate next, ILogger<SetupRedirectMiddleware> logger)

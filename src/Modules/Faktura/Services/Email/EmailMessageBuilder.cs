@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 
@@ -32,21 +33,23 @@ public class EmailMessageBuilder : IEmailMessageBuilder
             ? company.EmailSenderName
             : company.BusinessName ?? company.OwnerFullName;
 
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         var attachments = await _attachmentBuilder.BuildInvoiceAttachmentsAsync(
             invoice.Id,
-            invoice.InvoiceNumber,
+            t["Rechnung_{0}", invoice.InvoiceNumber],
             format);
 
         return new EmailMessage
         {
             RecipientEmail = recipientEmail,
-            Subject = $"Ihre Rechnung {invoice.InvoiceNumber} - {senderName}",
+            Subject = t["Ihre Rechnung {0} - {1}", invoice.InvoiceNumber, senderName],
             ContentHtml = _templateRenderer.RenderContentHtml(invoice, company),
             ContentText = _templateRenderer.RenderContentText(invoice, company),
             CcEmails = ccEmails,
             BccEmails = bccEmails,
             Greeting = _templateRenderer.ResolveGreeting(invoice, customMessage),
-            Attachments = attachments
+            Attachments = attachments,
+            Language = invoice.DocumentLanguage
         };
     }
 }

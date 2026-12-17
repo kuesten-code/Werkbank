@@ -12,9 +12,9 @@
 @inject TimeEntryAuditService AuditService
 @inject TeamMemberCacheService TeamMemberCacheService
 
-<PageTitle>Eintrag bearbeiten - Küstencode Rapport</PageTitle>
+<PageTitle>@L["Eintrag bearbeiten - Küstencode Rapport"]</PageTitle>
 
-<MudText Typo="Typo.h4" GutterBottom="true">Eintrag bearbeiten</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@L["Eintrag bearbeiten"]</MudText>
 
 @if (_isLoading)
 {
@@ -22,64 +22,64 @@
 }
 else if (_entry == null)
 {
-    <MudText Typo="Typo.subtitle1">Eintrag nicht gefunden.</MudText>
-    <MudButton Variant="Variant.Text" OnClick="Cancel">Zurück</MudButton>
+    <MudText Typo="Typo.subtitle1">@L["Eintrag nicht gefunden."]</MudText>
+    <MudButton Variant="Variant.Text" OnClick="Cancel">@L["Zurück"]</MudButton>
 }
 else if (!_canEdit)
 {
     <MudAlert Severity="Severity.Warning" Class="mb-4">
-        <MudText>Sie haben keine Berechtigung, diesen Eintrag zu bearbeiten.</MudText>
+        <MudText>@L["Sie haben keine Berechtigung, diesen Eintrag zu bearbeiten."]</MudText>
         @if (_entry.TeamMemberId != null)
         {
-            <MudText>Dieser Eintrag gehört: @(_entry.TeamMemberName ?? "Unbekannt")</MudText>
+            <MudText>@L["Dieser Eintrag gehört: {0}", _entry.TeamMemberName ?? L["Unbekannt"]]</MudText>
         }
         @if (!_isWithinEditWindow)
         {
-            <MudText>Einträge können nur innerhalb von 14 Tagen bearbeitet werden.</MudText>
+            <MudText>@L["Einträge können nur innerhalb von 14 Tagen bearbeitet werden."]</MudText>
         }
     </MudAlert>
-    <MudButton Variant="Variant.Text" OnClick="Cancel">Zurück</MudButton>
+    <MudButton Variant="Variant.Text" OnClick="Cancel">@L["Zurück"]</MudButton>
 }
 else
 {
     @if (_latestAudit != null)
     {
         <MudAlert Severity="Severity.Info" Class="mb-4">
-            Bearbeitet von @(_latestAudit.ChangedByUserName ?? "Unbekannt") am @RapportTimeZone.UtcToBerlin(_latestAudit.ChangedAt).ToString("dd.MM.yyyy HH:mm")
+            @L["Bearbeitet von {0} am {1}", _latestAudit.ChangedByUserName ?? L["Unbekannt"], RapportTimeZone.UtcToBerlin(_latestAudit.ChangedAt).ToString("dd.MM.yyyy HH:mm")]
         </MudAlert>
     }
     <MudPaper Elevation="2" Class="pa-6">
         <MudGrid>
             <MudItem xs="12" md="6">
-                <MudDatePicker Label="Datum" @bind-Date="_date" Variant="Variant.Outlined" />
+                <MudDatePicker Label="@L["Datum"]" @bind-Date="_date" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="3">
-                <MudTextField Label="Startzeit" Variant="Variant.Outlined"
+                <MudTextField Label="@L["Startzeit"]" Variant="Variant.Outlined"
                               InputType="InputType.Time"
                               Value="@(_startTime.HasValue ? _startTime.Value.ToString(@"hh\:mm") : "")"
                               ValueChanged="@((string v) => { _startTime = TimeSpan.TryParse(v, out var t) ? t : null; UpdateDuration(); })"
                               Disabled="@(!_canEdit)" />
             </MudItem>
             <MudItem xs="12" md="3">
-                <MudTextField Label="Endzeit" Variant="Variant.Outlined"
+                <MudTextField Label="@L["Endzeit"]" Variant="Variant.Outlined"
                               InputType="InputType.Time"
                               Value="@(_endTime.HasValue ? _endTime.Value.ToString(@"hh\:mm") : "")"
                               ValueChanged="@((string v) => { _endTime = TimeSpan.TryParse(v, out var t) ? t : null; UpdateDuration(); })"
                               Disabled="@(!_canEdit)" />
             </MudItem>
             <MudItem xs="12" md="3">
-                <MudNumericField T="int" Label="Pause (min)" Variant="Variant.Outlined" Min="0"
+                <MudNumericField T="int" Label="@L["Pause (min)"]" Variant="Variant.Outlined" Min="0"
                                  Value="_breakMinutes"
                                  ValueChanged="@((int v) => { _breakMinutes = v; UpdateDuration(); })"
                                  Disabled="@(!_canEdit)" />
             </MudItem>
             <MudItem xs="12" md="3" Class="d-flex align-center">
-                <MudText Typo="Typo.subtitle2">Netto-Dauer: @_durationDisplay</MudText>
+                <MudText Typo="Typo.subtitle2">@L["Netto-Dauer: {0}", _durationDisplay]</MudText>
             </MudItem>
             @if (_isAdminOrBuero)
             {
                 <MudItem xs="12" md="6">
-                    <MudSelect T="Guid?" Label="Mitarbeiter" @bind-Value="_selectedTeamMemberId" Variant="Variant.Outlined">
+                    <MudSelect T="Guid?" Label="@L["Mitarbeiter"]" @bind-Value="_selectedTeamMemberId" Variant="Variant.Outlined">
                         @foreach (var member in _teamMembers)
                         {
                             <MudSelectItem T="Guid?" Value="@member.Id">@member.DisplayName</MudSelectItem>
@@ -101,17 +101,17 @@ else
                                 OnCustomerCreated="OnNewCustomerCreated"
                                 Disabled="@(_selectedProjectId.HasValue)"
                                 Required="@(!_selectedProjectId.HasValue)"
-                                RequiredError="Kunde ist erforderlich" />
+                                RequiredError="@L["Kunde ist erforderlich"]" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudTextField T="string" Label="Beschreibung" Variant="Variant.Outlined"
+                <MudTextField T="string" Label="@L["Beschreibung"]" Variant="Variant.Outlined"
                               @bind-Value="_description" />
             </MudItem>
             <MudItem xs="12" Class="d-flex gap-2">
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync">
-                    Speichern
+                    @L["Speichern"]
                 </MudButton>
-                <MudButton Variant="Variant.Text" OnClick="Cancel">Abbrechen</MudButton>
+                <MudButton Variant="Variant.Text" OnClick="Cancel">@L["Abbrechen"]</MudButton>
             </MudItem>
         </MudGrid>
     </MudPaper>
@@ -161,7 +161,7 @@ else
                 _teamMembers.Insert(0, new TeamMemberDto
                 {
                     Id = currentUserId.Value,
-                    DisplayName = string.IsNullOrWhiteSpace(currentUserName) ? "Aktueller Benutzer" : currentUserName,
+                    DisplayName = string.IsNullOrWhiteSpace(currentUserName) ? L["Aktueller Benutzer"] : currentUserName,
                     Email = string.Empty,
                     Role = string.Empty,
                     IsActive = true
@@ -264,13 +264,13 @@ else
     {
         if (_date == null || _startTime == null || _endTime == null)
         {
-            Snackbar.Add("Bitte Datum sowie Start- und Endzeit auswählen.", Severity.Warning);
+            Snackbar.Add(L["Bitte Datum sowie Start- und Endzeit auswählen."], Severity.Warning);
             return;
         }
 
         if (!_selectedProjectId.HasValue && _selectedCustomer == null)
         {
-            Snackbar.Add("Bitte wähle einen Kunden oder ein Projekt.", Severity.Warning);
+            Snackbar.Add(L["Bitte wähle einen Kunden oder ein Projekt."], Severity.Warning);
             return;
         }
 
@@ -308,7 +308,7 @@ else
                 teamMemberName,
                 _breakMinutes);
 
-            Snackbar.Add("Eintrag wurde aktualisiert.", Severity.Success);
+            Snackbar.Add(L["Eintrag wurde aktualisiert."], Severity.Success);
             NavigationManager.NavigateTo("/rapport/time-entries");
         }
         catch (ValidationException ex)

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Core.Models;
 using Kuestencode.Shared.Contracts.Host;
@@ -56,7 +57,8 @@ public class CustomerController : ControllerBase
             Email = request.Email,
             Phone = request.Phone,
             Notes = request.Notes,
-            Salutation = request.Salutation
+            Salutation = request.Salutation,
+            DocumentLanguage = ParseLanguage(request.DocumentLanguage)
         };
 
         var created = await _customerService.CreateAsync(customer);
@@ -80,6 +82,7 @@ public class CustomerController : ControllerBase
         customer.Phone = request.Phone;
         customer.Notes = request.Notes;
         customer.Salutation = request.Salutation;
+        customer.DocumentLanguage = ParseLanguage(request.DocumentLanguage);
 
         await _customerService.UpdateAsync(customer);
         return NoContent();
@@ -107,7 +110,11 @@ public class CustomerController : ControllerBase
             Email = customer.Email,
             Phone = customer.Phone,
             Notes = customer.Notes,
-            Salutation = customer.Salutation
+            Salutation = customer.Salutation,
+            DocumentLanguage = customer.DocumentLanguage.ToString()
         };
     }
+
+    private static DocumentLanguage ParseLanguage(string value) =>
+        Enum.TryParse<DocumentLanguage>(value, out var language) ? language : DocumentLanguage.German;
 }

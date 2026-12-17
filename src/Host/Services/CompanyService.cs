@@ -128,6 +128,8 @@ public class CompanyService : ICompanyService
         existing.EmailAccentColor = company.EmailAccentColor;
         existing.EmailGreeting = company.EmailGreeting;
         existing.EmailClosing = company.EmailClosing;
+        existing.EmailGreetingEn = company.EmailGreetingEn;
+        existing.EmailClosingEn = company.EmailClosingEn;
 
         // Update PDF customization
         existing.PdfLayout = company.PdfLayout;
@@ -139,6 +141,12 @@ public class CompanyService : ICompanyService
         existing.PdfCreditNoteHeaderText = company.PdfCreditNoteHeaderText;
         existing.PdfCreditNoteFooterText = company.PdfCreditNoteFooterText;
         existing.PdfCreditNotePaymentNotice = company.PdfCreditNotePaymentNotice;
+        existing.PdfHeaderTextEn = company.PdfHeaderTextEn;
+        existing.PdfFooterTextEn = company.PdfFooterTextEn;
+        existing.PdfPaymentNoticeEn = company.PdfPaymentNoticeEn;
+        existing.PdfCreditNoteHeaderTextEn = company.PdfCreditNoteHeaderTextEn;
+        existing.PdfCreditNoteFooterTextEn = company.PdfCreditNoteFooterTextEn;
+        existing.PdfCreditNotePaymentNoticeEn = company.PdfCreditNotePaymentNoticeEn;
 
         // Snapshot additional bank accounts before EF can touch the collection.
         var newAccounts = company.AdditionalBankAccounts
@@ -219,12 +227,20 @@ public class CompanyService : ICompanyService
             ("E-Mail-Signatur", company.EmailSignature, 2000),
             ("E-Mail-Anrede", company.EmailGreeting, 500),
             ("E-Mail-Grußformel", company.EmailClosing, 500),
+            ("E-Mail-Anrede (Englisch)", company.EmailGreetingEn, 500),
+            ("E-Mail-Grußformel (Englisch)", company.EmailClosingEn, 500),
             ("PDF-Kopftext", company.PdfHeaderText, 500),
             ("PDF-Fußzeile", company.PdfFooterText, 1000),
             ("PDF-Zahlungshinweis", company.PdfPaymentNotice, 500),
             ("PDF-Kopftext Gutschrift", company.PdfCreditNoteHeaderText, 500),
             ("PDF-Fußzeile Gutschrift", company.PdfCreditNoteFooterText, 1000),
             ("PDF-Zahlungshinweis Gutschrift", company.PdfCreditNotePaymentNotice, 500),
+            ("PDF-Kopftext (Englisch)", company.PdfHeaderTextEn, 500),
+            ("PDF-Fußzeile (Englisch)", company.PdfFooterTextEn, 1000),
+            ("PDF-Zahlungshinweis (Englisch)", company.PdfPaymentNoticeEn, 500),
+            ("PDF-Kopftext Gutschrift (Englisch)", company.PdfCreditNoteHeaderTextEn, 500),
+            ("PDF-Fußzeile Gutschrift (Englisch)", company.PdfCreditNoteFooterTextEn, 1000),
+            ("PDF-Zahlungshinweis Gutschrift (Englisch)", company.PdfCreditNotePaymentNoticeEn, 500),
         };
 
         var tooLong = fields

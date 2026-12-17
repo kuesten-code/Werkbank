@@ -18,4 +18,8 @@ public class PdfSettingsModel
     /// Für Angebote: Gültigkeitshinweis
     /// </summary>
     public string? NoticeText { get; set; }
+
+    public string? HeaderTextEn { get; set; }
+    public string? FooterTextEn { get; set; }
+    public string? NoticeTextEn { get; set; }
 }

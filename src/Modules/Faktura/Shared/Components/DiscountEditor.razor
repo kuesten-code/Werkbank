@@ -1,13 +1,13 @@
 @* Rabatt auf Belegebene. Bei Gutschriften wird der Rabatt als positiver Betrag erfasst, siehe Invoice.DocumentSign *@
 
-<MudText Typo="Typo.h6" Class="mt-6 mb-2">Rabatt (optional)</MudText>
+<MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Rabatt (optional)"]</MudText>
 @if (Invoice.DiscountType != DiscountType.None)
 {
     <MudSimpleTable Dense="true" Hover="true" Bordered="true">
         <thead>
             <tr>
-                <th>Typ</th>
-                <th style="width: 200px; text-align: right">Wert</th>
+                <th>@L["Typ"]</th>
+                <th style="width: 200px; text-align: right">@L["Wert"]</th>
                 <th style="width: 60px"></th>
             </tr>
         </thead>
@@ -16,8 +16,8 @@
                 <td>
                     <MudSelect @bind-Value="Invoice.DiscountType" T="DiscountType" Margin="Margin.Dense"
                                Variant="Variant.Outlined" @bind-Value:after="NotifyChanged">
-                        <MudSelectItem Value="@DiscountType.Percentage">Prozentual (%)</MudSelectItem>
-                        <MudSelectItem Value="@DiscountType.Absolute">Absolut (€)</MudSelectItem>
+                        <MudSelectItem Value="@DiscountType.Percentage">@L["Prozentual (%)"]</MudSelectItem>
+                        <MudSelectItem Value="@DiscountType.Absolute">@L["Absolut (€)"]</MudSelectItem>
                     </MudSelect>
                 </td>
                 <td style="text-align: right">
@@ -41,7 +41,7 @@
     @if (Math.Abs(Invoice.DiscountAmount) > Math.Abs(Invoice.TotalNet) / 2)
     {
         <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2">
-            Warnung: Rabatt über 50% ist ungewöhnlich hoch
+            @L["Warnung: Rabatt über 50% ist ungewöhnlich hoch"]
         </MudAlert>
     }
 }
@@ -50,7 +50,7 @@ else
     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                StartIcon="@Icons.Material.Filled.Add" OnClick="AddDiscount" Class="mt-2"
                Style="width: 230px">
-        Rabatt hinzufügen
+        @L["Rabatt hinzufügen"]
     </MudButton>
 }
 

@@ -4,29 +4,29 @@
 @using Kuestencode.Werkbank.Host.Models.Feedback
 @using Kuestencode.Werkbank.Host.Services.Feedback
 
-<PageTitle>Meine Meldungen - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Meine Meldungen - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin, UserRole.Buero, UserRole.Mitarbeiter })" RedirectTo="/">
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
-        <MudText Typo="Typo.h4">Meine Meldungen</MudText>
+        <MudText Typo="Typo.h4">@L["Meine Meldungen"]</MudText>
         <MudSpacer />
         <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Sync" OnClick="SyncAsync">
             @if (_syncing)
             {
                 <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
             }
-            Aktualisieren
+            @L["Aktualisieren"]
         </MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/feedback/new" StartIcon="@Icons.Material.Filled.BugReport">
-            Problem melden
+            @L["Problem melden"]
         </MudButton>
     </MudStack>
 
     @if (!string.IsNullOrEmpty(_syncError))
     {
         <MudAlert Severity="Severity.Warning" Class="mb-4">
-            Abgleich mit dem Support derzeit nicht möglich: @_syncError — angezeigt wird der zuletzt bekannte Stand.
+            @L["Abgleich mit dem Support derzeit nicht möglich: {0} — angezeigt wird der zuletzt bekannte Stand.", _syncError]
         </MudAlert>
     }
 
@@ -36,7 +36,7 @@
     }
     else if (_reports.Count == 0)
     {
-        <MudText Color="Color.Secondary">Noch keine Meldungen vorhanden.</MudText>
+        <MudText Color="Color.Secondary">@L["Noch keine Meldungen vorhanden."]</MudText>
     }
     else
     {
@@ -74,42 +74,42 @@
                         @if (report.DuplicateOfHubId.HasValue)
                         {
                             <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">
-                                Diese Meldung wurde als Duplikat von Meldung #@report.DuplicateOfHubId geschlossen.
+                                @L["Diese Meldung wurde als Duplikat von Meldung #{0} geschlossen.", report.DuplicateOfHubId]
                             </MudAlert>
                         }
                         @if (report.SyncState == FeedbackSyncState.Fehlgeschlagen)
                         {
                             <MudAlert Severity="Severity.Error" Dense="true" Class="mb-3">
-                                Der Support hat die Meldung abgelehnt: @report.LastError
+                                @L["Der Support hat die Meldung abgelehnt: {0}", report.LastError ?? string.Empty]
                             </MudAlert>
                         }
 
                         @if (!string.IsNullOrEmpty(report.Expected))
                         {
-                            <MudText Typo="Typo.subtitle2">Erwartung</MudText>
+                            <MudText Typo="Typo.subtitle2">@L["Erwartung"]</MudText>
                             <MudText Typo="Typo.body2" Class="mb-2" Style="white-space: pre-wrap;">@report.Expected</MudText>
                         }
-                        <MudText Typo="Typo.subtitle2">@(report.Type == FeedbackType.Bug ? "Ist-Zustand" : "Beschreibung")</MudText>
+                        <MudText Typo="Typo.subtitle2">@(report.Type == FeedbackType.Bug ? L["Ist-Zustand"] : L["Beschreibung"])</MudText>
                         <MudText Typo="Typo.body2" Class="mb-2" Style="white-space: pre-wrap;">@report.Actual</MudText>
                         @if (report.Attachments.Count > 0)
                         {
                             <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                Anhänge: @string.Join(", ", report.Attachments.Select(a => a.FileName))
+                                @L["Anhänge: {0}", string.Join(", ", report.Attachments.Select(a => a.FileName))]
                             </MudText>
                         }
 
                         <MudDivider Class="my-3" />
-                        <MudText Typo="Typo.subtitle2" Class="mb-2">Verlauf</MudText>
+                        <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Verlauf"]</MudText>
                         @if (report.Comments.Count == 0)
                         {
-                            <MudText Typo="Typo.body2" Color="Color.Secondary">Noch keine Kommentare.</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Noch keine Kommentare."]</MudText>
                         }
                         @foreach (var comment in report.Comments.OrderBy(c => c.CreatedAt))
                         {
                             <MudPaper Outlined="true" Class="pa-2 mb-2"
                                       Style="@(comment.Author == FeedbackCommentAuthor.Hub ? "border-left: 4px solid var(--mud-palette-primary);" : "")">
                                 <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
-                                    <MudText Typo="Typo.caption"><strong>@(comment.Author == FeedbackCommentAuthor.Hub ? "Support" : "Sie")</strong></MudText>
+                                    <MudText Typo="Typo.caption"><strong>@(comment.Author == FeedbackCommentAuthor.Hub ? L["Support"] : L["Sie"])</strong></MudText>
                                     <MudText Typo="Typo.caption" Color="Color.Secondary">@comment.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</MudText>
                                     @if (comment.SyncState != FeedbackSyncState.Gesendet)
                                     {
@@ -126,9 +126,9 @@
                         {
                             <MudStack Row="true" AlignItems="AlignItems.End" Class="mt-2">
                                 <MudTextField T="string" Value="@GetReplyText(report.Id)" ValueChanged="@(v => _replyTexts[report.Id] = v)"
-                                              Label="Antwort oder Ergänzung" Lines="2" AutoGrow="true" Style="flex: 1;" />
+                                              Label="@L["Antwort oder Ergänzung"]" Lines="2" AutoGrow="true" Style="flex: 1;" />
                                 <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="@(() => ReplyAsync(report.Id))">
-                                    Senden
+                                    @L["Senden"]
                                 </MudButton>
                             </MudStack>
                         }

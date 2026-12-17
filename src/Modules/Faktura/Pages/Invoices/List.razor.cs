@@ -74,7 +74,7 @@ public partial class List : TabbedListPageBase
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden der Rechnungen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden der Rechnungen: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -133,12 +133,12 @@ public partial class List : TabbedListPageBase
         try
         {
             await InvoiceService.MarkAsPaidAsync(invoice.Id, paidDate);
-            Snackbar.Add($"Rechnung {invoice.InvoiceNumber} wurde als bezahlt markiert.", Severity.Success);
+            Snackbar.Add(L["Rechnung {0} wurde als bezahlt markiert.", invoice.InvoiceNumber], Severity.Success);
             await LoadInvoices();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -160,12 +160,12 @@ public partial class List : TabbedListPageBase
     {
         return status switch
         {
-            InvoiceStatus.Draft => "Entwurf",
-            InvoiceStatus.Sent => "Versendet",
-            InvoiceStatus.Paid => "Beglichen",
-            InvoiceStatus.Overdue => "Überfällig",
-            InvoiceStatus.Cancelled => "Storniert",
-            InvoiceStatus.PartiallyPaid => "Teilgezahlt",
+            InvoiceStatus.Draft => L["Entwurf"],
+            InvoiceStatus.Sent => L["Versendet"],
+            InvoiceStatus.Paid => L["Beglichen"],
+            InvoiceStatus.Overdue => L["Überfällig"],
+            InvoiceStatus.Cancelled => L["Storniert"],
+            InvoiceStatus.PartiallyPaid => L["Teilgezahlt"],
             _ => status.ToString()
         };
     }
@@ -178,11 +178,11 @@ public partial class List : TabbedListPageBase
             var fileName = $"{invoice.InvoiceNumber}.pdf";
 
             await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(pdfBytes));
-            Snackbar.Add($"PDF für Rechnung {invoice.InvoiceNumber} wurde heruntergeladen.", Severity.Success);
+            Snackbar.Add(L["PDF für Rechnung {0} wurde heruntergeladen.", invoice.InvoiceNumber], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Generieren des PDFs: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Generieren des PDFs: {0}", ex.Message], Severity.Error);
         }
     }
 }

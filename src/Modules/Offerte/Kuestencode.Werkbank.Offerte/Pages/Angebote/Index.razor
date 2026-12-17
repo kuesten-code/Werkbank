@@ -7,69 +7,69 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
-<PageTitle>Angebote - Küstencode Offerte</PageTitle>
+<PageTitle>@L["Angebote - Küstencode Offerte"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Angebote</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Angebote"]</MudText>
 
     <MudPaper Class="pa-4 mt-4">
         <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
             <MudTextField @bind-Value="_searchString" @bind-Value:after="SyncTabToUrl"
-                         Placeholder="Angebot oder Kunde suchen"
+                         Placeholder="@L["Angebot oder Kunde suchen"]"
                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                          IconSize="Size.Medium" Class="mt-0" Immediate="true" Style="max-width: 400px;" />
             <MudStack Row="true" Spacing="2">
                 <MudButton Variant="Variant.Outlined" Color="Color.Secondary"
                           StartIcon="@Icons.Material.Filled.PictureAsPdf" OnClick="ImportFromPdf">
-                    Aus Lieferantenangebot
+                    @L["Aus Lieferantenangebot"]
                 </MudButton>
                 <MudButton Variant="Variant.Filled" Color="Color.Primary"
                           StartIcon="@Icons.Material.Filled.Add" OnClick="CreateAngebot">
-                    Neues Angebot
+                    @L["Neues Angebot"]
                 </MudButton>
             </MudStack>
         </MudStack>
 
         <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" Class="mb-4 filter-tabs"
                 @bind-ActivePanelIndex="_activeTabIndex" @bind-ActivePanelIndex:after="OnTabChanged">
-            <MudTabPanel Text="Alle" Icon="@Icons.Material.Filled.List" />
-            <MudTabPanel Text="Entwurf" Icon="@Icons.Material.Filled.Edit" BadgeData="@_entwurfCount" BadgeColor="Color.Default" />
-            <MudTabPanel Text="Versendet" Icon="@Icons.Material.Filled.Send" BadgeData="@_versendetCount" BadgeColor="Color.Info" />
-            <MudTabPanel Text="Angenommen" Icon="@Icons.Material.Filled.CheckCircle" BadgeData="@_angenommenCount" BadgeColor="Color.Success" />
-            <MudTabPanel Text="Abgelehnt" Icon="@Icons.Material.Filled.Cancel" BadgeData="@_abgelehntCount" BadgeColor="Color.Error" />
-            <MudTabPanel Text="Abgelaufen" Icon="@Icons.Material.Filled.Schedule" BadgeData="@_abgelaufenCount" BadgeColor="Color.Warning" />
+            <MudTabPanel Text="@L["Alle"]" Icon="@Icons.Material.Filled.List" />
+            <MudTabPanel Text="@L["Entwurf"]" Icon="@Icons.Material.Filled.Edit" BadgeData="@_entwurfCount" BadgeColor="Color.Default" />
+            <MudTabPanel Text="@L["Versendet"]" Icon="@Icons.Material.Filled.Send" BadgeData="@_versendetCount" BadgeColor="Color.Info" />
+            <MudTabPanel Text="@L["Angenommen"]" Icon="@Icons.Material.Filled.CheckCircle" BadgeData="@_angenommenCount" BadgeColor="Color.Success" />
+            <MudTabPanel Text="@L["Abgelehnt"]" Icon="@Icons.Material.Filled.Cancel" BadgeData="@_abgelehntCount" BadgeColor="Color.Error" />
+            <MudTabPanel Text="@L["Abgelaufen"]" Icon="@Icons.Material.Filled.Schedule" BadgeData="@_abgelaufenCount" BadgeColor="Color.Warning" />
         </MudTabs>
 
         <MudTable Items="@_filteredAngebote" Hover="true" Breakpoint="Breakpoint.Sm"
                  Loading="@_loading" LoadingProgressColor="Color.Info"
-                 RowsPerPage="25" SortLabel="Sortieren nach" T="Angebot">
+                 RowsPerPage="25" SortLabel="@L["Sortieren nach"]" T="Angebot">
             <HeaderContent>
-                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Angebotsnummer)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">Angebotsnr.</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => GetKundenName(x.KundeId))" InitialDirection="@_sort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _sort.Update("customer", d))">Kunde</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Status)" InitialDirection="@_sort.InitialDirectionFor("status")" SortDirectionChanged="@(d => _sort.Update("status", d))">Status</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Erstelldatum)" InitialDirection="@_sort.InitialDirectionFor("created")" SortDirectionChanged="@(d => _sort.Update("created", d))">Erstellt</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.GueltigBis)" InitialDirection="@_sort.InitialDirectionFor("validuntil")" SortDirectionChanged="@(d => _sort.Update("validuntil", d))">Gültig bis</MudTableSortLabel></MudTh>
-                <MudTh Style="text-align: right"><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Bruttosumme)" InitialDirection="@_sort.InitialDirectionFor("amount")" SortDirectionChanged="@(d => _sort.Update("amount", d))">Summe (brutto)</MudTableSortLabel></MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Angebotsnummer)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">@L["Angebotsnr."]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => GetKundenName(x.KundeId))" InitialDirection="@_sort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _sort.Update("customer", d))">@L["Kunde"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Status)" InitialDirection="@_sort.InitialDirectionFor("status")" SortDirectionChanged="@(d => _sort.Update("status", d))">@L["Status"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Erstelldatum)" InitialDirection="@_sort.InitialDirectionFor("created")" SortDirectionChanged="@(d => _sort.Update("created", d))">@L["Erstellt"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.GueltigBis)" InitialDirection="@_sort.InitialDirectionFor("validuntil")" SortDirectionChanged="@(d => _sort.Update("validuntil", d))">@L["Gültig bis"]</MudTableSortLabel></MudTh>
+                <MudTh Style="text-align: right"><MudTableSortLabel SortBy="new Func<Angebot, object>(x => x.Bruttosumme)" InitialDirection="@_sort.InitialDirectionFor("amount")" SortDirectionChanged="@(d => _sort.Update("amount", d))">@L["Summe (brutto)"]</MudTableSortLabel></MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
-                <MudTd DataLabel="Angebotsnr.">@context.Angebotsnummer</MudTd>
-                <MudTd DataLabel="Kunde">@GetKundenName(context.KundeId)</MudTd>
-                <MudTd DataLabel="Status">
+                <MudTd DataLabel="@L["Angebotsnr."]">@context.Angebotsnummer</MudTd>
+                <MudTd DataLabel="@L["Kunde"]">@GetKundenName(context.KundeId)</MudTd>
+                <MudTd DataLabel="@L["Status"]">
                     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                         <AngebotStatusBadge Status="@context.Status" />
                         @if (context.EmailAnzahl > 0 && context.EmailGesendetAm.HasValue)
                         {
-                            <MudIcon Icon="@Icons.Material.Filled.Email" Size="Size.Small" Color="Color.Info" title="Per E-Mail versendet" />
+                            <MudIcon Icon="@Icons.Material.Filled.Email" Size="Size.Small" Color="Color.Info" title="@L["Per E-Mail versendet"]" />
                         }
                         @if (context.DruckAnzahl > 0 && context.GedrucktAm.HasValue)
                         {
-                            <MudIcon Icon="@Icons.Material.Filled.Print" Size="Size.Small" Color="Color.Default" title="Gedruckt" />
+                            <MudIcon Icon="@Icons.Material.Filled.Print" Size="Size.Small" Color="Color.Default" title="@L["Gedruckt"]" />
                         }
                     </MudStack>
                 </MudTd>
-                <MudTd DataLabel="Erstellt">@context.Erstelldatum.ToString("dd.MM.yyyy")</MudTd>
-                <MudTd DataLabel="Gültig bis">
+                <MudTd DataLabel="@L["Erstellt"]">@context.Erstelldatum.ToString("dd.MM.yyyy")</MudTd>
+                <MudTd DataLabel="@L["Gültig bis"]">
                     @if (context.GueltigBis < DateTime.UtcNow.Date && context.Status == AngebotStatus.Versendet)
                     {
                         <MudText Color="Color.Error">@context.GueltigBis.ToString("dd.MM.yyyy")</MudText>
@@ -79,21 +79,21 @@
                         @context.GueltigBis.ToString("dd.MM.yyyy")
                     }
                 </MudTd>
-                <MudTd DataLabel="Summe" Style="text-align: right">@context.Bruttosumme.ToString("C2", _culture)</MudTd>
-                <MudTd DataLabel="Aktionen" Style="text-align: right">
-                    <MudTooltip Text="Anzeigen">
+                <MudTd DataLabel="@L["Summe"]" Style="text-align: right">@context.Bruttosumme.ToString("C2", _culture)</MudTd>
+                <MudTd DataLabel="@L["Aktionen"]" Style="text-align: right">
+                    <MudTooltip Text="@L["Anzeigen"]">
                         <MudIconButton Icon="@Icons.Material.Filled.Visibility"
                                       Color="Color.Info" Size="Size.Small"
                                       OnClick="@(() => ViewAngebot(context.Id))" />
                     </MudTooltip>
                     @if (context.Status == AngebotStatus.Entwurf)
                     {
-                        <MudTooltip Text="Bearbeiten">
+                        <MudTooltip Text="@L["Bearbeiten"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                           Color="Color.Primary" Size="Size.Small"
                                           OnClick="@(() => EditAngebot(context.Id))" />
                         </MudTooltip>
-                        <MudTooltip Text="Löschen">
+                        <MudTooltip Text="@L["Löschen"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Delete"
                                           Color="Color.Error" Size="Size.Small"
                                           OnClick="@(() => DeleteAngebot(context))" />
@@ -105,11 +105,11 @@
                 <MudText Typo="Typo.body1" Align="Align.Center" Class="pa-4">
                     @if (_loading)
                     {
-                        <text>Lade Angebote...</text>
+                        <text>@L["Lade Angebote..."]</text>
                     }
                     else
                     {
-                        <text>Noch keine Angebote vorhanden.</text>
+                        <text>@L["Noch keine Angebote vorhanden."]</text>
                     }
                 </MudText>
             </NoRecordsContent>
@@ -161,7 +161,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -208,7 +208,7 @@
 
     private string GetKundenName(int kundeId)
     {
-        return _kundenNamen.TryGetValue(kundeId, out var name) ? name : $"Kunde #{kundeId}";
+        return _kundenNamen.TryGetValue(kundeId, out var name) ? name : L["Kunde #{0}", kundeId];
     }
 
     protected override Task OnTabChanged() => base.OnTabChanged();
@@ -241,13 +241,13 @@
     {
         var parameters = new DialogParameters<Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Angebot löschen" },
-            { x => x.ContentText, $"Möchten Sie das Angebot {angebot.Angebotsnummer} wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Angebot löschen"] },
+            { x => x.ContentText, L["Möchten Sie das Angebot {0} wirklich löschen?", angebot.Angebotsnummer] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -255,12 +255,12 @@
             try
             {
                 await AngebotRepository.DeleteAsync(angebot.Id);
-                Snackbar.Add($"Angebot {angebot.Angebotsnummer} wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Angebot {0} wurde gelöscht.", angebot.Angebotsnummer], Severity.Success);
                 await LoadDataAsync();
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }

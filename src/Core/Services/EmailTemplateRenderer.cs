@@ -1,4 +1,5 @@
 using Kuestencode.Core.Enums;
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 
 namespace Kuestencode.Core.Services;
@@ -11,11 +12,12 @@ namespace Kuestencode.Core.Services;
 /// </summary>
 public static class EmailTemplateRenderer
 {
-    public static string WrapHtml(Company company, string contentHtml, string? greeting, bool includeClosing)
+    public static string WrapHtml(Company company, string contentHtml, string? greeting, bool includeClosing, DocumentLanguage language)
     {
-        var greetingText = Html(ReplaceFirmenname(greeting ?? company.EmailGreeting ?? "Sehr geehrte Damen und Herren,", company));
+        var t = DocumentLocalizer.For(language);
+        var greetingText = Html(ReplaceFirmenname(ResolveGreeting(company, greeting, t), company));
         var closingText = includeClosing
-            ? Html(ReplaceFirmenname(company.EmailClosing ?? "Mit freundlichen Grüßen", company))
+            ? Html(ReplaceFirmenname(ResolveClosing(company, t), company))
             : string.Empty;
         var signatureText = Html(ReplaceFirmenname(company.EmailSignature ?? company.DisplayName, company));
 
@@ -27,6 +29,7 @@ public static class EmailTemplateRenderer
         };
 
         return template
+            .Replace("{{LANGUAGE}}", t.HtmlLanguage)
             .Replace("{{PRIMARY_COLOR}}", Html(company.EmailPrimaryColor))
             .Replace("{{ACCENT_COLOR}}", Html(company.EmailAccentColor))
             .Replace("{{COMPANY_NAME}}", Html(company.DisplayName))
@@ -35,8 +38,8 @@ public static class EmailTemplateRenderer
             .Replace("{{CLOSING}}", closingText)
             .Replace("{{SIGNATURE}}", signatureText)
             .Replace("{{COMPANY_ADDRESS}}", Html(company.GetFormattedAddress()))
-            .Replace("{{COMPANY_CONTACT}}", Html(BuildContactLine(company)))
-            .Replace("{{COMPANY_TAX_INFO}}", Html(BuildTaxInfoLine(company)));
+            .Replace("{{COMPANY_CONTACT}}", Html(string.Join(" · ", ContactLines(company, t))))
+            .Replace("{{COMPANY_TAX_INFO}}", Html(string.Join(" · ", TaxLines(company, t))));
     }
 
     /// <summary>
@@ -52,19 +55,19 @@ public static class EmailTemplateRenderer
         .Replace("'", "&#39;")
         .Replace("\n", "<br>");
 
-    public static string WrapText(Company company, string contentText, string? greeting, bool includeClosing)
+    public static string WrapText(Company company, string contentText, string? greeting, bool includeClosing, DocumentLanguage language)
     {
-        var greetingText = ReplaceFirmenname(greeting ?? company.EmailGreeting ?? "Sehr geehrte Damen und Herren,", company);
+        var t = DocumentLocalizer.For(language);
 
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine(greetingText);
+        sb.AppendLine(ReplaceFirmenname(ResolveGreeting(company, greeting, t), company));
         sb.AppendLine();
         sb.AppendLine(contentText);
 
         if (includeClosing)
         {
             sb.AppendLine();
-            sb.AppendLine(ReplaceFirmenname(company.EmailClosing ?? "Mit freundlichen Grüßen", company));
+            sb.AppendLine(ReplaceFirmenname(ResolveClosing(company, t), company));
         }
 
         sb.AppendLine();
@@ -73,14 +76,19 @@ public static class EmailTemplateRenderer
         sb.AppendLine("--");
         sb.AppendLine(company.DisplayName);
         sb.AppendLine(company.GetFormattedAddress());
-        if (!string.IsNullOrWhiteSpace(company.Phone)) sb.AppendLine($"Tel: {company.Phone}");
-        if (!string.IsNullOrWhiteSpace(company.Email)) sb.AppendLine($"E-Mail: {company.Email}");
-        if (!string.IsNullOrWhiteSpace(company.Website)) sb.AppendLine($"Web: {company.Website}");
-        if (!string.IsNullOrWhiteSpace(company.TaxNumber)) sb.AppendLine($"Steuernummer: {company.TaxNumber}");
-        if (!string.IsNullOrWhiteSpace(company.VatId)) sb.AppendLine($"USt-IdNr: {company.VatId}");
+        foreach (var line in ContactLines(company, t).Concat(TaxLines(company, t)))
+        {
+            sb.AppendLine(line);
+        }
 
         return sb.ToString().Trim();
     }
+
+    private static string ResolveGreeting(Company company, string? greeting, DocumentLocalizer t) =>
+        greeting ?? t.Choose(company.EmailGreeting, company.EmailGreetingEn) ?? t["Sehr geehrte Damen und Herren,"];
+
+    private static string ResolveClosing(Company company, DocumentLocalizer t) =>
+        t.Choose(company.EmailClosing, company.EmailClosingEn) ?? t["Mit freundlichen Grüßen"];
 
     /// <summary>
     /// Ersetzt den Firmenname-Platzhalter in Anrede/Grußformel/Signatur-Texten — dieser Token
@@ -90,21 +98,17 @@ public static class EmailTemplateRenderer
     private static string ReplaceFirmenname(string text, Company company) =>
         text.Replace("{{Firmenname}}", company.DisplayName);
 
-    private static string BuildContactLine(Company company)
+    private static IEnumerable<string> ContactLines(Company company, DocumentLocalizer t)
     {
-        var parts = new List<string>();
-        if (!string.IsNullOrWhiteSpace(company.Phone)) parts.Add($"Tel: {company.Phone}");
-        if (!string.IsNullOrWhiteSpace(company.Email)) parts.Add($"E-Mail: {company.Email}");
-        if (!string.IsNullOrWhiteSpace(company.Website)) parts.Add($"Web: {company.Website}");
-        return string.Join(" · ", parts);
+        if (!string.IsNullOrWhiteSpace(company.Phone)) yield return t["Tel: {0}", company.Phone];
+        if (!string.IsNullOrWhiteSpace(company.Email)) yield return t["E-Mail: {0}", company.Email];
+        if (!string.IsNullOrWhiteSpace(company.Website)) yield return t["Web: {0}", company.Website];
     }
 
-    private static string BuildTaxInfoLine(Company company)
+    private static IEnumerable<string> TaxLines(Company company, DocumentLocalizer t)
     {
-        var parts = new List<string>();
-        if (!string.IsNullOrWhiteSpace(company.TaxNumber)) parts.Add($"Steuernummer: {company.TaxNumber}");
-        if (!string.IsNullOrWhiteSpace(company.VatId)) parts.Add($"USt-IdNr: {company.VatId}");
-        return string.Join(" · ", parts);
+        if (!string.IsNullOrWhiteSpace(company.TaxNumber)) yield return t["Steuernummer: {0}", company.TaxNumber];
+        if (!string.IsNullOrWhiteSpace(company.VatId)) yield return t["USt-IdNr: {0}", company.VatId];
     }
 
     // Alle drei Templates nutzen inline Styles statt eines <style>-Blocks — viele Email-Clients
@@ -112,7 +116,7 @@ public static class EmailTemplateRenderer
 
     private const string KlarTemplate = """
         <!DOCTYPE html>
-        <html lang="de">
+        <html lang="{{LANGUAGE}}">
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0;">
             <div style="max-width: 560px; margin: 0 auto; padding: 20px;">
                 <h1 style="color: {{PRIMARY_COLOR}}; font-size: 22px; margin: 0 0 20px 0; font-weight: 600;">{{COMPANY_NAME}}</h1>
@@ -137,7 +141,7 @@ public static class EmailTemplateRenderer
 
     private const string StrukturiertTemplate = """
         <!DOCTYPE html>
-        <html lang="de">
+        <html lang="{{LANGUAGE}}">
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0;">
             <div style="max-width: 560px; margin: 0 auto; padding: 20px;">
                 <h1 style="color: {{PRIMARY_COLOR}}; font-size: 22px; margin: 0 0 20px 0; font-weight: 600;">{{COMPANY_NAME}}</h1>
@@ -164,7 +168,7 @@ public static class EmailTemplateRenderer
 
     private const string BetontTemplate = """
         <!DOCTYPE html>
-        <html lang="de">
+        <html lang="{{LANGUAGE}}">
         <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0;">
             <div style="max-width: 560px; margin: 0 auto;">
                 <div style="background-color: {{PRIMARY_COLOR}}; color: #ffffff; padding: 24px 20px;">

@@ -38,12 +38,12 @@ public class OfferteBetontLayout : BetontDocumentLayout, IDocument
 
     protected override PdfDocumentInfo Metadata => new()
     {
-        DocumentType = _settings.PdfHeaderText ?? "Angebot",
+        DocumentType = DocumentText.Choose(_settings.PdfHeaderText, _settings.PdfHeaderTextEn) ?? DocumentText["Angebot"],
         DocumentNumber = _angebot.Angebotsnummer,
         DocumentDate = _angebot.Erstelldatum,
         CustomerNumber = _kunde.CustomerNumber,
         DueDate = _angebot.GueltigBis,
-        DueDateLabel = "Gültig bis:",
+        DueDateLabel = DocumentText["Gültig bis:"],
         Reference = _angebot.Referenz
     };
 
@@ -51,10 +51,10 @@ public class OfferteBetontLayout : BetontDocumentLayout, IDocument
     {
         Greeting = !string.IsNullOrWhiteSpace(_kunde.Salutation)
             ? _kunde.Salutation
-            : "Sehr geehrte Damen und Herren,",
+            : DocumentText["Sehr geehrte Damen und Herren,"],
         Introduction = !string.IsNullOrWhiteSpace(_angebot.Einleitung)
             ? _angebot.Einleitung
-            : "gerne unterbreiten wir Ihnen folgendes Angebot:",
+            : DocumentText["gerne unterbreiten wir Ihnen folgendes Angebot:"],
         ClosingText = GetClosingText()
     };
 
@@ -102,10 +102,11 @@ public class OfferteBetontLayout : BetontDocumentLayout, IDocument
     protected override void RenderAdditionalContent(ColumnDescriptor column)
     {
         // Gültigkeitshinweis
-        if (!string.IsNullOrWhiteSpace(_settings.PdfValidityNotice))
+        var validityNotice = DocumentText.Choose(_settings.PdfValidityNotice, _settings.PdfValidityNoticeEn);
+        if (!string.IsNullOrWhiteSpace(validityNotice))
         {
-            var validityText = _settings.PdfValidityNotice
-                .Replace("{{Gueltigkeitsdatum}}", _angebot.GueltigBis.ToString("dd.MM.yyyy"));
+            var validityText = validityNotice
+                .Replace("{{Gueltigkeitsdatum}}", DocumentText.Date(_angebot.GueltigBis));
             column.Item().PaddingTop(20).Text(validityText)
                 .FontSize(PdfFonts.Small)
                 .FontColor(PdfColors.TextSecondary);
@@ -117,10 +118,11 @@ public class OfferteBetontLayout : BetontDocumentLayout, IDocument
         if (!string.IsNullOrWhiteSpace(_angebot.Schlusstext))
             return _angebot.Schlusstext;
 
-        if (!string.IsNullOrWhiteSpace(_settings.PdfFooterText))
-            return _settings.PdfFooterText;
+        var footerText = DocumentText.Choose(_settings.PdfFooterText, _settings.PdfFooterTextEn);
+        if (!string.IsNullOrWhiteSpace(footerText))
+            return footerText;
 
-        return "Wir freuen uns auf Ihre Rückmeldung und stehen für Rückfragen gerne zur Verfügung.";
+        return DocumentText["Wir freuen uns auf Ihre Rückmeldung und stehen für Rückfragen gerne zur Verfügung."];
     }
 
     // IDocument implementation

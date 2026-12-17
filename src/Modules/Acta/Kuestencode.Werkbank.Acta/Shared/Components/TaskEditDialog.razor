@@ -8,39 +8,39 @@
     <TitleContent>
         <MudText Typo="Typo.h6">
             <MudIcon Icon="@Icons.Material.Filled.Edit" Class="mr-2" />
-            Aufgabe bearbeiten
+            @L["Aufgabe bearbeiten"]
         </MudText>
     </TitleContent>
     <DialogContent>
         <MudStack Spacing="3">
             <MudTextField @bind-Value="_model.Title"
-                         Label="Titel"
+                         Label="@L["Titel"]"
                          Required="true"
-                         RequiredError="Titel ist erforderlich"
+                         RequiredError="@L["Titel ist erforderlich"]"
                          Variant="Variant.Outlined"
                          Disabled="@Disabled"
                          MaxLength="500" />
 
             <MudTextField @bind-Value="_model.Notes"
-                         Label="Notizen"
+                         Label="@L["Notizen"]"
                          Variant="Variant.Outlined"
                          Disabled="@Disabled"
                          Lines="4"
                          MaxLength="2000" />
 
             <MudDatePicker @bind-Date="_targetDate"
-                          Label="Zieltermin"
+                          Label="@L["Zieltermin"]"
                           Variant="Variant.Outlined"
                           Disabled="@Disabled"
                           DateFormat="dd.MM.yyyy"
                           Clearable="true" />
 
             <MudSelect T="Guid?" @bind-Value="_model.AssignedUserId"
-                      Label="Zugewiesen an"
+                      Label="@L["Zugewiesen an"]"
                       Variant="Variant.Outlined"
                       Disabled="@Disabled"
                       Clearable="true">
-                <MudSelectItem Value="@_noAssignmentValue">Keine Zuordnung</MudSelectItem>
+                <MudSelectItem Value="@_noAssignmentValue">@L["Keine Zuordnung"]</MudSelectItem>
                 @foreach (var member in _teamMembers)
                 {
                     <MudSelectItem Value="@member.Id">@member.DisplayName</MudSelectItem>
@@ -48,11 +48,11 @@
             </MudSelect>
 
             <MudSelect @bind-Value="_model.Status"
-                      Label="Status"
+                      Label="@L["Status"]"
                       Variant="Variant.Outlined"
                       Disabled="@Disabled">
-                <MudSelectItem Value="ProjectTaskStatus.Open">Offen</MudSelectItem>
-                <MudSelectItem Value="ProjectTaskStatus.Completed">Erledigt</MudSelectItem>
+                <MudSelectItem Value="ProjectTaskStatus.Open">@L["Offen"]</MudSelectItem>
+                <MudSelectItem Value="ProjectTaskStatus.Completed">@L["Erledigt"]</MudSelectItem>
             </MudSelect>
         </MudStack>
     </DialogContent>
@@ -63,18 +63,18 @@
                       Variant="Variant.Text"
                       OnClick="@DeleteTask"
                       StartIcon="@Icons.Material.Filled.Delete">
-                Löschen
+                @L["Löschen"]
             </MudButton>
         }
         <MudSpacer />
-        <MudButton OnClick="Cancel">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel">@L["Abbrechen"]</MudButton>
         @if (!Disabled)
         {
             <MudButton Color="Color.Primary"
                       Variant="Variant.Filled"
                       OnClick="@SaveTask"
                       Disabled="@(!IsValid)">
-                Speichern
+                @L["Speichern"]
             </MudButton>
         }
     </DialogActions>
@@ -131,12 +131,12 @@
                 : null;
 
             await TaskService.UpdateAsync(Task.Id, _model);
-            Snackbar.Add("Aufgabe gespeichert", Severity.Success);
+            Snackbar.Add(L["Aufgabe gespeichert"], Severity.Success);
             MudDialog?.Close(DialogResult.Ok(true));
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -145,12 +145,12 @@
         try
         {
             await TaskService.DeleteAsync(Task.Id);
-            Snackbar.Add("Aufgabe gelöscht", Severity.Success);
+            Snackbar.Add(L["Aufgabe gelöscht"], Severity.Success);
             MudDialog?.Close(DialogResult.Ok(true));
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 

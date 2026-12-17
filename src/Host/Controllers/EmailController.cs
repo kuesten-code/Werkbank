@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Shared.Contracts.Host;
 using Kuestencode.Werkbank.Host.Auth;
@@ -41,7 +42,8 @@ public class EmailController : ControllerBase
             request.CcEmails,
             request.BccEmails,
             request.Greeting,
-            request.IncludeClosing);
+            request.IncludeClosing,
+            Enum.TryParse<DocumentLanguage>(request.DocumentLanguage, out var language) ? language : DocumentLanguage.German);
 
         return Ok(new SendEmailResultDto { Success = success });
     }

@@ -9,73 +9,73 @@
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
-<PageTitle>Mitarbeiter - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Mitarbeiter - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Mitarbeiter</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Mitarbeiter (Mehrzahl)"]</MudText>
 
     <MudPaper Class="pa-4 mt-4">
         <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
-            <MudTextField @bind-Value="_searchString" Placeholder="Suche nach Name oder E-Mail"
+            <MudTextField @bind-Value="_searchString" Placeholder="@L["Suche nach Name oder E-Mail"]"
                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                          IconSize="Size.Medium" Class="mt-0" Immediate="true" />
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                       StartIcon="@Icons.Material.Filled.Add" OnClick="CreateMember">
-                Neuer Mitarbeiter
+                @L["Neuer Mitarbeiter"]
             </MudButton>
         </MudStack>
 
         <MudTable Items="@_filteredMembers" Hover="true" Breakpoint="Breakpoint.Sm"
                  Loading="@_loading" LoadingProgressColor="Color.Info"
-                 RowsPerPage="25" SortLabel="Sortieren nach" T="TeamMember">
+                 RowsPerPage="25" SortLabel="@L["Sortieren nach"]" T="TeamMember">
             <HeaderContent>
-                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => x.DisplayName)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">Name</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => x.Email ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("email")" SortDirectionChanged="@(d => _sort.Update("email", d))">E-Mail</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => GetRoleLabel(x.Role))" InitialDirection="@_sort.InitialDirectionFor("role")" SortDirectionChanged="@(d => _sort.Update("role", d))">Rolle</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => GetStatusLabel(x))" InitialDirection="@_sort.InitialDirectionFor("status")" SortDirectionChanged="@(d => _sort.Update("status", d))">Status</MudTableSortLabel></MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => x.DisplayName)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">@L["Name"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => x.Email ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("email")" SortDirectionChanged="@(d => _sort.Update("email", d))">@L["E-Mail"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => GetRoleLabel(x.Role))" InitialDirection="@_sort.InitialDirectionFor("role")" SortDirectionChanged="@(d => _sort.Update("role", d))">@L["Rolle"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<TeamMember, object>(x => GetStatusLabel(x))" InitialDirection="@_sort.InitialDirectionFor("status")" SortDirectionChanged="@(d => _sort.Update("status", d))">@L["Status"]</MudTableSortLabel></MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
-                <MudTd DataLabel="Name">@context.DisplayName</MudTd>
-                <MudTd DataLabel="E-Mail">@context.Email</MudTd>
-                <MudTd DataLabel="Rolle">
+                <MudTd DataLabel="@L["Name"]">@context.DisplayName</MudTd>
+                <MudTd DataLabel="@L["E-Mail"]">@context.Email</MudTd>
+                <MudTd DataLabel="@L["Rolle"]">
                     <MudChip T="string" Size="Size.Small" Color="@GetRoleColor(context.Role)">
                         @GetRoleLabel(context.Role)
                     </MudChip>
                 </MudTd>
-                <MudTd DataLabel="Status">
+                <MudTd DataLabel="@L["Status"]">
                     <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context)">
                         @GetStatusLabel(context)
                     </MudChip>
                 </MudTd>
-                <MudTd DataLabel="Aktionen" Style="text-align: right">
+                <MudTd DataLabel="@L["Aktionen"]" Style="text-align: right">
                     <MudMenu Icon="@Icons.Material.Filled.MoreVert" Size="Size.Small" Dense="true">
                         <MudMenuItem OnClick="@(() => EditMember(context.Id))"
                                     Icon="@Icons.Material.Filled.Edit">
-                            Bearbeiten
+                            @L["Bearbeiten"]
                         </MudMenuItem>
                         @if (!context.HasCompletedSetup && !string.IsNullOrEmpty(context.Email))
                         {
                             <MudMenuItem OnClick="@(() => ResendInvite(context))"
                                         Icon="@Icons.Material.Filled.Send">
-                                Einladung erneut senden
+                                @L["Einladung erneut senden"]
                             </MudMenuItem>
                         }
                         @if (context.IsLockedByAdmin)
                         {
                             <MudMenuItem OnClick="@(() => UnlockMember(context))"
                                         Icon="@Icons.Material.Filled.LockOpen">
-                                Entsperren
+                                @L["Entsperren"]
                             </MudMenuItem>
                         }
                         <MudMenuItem OnClick="@(() => ToggleActive(context))"
                                     Icon="@(context.IsActive ? Icons.Material.Filled.Block : Icons.Material.Filled.CheckCircle)">
-                            @(context.IsActive ? "Deaktivieren" : "Aktivieren")
+                            @(context.IsActive ? L["Deaktivieren"] : L["Aktivieren"])
                         </MudMenuItem>
                         <MudMenuItem OnClick="@(() => DeleteMember(context))"
                                     Icon="@Icons.Material.Filled.Delete" IconColor="Color.Error">
-                            Löschen
+                            @L["Löschen"]
                         </MudMenuItem>
                     </MudMenu>
                 </MudTd>
@@ -115,7 +115,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden der Mitarbeiter: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden der Mitarbeiter: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -130,13 +130,7 @@
         _ => Color.Default
     };
 
-    private static string GetRoleLabel(UserRole role) => role switch
-    {
-        UserRole.Admin => "Admin",
-        UserRole.Buero => "Büro",
-        UserRole.Mitarbeiter => "Mitarbeiter",
-        _ => role.ToString()
-    };
+    private string GetRoleLabel(UserRole role) => RoleLabels.For(L, role);
 
     private static Color GetStatusColor(TeamMember member)
     {
@@ -149,14 +143,14 @@
         return Color.Default;
     }
 
-    private static string GetStatusLabel(TeamMember member)
+    private string GetStatusLabel(TeamMember member)
     {
-        if (member.IsLockedByAdmin) return "Gesperrt";
-        if (!member.IsActive) return "Deaktiviert";
-        if (member.InviteToken != null && member.InviteTokenExpires > DateTime.UtcNow) return "Eingeladen";
-        if (member.InviteToken != null && member.InviteTokenExpires <= DateTime.UtcNow) return "Ausstehend";
-        if (member.HasCompletedSetup) return "Aktiv";
-        return "Neu";
+        if (member.IsLockedByAdmin) return L["Gesperrt"];
+        if (!member.IsActive) return L["Deaktiviert"];
+        if (member.InviteToken != null && member.InviteTokenExpires > DateTime.UtcNow) return L["Eingeladen"];
+        if (member.InviteToken != null && member.InviteTokenExpires <= DateTime.UtcNow) return L["Ausstehend"];
+        if (member.HasCompletedSetup) return L["Aktiv"];
+        return L["Neu"];
     }
 
     private void CreateMember()
@@ -174,12 +168,12 @@
         try
         {
             await InviteService.ResendInviteAsync(member.Id);
-            Snackbar.Add($"Einladung an '{member.DisplayName}' erneut gesendet.", Severity.Success);
+            Snackbar.Add(L["Einladung an '{0}' erneut gesendet.", member.DisplayName], Severity.Success);
             await LoadMembers();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -191,12 +185,12 @@
             member.FailedLoginAttempts = 0;
             member.LockoutUntil = null;
             await TeamMemberService.UpdateAsync(member);
-            Snackbar.Add($"'{member.DisplayName}' wurde entsperrt.", Severity.Success);
+            Snackbar.Add(L["'{0}' wurde entsperrt.", member.DisplayName], Severity.Success);
             await LoadMembers();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -206,12 +200,12 @@
         {
             member.IsActive = !member.IsActive;
             await TeamMemberService.UpdateAsync(member);
-            Snackbar.Add($"'{member.DisplayName}' wurde {(member.IsActive ? "aktiviert" : "deaktiviert")}.", Severity.Success);
+            Snackbar.Add(member.IsActive ? L["'{0}' wurde aktiviert.", member.DisplayName] : L["'{0}' wurde deaktiviert.", member.DisplayName], Severity.Success);
             await LoadMembers();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -219,12 +213,12 @@
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Möchten Sie den Mitarbeiter '{member.DisplayName}' wirklich löschen?" },
-            { x => x.ConfirmButtonText, "Löschen" },
+            { x => x.ContentText, L["Möchten Sie den Mitarbeiter '{0}' wirklich löschen?", member.DisplayName] },
+            { x => x.ConfirmButtonText, L["Löschen"] },
             { x => x.ConfirmButtonColor, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Mitarbeiter löschen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Mitarbeiter löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -232,12 +226,12 @@
             try
             {
                 await TeamMemberService.DeleteAsync(member.Id);
-                Snackbar.Add($"Mitarbeiter '{member.DisplayName}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Mitarbeiter '{0}' wurde gelöscht.", member.DisplayName], Severity.Success);
                 await LoadMembers();
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }

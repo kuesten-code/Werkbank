@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Core.Validation;
 
@@ -9,7 +10,8 @@ public class FullNameAttribute : ValidationAttribute
 {
     public FullNameAttribute()
     {
-        ErrorMessage = "Bitte geben Sie Vor- und Nachnamen ein";
+        ErrorMessageResourceType = typeof(ValidationMessages);
+        ErrorMessageResourceName = nameof(ValidationMessages.BitteGebenSieVorUndNachnamenEin);
     }
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
@@ -27,7 +29,7 @@ public class FullNameAttribute : ValidationAttribute
         // Check if the name contains at least one space (indicates first and last name)
         if (!fullName.Trim().Contains(' '))
         {
-            return new ValidationResult(ErrorMessage);
+            return new ValidationResult(ErrorMessageString);
         }
 
         return ValidationResult.Success;

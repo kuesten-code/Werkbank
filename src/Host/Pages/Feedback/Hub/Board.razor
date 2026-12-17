@@ -4,28 +4,28 @@
 @using Kuestencode.Werkbank.Host.Models.Feedback
 @using Kuestencode.Werkbank.Host.Services.Feedback
 
-<PageTitle>Feedback-Hub - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Feedback-Hub - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/">
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-4">
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
-        <MudText Typo="Typo.h4">Feedback-Hub</MudText>
+        <MudText Typo="Typo.h4">@L["Feedback-Hub"]</MudText>
         <MudSpacer />
         <MudButton Variant="Variant.Outlined" Href="/feedback/hub/instances" StartIcon="@Icons.Material.Filled.Key">
-            Kunden-Instanzen
+            @L["Kunden-Instanzen"]
         </MudButton>
     </MudStack>
 
     @if (ModeState.Role != FeedbackRole.Hub)
     {
-        <MudAlert Severity="Severity.Info">Diese Werkbank ist nicht als Hub konfiguriert (Einstellungen › Allgemein › Feedback).</MudAlert>
+        <MudAlert Severity="Severity.Info">@L["Diese Werkbank ist nicht als Hub konfiguriert (Einstellungen › Allgemein › Feedback)."]</MudAlert>
     }
     else
     {
         <MudPaper Class="pa-3 mb-4" Outlined="true">
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="4">
-                    <MudSelect T="int?" Label="Kunde" Value="_filter.InstanceId" ValueChanged="@(v => ApplyFilterAsync(_filter with { InstanceId = v }))" Clearable="true">
+                    <MudSelect T="int?" Label="@L["Kunde"]" Value="_filter.InstanceId" ValueChanged="@(v => ApplyFilterAsync(_filter with { InstanceId = v }))" Clearable="true">
                         @foreach (var instance in _instances)
                         {
                             <MudSelectItem T="int?" Value="@((int?)instance.Id)">@instance.Name</MudSelectItem>
@@ -33,13 +33,13 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudSelect T="FeedbackType?" Label="Typ" Value="_filter.Type" ValueChanged="@(v => ApplyFilterAsync(_filter with { Type = v }))" Clearable="true">
-                        <MudSelectItem T="FeedbackType?" Value="@((FeedbackType?)FeedbackType.Bug)">Bug</MudSelectItem>
-                        <MudSelectItem T="FeedbackType?" Value="@((FeedbackType?)FeedbackType.Wunsch)">Wunsch</MudSelectItem>
+                    <MudSelect T="FeedbackType?" Label="@L["Typ"]" Value="_filter.Type" ValueChanged="@(v => ApplyFilterAsync(_filter with { Type = v }))" Clearable="true">
+                        <MudSelectItem T="FeedbackType?" Value="@((FeedbackType?)FeedbackType.Bug)">@L["Bug"]</MudSelectItem>
+                        <MudSelectItem T="FeedbackType?" Value="@((FeedbackType?)FeedbackType.Wunsch)">@L["Wunsch"]</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudSelect T="string" Label="Modul" Value="_filter.Module" ValueChanged="@(v => ApplyFilterAsync(_filter with { Module = v }))" Clearable="true">
+                    <MudSelect T="string" Label="@L["Modul"]" Value="_filter.Module" ValueChanged="@(v => ApplyFilterAsync(_filter with { Module = v }))" Clearable="true">
                         @foreach (var module in _modules)
                         {
                             <MudSelectItem T="string" Value="@module">@module</MudSelectItem>
@@ -83,11 +83,11 @@
                             <FeedbackChips Type="context.Type" Module="@context.Module" />
                             @if (context.DuplicateOfId.HasValue)
                             {
-                                <MudChip T="string" Size="Size.Small" Variant="Variant.Text">Duplikat von #@context.DuplicateOfId</MudChip>
+                                <MudChip T="string" Size="Size.Small" Variant="Variant.Text">@L["Duplikat von #{0}", context.DuplicateOfId]</MudChip>
                             }
                             @if (context.HubDuplicateOfId.HasValue)
                             {
-                                <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Icon="@Icons.Material.Filled.Link">Hub-Duplikat von #@context.HubDuplicateOfId</MudChip>
+                                <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Icon="@Icons.Material.Filled.Link">@L["Hub-Duplikat von #{0}", context.HubDuplicateOfId]</MudChip>
                             }
                         </div>
                     </MudCardContent>

@@ -4,7 +4,7 @@
 @inject NavigationManager NavigationManager
 @inject Kuestencode.Werkbank.Host.Services.IMobileTokenService MobileTokenService
 
-<PageTitle>Mobiler Zugang - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Mobiler Zugang - Küstencode Werkbank"]</PageTitle>
 
 <link rel="stylesheet" href="/css/mobile.css" />
 
@@ -18,8 +18,8 @@ else if (!_tokenValid)
 {
     <div class="mobile-error">
         <MudIcon Icon="@Icons.Material.Filled.ErrorOutline" Style="font-size: 4rem;" Color="Color.Secondary" />
-        <h2>Ungültiger Link</h2>
-        <p>Dieser Zugangslink ist ungültig oder abgelaufen. Bitte wende dich an deinen Administrator.</p>
+        <h2>@L["Ungültiger Link"]</h2>
+        <p>@L["Dieser Zugangslink ist ungültig oder abgelaufen. Bitte wende dich an deinen Administrator."]</p>
     </div>
 }
 else if (_isLocked)

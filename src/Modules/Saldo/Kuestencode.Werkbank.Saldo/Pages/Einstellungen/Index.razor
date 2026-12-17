@@ -4,16 +4,16 @@
 @inject ISnackbar Snackbar
 @inject NavigationManager NavigationManager
 
-<PageTitle>Saldo - Einstellungen</PageTitle>
+<PageTitle>@L["Saldo - Einstellungen"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
-        <MudText Typo="Typo.h4">Einstellungen</MudText>
+        <MudText Typo="Typo.h4">@L["Einstellungen"]</MudText>
         <MudButton Variant="Variant.Text" Color="Color.Primary"
                    StartIcon="@Icons.Material.Filled.AccountTree"
                    OnClick="@(() => NavigationManager.NavigateTo("/einstellungen/mapping"))">
-            Kategorie-Mapping →
+            @L["Kategorie-Mapping →"]
         </MudButton>
     </MudStack>
 
@@ -26,28 +26,26 @@
         <MudForm @ref="_form">
             <MudExpansionPanels MultiExpansion="true">
 
-                <MudExpansionPanel Text="Buchhaltung" Expanded="true">
+                <MudExpansionPanel Text="@L["Buchhaltung"]" Expanded="true">
                     <MudGrid Class="mt-2">
                         <MudItem xs="12">
-                            <MudSelect T="Ermittlungsart" @bind-Value="_dto.Ermittlungsart" Label="Ermittlungsart" Variant="Variant.Outlined"
-                                       HelperText="Steuert nur die Begriffe in Auswertung und PDF, nicht die Berechnung.">
-                                <MudSelectItem T="Ermittlungsart" Value="Ermittlungsart.Euer">Einnahmen-Überschuss-Rechnung (Gewinn, Betriebsausgaben)</MudSelectItem>
-                                <MudSelectItem T="Ermittlungsart" Value="Ermittlungsart.VermietungUndVerpachtung">Vermietung und Verpachtung (Überschuss, Werbungskosten)</MudSelectItem>
+                            <MudSelect T="Ermittlungsart" @bind-Value="_dto.Ermittlungsart" Label="@L["Ermittlungsart"]" Variant="Variant.Outlined"
+                                       HelperText="@L["Steuert nur die Begriffe in Auswertung und PDF, nicht die Berechnung."]">
+                                <MudSelectItem T="Ermittlungsart" Value="Ermittlungsart.Euer">@L["Einnahmen-Überschuss-Rechnung (Gewinn, Betriebsausgaben)"]</MudSelectItem>
+                                <MudSelectItem T="Ermittlungsart" Value="Ermittlungsart.VermietungUndVerpachtung">@L["Vermietung und Verpachtung (Überschuss, Werbungskosten)"]</MudSelectItem>
                             </MudSelect>
                         </MudItem>
                         <MudItem xs="12">
-                            <MudSelect @bind-Value="_dto.Kontenrahmen" Label="Kontenrahmen" Required="true"
+                            <MudSelect @bind-Value="_dto.Kontenrahmen" Label="@L["Kontenrahmen"]" Required="true"
                                        Variant="Variant.Outlined" @bind-Value:after="OnKontenrahmenChanged">
-                                <MudSelectItem Value="@("SKR03")">SKR03 – Einnahmen-Überschuss-Rechnung (EÜR)</MudSelectItem>
-                                <MudSelectItem Value="@("SKR04")">SKR04 – Bilanzierung</MudSelectItem>
+                                <MudSelectItem Value="@("SKR03")">@L["SKR03 – Einnahmen-Überschuss-Rechnung (EÜR)"]</MudSelectItem>
+                                <MudSelectItem Value="@("SKR04")">@L["SKR04 – Bilanzierung"]</MudSelectItem>
                             </MudSelect>
                             @if (_kontenrahmenGeaendert)
                             {
                                 <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2">
                                     <MudText Typo="Typo.body2">
-                                        <strong>Hinweis:</strong> Bei einem Wechsel des Kontenrahmens werden alle
-                                        benutzerdefinierten Kategorie-Zuordnungen zurückgesetzt.
-                                        Die Standard-Mappings des neuen Kontenrahmens werden verwendet.
+                                        <strong>@L["Hinweis:"]</strong> @L["Bei einem Wechsel des Kontenrahmens werden alle benutzerdefinierten Kategorie-Zuordnungen zurückgesetzt. Die Standard-Mappings des neuen Kontenrahmens werden verwendet."]
                                     </MudText>
                                 </MudAlert>
                             }
@@ -55,30 +53,30 @@
                     </MudGrid>
                 </MudExpansionPanel>
 
-                <MudExpansionPanel Text="DATEV-Export">
+                <MudExpansionPanel Text="@L["DATEV-Export"]">
                     <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-3">
-                        Diese Werte werden im DATEV EXTF-Header ausgegeben.
+                        @L["Diese Werte werden im DATEV EXTF-Header ausgegeben."]
                     </MudText>
                     <MudGrid Class="mt-2">
                         <MudItem xs="12" sm="6">
                             <MudTextField @bind-Value="_dto.BeraterNummer"
-                                          Label="Beraternummer" Variant="Variant.Outlined"
-                                          HelperText="5-stellige DATEV-Beraternummer" />
+                                          Label="@L["Beraternummer"]" Variant="Variant.Outlined"
+                                          HelperText="@L["5-stellige DATEV-Beraternummer"]" />
                         </MudItem>
                         <MudItem xs="12" sm="6">
                             <MudTextField @bind-Value="_dto.MandantenNummer"
-                                          Label="Mandantennummer" Variant="Variant.Outlined"
-                                          HelperText="5-stellige DATEV-Mandantennummer" />
+                                          Label="@L["Mandantennummer"]" Variant="Variant.Outlined"
+                                          HelperText="@L["5-stellige DATEV-Mandantennummer"]" />
                         </MudItem>
                         <MudItem xs="12" sm="6">
                             <MudSelect @bind-Value="_dto.WirtschaftsjahrBeginn"
-                                       Label="Wirtschaftsjahr beginnt im Monat" Variant="Variant.Outlined"
-                                       HelperText="In der Regel Januar (Monat 1)">
+                                       Label="@L["Wirtschaftsjahr beginnt im Monat"]" Variant="Variant.Outlined"
+                                       HelperText="@L["In der Regel Januar (Monat 1)"]">
                                 @for (int m = 1; m <= 12; m++)
                                 {
                                     var month = m;
                                     <MudSelectItem Value="@month">
-                                        @(new DateTime(2000, month, 1).ToString("MMMM")) (Monat @month)
+                                        @L["{0} (Monat {1})", new DateTime(2000, month, 1).ToString("MMMM"), month]
                                     </MudSelectItem>
                                 }
                             </MudSelect>
@@ -92,7 +90,7 @@
 
             <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                    Änderungen gelten ab dem nächsten Export.
+                    @L["Änderungen gelten ab dem nächsten Export."]
                 </MudText>
                 <MudButton Variant="Variant.Filled" Color="Color.Primary"
                            StartIcon="@Icons.Material.Filled.Save"
@@ -101,7 +99,7 @@
                     {
                         <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
                     }
-                    Speichern
+                    @L["Speichern"]
                 </MudButton>
             </MudStack>
         </MudForm>
@@ -148,11 +146,11 @@
             await SettingsService.UpdateSettingsAsync(_dto);
             _originalKontenrahmen = _dto.Kontenrahmen;
             _kontenrahmenGeaendert = false;
-            Snackbar.Add("Einstellungen gespeichert.", Severity.Success);
+            Snackbar.Add(L["Einstellungen gespeichert."], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add("Fehler: " + ex.Message, Severity.Error);
+            Snackbar.Add(L["Fehler: "] + ex.Message, Severity.Error);
         }
         finally
         {

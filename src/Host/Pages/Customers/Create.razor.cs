@@ -27,7 +27,7 @@ public partial class Create
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Generieren der Kundennummer: {ex.Message}";
+            _errorMessage = L["Fehler beim Generieren der Kundennummer: {0}", ex.Message];
         }
     }
 
@@ -39,12 +39,12 @@ public partial class Create
         try
         {
             await CustomerService.CreateAsync(_customer);
-            Snackbar.Add($"Kunde '{_customer.Name}' wurde erfolgreich erstellt.", Severity.Success);
+            Snackbar.Add(L["Kunde '{0}' wurde erfolgreich erstellt.", _customer.Name], Severity.Success);
             NavigationManager.NavigateTo("/customers");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {

@@ -62,7 +62,7 @@ public partial class Board
             report.Status = previousStatus;
             report.DuplicateOfId = previousDuplicateOfId;
             _dropContainer?.Refresh();
-            Snackbar.Add($"#{report.Id} konnte nicht verschoben werden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["#{0} konnte nicht verschoben werden: {1}", report.Id, ex.Message], Severity.Error);
         }
     }
 }

@@ -74,7 +74,7 @@ public partial class List : TabbedListPageBase
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden der Gutschriften: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden der Gutschriften: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -133,12 +133,12 @@ public partial class List : TabbedListPageBase
         try
         {
             await InvoiceService.MarkAsPaidAsync(creditNote.Id, paidDate);
-            Snackbar.Add($"Gutschrift {creditNote.InvoiceNumber} wurde als beglichen markiert.", Severity.Success);
+            Snackbar.Add(L["Gutschrift {0} wurde als beglichen markiert.", creditNote.InvoiceNumber], Severity.Success);
             await LoadCreditNotes();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -160,12 +160,12 @@ public partial class List : TabbedListPageBase
     {
         return status switch
         {
-            InvoiceStatus.Draft => "Entwurf",
-            InvoiceStatus.Sent => "Versendet",
-            InvoiceStatus.Paid => "Beglichen",
-            InvoiceStatus.Overdue => "Überfällig",
-            InvoiceStatus.Cancelled => "Storniert",
-            InvoiceStatus.PartiallyPaid => "Teilgezahlt",
+            InvoiceStatus.Draft => L["Entwurf"],
+            InvoiceStatus.Sent => L["Versendet"],
+            InvoiceStatus.Paid => L["Beglichen"],
+            InvoiceStatus.Overdue => L["Überfällig"],
+            InvoiceStatus.Cancelled => L["Storniert"],
+            InvoiceStatus.PartiallyPaid => L["Teilgezahlt"],
             _ => status.ToString()
         };
     }
@@ -178,11 +178,11 @@ public partial class List : TabbedListPageBase
             var fileName = $"{creditNote.InvoiceNumber}.pdf";
 
             await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(pdfBytes));
-            Snackbar.Add($"PDF für Gutschrift {creditNote.InvoiceNumber} wurde heruntergeladen.", Severity.Success);
+            Snackbar.Add(L["PDF für Gutschrift {0} wurde heruntergeladen.", creditNote.InvoiceNumber], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Generieren des PDFs: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Generieren des PDFs: {0}", ex.Message], Severity.Error);
         }
     }
 }

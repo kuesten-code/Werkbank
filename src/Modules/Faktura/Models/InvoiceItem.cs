@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Faktura.Models;
 
@@ -12,18 +13,18 @@ public class InvoiceItem
 
     public int Position { get; set; }
 
-    [Required(ErrorMessage = "Beschreibung ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BeschreibungIstErforderlich))]
     [MaxLength(500)]
     public string Description { get; set; } = string.Empty;
 
     [MaxLength(20)]
     public string? Unit { get; set; }
 
-    [Required(ErrorMessage = "Menge ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.MengeIstErforderlich))]
     [Column(TypeName = "decimal(18,3)")]
     public decimal Quantity { get; set; }
 
-    [Required(ErrorMessage = "Einzelpreis ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EinzelpreisIstErforderlich))]
     [Column(TypeName = "decimal(18,2)")]
     public decimal UnitPrice { get; set; }
 

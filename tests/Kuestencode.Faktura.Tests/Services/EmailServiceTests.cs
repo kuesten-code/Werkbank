@@ -9,6 +9,7 @@ using Kuestencode.Shared.Contracts.Host;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Xunit;
+using Kuestencode.Core.Enums;
 
 namespace Kuestencode.Faktura.Tests.Services;
 
@@ -64,7 +65,7 @@ public class EmailServiceTests
             .Setup(e => e.SendEmailAsync(
                 "kunde@example.com", It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string?>(),
                 It.IsAny<IEnumerable<Kuestencode.Core.Interfaces.EmailAttachment>?>(),
-                It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(), true))
+                It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(), true, It.IsAny<DocumentLanguage>()))
             .ReturnsAsync(true);
         _invoiceRepository.Setup(r => r.UpdateAsync(It.IsAny<Invoice>())).Returns(Task.CompletedTask);
     }
@@ -143,7 +144,7 @@ public class EmailServiceTests
             .Setup(e => e.SendEmailAsync(
                 "kunde@example.com", It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string?>(),
                 It.IsAny<IEnumerable<Kuestencode.Core.Interfaces.EmailAttachment>?>(),
-                It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(), true))
+                It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(), true, It.IsAny<DocumentLanguage>()))
             .ReturnsAsync(true);
 
         await _service.SendInvoiceEmailAsync(
@@ -200,5 +201,25 @@ public class EmailServiceTests
 
         success.Should().BeTrue();
         errorMessage.Should().BeNull();
+    }
+
+    [Fact]
+    public async Task SendInvoiceEmail_GibtDieBelegspracheDerNachrichtAnDieEngine()
+    {
+        var invoice = MakeInvoice();
+        SetupHappyPath(invoice, new EmailMessage
+        {
+            RecipientEmail = "kunde@example.com",
+            Subject = "Your invoice R-2026-0001",
+            ContentHtml = "<p/>",
+            Language = DocumentLanguage.English
+        });
+
+        await _service.SendInvoiceEmailAsync(1, "kunde@example.com");
+
+        _emailEngine.Verify(e => e.SendEmailAsync(
+            "kunde@example.com", "Your invoice R-2026-0001", "<p/>", It.IsAny<string?>(),
+            It.IsAny<IEnumerable<Kuestencode.Core.Interfaces.EmailAttachment>?>(),
+            It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(), true, DocumentLanguage.English));
     }
 }

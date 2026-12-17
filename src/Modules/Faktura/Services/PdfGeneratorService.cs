@@ -62,20 +62,7 @@ public class PdfGeneratorService : IPdfGeneratorService
         var customerDto = await _hostApiClient.GetCustomerAsync(invoice.CustomerId);
         if (customerDto != null)
         {
-            invoice.Customer = new Customer
-            {
-                Id = customerDto.Id,
-                CustomerNumber = customerDto.CustomerNumber,
-                Name = customerDto.Name,
-                Address = customerDto.Address,
-                PostalCode = customerDto.PostalCode,
-                City = customerDto.City,
-                Country = customerDto.Country,
-                Email = customerDto.Email,
-                Phone = customerDto.Phone,
-                Notes = customerDto.Notes,
-                Salutation = customerDto.Salutation
-            };
+            invoice.Customer = customerDto.ToCustomer();
         }
 
         if (invoice.ProjectId.HasValue)
@@ -98,46 +85,7 @@ public class PdfGeneratorService : IPdfGeneratorService
             throw new InvalidOperationException("Firmendaten nicht gefunden");
         }
 
-        var company = new Company
-        {
-            Id = companyDto.Id,
-            OwnerFullName = companyDto.OwnerFullName,
-            BusinessName = companyDto.BusinessName,
-            Address = companyDto.Address,
-            PostalCode = companyDto.PostalCode,
-            City = companyDto.City,
-            Country = companyDto.Country,
-            TaxNumber = companyDto.TaxNumber,
-            VatId = companyDto.VatId,
-            IsKleinunternehmer = companyDto.IsKleinunternehmer,
-            BankName = companyDto.BankName,
-            BankAccount = companyDto.BankAccount,
-            Bic = companyDto.Bic,
-            AccountHolder = companyDto.AccountHolder,
-            Email = companyDto.Email,
-            Phone = companyDto.Phone,
-            Website = companyDto.Website,
-            LogoData = companyDto.LogoData,
-            LogoContentType = companyDto.LogoContentType,
-            PdfLayout = Enum.Parse<PdfLayout>(companyDto.PdfLayout),
-            PdfPrimaryColor = companyDto.PdfPrimaryColor,
-            PdfAccentColor = companyDto.PdfAccentColor,
-            PdfHeaderText = companyDto.PdfHeaderText,
-            PdfFooterText = companyDto.PdfFooterText,
-            PdfPaymentNotice = companyDto.PdfPaymentNotice,
-            PdfCreditNoteHeaderText = companyDto.PdfCreditNoteHeaderText,
-            PdfCreditNoteFooterText = companyDto.PdfCreditNoteFooterText,
-            PdfCreditNotePaymentNotice = companyDto.PdfCreditNotePaymentNotice,
-            AdditionalBankAccounts = companyDto.AdditionalBankAccounts
-                .Select(a => new AdditionalBankAccount
-                {
-                    BankName = a.BankName,
-                    Iban = a.Iban,
-                    Bic = a.Bic,
-                    AccountHolder = a.AccountHolder,
-                    SortOrder = a.SortOrder
-                }).ToList()
-        };
+        var company = companyDto.ToCompany();
 
         _logger.LogInformation("PdfGenerator: rendering pdf (InvoiceId={InvoiceId})", invoiceId);
         return GeneratePdfWithCompany(invoice, company);
@@ -164,7 +112,7 @@ public class PdfGeneratorService : IPdfGeneratorService
 
                 page.Header().Element(c => layoutRenderer.RenderHeader(c, invoice, company));
                 page.Content().Element(c => layoutRenderer.RenderContent(c, invoice, company));
-                page.Footer().Element(c => layoutRenderer.RenderFooter(c, company));
+                page.Footer().Element(c => layoutRenderer.RenderFooter(c, invoice, company));
             });
         })
         // PDF/A-3 ist Voraussetzung, damit ein ZUGFeRD-Anhang als E-Rechnung erkannt wird

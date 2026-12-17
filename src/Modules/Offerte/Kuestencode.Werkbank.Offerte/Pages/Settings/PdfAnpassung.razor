@@ -13,7 +13,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
-<PageTitle>PDF-Anpassung - Küstencode Offerte</PageTitle>
+<PageTitle>@L["PDF-Anpassung - Küstencode Offerte"]</PageTitle>
 
 <div style="width: 100%; padding: 24px;">
     <div style="display: flex; gap: 24px; flex-wrap: wrap;">
@@ -22,6 +22,7 @@
             <PdfSettingsEditor
                 Settings="@_pdfSettings"
                 SettingsChanged="@OnSettingsChanged"
+                @bind-Language="_language"
                 Context="@DocumentSettingsContext.Angebot"
                 Loading="@_loading"
                 Saving="@_saving"
@@ -34,6 +35,7 @@
             <PdfSettingsEditor
                 Settings="@_pdfSettings"
                 SettingsChanged="@OnSettingsChanged"
+                @bind-Language="_language"
                 Context="@DocumentSettingsContext.Angebot"
                 Loading="@_loading"
                 Saving="@_saving"
@@ -44,9 +46,9 @@
         <!-- Live Preview Panel - Mobile only -->
         <div style="flex: 0 0 100%; max-width: 100%;" class="d-lg-none">
             <MudPaper Elevation="2" Class="pa-6">
-                <MudText Typo="Typo.h6" Class="mb-3">Live-Vorschau</MudText>
+                <MudText Typo="Typo.h6" Class="mb-3">@L["Live-Vorschau"]</MudText>
                 <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-4">
-                    Beispiel-Angebot mit aktuellen Einstellungen
+                    @L["Beispiel-Angebot mit aktuellen Einstellungen"]
                 </MudText>
 
                 @if (!_loading)
@@ -62,9 +64,9 @@
         <div style="flex: 0 0 45%; max-width: 45%;" class="d-none d-lg-block">
             <div style="position: sticky; top: 20px;">
                 <MudPaper Elevation="2" Class="pa-6">
-                    <MudText Typo="Typo.h6" Class="mb-3">Live-Vorschau</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-3">@L["Live-Vorschau"]</MudText>
                     <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-4">
-                        Beispiel-Angebot mit aktuellen Einstellungen
+                        @L["Beispiel-Angebot mit aktuellen Einstellungen"]
                     </MudText>
 
                     @if (!_loading)
@@ -85,6 +87,7 @@
     private PdfSettingsModel _pdfSettings = new();
     private bool _loading = true;
     private bool _saving = false;
+    private Kuestencode.Core.Enums.DocumentLanguage _language;
 
     private byte[]? GeneratePreviewPdf()
     {
@@ -100,7 +103,8 @@
         Address = "Musterstraße 123",
         PostalCode = "12345",
         City = "Musterstadt",
-        Email = "info@musterfirma.de"
+        Email = "info@musterfirma.de",
+        DocumentLanguage = _language
     };
 
     protected override async Task OnInitializedAsync()
@@ -116,12 +120,15 @@
                 AccentColor = _offerteSettings.PdfAccentColor,
                 HeaderText = _offerteSettings.PdfHeaderText,
                 FooterText = _offerteSettings.PdfFooterText,
-                NoticeText = _offerteSettings.PdfValidityNotice
+                NoticeText = _offerteSettings.PdfValidityNotice,
+                HeaderTextEn = _offerteSettings.PdfHeaderTextEn,
+                FooterTextEn = _offerteSettings.PdfFooterTextEn,
+                NoticeTextEn = _offerteSettings.PdfValidityNoticeEn
             };
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -138,6 +145,9 @@
         _offerteSettings.PdfHeaderText = settings.HeaderText;
         _offerteSettings.PdfFooterText = settings.FooterText;
         _offerteSettings.PdfValidityNotice = settings.NoticeText;
+        _offerteSettings.PdfHeaderTextEn = settings.HeaderTextEn;
+        _offerteSettings.PdfFooterTextEn = settings.FooterTextEn;
+        _offerteSettings.PdfValidityNoticeEn = settings.NoticeTextEn;
         StateHasChanged();
     }
 
@@ -147,11 +157,11 @@
         try
         {
             await SettingsService.UpdateSettingsAsync(_offerteSettings);
-            Snackbar.Add("PDF-Anpassungen gespeichert", Severity.Success);
+            Snackbar.Add(L["PDF-Anpassungen gespeichert"], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Speichern: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Speichern: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -162,10 +172,10 @@
     private async Task ResetToDefaults()
     {
         var result = await DialogService.ShowMessageBox(
-            "Auf Standard zurücksetzen",
-            "Möchten Sie wirklich alle PDF-Anpassungen auf die Standardwerte zurücksetzen?",
-            yesText: "Ja, zurücksetzen",
-            cancelText: "Abbrechen");
+            L["Auf Standard zurücksetzen"],
+            L["Möchten Sie wirklich alle PDF-Anpassungen auf die Standardwerte zurücksetzen?"],
+            yesText: L["Ja, zurücksetzen"],
+            cancelText: L["Abbrechen"]);
 
         if (result == true)
         {
@@ -179,7 +189,7 @@
                 NoticeText = null
             };
             OnSettingsChanged(_pdfSettings);
-            Snackbar.Add("Auf Standardwerte zurückgesetzt", Severity.Info);
+            Snackbar.Add(L["Auf Standardwerte zurückgesetzt"], Severity.Info);
         }
     }
 }

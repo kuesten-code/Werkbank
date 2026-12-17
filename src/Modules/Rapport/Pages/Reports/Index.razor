@@ -18,30 +18,30 @@
 @inject IJSRuntime JSRuntime
 @inject TeamMemberCacheService TeamMemberCacheService
 
-<PageTitle>Auswertungen - Küstencode Rapport</PageTitle>
+<PageTitle>@L["Auswertungen - Küstencode Rapport"]</PageTitle>
 
 <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-4">
-    <MudText Typo="Typo.h4">Auswertungen</MudText>
+    <MudText Typo="Typo.h4">@L["Auswertungen"]</MudText>
     <MudSpacer />
-    <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="ExportCsvAsync">CSV exportieren</MudButton>
+    <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="ExportCsvAsync">@L["CSV exportieren"]</MudButton>
 </MudStack>
 
 <MudPaper Elevation="1" Class="pa-4 mb-4">
-    <MudText Typo="Typo.h6" GutterBottom="true">Tätigkeitsnachweis</MudText>
+    <MudText Typo="Typo.h6" GutterBottom="true">@L["Tätigkeitsnachweis"]</MudText>
     <MudGrid>
         <MudItem xs="12" md="4">
-            <CustomerPicker Label="Kunde" Customers="_customers"
+            <CustomerPicker Label="@L["Kunde"]" Customers="_customers"
                             SelectedCustomer="_timesheetCustomer"
                             SelectedCustomerChanged="OnTimesheetCustomerChanged"
                             Disabled="_timesheetCustomerLocked"
                             Required="true"
-                            RequiredError="Bitte einen Kunden auswählen" />
+                            RequiredError="@L["Bitte einen Kunden auswählen"]" />
         </MudItem>
         <MudItem xs="12" md="4">
-            <MudDatePicker Label="Von" @bind-Date="_timesheetFromDate" Variant="Variant.Outlined" />
+            <MudDatePicker Label="@L["Von"]" @bind-Date="_timesheetFromDate" Variant="Variant.Outlined" />
         </MudItem>
         <MudItem xs="12" md="4">
-            <MudDatePicker Label="Bis" @bind-Date="_timesheetToDate" Variant="Variant.Outlined" />
+            <MudDatePicker Label="@L["Bis"]" @bind-Date="_timesheetToDate" Variant="Variant.Outlined" />
         </MudItem>
         @if (_projectsAvailable)
         {
@@ -55,7 +55,7 @@
         @if (_settings?.ShowHourlyRateInPdf == true)
         {
             <MudItem xs="12" md="3">
-                <MudNumericField T="decimal?" Label="Stundensatz (optional)" Variant="Variant.Outlined"
+                <MudNumericField T="decimal?" Label="@L["Stundensatz (optional)"]" Variant="Variant.Outlined"
                                  @bind-Value="_timesheetHourlyRate"
                                  HideSpinButtons="true" Min="0m" Step="1m" />
             </MudItem>
@@ -63,24 +63,25 @@
         else
         {
             <MudItem xs="12" md="3">
-                <MudText Typo="Typo.caption" Color="Color.Secondary">Stundensatz wird laut Einstellungen nicht im PDF angezeigt.</MudText>
+                <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Stundensatz wird laut Einstellungen nicht im PDF angezeigt."]</MudText>
             </MudItem>
         }
         <MudItem xs="12" md="3">
-            <MudTextField Label="Titel" Variant="Variant.Outlined" @bind-Value="_timesheetTitle" />
+            <MudTextField Label="@L["Titel"]" Variant="Variant.Outlined" @bind-Value="_timesheetTitle"
+                          Placeholder="@L["Tätigkeitsnachweis"]" HelperText="@L["Leer = Standardtitel in der Belegsprache des Kunden"]" />
         </MudItem>
         <MudItem xs="12" md="6">
-            <MudTextField Label="Dateiname (optional)" Variant="Variant.Outlined" @bind-Value="_timesheetFileName" />
+            <MudTextField Label="@L["Dateiname (optional)"]" Variant="Variant.Outlined" @bind-Value="_timesheetFileName" />
         </MudItem>
         <MudItem xs="12" Class="d-flex flex-wrap gap-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="DownloadTimesheetPdfAsync">
-                PDF herunterladen
+                @L["PDF herunterladen"]
             </MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="PrintTimesheetPdfAsync">
-                PDF drucken
+                @L["PDF drucken"]
             </MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Secondary" OnClick="DownloadTimesheetCsvAsync">
-                CSV herunterladen
+                @L["CSV herunterladen"]
             </MudButton>
         </MudItem>
     </MudGrid>
@@ -88,11 +89,11 @@
 
 <MudPaper Elevation="1" Class="pa-4">
     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-4">
-        <MudSelect T="string" Label="Gruppierung" Variant="Variant.Outlined" @bind-Value="_grouping" Style="max-width: 260px;">
-            <MudSelectItem T="string" Value="@("Customer")">Kunde</MudSelectItem>
-            <MudSelectItem T="string" Value="@("Project")">Projekt</MudSelectItem>
-            <MudSelectItem T="string" Value="@("Day")">Tag</MudSelectItem>
-            <MudSelectItem T="string" Value="@("CustomerProject")">Kunde + Projekt</MudSelectItem>
+        <MudSelect T="string" Label="@L["Gruppierung"]" Variant="Variant.Outlined" @bind-Value="_grouping" Style="max-width: 260px;">
+            <MudSelectItem T="string" Value="@("Customer")">@L["Kunde"]</MudSelectItem>
+            <MudSelectItem T="string" Value="@("Project")">@L["Projekt"]</MudSelectItem>
+            <MudSelectItem T="string" Value="@("Day")">@L["Tag"]</MudSelectItem>
+            <MudSelectItem T="string" Value="@("CustomerProject")">@L["Kunde + Projekt"]</MudSelectItem>
         </MudSelect>
     </MudStack>
     @if (_loading)
@@ -102,12 +103,12 @@
     else if (_error)
     {
         <MudAlert Severity="Severity.Info" Dense="true">
-            Auswertung konnte nicht geladen werden.
+            @L["Auswertung konnte nicht geladen werden."]
         </MudAlert>
     }
     else if (_entries.Count == 0)
     {
-        <MudText Typo="Typo.body2" Color="Color.Secondary">Keine Einträge im gewählten Zeitraum.</MudText>
+        <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Keine Einträge im gewählten Zeitraum."]</MudText>
     }
     else
     {
@@ -131,11 +132,11 @@
         }
         else if (_grouping == "Customer")
         {
-            <MudTable Items="_customerRows" Hover="true" SortLabel="Sortieren nach" T="CustomerSummaryRow">
+            <MudTable Items="_customerRows" Hover="true" SortLabel="@L["Sortieren nach"]" T="CustomerSummaryRow">
                 <HeaderContent>
-                    <MudTh><MudTableSortLabel SortBy="new Func<CustomerSummaryRow, object>(x => x.CustomerName)" InitialDirection="@_customerSort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _customerSort.Update("customer", d))">Kunde</MudTableSortLabel></MudTh>
-                    <MudTh><MudTableSortLabel SortBy="new Func<CustomerSummaryRow, object>(x => x.Hours)" InitialDirection="@_customerSort.InitialDirectionFor("hours")" SortDirectionChanged="@(d => _customerSort.Update("hours", d))">Stunden</MudTableSortLabel></MudTh>
-                    <MudTh><MudTableSortLabel SortBy="new Func<CustomerSummaryRow, object>(x => x.EntryCount)" InitialDirection="@_customerSort.InitialDirectionFor("entries")" SortDirectionChanged="@(d => _customerSort.Update("entries", d))">Einträge</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<CustomerSummaryRow, object>(x => x.CustomerName)" InitialDirection="@_customerSort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _customerSort.Update("customer", d))">@L["Kunde"]</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<CustomerSummaryRow, object>(x => x.Hours)" InitialDirection="@_customerSort.InitialDirectionFor("hours")" SortDirectionChanged="@(d => _customerSort.Update("hours", d))">@L["Stunden"]</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<CustomerSummaryRow, object>(x => x.EntryCount)" InitialDirection="@_customerSort.InitialDirectionFor("entries")" SortDirectionChanged="@(d => _customerSort.Update("entries", d))">@L["Einträge"]</MudTableSortLabel></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd>@context.CustomerName</MudTd>
@@ -146,15 +147,15 @@
         }
         else if (_grouping == "Project")
         {
-            <MudTable Items="_projectRows" Hover="true" SortLabel="Sortieren nach" T="ProjectSummaryRow">
+            <MudTable Items="_projectRows" Hover="true" SortLabel="@L["Sortieren nach"]" T="ProjectSummaryRow">
                 <HeaderContent>
-                    <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.ProjectName)" InitialDirection="@_projectSort.InitialDirectionFor("project")" SortDirectionChanged="@(d => _projectSort.Update("project", d))">Projekt</MudTableSortLabel></MudTh>
-                    <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.CustomerName)" InitialDirection="@_projectSort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _projectSort.Update("customer", d))">Kunde</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.ProjectName)" InitialDirection="@_projectSort.InitialDirectionFor("project")" SortDirectionChanged="@(d => _projectSort.Update("project", d))">@L["Projekt"]</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.CustomerName)" InitialDirection="@_projectSort.InitialDirectionFor("customer")" SortDirectionChanged="@(d => _projectSort.Update("customer", d))">@L["Kunde"]</MudTableSortLabel></MudTh>
                     @if (_hasMultipleEmployees)
                     {
-                        <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.TeamMemberName)" InitialDirection="@_projectSort.InitialDirectionFor("member")" SortDirectionChanged="@(d => _projectSort.Update("member", d))">Mitarbeiter</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.TeamMemberName)" InitialDirection="@_projectSort.InitialDirectionFor("member")" SortDirectionChanged="@(d => _projectSort.Update("member", d))">@L["Mitarbeiter (Mehrzahl)"]</MudTableSortLabel></MudTh>
                     }
-                    <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.Hours)" InitialDirection="@_projectSort.InitialDirectionFor("hours")" SortDirectionChanged="@(d => _projectSort.Update("hours", d))">Stunden</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<ProjectSummaryRow, object>(x => x.Hours)" InitialDirection="@_projectSort.InitialDirectionFor("hours")" SortDirectionChanged="@(d => _projectSort.Update("hours", d))">@L["Stunden"]</MudTableSortLabel></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd>@context.ProjectName</MudTd>
@@ -169,11 +170,11 @@
         }
         else if (_grouping == "Day")
         {
-            <MudTable Items="_dayRows" Hover="true" SortLabel="Sortieren nach" T="DaySummaryRow">
+            <MudTable Items="_dayRows" Hover="true" SortLabel="@L["Sortieren nach"]" T="DaySummaryRow">
                 <HeaderContent>
-                    <MudTh><MudTableSortLabel SortBy="new Func<DaySummaryRow, object>(x => x.Day)" InitialDirection="@_daySort.InitialDirectionFor("day")" SortDirectionChanged="@(d => _daySort.Update("day", d))">Tag</MudTableSortLabel></MudTh>
-                    <MudTh><MudTableSortLabel SortBy="new Func<DaySummaryRow, object>(x => x.Hours)" InitialDirection="@_daySort.InitialDirectionFor("hours")" SortDirectionChanged="@(d => _daySort.Update("hours", d))">Stunden</MudTableSortLabel></MudTh>
-                    <MudTh><MudTableSortLabel SortBy="new Func<DaySummaryRow, object>(x => x.CustomerCount)" InitialDirection="@_daySort.InitialDirectionFor("customers")" SortDirectionChanged="@(d => _daySort.Update("customers", d))">Kunden</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<DaySummaryRow, object>(x => x.Day)" InitialDirection="@_daySort.InitialDirectionFor("day")" SortDirectionChanged="@(d => _daySort.Update("day", d))">@L["Tag"]</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<DaySummaryRow, object>(x => x.Hours)" InitialDirection="@_daySort.InitialDirectionFor("hours")" SortDirectionChanged="@(d => _daySort.Update("hours", d))">@L["Stunden"]</MudTableSortLabel></MudTh>
+                    <MudTh><MudTableSortLabel SortBy="new Func<DaySummaryRow, object>(x => x.CustomerCount)" InitialDirection="@_daySort.InitialDirectionFor("customers")" SortDirectionChanged="@(d => _daySort.Update("customers", d))">@L["Kunden"]</MudTableSortLabel></MudTh>
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd>@context.Day.ToString("dd.MM.yyyy")</MudTd>
@@ -209,7 +210,7 @@
     private DateTime? _timesheetFromDate = DateTime.Today.AddDays(-7);
     private DateTime? _timesheetToDate = DateTime.Today;
     private decimal? _timesheetHourlyRate;
-    private string _timesheetTitle = "Tätigkeitsnachweis";
+    private string _timesheetTitle = string.Empty;
     private string? _timesheetFileName;
     private bool _timesheetCustomerLocked;
 
@@ -398,13 +399,14 @@
         {
             [nameof(TimesheetSendDialog.CustomerName)] = _timesheetCustomer?.Name,
             [nameof(TimesheetSendDialog.CustomerEmail)] = customerEmail,
+            [nameof(TimesheetSendDialog.DocumentLanguage)] = _timesheetCustomer?.DocumentLanguage ?? DocumentLanguage.German,
             [nameof(TimesheetSendDialog.OnSend)] =
                 EventCallback.Factory.Create<(string Email, string? Message, TimesheetAttachmentFormat Format, string? CcEmails, string? BccEmails)>(
                     this, data => SendTimesheetEmailAsync(request, data))
         };
 
         var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.Small, FullWidth = true };
-        await DialogService.ShowAsync<TimesheetSendDialog>("Tätigkeitsnachweis versenden", parameters, options);
+        await DialogService.ShowAsync<TimesheetSendDialog>(L["Tätigkeitsnachweis versenden"], parameters, options);
     }
 
     private async Task SendTimesheetEmailAsync(
@@ -431,11 +433,11 @@
             };
 
             await TimesheetEmailService.SendAsync(emailRequest);
-            Snackbar.Add("Tätigkeitsnachweis wurde erfolgreich versendet.", Severity.Success);
+            Snackbar.Add(L["Tätigkeitsnachweis wurde erfolgreich versendet."], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Versenden der E-Mail: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Versenden der E-Mail: {0}", ex.Message], Severity.Error);
             throw;
         }
     }
@@ -444,7 +446,7 @@
     {
         if (_timesheetCustomer == null)
         {
-            Snackbar.Add("Bitte einen Kunden auswählen.", Severity.Warning);
+            Snackbar.Add(L["Bitte einen Kunden auswählen."], Severity.Warning);
             return null;
         }
 
@@ -465,7 +467,7 @@
     private void BuildCustomerRows()
     {
         _customerRows = _entries
-            .GroupBy(e => new { e.CustomerId, Name = e.CustomerName ?? "Unbekannter Kunde" })
+            .GroupBy(e => new { e.CustomerId, Name = e.CustomerName ?? L["Unbekannter Kunde"] })
             .Select(g => new CustomerSummaryRow
             {
                 CustomerId = g.Key.CustomerId,
@@ -483,11 +485,11 @@
             .GroupBy(e => new
             {
                 e.CustomerId,
-                CustomerName = e.CustomerName ?? "Unbekannter Kunde",
+                CustomerName = e.CustomerName ?? L["Unbekannter Kunde"],
                 e.ProjectId,
-                ProjectName = string.IsNullOrWhiteSpace(e.ProjectName) ? "Ohne Projekt" : e.ProjectName,
+                ProjectName = string.IsNullOrWhiteSpace(e.ProjectName) ? L["Ohne Projekt"] : e.ProjectName,
                 e.TeamMemberId,
-                TeamMemberName = e.TeamMemberName ?? "Unbekannt"
+                TeamMemberName = e.TeamMemberName ?? L["Unbekannt"]
             })
             .Select(g => new ProjectSummaryRow
             {
@@ -519,7 +521,7 @@
     private void BuildCustomerTree()
     {
         _customerTree = _entries
-            .GroupBy(e => new { e.CustomerId, Name = e.CustomerName ?? "Unbekannter Kunde" })
+            .GroupBy(e => new { e.CustomerId, Name = e.CustomerName ?? L["Unbekannter Kunde"] })
             .Select(g => new CustomerTreeNode
             {
                 CustomerId = g.Key.CustomerId,
@@ -527,7 +529,7 @@
                 TotalHours = g.Sum(GetHours),
                 Projects = g
                     .Where(e => e.ProjectId.HasValue)
-                    .GroupBy(e => new { e.ProjectId, Name = e.ProjectName ?? "Unbekanntes Projekt" })
+                    .GroupBy(e => new { e.ProjectId, Name = e.ProjectName ?? L["Unbekanntes Projekt"] })
                     .Select(pg => new ProjectTreeNode
                     {
                         ProjectId = pg.Key.ProjectId ?? 0,
@@ -548,7 +550,7 @@
     {
         if (_entries.Count == 0)
         {
-            Snackbar.Add("Keine Daten zum Export.", Severity.Info);
+            Snackbar.Add(L["Keine Daten zum Export."], Severity.Info);
             return;
         }
 
@@ -653,9 +655,9 @@
         return $"{node.ProjectName} ({FormatHours(node.Hours)})";
     }
 
-    private static string GetWithoutProjectLabel(CustomerTreeNode node)
+    private string GetWithoutProjectLabel(CustomerTreeNode node)
     {
-        return $"Ohne Projekt ({FormatHours(node.WithoutProjectHours)})";
+        return L["Ohne Projekt ({0})", FormatHours(node.WithoutProjectHours)];
     }
 
     private sealed class CustomerSummaryRow

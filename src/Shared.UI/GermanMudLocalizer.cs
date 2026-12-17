@@ -1,12 +1,12 @@
+using System.Globalization;
 using Microsoft.Extensions.Localization;
 using MudBlazor;
 
 namespace Kuestencode.Shared.UI;
 
 /// <summary>
-/// Overrides MudBlazor's built-in English strings with German equivalents.
-/// Register via: services.AddMudServices(c => c.PopoverOptions.ThrowOnDuplicateProvider = false)
-///               services.AddSingleton&lt;MudLocalizer, GermanMudLocalizer&gt;()
+/// Overrides MudBlazor's built-in English strings with German equivalents while the UI language is German.
+/// Registered by AddWerkbankLocalization().
 /// </summary>
 public class GermanMudLocalizer : MudLocalizer
 {
@@ -57,7 +57,7 @@ public class GermanMudLocalizer : MudLocalizer
     {
         get
         {
-            if (_translations.TryGetValue(key, out var translation))
+            if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "de" && _translations.TryGetValue(key, out var translation))
                 return new LocalizedString(key, translation);
             return new LocalizedString(key, key, resourceNotFound: true);
         }

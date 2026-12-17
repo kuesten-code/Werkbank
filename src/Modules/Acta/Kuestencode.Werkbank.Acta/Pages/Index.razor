@@ -8,10 +8,10 @@
 @inject Kuestencode.Core.Interfaces.ICustomerService CustomerService
 @inject NavigationManager NavigationManager
 
-<PageTitle>Acta - Übersicht</PageTitle>
+<PageTitle>@L["Acta - Übersicht"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Acta Übersicht</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Acta Übersicht"]</MudText>
 
     @if (_loading)
     {
@@ -25,7 +25,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Edit" Size="Size.Large" Color="Color.Default" />
                         <MudText Typo="Typo.h4">@_draftCount</MudText>
-                        <MudText Typo="Typo.body2">Entwürfe</MudText>
+                        <MudText Typo="Typo.body2">@L["Entwürfe"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -35,7 +35,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.PlayArrow" Size="Size.Large" Color="Color.Success" />
                         <MudText Typo="Typo.h4">@_activeCount</MudText>
-                        <MudText Typo="Typo.body2">Aktiv</MudText>
+                        <MudText Typo="Typo.body2">@L["Aktiv"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -45,7 +45,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Pause" Size="Size.Large" Color="Color.Warning" />
                         <MudText Typo="Typo.h4">@_pausedCount</MudText>
-                        <MudText Typo="Typo.body2">Pausiert</MudText>
+                        <MudText Typo="Typo.body2">@L["Pausiert"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -55,7 +55,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Large" Color="Color.Info" />
                         <MudText Typo="Typo.h4">@_completedCount</MudText>
-                        <MudText Typo="Typo.body2">Abgeschlossen</MudText>
+                        <MudText Typo="Typo.body2">@L["Abgeschlossen"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -65,7 +65,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Archive" Size="Size.Large" Color="Color.Dark" />
                         <MudText Typo="Typo.h4">@_archivedCount</MudText>
-                        <MudText Typo="Typo.body2">Archiviert</MudText>
+                        <MudText Typo="Typo.body2">@L["Archiviert"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -75,7 +75,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.List" Size="Size.Large" Color="Color.Primary" />
                         <MudText Typo="Typo.h4">@_totalCount</MudText>
-                        <MudText Typo="Typo.body2">Gesamt</MudText>
+                        <MudText Typo="Typo.body2">@L["Gesamt"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -84,21 +84,21 @@
         <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-6"
                   StartIcon="@Icons.Material.Filled.Add"
                   OnClick="@(() => NavigationManager.NavigateTo("/acta/projekte/neu"))">
-            Neues Projekt erstellen
+            @L["Neues Projekt erstellen"]
         </MudButton>
 
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" Class="mt-6 ml-2"
                   StartIcon="@Icons.Material.Filled.List"
                   OnClick="@(() => NavigationManager.NavigateTo("/acta/projekte"))">
-            Alle Projekte
+            @L["Alle Projekte"]
         </MudButton>
 
-        <MudText Typo="Typo.h5" Class="mt-8" GutterBottom="true">Aktive Projekte</MudText>
+        <MudText Typo="Typo.h5" Class="mt-8" GutterBottom="true">@L["Aktive Projekte"]</MudText>
 
         @if (_pinnedProjects.Count == 0)
         {
             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                Noch keine Projekte angeheftet — über das Plus rechts hinzufügen.
+                @L["Noch keine Projekte angeheftet — über das Plus rechts hinzufügen."]
             </MudText>
         }
 
@@ -178,7 +178,7 @@
         {
             if (_customerNames.ContainsKey(customerId)) continue;
             var customer = await CustomerService.GetByIdAsync(customerId);
-            _customerNames[customerId] = customer?.Name ?? "Unbekannt";
+            _customerNames[customerId] = customer?.Name ?? L["Unbekannt"];
         }
     }
 

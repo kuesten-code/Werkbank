@@ -8,7 +8,7 @@
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
-<PageTitle>Gutschrift bearbeiten - Küstencode Faktura</PageTitle>
+<PageTitle>@L["Gutschrift bearbeiten - Küstencode Faktura"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     <MudPaper Class="pa-4">
@@ -18,11 +18,11 @@
         }
         else if (_invoice == null)
         {
-            <MudAlert Severity="Severity.Error">Gutschrift nicht gefunden.</MudAlert>
+            <MudAlert Severity="Severity.Error">@L["Gutschrift nicht gefunden."]</MudAlert>
         }
         else
         {
-            <MudText Typo="Typo.h4" GutterBottom="true">Gutschrift bearbeiten</MudText>
+            <MudText Typo="Typo.h4" GutterBottom="true">@L["Gutschrift bearbeiten"]</MudText>
 
             @if (!string.IsNullOrEmpty(_errorMessage))
             {
@@ -33,33 +33,33 @@
                 <DataAnnotationsValidator />
 
                 <!-- Kopfdaten -->
-                <MudText Typo="Typo.h6" Class="mt-4 mb-2">Kopfdaten</MudText>
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["Kopfdaten"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="4">
-                        <MudTextField Label="Gutschriftnummer" @bind-Value="_invoice.InvoiceNumber"
+                        <MudTextField Label="@L["Gutschriftnummer"]" @bind-Value="_invoice.InvoiceNumber"
                                      For="@(() => _invoice.InvoiceNumber)" ReadOnly="true" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
-                        <MudDatePicker Label="Gutschriftdatum" @bind-Date="_invoiceDate"
+                        <MudDatePicker Label="@L["Gutschriftdatum"]" @bind-Date="_invoiceDate"
                                       DateFormat="dd.MM.yyyy" Required="true" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
-                        <MudDatePicker Label="Fälligkeitsdatum" @bind-Date="_dueDate"
+                        <MudDatePicker Label="@L["Fälligkeitsdatum"]" @bind-Date="_dueDate"
                                       DateFormat="dd.MM.yyyy" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudDatePicker Label="Leistungszeitraum Von" @bind-Date="_servicePeriodStart"
+                        <MudDatePicker Label="@L["Leistungszeitraum Von"]" @bind-Date="_servicePeriodStart"
                                       DateFormat="dd.MM.yyyy"
-                                      HelperText="Beginn der Leistungserbringung" />
+                                      HelperText="@L["Beginn der Leistungserbringung"]" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudDatePicker Label="Leistungszeitraum Bis" @bind-Date="_servicePeriodEnd"
+                        <MudDatePicker Label="@L["Leistungszeitraum Bis"]" @bind-Date="_servicePeriodEnd"
                                       DateFormat="dd.MM.yyyy"
-                                      HelperText="Ende der Leistungserbringung" />
+                                      HelperText="@L["Ende der Leistungserbringung"]" />
                     </MudItem>
                     <MudItem xs="12">
                         <MudAutocomplete T="Customer"
-                            Label="Kunde"
+                            Label="@L["Kunde"]"
                             @bind-Value="_selectedCustomer"
                             SearchFunc="@SearchCustomers"
                             ToStringFunc="@(c => c?.Name ?? string.Empty)"
@@ -80,7 +80,7 @@
                     {
                         <MudItem xs="12">
                             <MudSelect T="int?"
-                                       Label="Projekt (optional)"
+                                       Label="@L["Projekt (optional)"]"
                                        Value="_selectedProjectExternalId"
                                        ValueChanged="OnProjectChanged"
                                        Variant="Variant.Outlined"
@@ -98,22 +98,22 @@
                             <MudCheckBox T="bool"
                                          Value="_isReverseCharge"
                                          ValueChanged="OnReverseChargeToggle"
-                                         Label="Reverse Charge (§ 13b UStG)"
+                                         Label="@L["Reverse Charge (§ 13b UStG)"]"
                                          Color="Color.Primary" />
                         </MudItem>
                     }
                 </MudGrid>
 
                 <!-- Positionen -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Positionen</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Positionen"]</MudText>
                 <MudSimpleTable Dense="true" Hover="true" Bordered="true">
                     <thead>
                         <tr>
-                            <th>Beschreibung</th>
-                            <th style="width: 90px">Einheit</th>
-                            <th style="width: 100px; text-align: right">Menge</th>
-                            <th style="width: 130px; text-align: right">Einzelpreis</th>
-                            <th style="width: 120px; text-align: right">Gesamt</th>
+                            <th>@L["Beschreibung"]</th>
+                            <th style="width: 90px">@L["Einheit"]</th>
+                            <th style="width: 100px; text-align: right">@L["Menge"]</th>
+                            <th style="width: 130px; text-align: right">@L["Einzelpreis"]</th>
+                            <th style="width: 120px; text-align: right">@L["Gesamt"]</th>
                             <th style="width: 100px"></th>
                         </tr>
                     </thead>
@@ -126,7 +126,7 @@
                                     <td colspan="5" style="padding: 4px 8px; border-top: 2px solid var(--mud-palette-divider);">
                                         <MudTextField @bind-Value="itemGroup.Header.Description"
                                                      Margin="Margin.Dense" Variant="Variant.Outlined"
-                                                     Placeholder="Überschrift eingeben..."
+                                                     Placeholder="@L["Überschrift eingeben..."]"
                                                      Style="font-weight: 600;"
                                                      OnBlur="RecalculateTotals" />
                                     </td>
@@ -156,7 +156,7 @@
                                     <td>
                                         <MudTextField @bind-Value="item.Unit" Margin="Margin.Dense"
                                                      Variant="Variant.Outlined"
-                                                     Placeholder="z.B. h, Stk."
+                                                     Placeholder="@L["z.B. h, Stk."]"
                                                      OnBlur="RecalculateTotals" />
                                     </td>
                                     <td style="text-align: right">
@@ -194,7 +194,7 @@
                             {
                                 <tr style="background-color: var(--mud-palette-background-grey);">
                                     <td colspan="4" style="text-align: right; font-style: italic; padding: 4px 8px; color: var(--mud-palette-text-secondary);">
-                                        Zwischensumme:
+                                        @L["Zwischensumme:"]
                                     </td>
                                     <td style="text-align: right; font-weight: 600; padding: 4px 8px; border-top: 1px solid var(--mud-palette-divider);">
                                         @Math.Abs(itemGroup.Items.Sum(i => i.TotalNet)).ToString("C2", _culture)
@@ -210,12 +210,12 @@
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                               StartIcon="@Icons.Material.Filled.Add" OnClick="AddItem"
                               Style="width: 230px">
-                        Position hinzufügen
+                        @L["Position hinzufügen"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Secondary" Size="Size.Small"
                               StartIcon="@Icons.Material.Filled.Title" OnClick="AddHeader"
                               Style="width: 230px">
-                        Überschrift hinzufügen
+                        @L["Überschrift hinzufügen"]
                     </MudButton>
                 </MudStack>
 
@@ -228,7 +228,7 @@
                                    OnChanged="RecalculateTotals" />
 
                 <!-- Anhänge (optional) -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Anhänge (optional)</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Anhänge (optional)"]</MudText>
 
                 <MudFileUpload T="IReadOnlyList<IBrowserFile>"
                                Accept=".pdf,.csv"
@@ -241,13 +241,13 @@
                                    StartIcon="@Icons.Material.Filled.AttachFile"
                                    Style="width: 230px"
                                    Size="Size.Small">
-                            Datei(en) auswählen
+                            @L["Datei(en) auswählen"]
                         </MudButton>
                     </ActivatorContent>
                 </MudFileUpload>
 
                 <MudText Typo="Typo.caption" Class="mt-2" Color="Color.Secondary">
-                    Erlaubt: PDF und CSV. Maximal 10 Dateien, je 10 MB.
+                    @L["Erlaubt: PDF und CSV. Maximal 10 Dateien, je 10 MB."]
                 </MudText>
 
                 @if (_invoice.Attachments.Count > 0)
@@ -255,9 +255,9 @@
                     <MudSimpleTable Dense="true" Hover="true" Bordered="true" Class="mt-3">
                         <thead>
                             <tr>
-                                <th>Datei</th>
-                                <th>Typ</th>
-                                <th>Größe</th>
+                                <th>@L["Datei"]</th>
+                                <th>@L["Typ"]</th>
+                                <th>@L["Größe"]</th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -280,32 +280,32 @@
 
                 <!-- Summen -->
                 <MudPaper Elevation="2" Class="pa-4 mt-6" Style="max-width: 400px; margin-left: auto;">
-                    <MudText Typo="Typo.h6" GutterBottom="true">Summen</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@L["Summen"]</MudText>
                     <MudStack Spacing="2">
                         <CreditNoteTotals CreditNote="_invoice" IsKleinunternehmer="@(_company?.IsKleinunternehmer == true)" />
                         @if (_company?.IsKleinunternehmer == true)
                         {
                             <MudAlert Severity="Severity.Info" Dense="true" Class="mt-2">
-                                §19 UStG - Kleinunternehmer (keine MwSt)
+                                @L["§19 UStG - Kleinunternehmer (keine MwSt)"]
                             </MudAlert>
                         }
                         @if (_company?.IsKleinunternehmer != true && _isReverseCharge)
                         {
                             <MudAlert Severity="Severity.Info" Dense="true" Class="mt-2">
-                                §13b UStG – Steuerschuldnerschaft des Leistungsempfängers
+                                @L["§13b UStG – Steuerschuldnerschaft des Leistungsempfängers"]
                             </MudAlert>
                         }
                     </MudStack>
                 </MudPaper>
 
                 <!-- Notizen -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Notizen (optional)</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Notizen (optional)"]</MudText>
                 <MudTextField @bind-Value="_invoice.Notes" Lines="4" Variant="Variant.Outlined" />
 
                 <!-- Actions -->
                 <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-6 gap-2">
                     <MudButton Variant="Variant.Filled" Color="Color.Default" OnClick="Cancel">
-                        Abbrechen
+                        @L["Abbrechen"]
                     </MudButton>
 
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
@@ -314,11 +314,11 @@
                         @if (_saving)
                         {
                             <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                            <MudText Class="ms-2">Speichert...</MudText>
+                            <MudText Class="ms-2">@L["Speichert..."]</MudText>
                         }
                         else
                         {
-                            <MudText>Als Entwurf speichern</MudText>
+                            <MudText>@L["Als Entwurf speichern"]</MudText>
                         }
                     </MudButton>
 
@@ -328,11 +328,11 @@
                         @if (_saving)
                         {
                             <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                            <MudText Class="ms-2">Sendet...</MudText>
+                            <MudText Class="ms-2">@L["Sendet..."]</MudText>
                         }
                         else
                         {
-                            <MudText>Gutschrift senden</MudText>
+                            <MudText>@L["Gutschrift senden"]</MudText>
                         }
                     </MudButton>
                 </MudStack>

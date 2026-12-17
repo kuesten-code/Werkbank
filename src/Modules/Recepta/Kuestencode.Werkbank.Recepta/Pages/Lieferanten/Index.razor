@@ -7,48 +7,48 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
-<PageTitle>Lieferanten - Küstencode Recepta</PageTitle>
+<PageTitle>@L["Lieferanten - Küstencode Recepta"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Lieferanten</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Lieferanten"]</MudText>
 
     <MudPaper Class="pa-4 mt-4">
         <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
-            <MudTextField Value="_searchString" Placeholder="Lieferant suchen"
+            <MudTextField Value="_searchString" Placeholder="@L["Lieferant suchen"]"
                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                          IconSize="Size.Medium" Class="mt-0" Immediate="true" Style="max-width: 300px;"
                          ValueChanged="OnSearchChanged" T="string" />
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                       StartIcon="@Icons.Material.Filled.Add" OnClick="CreateSupplier">
-                Neuer Lieferant
+                @L["Neuer Lieferant"]
             </MudButton>
         </MudStack>
 
         <MudTable Items="@_suppliers" Hover="true" Breakpoint="Breakpoint.Sm"
                  Loading="@_loading" LoadingProgressColor="Color.Info"
-                 RowsPerPage="25" SortLabel="Sortieren nach"
+                 RowsPerPage="25" SortLabel="@L["Sortieren nach"]"
                  OnRowClick="@(args => EditSupplier(args.Item!.Id))" T="SupplierDto" RowClass="cursor-pointer">
             <HeaderContent>
-                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.SupplierNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">Lieferantennr.</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.Name)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">Name</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.City ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("city")" SortDirectionChanged="@(d => _sort.Update("city", d))">Ort</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.DocumentCount)" InitialDirection="@_sort.InitialDirectionFor("documents")" SortDirectionChanged="@(d => _sort.Update("documents", d))">Belege</MudTableSortLabel></MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.SupplierNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">@L["Lieferantennr."]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.Name)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">@L["Name"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.City ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("city")" SortDirectionChanged="@(d => _sort.Update("city", d))">@L["Ort"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<SupplierDto, object>(x => x.DocumentCount)" InitialDirection="@_sort.InitialDirectionFor("documents")" SortDirectionChanged="@(d => _sort.Update("documents", d))">@L["Belege"]</MudTableSortLabel></MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
-                <MudTd DataLabel="Lieferantennr.">@context.SupplierNumber</MudTd>
-                <MudTd DataLabel="Name">@context.Name</MudTd>
-                <MudTd DataLabel="Ort">@(context.City ?? "-")</MudTd>
-                <MudTd DataLabel="Belege">@context.DocumentCount</MudTd>
-                <MudTd DataLabel="Aktionen" Style="text-align: right" @onclick:stopPropagation="true">
-                    <MudTooltip Text="Bearbeiten">
+                <MudTd DataLabel="@L["Lieferantennr."]">@context.SupplierNumber</MudTd>
+                <MudTd DataLabel="@L["Name"]">@context.Name</MudTd>
+                <MudTd DataLabel="@L["Ort"]">@(context.City ?? "-")</MudTd>
+                <MudTd DataLabel="@L["Belege"]">@context.DocumentCount</MudTd>
+                <MudTd DataLabel="@L["Aktionen"]" Style="text-align: right" @onclick:stopPropagation="true">
+                    <MudTooltip Text="@L["Bearbeiten"]">
                         <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                       Color="Color.Primary" Size="Size.Small"
                                       OnClick="@(() => EditSupplier(context.Id))" />
                     </MudTooltip>
                     @if (context.DocumentCount == 0)
                     {
-                        <MudTooltip Text="Löschen">
+                        <MudTooltip Text="@L["Löschen"]">
                             <MudIconButton Icon="@Icons.Material.Filled.Delete"
                                           Color="Color.Error" Size="Size.Small"
                                           OnClick="@(() => DeleteSupplier(context))" />
@@ -60,11 +60,11 @@
                 <MudText Typo="Typo.body1" Align="Align.Center" Class="pa-4">
                     @if (_loading)
                     {
-                        <text>Lade Lieferanten...</text>
+                        <text>@L["Lade Lieferanten..."]</text>
                     }
                     else
                     {
-                        <text>Noch keine Lieferanten angelegt.</text>
+                        <text>@L["Noch keine Lieferanten angelegt."]</text>
                     }
                 </MudText>
             </NoRecordsContent>
@@ -105,7 +105,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -133,13 +133,13 @@
     {
         var parameters = new DialogParameters<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Lieferant löschen" },
-            { x => x.ContentText, $"Möchten Sie den Lieferanten '{supplier.Name}' wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Lieferant löschen"] },
+            { x => x.ContentText, L["Möchten Sie den Lieferanten '{0}' wirklich löschen?", supplier.Name] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Kuestencode.Werkbank.Recepta.Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -147,12 +147,12 @@
             try
             {
                 await SupplierService.DeleteAsync(supplier.Id);
-                Snackbar.Add($"Lieferant '{supplier.Name}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Lieferant '{0}' wurde gelöscht.", supplier.Name], Severity.Success);
                 await LoadDataAsync();
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }

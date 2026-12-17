@@ -15,6 +15,9 @@ public record SendEmailRequest
     public string? BccEmails { get; init; }
     public string? Greeting { get; init; }
     public bool IncludeClosing { get; init; } = true;
+
+    /// <summary>Name des DocumentLanguage-Werts (German/English) – Sprache von Anrede, Grußformel und Footer.</summary>
+    public string DocumentLanguage { get; init; } = "German";
     public List<EmailAttachmentDto> Attachments { get; init; } = [];
 }
 

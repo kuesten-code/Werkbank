@@ -23,11 +23,11 @@
 
     private string GetStatusText(AngebotStatus status) => status switch
     {
-        AngebotStatus.Entwurf => "Entwurf",
-        AngebotStatus.Versendet => "Versendet",
-        AngebotStatus.Angenommen => "Angenommen",
-        AngebotStatus.Abgelehnt => "Abgelehnt",
-        AngebotStatus.Abgelaufen => "Abgelaufen",
+        AngebotStatus.Entwurf => L["Entwurf"],
+        AngebotStatus.Versendet => L["Versendet"],
+        AngebotStatus.Angenommen => L["Angenommen"],
+        AngebotStatus.Abgelehnt => L["Abgelehnt"],
+        AngebotStatus.Abgelaufen => L["Abgelaufen"],
         _ => status.ToString()
     };
 }

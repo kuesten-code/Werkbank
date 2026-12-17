@@ -2,29 +2,29 @@
     <DialogContent>
         <MudStack Spacing="2">
             <MudText Typo="Typo.body2">
-                Ablage der Abrechnung des externen Abrechners. Das Ergebnis geht als Einnahme (Nachzahlung) bzw. Ausgabe (Erstattung) an Saldo.
+                @L["Ablage der Abrechnung des externen Abrechners. Das Ergebnis geht als Einnahme (Nachzahlung) bzw. Ausgabe (Erstattung) an Saldo."]
             </MudText>
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="4">
-                    <MudNumericField T="int" @bind-Value="Abrechnung.Jahr" Label="Abrechnungsjahr" Variant="Variant.Outlined" Min="2000" Max="2100" />
+                    <MudNumericField T="int" @bind-Value="Abrechnung.Jahr" Label="@L["Abrechnungsjahr"]" Variant="Variant.Outlined" Min="2000" Max="2100" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudNumericField T="decimal" @bind-Value="Abrechnung.Ergebnis" Label="Ergebnis (€)" Variant="Variant.Outlined"
-                                     HelperText="+ Nachzahlung Mieter, − Erstattung" />
+                    <MudNumericField T="decimal" @bind-Value="Abrechnung.Ergebnis" Label="@L["Ergebnis (€)"]" Variant="Variant.Outlined"
+                                     HelperText="@L["+ Nachzahlung Mieter, − Erstattung"]" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <DatumFeld Label="Zahlungsdatum" @bind-Value="_zahlungsdatum" Required="true" />
+                    <DatumFeld Label="@L["Zahlungsdatum"]" @bind-Value="_zahlungsdatum" Required="true" />
                 </MudItem>
             </MudGrid>
-            <MudTextField @bind-Value="Abrechnung.Notiz" Label="Notiz" Variant="Variant.Outlined" />
+            <MudTextField @bind-Value="Abrechnung.Notiz" Label="@L["Notiz"]" Variant="Variant.Outlined" />
             <MudStack Row="true">
-                <DateiAuswahl Label="@(Abrechnung.DokumentId.HasValue ? "PDF ersetzen" : "PDF hochladen")" @bind-Value="_pdf" />
+                <DateiAuswahl Label="@(Abrechnung.DokumentId.HasValue ? L["PDF ersetzen"] : L["PDF hochladen"])" @bind-Value="_pdf" />
             </MudStack>
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
-        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Speichern" Disabled="@(_zahlungsdatum == null)">Speichern</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Speichern" Disabled="@(_zahlungsdatum == null)">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

@@ -11,6 +11,7 @@ using Kuestencode.Werkbank.Offerte.Services.Pdf;
 using Microsoft.Extensions.Logging;
 using Moq;
 using Xunit;
+using Kuestencode.Core.Enums;
 
 namespace Kuestencode.Werkbank.Offerte.Tests.Services;
 
@@ -54,13 +55,13 @@ public class OfferteVersandServiceTests
         _settingsService.Setup(s => s.GetSettingsAsync()).ReturnsAsync(new OfferteSettings());
         _pdfService.Setup(p => p.Erstelle(It.IsAny<Angebot>(), It.IsAny<Customer>(), It.IsAny<Company>(), It.IsAny<OfferteSettings>()))
             .Returns([1, 2, 3]);
-        _templateRenderer.Setup(t => t.RenderContentHtml(angebot)).Returns("<p>html</p>");
-        _templateRenderer.Setup(t => t.RenderContentText(angebot)).Returns("text");
+        _templateRenderer.Setup(t => t.RenderContentHtml(angebot, It.IsAny<DocumentLanguage>())).Returns("<p>html</p>");
+        _templateRenderer.Setup(t => t.RenderContentText(angebot, It.IsAny<DocumentLanguage>())).Returns("text");
         _templateRenderer.Setup(t => t.ResolveGreeting(It.IsAny<Customer>(), It.IsAny<string?>())).Returns((string?)null);
         _emailEngine.Setup(e => e.SendEmailAsync(
                 It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string?>(),
                 It.IsAny<IEnumerable<EmailAttachment>?>(), It.IsAny<string?>(), It.IsAny<string?>(),
-                It.IsAny<string?>(), It.IsAny<bool>()))
+                It.IsAny<string?>(), It.IsAny<bool>(), It.IsAny<DocumentLanguage>()))
             .ReturnsAsync(true);
     }
 
@@ -140,7 +141,7 @@ public class OfferteVersandServiceTests
         _emailEngine.Verify(e => e.SendEmailAsync(
             "andere@example.com", It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string?>(),
             It.IsAny<IEnumerable<EmailAttachment>?>(), It.IsAny<string?>(), It.IsAny<string?>(),
-            It.IsAny<string?>(), It.IsAny<bool>()), Times.Once);
+            It.IsAny<string?>(), It.IsAny<bool>(), It.IsAny<DocumentLanguage>()), Times.Once);
     }
 
     [Fact]
@@ -151,7 +152,7 @@ public class OfferteVersandServiceTests
         _emailEngine.Setup(e => e.SendEmailAsync(
                 It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<string?>(),
                 It.IsAny<IEnumerable<EmailAttachment>?>(), It.IsAny<string?>(), It.IsAny<string?>(),
-                It.IsAny<string?>(), It.IsAny<bool>()))
+                It.IsAny<string?>(), It.IsAny<bool>(), It.IsAny<DocumentLanguage>()))
             .ThrowsAsync(new InvalidOperationException("SMTP down"));
 
         var act = () => CreateService().VersendeAsync(angebot.Id);
@@ -159,5 +160,35 @@ public class OfferteVersandServiceTests
         await act.Should().ThrowAsync<InvalidOperationException>();
         angebot.Status.Should().Be(AngebotStatus.Entwurf);
         _repository.Verify(r => r.UpdateAsync(It.IsAny<Angebot>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task VersendeAsync_EnglischerKunde_EnglischerBetreffDateinameUndSprache()
+    {
+        var angebot = MakeAngebot();
+        SetupHappyPath(angebot, new Customer { Id = angebot.KundeId, Email = "buyer@acme.co.uk", DocumentLanguage = DocumentLanguage.English });
+
+        await CreateService().VersendeAsync(angebot.Id);
+
+        _templateRenderer.Verify(t => t.RenderContentHtml(angebot, DocumentLanguage.English));
+        _templateRenderer.Verify(t => t.RenderContentText(angebot, DocumentLanguage.English));
+        _emailEngine.Verify(e => e.SendEmailAsync(
+            "buyer@acme.co.uk", "Quote AN-0001 from Meine Firma", It.IsAny<string>(), It.IsAny<string?>(),
+            It.Is<IEnumerable<EmailAttachment>?>(a => a!.Single().FileName == "Quote_AN-0001.pdf"),
+            It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<bool>(), DocumentLanguage.English), Times.Once);
+    }
+
+    [Fact]
+    public async Task VersendeAsync_DeutscherKunde_DeutscherBetreffUndDateiname()
+    {
+        var angebot = MakeAngebot();
+        SetupHappyPath(angebot);
+
+        await CreateService().VersendeAsync(angebot.Id);
+
+        _emailEngine.Verify(e => e.SendEmailAsync(
+            "kunde@example.com", "Angebot AN-0001 von Meine Firma", It.IsAny<string>(), It.IsAny<string?>(),
+            It.Is<IEnumerable<EmailAttachment>?>(a => a!.Single().FileName == "Angebot_AN-0001.pdf"),
+            It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<string?>(), It.IsAny<bool>(), DocumentLanguage.German), Times.Once);
     }
 }

@@ -1,9 +1,9 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Shared.Pdf.Core;
 using Kuestencode.Shared.Pdf.Styling;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
-using System.Globalization;
 
 namespace Kuestencode.Shared.Pdf.Layouts;
 
@@ -12,7 +12,8 @@ namespace Kuestencode.Shared.Pdf.Layouts;
 /// </summary>
 public abstract class BaseDocumentLayout
 {
-    protected readonly CultureInfo GermanCulture = new("de-DE");
+    /// <summary>Belegtexte und Zahlenformate in der Sprache des Empfängers.</summary>
+    protected abstract DocumentLocalizer DocumentText { get; }
 
     /// <summary>
     /// Rendert die Empfängeradresse.
@@ -36,7 +37,7 @@ public abstract class BaseDocumentLayout
         // Kundenspezifische Anrede oder Standard
         var salutation = !string.IsNullOrWhiteSpace(customer.Salutation)
             ? customer.Salutation
-            : "Sehr geehrte Damen und Herren,";
+            : DocumentText["Sehr geehrte Damen und Herren,"];
 
         column.Item().Text(salutation)
             .FontSize(PdfFonts.Body);
@@ -97,22 +98,22 @@ public abstract class BaseDocumentLayout
             table.Header(header =>
             {
                 header.Cell().Background(primaryColor)
-                    .Padding(5).Text("Pos.").FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
+                    .Padding(5).Text(DocumentText["Pos."]).FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
                 header.Cell().Background(primaryColor)
-                    .Padding(5).Text("Beschreibung").FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
+                    .Padding(5).Text(DocumentText["Beschreibung"]).FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
                 header.Cell().Background(primaryColor)
-                    .Padding(5).AlignRight().Text("Menge").FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
+                    .Padding(5).AlignRight().Text(DocumentText["Menge"]).FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
                 header.Cell().Background(primaryColor)
-                    .Padding(5).AlignRight().Text("Einzelpreis").FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
+                    .Padding(5).AlignRight().Text(DocumentText["Einzelpreis"]).FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
 
                 if (showVatColumn)
                 {
                     header.Cell().Background(primaryColor)
-                        .Padding(5).AlignRight().Text("MwSt").FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
+                        .Padding(5).AlignRight().Text(DocumentText["MwSt"]).FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
                 }
 
                 header.Cell().Background(primaryColor)
-                    .Padding(5).AlignRight().Text("Gesamt").FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
+                    .Padding(5).AlignRight().Text(DocumentText["Gesamt"]).FontColor(PdfColors.White).FontSize(PdfFonts.Small).Bold();
             });
 
             // Positionen
@@ -151,9 +152,9 @@ public abstract class BaseDocumentLayout
                     var subtotal = section.Items.Sum(i => i.TotalNet);
                     int subtotalLabelSpan = columnCount - 1;
                     table.Cell().ColumnSpan((uint)subtotalLabelSpan).AlignRight().PaddingRight(5).PaddingTop(3).PaddingBottom(3)
-                        .Text("Zwischensumme:").FontSize(PdfFonts.Small).Italic().FontColor(PdfColors.TextSecondary);
+                        .Text(DocumentText["Zwischensumme:"]).FontSize(PdfFonts.Small).Italic().FontColor(PdfColors.TextSecondary);
                     table.Cell().AlignRight().BorderTop(1).BorderColor(PdfColors.Divider).Padding(3)
-                        .Text(subtotal.ToString("C2", GermanCulture)).FontSize(PdfFonts.Small).Bold();
+                        .Text(DocumentText.Money(subtotal)).FontSize(PdfFonts.Small).Bold();
                 }
             }
         });
@@ -185,8 +186,8 @@ public abstract class BaseDocumentLayout
     private void RenderItemRow(TableDescriptor table, DocumentLineItem item, string bgColor, bool showVatColumn, int displayPosition)
     {
         var mengeText = string.IsNullOrWhiteSpace(item.Unit)
-            ? item.Quantity.ToString("N3", GermanCulture)
-            : $"{item.Quantity.ToString("N3", GermanCulture)} {item.Unit}";
+            ? item.Quantity.ToString("N3", DocumentText.Culture)
+            : $"{item.Quantity.ToString("N3", DocumentText.Culture)} {item.Unit}";
 
         table.Cell().Background(bgColor).Padding(5)
             .Text(displayPosition.ToString()).FontSize(PdfFonts.Small);
@@ -195,23 +196,23 @@ public abstract class BaseDocumentLayout
         table.Cell().Background(bgColor).Padding(5).AlignRight()
             .Text(mengeText).FontSize(PdfFonts.Small);
         table.Cell().Background(bgColor).Padding(5).AlignRight()
-            .Text(item.UnitPrice.ToString("C2", GermanCulture)).FontSize(PdfFonts.Small);
+            .Text(DocumentText.Money(item.UnitPrice)).FontSize(PdfFonts.Small);
 
         if (showVatColumn)
         {
             table.Cell().Background(bgColor).Padding(5).AlignRight()
-                .Text($"{item.VatRate:N0}%").FontSize(PdfFonts.Small);
+                .Text($"{item.VatRate.ToString("N0", DocumentText.Culture)}%").FontSize(PdfFonts.Small);
         }
 
         table.Cell().Background(bgColor).Padding(5).AlignRight()
-            .Text(item.TotalNet.ToString("C2", GermanCulture)).FontSize(PdfFonts.Small);
+            .Text(DocumentText.Money(item.TotalNet)).FontSize(PdfFonts.Small);
     }
 
     private void RenderItemRowWithBorder(TableDescriptor table, DocumentLineItem item, string bgColor, bool showVatColumn, int displayPosition)
     {
         var mengeText = string.IsNullOrWhiteSpace(item.Unit)
-            ? item.Quantity.ToString("N3", GermanCulture)
-            : $"{item.Quantity.ToString("N3", GermanCulture)} {item.Unit}";
+            ? item.Quantity.ToString("N3", DocumentText.Culture)
+            : $"{item.Quantity.ToString("N3", DocumentText.Culture)} {item.Unit}";
 
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(PdfColors.Divider).Padding(5)
             .Text(displayPosition.ToString()).FontSize(PdfFonts.Small);
@@ -220,16 +221,16 @@ public abstract class BaseDocumentLayout
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(PdfColors.Divider).Padding(5).AlignRight()
             .Text(mengeText).FontSize(PdfFonts.Small);
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(PdfColors.Divider).Padding(5).AlignRight()
-            .Text(item.UnitPrice.ToString("C2", GermanCulture)).FontSize(PdfFonts.Small);
+            .Text(DocumentText.Money(item.UnitPrice)).FontSize(PdfFonts.Small);
 
         if (showVatColumn)
         {
             table.Cell().Background(bgColor).BorderBottom(1).BorderColor(PdfColors.Divider).Padding(5).AlignRight()
-                .Text($"{item.VatRate:N0}%").FontSize(PdfFonts.Small);
+                .Text($"{item.VatRate.ToString("N0", DocumentText.Culture)}%").FontSize(PdfFonts.Small);
         }
 
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(PdfColors.Divider).Padding(5).AlignRight()
-            .Text(item.TotalNet.ToString("C2", GermanCulture)).FontSize(PdfFonts.Small);
+            .Text(DocumentText.Money(item.TotalNet)).FontSize(PdfFonts.Small);
     }
 
     /// <summary>
@@ -270,10 +271,10 @@ public abstract class BaseDocumentLayout
         // Nettosumme
         sumColumn.Item().Row(row =>
         {
-            var text = row.RelativeItem().Text("Nettosumme:").FontSize(PdfFonts.Body);
+            var text = row.RelativeItem().Text(DocumentText["Nettosumme:"]).FontSize(PdfFonts.Body);
             if (textColor != null) text.FontColor(textColor);
 
-            var amountText = row.ConstantItem(100).AlignRight().Text(summary.TotalNet.ToString("C2", GermanCulture)).FontSize(PdfFonts.Body);
+            var amountText = row.ConstantItem(100).AlignRight().Text(DocumentText.Money(summary.TotalNet)).FontSize(PdfFonts.Body);
             if (textColor != null) amountText.FontColor(textColor);
         });
 
@@ -283,8 +284,8 @@ public abstract class BaseDocumentLayout
             sumColumn.Item().PaddingTop(3).Row(row =>
             {
                 var discountText = summary.DiscountPercent.HasValue
-                    ? $"Rabatt ({summary.DiscountPercent}%):"
-                    : "Rabatt:";
+                    ? DocumentText["Rabatt ({0}%):", summary.DiscountPercent.Value]
+                    : DocumentText["Rabatt:"];
 
                 var labelText = row.RelativeItem().Text(discountText).FontSize(PdfFonts.Body);
                 if (textColor != null)
@@ -292,7 +293,7 @@ public abstract class BaseDocumentLayout
                 else
                     labelText.FontColor(PdfColors.TextSecondary);
 
-                var amountText = row.ConstantItem(100).AlignRight().Text($"-{summary.DiscountAmount?.ToString("C2", GermanCulture)}").FontSize(PdfFonts.Body);
+                var amountText = row.ConstantItem(100).AlignRight().Text($"-{DocumentText.Money(summary.DiscountAmount.Value)}").FontSize(PdfFonts.Body);
                 if (textColor != null)
                     amountText.FontColor(textColor);
                 else
@@ -302,10 +303,10 @@ public abstract class BaseDocumentLayout
             // Zwischensumme
             sumColumn.Item().PaddingTop(3).Row(row =>
             {
-                var text = row.RelativeItem().Text("Zwischensumme:").FontSize(PdfFonts.Body);
+                var text = row.RelativeItem().Text(DocumentText["Zwischensumme:"]).FontSize(PdfFonts.Body);
                 if (textColor != null) text.FontColor(textColor);
 
-                var amountText = row.ConstantItem(100).AlignRight().Text(summary.TotalNetAfterDiscount.ToString("C2", GermanCulture)).FontSize(PdfFonts.Body);
+                var amountText = row.ConstantItem(100).AlignRight().Text(DocumentText.Money(summary.TotalNetAfterDiscount)).FontSize(PdfFonts.Body);
                 if (textColor != null) amountText.FontColor(textColor);
             });
         }
@@ -315,13 +316,13 @@ public abstract class BaseDocumentLayout
         {
             sumColumn.Item().PaddingTop(3).Row(row =>
             {
-                var labelText = row.RelativeItem().Text("MwSt (0% §19 UStG):").FontSize(PdfFonts.Body);
+                var labelText = row.RelativeItem().Text(DocumentText["MwSt (0% §19 UStG):"]).FontSize(PdfFonts.Body);
                 if (textColor != null)
                     labelText.FontColor(textColor);
                 else
                     labelText.FontColor(PdfColors.TextSecondary);
 
-                var amountText = row.ConstantItem(100).AlignRight().Text(0m.ToString("C2", GermanCulture)).FontSize(PdfFonts.Body);
+                var amountText = row.ConstantItem(100).AlignRight().Text(DocumentText.Money(0m)).FontSize(PdfFonts.Body);
                 if (textColor != null) amountText.FontColor(textColor);
             });
         }
@@ -331,13 +332,13 @@ public abstract class BaseDocumentLayout
             {
                 sumColumn.Item().PaddingTop(3).Row(row =>
                 {
-                    var labelText = row.RelativeItem().Text($"MwSt ({vat.Rate:N0}%):").FontSize(PdfFonts.Body);
+                    var labelText = row.RelativeItem().Text(DocumentText["MwSt ({0}%):", vat.Rate.ToString("N0", DocumentText.Culture)]).FontSize(PdfFonts.Body);
                     if (textColor != null)
                         labelText.FontColor(textColor);
                     else
                         labelText.FontColor(PdfColors.TextSecondary);
 
-                    var amountText = row.ConstantItem(100).AlignRight().Text(vat.Amount.ToString("C2", GermanCulture)).FontSize(PdfFonts.Body);
+                    var amountText = row.ConstantItem(100).AlignRight().Text(DocumentText.Money(vat.Amount)).FontSize(PdfFonts.Body);
                     if (textColor != null) amountText.FontColor(textColor);
                 });
             }
@@ -353,14 +354,14 @@ public abstract class BaseDocumentLayout
         sumColumn.Item().Row(row =>
         {
             var fontSize = textColor == PdfColors.White ? PdfFonts.Subtitle : PdfFonts.SectionHeader;
-            row.RelativeItem().Text("Bruttosumme:").FontSize(fontSize).FontColor(textColor ?? PdfColors.TextPrimary);
-            row.ConstantItem(100).AlignRight().Text(summary.TotalGross.ToString("C2", GermanCulture)).FontSize(fontSize).FontColor(textColor ?? PdfColors.TextPrimary);
+            row.RelativeItem().Text(DocumentText["Bruttosumme:"]).FontSize(fontSize).FontColor(textColor ?? PdfColors.TextPrimary);
+            row.ConstantItem(100).AlignRight().Text(DocumentText.Money(summary.TotalGross)).FontSize(fontSize).FontColor(textColor ?? PdfColors.TextPrimary);
         });
 
         // Anzahlungen (falls vorhanden)
         if (summary.DownPayments?.Any() == true)
         {
-            var labelText = sumColumn.Item().PaddingTop(8).Text("Abgezogen:").FontSize(PdfFonts.Small);
+            var labelText = sumColumn.Item().PaddingTop(8).Text(DocumentText["Abgezogen:"]).FontSize(PdfFonts.Small);
             if (textColor != null)
                 labelText.FontColor(textColor);
             else
@@ -371,7 +372,7 @@ public abstract class BaseDocumentLayout
                 sumColumn.Item().PaddingTop(2).Row(row =>
                 {
                     var dateText = downPayment.PaymentDate.HasValue
-                        ? $"{downPayment.Description} ({downPayment.PaymentDate.Value:dd.MM.yyyy})"
+                        ? $"{downPayment.Description} ({DocumentText.Date(downPayment.PaymentDate.Value)})"
                         : downPayment.Description;
 
                     var descText = row.RelativeItem().Text(dateText).FontSize(PdfFonts.Small);
@@ -380,7 +381,7 @@ public abstract class BaseDocumentLayout
                     else
                         descText.FontColor(PdfColors.TextSecondary);
 
-                    var amountText = row.ConstantItem(100).AlignRight().Text($"-{downPayment.Amount.ToString("C2", GermanCulture)}").FontSize(PdfFonts.Small);
+                    var amountText = row.ConstantItem(100).AlignRight().Text($"-{DocumentText.Money(downPayment.Amount)}").FontSize(PdfFonts.Small);
                     if (textColor != null)
                         amountText.FontColor(textColor);
                     else
@@ -394,10 +395,10 @@ public abstract class BaseDocumentLayout
             sumColumn.Item().Row(row =>
             {
                 var fontSize = textColor == PdfColors.White ? 13f : 12f;
-                var labelStyle = row.RelativeItem().Text("Zu zahlen:").FontSize(fontSize).Bold();
+                var labelStyle = row.RelativeItem().Text(DocumentText["Zu zahlen:"]).FontSize(fontSize).Bold();
                 if (textColor != null) labelStyle.FontColor(textColor);
 
-                var amountStyle = row.ConstantItem(100).AlignRight().Text(summary.AmountDue.ToString("C2", GermanCulture)).FontSize(fontSize).Bold();
+                var amountStyle = row.ConstantItem(100).AlignRight().Text(DocumentText.Money(summary.AmountDue)).FontSize(fontSize).Bold();
                 if (textColor != null) amountStyle.FontColor(textColor);
             });
         }
@@ -410,7 +411,7 @@ public abstract class BaseDocumentLayout
     {
         if (isKleinunternehmer)
         {
-            column.Item().PaddingTop(15).Text("Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.")
+            column.Item().PaddingTop(15).Text(DocumentText["Gemäß § 19 UStG wird keine Umsatzsteuer berechnet."])
                 .FontSize(PdfFonts.Small)
                 .Italic()
                 .FontColor(PdfColors.TextSecondary);
@@ -424,7 +425,7 @@ public abstract class BaseDocumentLayout
     {
         if (string.IsNullOrWhiteSpace(text))
         {
-            text = "Vielen Dank für Ihr Vertrauen!";
+            text = DocumentText["Vielen Dank für Ihr Vertrauen!"];
         }
 
         var textStyle = column.Item().PaddingTop(20).Text(text).FontSize(PdfFonts.Body);
@@ -474,13 +475,13 @@ public abstract class BaseDocumentLayout
                     }
                     if (!string.IsNullOrEmpty(company.BankAccount))
                     {
-                        rightColumn.Item().Text($"IBAN: {company.BankAccount}").FontSize(PdfFonts.Footer).FontColor(PdfColors.TextSecondary);
+                        rightColumn.Item().Text(DocumentText["IBAN: {0}", company.BankAccount]).FontSize(PdfFonts.Footer).FontColor(PdfColors.TextSecondary);
                     }
 
                     foreach (var additional in company.AdditionalBankAccounts.OrderBy(a => a.SortOrder))
                     {
                         rightColumn.Item().PaddingTop(4).Text(additional.BankName).FontSize(PdfFonts.Footer).FontColor(PdfColors.TextSecondary);
-                        rightColumn.Item().Text($"IBAN: {additional.Iban}").FontSize(PdfFonts.Footer).FontColor(PdfColors.TextSecondary);
+                        rightColumn.Item().Text(DocumentText["IBAN: {0}", additional.Iban]).FontSize(PdfFonts.Footer).FontColor(PdfColors.TextSecondary);
                     }
                 });
             });
@@ -540,16 +541,16 @@ public abstract class BaseDocumentLayout
     /// <summary>
     /// Holt die Steuer-Identifikationszeile (USt-IdNr oder Steuernr).
     /// </summary>
-    protected static string? GetTaxIdentifierLine(Company company)
+    protected string? GetTaxIdentifierLine(Company company)
     {
         if (!string.IsNullOrWhiteSpace(company.VatId))
         {
-            return $"USt-IdNr.: {company.VatId}";
+            return DocumentText["USt-IdNr.: {0}", company.VatId];
         }
 
         if (!string.IsNullOrWhiteSpace(company.TaxNumber))
         {
-            return $"Steuernr.: {company.TaxNumber}";
+            return DocumentText["Steuernr.: {0}", company.TaxNumber];
         }
 
         return null;

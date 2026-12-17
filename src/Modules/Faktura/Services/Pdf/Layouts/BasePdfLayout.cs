@@ -1,9 +1,9 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Services.Pdf.Components;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
-using System.Globalization;
 
 namespace Kuestencode.Faktura.Services.Pdf.Layouts;
 
@@ -16,7 +16,6 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
     protected readonly PdfSummaryBlockBuilder SummaryBlockBuilder;
     protected readonly PdfDownPaymentDetailBuilder DownPaymentDetailBuilder;
     protected readonly PdfPaymentInfoBuilder PaymentInfoBuilder;
-    protected readonly CultureInfo GermanCulture = new CultureInfo("de-DE");
 
     // Shared color constants
     protected const string TextPrimaryColor = "#1A1A1A";
@@ -39,8 +38,9 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
     public abstract void RenderHeader(IContainer container, Invoice invoice, Company company);
     public abstract void RenderContent(IContainer container, Invoice invoice, Company company);
 
-    public virtual void RenderFooter(IContainer container, Company company)
+    public virtual void RenderFooter(IContainer container, Invoice invoice, Company company)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         container.AlignCenter().Column(column =>
         {
             column.Item().BorderTop(1).BorderColor(DividerColor).PaddingTop(10);
@@ -51,7 +51,7 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
                 {
                     // Bei Kleinunternehmern muss der vollständige bürgerliche Name im Footer stehen
                     leftColumn.Item().Text(company.OwnerFullName).FontSize(8).FontColor(TextSecondaryColor);
-                    var taxLine = GetTaxIdentifierLine(company);
+                    var taxLine = GetTaxIdentifierLine(company, t);
                     if (!string.IsNullOrWhiteSpace(taxLine))
                     {
                         leftColumn.Item().Text(taxLine).FontSize(8).FontColor(TextSecondaryColor);
@@ -79,12 +79,12 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
                 row.RelativeItem().AlignRight().Column(rightColumn =>
                 {
                     rightColumn.Item().Text(company.BankName).FontSize(8).FontColor(TextSecondaryColor);
-                    rightColumn.Item().Text($"IBAN: {company.BankAccount}").FontSize(8).FontColor(TextSecondaryColor);
+                    rightColumn.Item().Text(t["IBAN: {0}", company.BankAccount]).FontSize(8).FontColor(TextSecondaryColor);
 
                     foreach (var additional in company.AdditionalBankAccounts.OrderBy(a => a.SortOrder))
                     {
                         rightColumn.Item().PaddingTop(4).Text(additional.BankName).FontSize(8).FontColor(TextSecondaryColor);
-                        rightColumn.Item().Text($"IBAN: {additional.Iban}").FontSize(8).FontColor(TextSecondaryColor);
+                        rightColumn.Item().Text(t["IBAN: {0}", additional.Iban]).FontSize(8).FontColor(TextSecondaryColor);
                     }
                 });
             });
@@ -113,9 +113,10 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
     /// </summary>
     protected void RenderGreeting(ColumnDescriptor column, Invoice invoice, Company company)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         var headerText = invoice.Type == InvoiceType.CreditNote
-            ? company.PdfCreditNoteHeaderText
-            : company.PdfHeaderText;
+            ? t.Choose(company.PdfCreditNoteHeaderText, company.PdfCreditNoteHeaderTextEn)
+            : t.Choose(company.PdfHeaderText, company.PdfHeaderTextEn);
 
         if (!string.IsNullOrWhiteSpace(headerText))
         {
@@ -127,14 +128,14 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
             // Use customer-specific salutation if available, otherwise default
             var salutation = !string.IsNullOrWhiteSpace(invoice.Customer?.Salutation)
                 ? invoice.Customer.Salutation
-                : "Sehr geehrte Damen und Herren,";
+                : t["Sehr geehrte Damen und Herren,"];
 
             column.Item().Text(salutation)
                 .FontSize(10);
 
             var intro = invoice.Type == InvoiceType.CreditNote
-                ? "hiermit schreiben wir Ihnen folgende Positionen gut:"
-                : "hiermit stellen wir Ihnen folgende Leistungen in Rechnung:";
+                ? t["hiermit schreiben wir Ihnen folgende Positionen gut:"]
+                : t["hiermit stellen wir Ihnen folgende Leistungen in Rechnung:"];
             column.Item().PaddingTop(10).Text(intro)
                 .FontSize(10);
         }
@@ -145,6 +146,7 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
     /// </summary>
     protected void RenderItemsTable(ColumnDescriptor column, Invoice invoice, Company company, bool withBorder = false)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         var tableContainer = column.Item().PaddingTop(20);
 
         if (withBorder)
@@ -171,15 +173,15 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
             table.Header(header =>
             {
                 header.Cell().Background(company.PdfPrimaryColor)
-                    .Padding(5).Text("Pos.").FontColor("#FFFFFF").FontSize(9).Bold();
+                    .Padding(5).Text(t["Pos."]).FontColor("#FFFFFF").FontSize(9).Bold();
                 header.Cell().Background(company.PdfPrimaryColor)
-                    .Padding(5).Text("Beschreibung").FontColor("#FFFFFF").FontSize(9).Bold();
+                    .Padding(5).Text(t["Beschreibung"]).FontColor("#FFFFFF").FontSize(9).Bold();
                 header.Cell().Background(company.PdfPrimaryColor)
-                    .Padding(5).AlignRight().Text("Menge").FontColor("#FFFFFF").FontSize(9).Bold();
+                    .Padding(5).AlignRight().Text(t["Menge"]).FontColor("#FFFFFF").FontSize(9).Bold();
                 header.Cell().Background(company.PdfPrimaryColor)
-                    .Padding(5).AlignRight().Text("Einzelpreis").FontColor("#FFFFFF").FontSize(9).Bold();
+                    .Padding(5).AlignRight().Text(t["Einzelpreis"]).FontColor("#FFFFFF").FontSize(9).Bold();
                 header.Cell().Background(company.PdfPrimaryColor)
-                    .Padding(5).AlignRight().Text("Gesamtpreis").FontColor("#FFFFFF").FontSize(9).Bold();
+                    .Padding(5).AlignRight().Text(t["Gesamtpreis"]).FontColor("#FFFFFF").FontSize(9).Bold();
             });
 
             int positionCounter = 0;
@@ -201,9 +203,9 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
                     var bgColor = positionCounter % 2 == 0 ? BackgroundColor : "#FFFFFF";
 
                     if (withBorder)
-                        RenderItemRowWithBorder(table, item, bgColor, positionCounter);
+                        RenderItemRowWithBorder(table, item, bgColor, positionCounter, t);
                     else
-                        RenderItemRow(table, item, bgColor, positionCounter);
+                        RenderItemRow(table, item, bgColor, positionCounter, t);
                 }
 
                 // Section subtotal after each titled section
@@ -211,9 +213,9 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
                 {
                     var subtotal = section.Items.Sum(i => i.TotalNet);
                     table.Cell().ColumnSpan(4).AlignRight().PaddingRight(5).PaddingTop(3).PaddingBottom(3)
-                        .Text("Zwischensumme:").FontSize(9).Italic().FontColor(TextSecondaryColor);
+                        .Text(t["Zwischensumme:"]).FontSize(9).Italic().FontColor(TextSecondaryColor);
                     table.Cell().AlignRight().BorderTop(1).BorderColor(DividerColor).Padding(3)
-                        .Text(subtotal.ToString("C2", GermanCulture)).FontSize(9).Bold();
+                        .Text(t.Money(subtotal)).FontSize(9).Bold();
                 }
             }
         });
@@ -242,11 +244,9 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
         return sections.Where(s => s.Header != null || s.Items.Count > 0).ToList();
     }
 
-    private void RenderItemRow(TableDescriptor table, InvoiceItem item, string bgColor, int displayPosition)
+    private static void RenderItemRow(TableDescriptor table, InvoiceItem item, string bgColor, int displayPosition, DocumentLocalizer t)
     {
-        var mengeText = string.IsNullOrWhiteSpace(item.Unit)
-            ? item.Quantity.ToString("N3", GermanCulture)
-            : $"{item.Quantity.ToString("N3", GermanCulture)} {item.Unit}";
+        var mengeText = QuantityText(item, t);
 
         table.Cell().Background(bgColor).Padding(5)
             .Text(displayPosition.ToString()).FontSize(9);
@@ -255,16 +255,14 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
         table.Cell().Background(bgColor).Padding(5).AlignRight()
             .Text(mengeText).FontSize(9);
         table.Cell().Background(bgColor).Padding(5).AlignRight()
-            .Text(item.UnitPrice.ToString("C2", GermanCulture)).FontSize(9);
+            .Text(t.Money(item.UnitPrice)).FontSize(9);
         table.Cell().Background(bgColor).Padding(5).AlignRight()
-            .Text(item.TotalNet.ToString("C2", GermanCulture)).FontSize(9);
+            .Text(t.Money(item.TotalNet)).FontSize(9);
     }
 
-    private void RenderItemRowWithBorder(TableDescriptor table, InvoiceItem item, string bgColor, int displayPosition)
+    private static void RenderItemRowWithBorder(TableDescriptor table, InvoiceItem item, string bgColor, int displayPosition, DocumentLocalizer t)
     {
-        var mengeText = string.IsNullOrWhiteSpace(item.Unit)
-            ? item.Quantity.ToString("N3", GermanCulture)
-            : $"{item.Quantity.ToString("N3", GermanCulture)} {item.Unit}";
+        var mengeText = QuantityText(item, t);
 
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(DividerColor).Padding(5)
             .Text(displayPosition.ToString()).FontSize(9);
@@ -273,19 +271,25 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(DividerColor).Padding(5).AlignRight()
             .Text(mengeText).FontSize(9);
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(DividerColor).Padding(5).AlignRight()
-            .Text(item.UnitPrice.ToString("C2", GermanCulture)).FontSize(9);
+            .Text(t.Money(item.UnitPrice)).FontSize(9);
         table.Cell().Background(bgColor).BorderBottom(1).BorderColor(DividerColor).Padding(5).AlignRight()
-            .Text(item.TotalNet.ToString("C2", GermanCulture)).FontSize(9);
+            .Text(t.Money(item.TotalNet)).FontSize(9);
+    }
+
+    private static string QuantityText(InvoiceItem item, DocumentLocalizer t)
+    {
+        var quantity = item.Quantity.ToString("N3", t.Culture);
+        return string.IsNullOrWhiteSpace(item.Unit) ? quantity : $"{quantity} {item.Unit}";
     }
 
     /// <summary>
     /// Renders the "Kleinunternehmer" notice if applicable.
     /// </summary>
-    protected void RenderKleinunternehmerNotice(ColumnDescriptor column, Company company)
+    protected void RenderKleinunternehmerNotice(ColumnDescriptor column, Invoice invoice, Company company)
     {
         if (company.IsKleinunternehmer)
         {
-            column.Item().PaddingTop(15).Text("Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.")
+            column.Item().PaddingTop(15).Text(DocumentLocalizer.For(invoice.DocumentLanguage)["Gemäß § 19 UStG wird keine Umsatzsteuer berechnet."])
                 .FontSize(9)
                 .Italic()
                 .FontColor(TextSecondaryColor);
@@ -297,7 +301,7 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
         if (!company.IsKleinunternehmer && invoice.IsReverseCharge)
         {
             column.Item().PaddingTop(15)
-                .Text("Steuerschuldnerschaft des Leistungsempfängers gemäß § 13b UStG")
+                .Text(DocumentLocalizer.For(invoice.DocumentLanguage)["Steuerschuldnerschaft des Leistungsempfängers gemäß § 13b UStG"])
                 .FontSize(9)
                 .Italic()
                 .FontColor(TextSecondaryColor);
@@ -309,28 +313,29 @@ public abstract class BasePdfLayout : IPdfLayoutRenderer
     /// </summary>
     protected void RenderClosingText(ColumnDescriptor column, Invoice invoice, Company company, bool bold = false)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         var footerText = invoice.Type == InvoiceType.CreditNote
-            ? company.PdfCreditNoteFooterText
-            : company.PdfFooterText;
+            ? t.Choose(company.PdfCreditNoteFooterText, company.PdfCreditNoteFooterTextEn)
+            : t.Choose(company.PdfFooterText, company.PdfFooterTextEn);
 
         var text = !string.IsNullOrWhiteSpace(footerText)
             ? TemplateEngine.ReplacePlaceholders(footerText, invoice, company)
-            : "Vielen Dank für Ihr Vertrauen!";
+            : t["Vielen Dank für Ihr Vertrauen!"];
 
         var textStyle = column.Item().PaddingTop(10).Text(text).FontSize(10);
         if (bold) textStyle.Bold();
     }
 
-    private static string? GetTaxIdentifierLine(Company company)
+    private static string? GetTaxIdentifierLine(Company company, DocumentLocalizer t)
     {
         if (!string.IsNullOrWhiteSpace(company.VatId))
         {
-            return $"USt-IdNr.: {company.VatId}";
+            return t["USt-IdNr.: {0}", company.VatId];
         }
 
         if (!string.IsNullOrWhiteSpace(company.TaxNumber))
         {
-            return $"Steuernr.: {company.TaxNumber}";
+            return t["Steuernr.: {0}", company.TaxNumber];
         }
 
         return null;

@@ -45,7 +45,7 @@ public partial class Backup
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden: {0}", ex.Message];
         }
         finally
         {
@@ -61,7 +61,7 @@ public partial class Backup
         {
             var result = await BackupService.RunBackupAsync(isManual: true);
             Snackbar.Add(
-                result.Success ? "Backup erfolgreich abgeschlossen." : $"Backup fehlgeschlagen: {result.Error}",
+                result.Success ? L["Backup erfolgreich abgeschlossen."] : L["Backup fehlgeschlagen: {0}", result.Error ?? string.Empty],
                 result.Success ? Severity.Success : Severity.Error);
 
             _targets = await BackupService.GetTargetsAsync();
@@ -70,7 +70,7 @@ public partial class Backup
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Backup: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Backup: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -90,13 +90,13 @@ public partial class Backup
             }
 
             await BackupService.UpdateSettingsAsync(_settings);
-            Snackbar.Add("Backup-Einstellungen gespeichert.", Severity.Success);
+            Snackbar.Add(L["Backup-Einstellungen gespeichert."], Severity.Success);
             await LoadAllAsync();
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
-            Snackbar.Add("Fehler beim Speichern der Backup-Einstellungen.", Severity.Error);
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
+            Snackbar.Add(L["Fehler beim Speichern der Backup-Einstellungen."], Severity.Error);
         }
         finally
         {
@@ -111,13 +111,13 @@ public partial class Backup
             { x => x.Target, new BackupTarget() }
         };
 
-        var dialog = await DialogService.ShowAsync<BackupTargetDialog>("Backup-Ziel hinzufügen", parameters);
+        var dialog = await DialogService.ShowAsync<BackupTargetDialog>(L["Backup-Ziel hinzufügen"], parameters);
         var result = await dialog.Result;
 
         if (result is { Canceled: false, Data: BackupTarget target })
         {
             await BackupService.AddTargetAsync(target);
-            Snackbar.Add("Backup-Ziel hinzugefügt.", Severity.Success);
+            Snackbar.Add(L["Backup-Ziel hinzugefügt."], Severity.Success);
             _targets = await BackupService.GetTargetsAsync();
         }
     }
@@ -130,13 +130,13 @@ public partial class Backup
             { x => x.IsEdit, true }
         };
 
-        var dialog = await DialogService.ShowAsync<BackupTargetDialog>("Backup-Ziel bearbeiten", parameters);
+        var dialog = await DialogService.ShowAsync<BackupTargetDialog>(L["Backup-Ziel bearbeiten"], parameters);
         var result = await dialog.Result;
 
         if (result is { Canceled: false, Data: BackupTarget edited })
         {
             await BackupService.UpdateTargetAsync(edited);
-            Snackbar.Add("Backup-Ziel gespeichert.", Severity.Success);
+            Snackbar.Add(L["Backup-Ziel gespeichert."], Severity.Success);
             _targets = await BackupService.GetTargetsAsync();
         }
     }
@@ -145,19 +145,19 @@ public partial class Backup
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Gespeicherten Host-Key von '{target.Name}' zurücksetzen? Nur sinnvoll, wenn der SFTP-Server bewusst " +
-                                  "neu aufgesetzt wurde. Beim nächsten Verbinden wird der dann vorgezeigte Schlüssel ungeprüft übernommen." },
-            { x => x.ConfirmButtonText, "Zurücksetzen" },
+            { x => x.ContentText, L["Gespeicherten Host-Key von '{0}' zurücksetzen? Nur sinnvoll, wenn der SFTP-Server bewusst ", target.Name] +
+                                  L["neu aufgesetzt wurde. Beim nächsten Verbinden wird der dann vorgezeigte Schlüssel ungeprüft übernommen."] },
+            { x => x.ConfirmButtonText, L["Zurücksetzen"] },
             { x => x.ConfirmButtonColor, Color.Warning }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Host-Key zurücksetzen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Host-Key zurücksetzen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
         {
             await BackupService.ResetSftpHostKeyAsync(target.Id);
-            Snackbar.Add("Host-Key zurückgesetzt.", Severity.Success);
+            Snackbar.Add(L["Host-Key zurückgesetzt."], Severity.Success);
             _targets = await BackupService.GetTargetsAsync();
         }
     }
@@ -166,18 +166,18 @@ public partial class Backup
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Backup-Ziel '{target.Name}' wirklich löschen? Bereits vorhandene Backups auf diesem Ziel bleiben dort erhalten." },
-            { x => x.ConfirmButtonText, "Löschen" },
+            { x => x.ContentText, L["Backup-Ziel '{0}' wirklich löschen? Bereits vorhandene Backups auf diesem Ziel bleiben dort erhalten.", target.Name] },
+            { x => x.ConfirmButtonText, L["Löschen"] },
             { x => x.ConfirmButtonColor, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Backup-Ziel löschen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Backup-Ziel löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
         {
             await BackupService.DeleteTargetAsync(target.Id);
-            Snackbar.Add("Backup-Ziel gelöscht.", Severity.Success);
+            Snackbar.Add(L["Backup-Ziel gelöscht."], Severity.Success);
             _targets = await BackupService.GetTargetsAsync();
         }
     }
@@ -188,12 +188,12 @@ public partial class Backup
         {
             var (success, error) = await BackupService.TestTargetConnectionAsync(target.Id);
             Snackbar.Add(
-                success ? $"Verbindung zu '{target.Name}' erfolgreich." : $"Verbindung zu '{target.Name}' fehlgeschlagen: {error}",
+                success ? L["Verbindung zu '{0}' erfolgreich.", target.Name] : L["Verbindung zu '{0}' fehlgeschlagen: {1}", target.Name, error ?? string.Empty],
                 success ? Severity.Success : Severity.Error);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Verbindungstest fehlgeschlagen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Verbindungstest fehlgeschlagen: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -205,12 +205,12 @@ public partial class Backup
         };
         var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseOnEscapeKey = true };
 
-        var dialog = await DialogService.ShowAsync<RestoreDialog>("Backup wiederherstellen", parameters, options);
+        var dialog = await DialogService.ShowAsync<RestoreDialog>(L["Backup wiederherstellen"], parameters, options);
         var result = await dialog.Result;
 
         if (result is { Canceled: false })
         {
-            Snackbar.Add("Wiederherstellung abgeschlossen.", Severity.Success);
+            Snackbar.Add(L["Wiederherstellung abgeschlossen."], Severity.Success);
         }
     }
 
@@ -225,7 +225,7 @@ public partial class Backup
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Download fehlgeschlagen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Download fehlgeschlagen: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -237,12 +237,12 @@ public partial class Backup
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Backup-Datei '{entry.FileName}' wirklich unwiderruflich vom Ziel löschen?" },
-            { x => x.ConfirmButtonText, "Löschen" },
+            { x => x.ContentText, L["Backup-Datei '{0}' wirklich unwiderruflich vom Ziel löschen?", entry.FileName] },
+            { x => x.ConfirmButtonText, L["Löschen"] },
             { x => x.ConfirmButtonColor, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Backup-Datei löschen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Backup-Datei löschen"], parameters);
         var result = await dialog.Result;
 
         if (result == null || result.Canceled)
@@ -252,12 +252,12 @@ public partial class Backup
         try
         {
             await BackupService.DeleteBackupFileAsync(entry.BackupTargetId, entry.FileName);
-            Snackbar.Add("Backup-Datei gelöscht.", Severity.Success);
+            Snackbar.Add(L["Backup-Datei gelöscht."], Severity.Success);
             _history = await BackupService.GetHistoryAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Löschen fehlgeschlagen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Löschen fehlgeschlagen: {0}", ex.Message], Severity.Error);
         }
         finally
         {

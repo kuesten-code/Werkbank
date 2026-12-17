@@ -1,25 +1,25 @@
-using System.Globalization;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Faktura.Models;
 
 /// <summary>
-/// Formuliert das Skonto-Angebot einer Rechnung einheitlich für PDF, E-Mail und Oberfläche.
+/// Formuliert das Skonto-Angebot einer Rechnung einheitlich für PDF, E-Mail und Oberfläche – in der Belegsprache des Kunden.
 /// </summary>
 public static class SkontoTerms
 {
-    private static readonly CultureInfo Culture = new("de-DE");
-
     public static string? Describe(Invoice invoice)
     {
         if (invoice.Type == InvoiceType.CreditNote || invoice.SkontoAmount == 0 || !invoice.SkontoDeadline.HasValue)
             return null;
 
-        var skontoAmount = invoice.SkontoAmount.ToString("C2", Culture);
-        var offer = invoice.SkontoType == DiscountType.Percentage
-            ? $"{invoice.SkontoValue!.Value.ToString("0.##", Culture)} % Skonto ({skontoAmount})"
-            : $"{skontoAmount} Skonto";
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
+        var deadline = t.Date(invoice.SkontoDeadline.Value);
+        var skontoAmount = t.Money(invoice.SkontoAmount);
+        var amountDue = t.Money(invoice.AmountDueWithSkonto);
 
-        return $"Bei Zahlung bis zum {invoice.SkontoDeadline.Value:dd.MM.yyyy} gewähren wir {offer}. " +
-               $"Zahlbetrag dann: {invoice.AmountDueWithSkonto.ToString("C2", Culture)}";
+        return invoice.SkontoType == DiscountType.Percentage
+            ? t["Bei Zahlung bis zum {0} gewähren wir {1} % Skonto ({2}). Zahlbetrag dann: {3}",
+                deadline, invoice.SkontoValue!.Value.ToString("0.##", t.Culture), skontoAmount, amountDue]
+            : t["Bei Zahlung bis zum {0} gewähren wir {1} Skonto. Zahlbetrag dann: {2}", deadline, skontoAmount, amountDue];
     }
 }

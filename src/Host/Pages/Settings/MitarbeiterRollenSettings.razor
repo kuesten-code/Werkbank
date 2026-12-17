@@ -6,20 +6,20 @@
 @inject Kuestencode.Werkbank.Host.Data.HostDbContext DbContext
 @inject ISnackbar Snackbar
 
-<PageTitle>Abrechnungsrollen - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Abrechnungsrollen - Küstencode Werkbank"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Abrechnungsrollen</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Abrechnungsrollen"]</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-        Hier können Mitarbeiterrollen für die Projektabrechnung definiert werden.
+        @L["Hier können Mitarbeiterrollen für die Projektabrechnung definiert werden."]
     </MudText>
 
     <MudPaper Class="pa-4">
         <MudTable Items="@_rollen" Dense="true" Hover="true">
             <HeaderContent>
-                <MudTh>Name</MudTh>
-                <MudTh>Reihenfolge</MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh>@L["Name"]</MudTh>
+                <MudTh>@L["Reihenfolge"]</MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
                 <MudTd>
@@ -63,12 +63,12 @@
 
         <MudDivider Class="my-4" />
 
-        <MudText Typo="Typo.h6" Class="mb-2">Neue Rolle</MudText>
+        <MudText Typo="Typo.h6" Class="mb-2">@L["Neue Rolle"]</MudText>
         <MudStack Row="true" Spacing="2" AlignItems="AlignItems.End">
-            <MudTextField @bind-Value="_newName" Label="Name" Variant="Variant.Outlined" Style="flex: 1;" />
-            <MudNumericField @bind-Value="_newSortOrder" Label="Reihenfolge" Variant="Variant.Outlined" Style="width: 120px;" />
+            <MudTextField @bind-Value="_newName" Label="@L["Name"]" Variant="Variant.Outlined" Style="flex: 1;" />
+            <MudNumericField @bind-Value="_newSortOrder" Label="@L["Reihenfolge"]" Variant="Variant.Outlined" Style="width: 120px;" />
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="AddAsync"
-                       Disabled="@string.IsNullOrWhiteSpace(_newName)">Hinzufügen</MudButton>
+                       Disabled="@string.IsNullOrWhiteSpace(_newName)">@L["Hinzufügen"]</MudButton>
         </MudStack>
     </MudPaper>
 </MudContainer>
@@ -112,7 +112,7 @@
         rolle.SortOrder = _editSortOrder;
         await DbContext.SaveChangesAsync();
         _editingId = null;
-        Snackbar.Add("Rolle gespeichert.", Severity.Success);
+        Snackbar.Add(L["Rolle gespeichert."], Severity.Success);
         await LoadAsync();
     }
 
@@ -129,7 +129,7 @@
 
         _newName = "";
         _newSortOrder = 0;
-        Snackbar.Add("Rolle hinzugefügt.", Severity.Success);
+        Snackbar.Add(L["Rolle hinzugefügt."], Severity.Success);
         await LoadAsync();
     }
 
@@ -138,13 +138,13 @@
         var inUse = await DbContext.TeamMembers.AnyAsync(m => m.MitarbeiterRolleId == rolle.Id);
         if (inUse)
         {
-            Snackbar.Add("Diese Rolle wird noch von Mitarbeitern verwendet.", Severity.Warning);
+            Snackbar.Add(L["Diese Rolle wird noch von Mitarbeitern verwendet."], Severity.Warning);
             return;
         }
 
         DbContext.MitarbeiterRollen.Remove(rolle);
         await DbContext.SaveChangesAsync();
-        Snackbar.Add("Rolle gelöscht.", Severity.Success);
+        Snackbar.Add(L["Rolle gelöscht."], Severity.Success);
         await LoadAsync();
     }
 }

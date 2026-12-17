@@ -4,10 +4,10 @@
 <MudDialog>
     <DialogContent>
         <MudStack Spacing="3">
-            <MudText>Wählen Sie eine Rechnung aus, die Sie versenden möchten:</MudText>
+            <MudText>@L["Wählen Sie eine Rechnung aus, die Sie versenden möchten:"]</MudText>
 
             <MudTextField @bind-Value="_searchString"
-                          Label="Suchen"
+                          Label="@L["Suchen"]"
                           Variant="Variant.Outlined"
                           Adornment="Adornment.Start"
                           AdornmentIcon="@Icons.Material.Filled.Search"
@@ -39,13 +39,13 @@
             @if (!FilteredInvoices.Any())
             {
                 <MudAlert Severity="Severity.Info" Dense="true">
-                    Keine Rechnungen gefunden.
+                    @L["Keine Rechnungen gefunden."]
                 </MudAlert>
             }
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel" Variant="Variant.Text">@L["Abbrechen"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -100,11 +100,11 @@
     {
         return status switch
         {
-            InvoiceStatus.Draft => "Entwurf",
-            InvoiceStatus.Sent => "Versendet",
-            InvoiceStatus.Paid => "Beglichen",
-            InvoiceStatus.Overdue => "Überfällig",
-            InvoiceStatus.Cancelled => "Storniert",
+            InvoiceStatus.Draft => L["Entwurf"],
+            InvoiceStatus.Sent => L["Versendet"],
+            InvoiceStatus.Paid => L["Beglichen"],
+            InvoiceStatus.Overdue => L["Überfällig"],
+            InvoiceStatus.Cancelled => L["Storniert"],
             _ => status.ToString()
         };
     }

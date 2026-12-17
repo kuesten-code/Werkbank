@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Host.Models;
 
@@ -9,11 +10,11 @@ public class TeamMember
 {
     public Guid Id { get; set; }
 
-    [Required(ErrorMessage = "Name ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.NameIstErforderlich))]
     [MaxLength(200)]
     public string DisplayName { get; set; } = string.Empty;
 
-    [EmailAddress(ErrorMessage = "Ungültige Email-Adresse")]
+    [EmailAddress(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.UngueltigeEmailAdresse))]
     [MaxLength(200)]
     public string? Email { get; set; }
 
@@ -59,6 +60,12 @@ public class TeamMember
     /// Steht als Claim in jedem ausgestellten Token. Erhöhen macht alle bestehenden Sessions des Nutzers ungültig.
     /// </summary>
     public int SessionVersion { get; set; }
+
+    /// <summary>
+    /// Persönliche Oberflächensprache (Culture-Name); null = Sprache der Installation.
+    /// </summary>
+    [MaxLength(10)]
+    public string? UiLanguage { get; set; }
 
     // TOTP MFA
     public string? TotpSecret { get; set; }

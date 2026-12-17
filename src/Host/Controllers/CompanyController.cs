@@ -78,6 +78,8 @@ public class CompanyController : ControllerBase
         if (request.EmailAccentColor != null) company.EmailAccentColor = request.EmailAccentColor;
         if (request.EmailGreeting != null) company.EmailGreeting = request.EmailGreeting;
         if (request.EmailClosing != null) company.EmailClosing = request.EmailClosing;
+        if (request.EmailGreetingEn != null) company.EmailGreetingEn = request.EmailGreetingEn;
+        if (request.EmailClosingEn != null) company.EmailClosingEn = request.EmailClosingEn;
 
         if (!string.IsNullOrWhiteSpace(request.PdfLayout) &&
             Enum.TryParse<PdfLayout>(request.PdfLayout, out var pdfLayout))
@@ -93,6 +95,12 @@ public class CompanyController : ControllerBase
         if (request.PdfCreditNoteHeaderText != null) company.PdfCreditNoteHeaderText = request.PdfCreditNoteHeaderText;
         if (request.PdfCreditNoteFooterText != null) company.PdfCreditNoteFooterText = request.PdfCreditNoteFooterText;
         if (request.PdfCreditNotePaymentNotice != null) company.PdfCreditNotePaymentNotice = request.PdfCreditNotePaymentNotice;
+        if (request.PdfHeaderTextEn != null) company.PdfHeaderTextEn = request.PdfHeaderTextEn;
+        if (request.PdfFooterTextEn != null) company.PdfFooterTextEn = request.PdfFooterTextEn;
+        if (request.PdfPaymentNoticeEn != null) company.PdfPaymentNoticeEn = request.PdfPaymentNoticeEn;
+        if (request.PdfCreditNoteHeaderTextEn != null) company.PdfCreditNoteHeaderTextEn = request.PdfCreditNoteHeaderTextEn;
+        if (request.PdfCreditNoteFooterTextEn != null) company.PdfCreditNoteFooterTextEn = request.PdfCreditNoteFooterTextEn;
+        if (request.PdfCreditNotePaymentNoticeEn != null) company.PdfCreditNotePaymentNoticeEn = request.PdfCreditNotePaymentNoticeEn;
 
         company.AdditionalBankAccounts = request.AdditionalBankAccounts
             .Select((a, i) => new AdditionalBankAccount
@@ -150,6 +158,8 @@ public class CompanyController : ControllerBase
             EmailAccentColor = company.EmailAccentColor,
             EmailGreeting = company.EmailGreeting,
             EmailClosing = company.EmailClosing,
+            EmailGreetingEn = company.EmailGreetingEn,
+            EmailClosingEn = company.EmailClosingEn,
             PdfLayout = company.PdfLayout.ToString(),
             PdfPrimaryColor = company.PdfPrimaryColor,
             PdfAccentColor = company.PdfAccentColor,
@@ -159,6 +169,12 @@ public class CompanyController : ControllerBase
             PdfCreditNoteHeaderText = company.PdfCreditNoteHeaderText,
             PdfCreditNoteFooterText = company.PdfCreditNoteFooterText,
             PdfCreditNotePaymentNotice = company.PdfCreditNotePaymentNotice,
+            PdfHeaderTextEn = company.PdfHeaderTextEn,
+            PdfFooterTextEn = company.PdfFooterTextEn,
+            PdfPaymentNoticeEn = company.PdfPaymentNoticeEn,
+            PdfCreditNoteHeaderTextEn = company.PdfCreditNoteHeaderTextEn,
+            PdfCreditNoteFooterTextEn = company.PdfCreditNoteFooterTextEn,
+            PdfCreditNotePaymentNoticeEn = company.PdfCreditNotePaymentNoticeEn,
             AdditionalBankAccounts = company.AdditionalBankAccounts
                 .OrderBy(a => a.SortOrder)
                 .Select(a => new AdditionalBankAccountDto

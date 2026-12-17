@@ -3,23 +3,23 @@
         <MudStack Spacing="2">
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="4">
-                    <MudTextField @bind-Value="Einheit.Bezeichnung" Label="Bezeichnung" Variant="Variant.Outlined" Required="true" />
+                    <MudTextField @bind-Value="Einheit.Bezeichnung" Label="@L["Bezeichnung"]" Variant="Variant.Outlined" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="2">
-                    <MudNumericField T="decimal?" @bind-Value="Einheit.Flaeche" Label="Fläche (m²)" Variant="Variant.Outlined" Min="0" />
+                    <MudNumericField T="decimal?" @bind-Value="Einheit.Flaeche" Label="@L["Fläche (m²)"]" Variant="Variant.Outlined" Min="0" />
                 </MudItem>
                 <MudItem xs="12" sm="3">
-                    <MudSelect T="EinheitArt" @bind-Value="Einheit.Art" Label="Art" Variant="Variant.Outlined">
-                        <MudSelectItem T="EinheitArt" Value="EinheitArt.Wohnung">Wohnung</MudSelectItem>
-                        <MudSelectItem T="EinheitArt" Value="EinheitArt.Gewerbe">Gewerbe</MudSelectItem>
+                    <MudSelect T="EinheitArt" @bind-Value="Einheit.Art" Label="@L["Art"]" Variant="Variant.Outlined">
+                        <MudSelectItem T="EinheitArt" Value="EinheitArt.Wohnung">@L["Wohnung"]</MudSelectItem>
+                        <MudSelectItem T="EinheitArt" Value="EinheitArt.Gewerbe">@L["Gewerbe"]</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="3">
-                    <MudSelect T="EinheitStatus" @bind-Value="Einheit.Status" Label="Status" Variant="Variant.Outlined"
+                    <MudSelect T="EinheitStatus" @bind-Value="Einheit.Status" Label="@L["Status"]" Variant="Variant.Outlined"
                                Disabled="@(Einheit.Status == EinheitStatus.Veraeussert)">
                         @foreach (var status in Enum.GetValues<EinheitStatus>().Where(s => s != EinheitStatus.Veraeussert || Einheit.Status == s))
                         {
-                            <MudSelectItem T="EinheitStatus" Value="status">@status.Anzeigename()</MudSelectItem>
+                            <MudSelectItem T="EinheitStatus" Value="status">@L[status.Anzeigename()]</MudSelectItem>
                         }
                     </MudSelect>
                 </MudItem>
@@ -28,7 +28,7 @@
             @if (Einheit.Status == EinheitStatus.Fremdeigentum)
             {
                 <MudAlert Severity="Severity.Info" Dense="true">
-                    Fremdeigentum ist eine reine Markierung: keine Miete, keine Kosten, keine AfA.
+                    @L["Fremdeigentum ist eine reine Markierung: keine Miete, keine Kosten, keine AfA."]
                 </MudAlert>
             }
             else
@@ -36,48 +36,48 @@
                 <MudGrid Spacing="2">
                     <MudItem xs="12" sm="6">
                         <MudNumericField T="decimal" @bind-Value="Einheit.Kaltmiete" Variant="Variant.Outlined" Min="0"
-                                         Label="@(Einheit.IstUstPflichtig ? "Kaltmiete netto (€/Monat)" : "Bruttokaltmiete (€/Monat)")" />
+                                         Label="@(Einheit.IstUstPflichtig ? L["Kaltmiete netto (€/Monat)"] : L["Bruttokaltmiete (€/Monat)"])" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="NK-Vorauszahlung (€/Monat)" Variant="Variant.Outlined" Min="0" />
+                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="@L["NK-Vorauszahlung (€/Monat)"]" Variant="Variant.Outlined" Min="0" />
                     </MudItem>
                     @if (Einheit.Art == EinheitArt.Gewerbe)
                     {
                         <MudItem xs="12" sm="4">
-                            <MudSwitch T="bool" @bind-Value="Einheit.UstOption" Color="Color.Primary" Label="Umsatzsteuer-Option" />
+                            <MudSwitch T="bool" @bind-Value="Einheit.UstOption" Color="Color.Primary" Label="@L["Umsatzsteuer-Option"]" />
                         </MudItem>
                         <MudItem xs="12" sm="4">
-                            <MudNumericField T="decimal" @bind-Value="Einheit.UstSatz" Label="Steuersatz (%)" Variant="Variant.Outlined"
+                            <MudNumericField T="decimal" @bind-Value="Einheit.UstSatz" Label="@L["Steuersatz (%)"]" Variant="Variant.Outlined"
                                              Min="0" Max="100" Disabled="@(!Einheit.UstOption)" />
                         </MudItem>
                         <MudItem xs="12" sm="4">
                             <MudText Typo="Typo.body2" Class="mt-4">
-                                Netto @Einheit.MonatsmieteNetto.ToString("C") · Brutto @Einheit.MonatsmieteBrutto.ToString("C")
+                                @L["Netto {0} · Brutto {1}", Einheit.MonatsmieteNetto.ToString("C"), Einheit.MonatsmieteBrutto.ToString("C")]
                             </MudText>
                         </MudItem>
                     }
                     <MudItem xs="12" sm="6">
-                        <MudTextField @bind-Value="Einheit.Mieter" Label="Mieter" Variant="Variant.Outlined" />
+                        <MudTextField @bind-Value="Einheit.Mieter" Label="@L["Mieter"]" Variant="Variant.Outlined" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudTextField @bind-Value="Einheit.Miteigentumsanteil" Label="Miteigentumsanteil" Variant="Variant.Outlined"
-                                      HelperText="z. B. 125/1000, sobald die Teilungserklärung vorliegt" />
+                        <MudTextField @bind-Value="Einheit.Miteigentumsanteil" Label="@L["Miteigentumsanteil"]" Variant="Variant.Outlined"
+                                      HelperText="@L["z. B. 125/1000, sobald die Teilungserklärung vorliegt"]" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <DatumFeld Label="Vertragsbeginn" @bind-Value="Einheit.VertragsBeginn" />
+                        <DatumFeld Label="@L["Vertragsbeginn"]" @bind-Value="Einheit.VertragsBeginn" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <DatumFeld Label="Vertragsende" @bind-Value="Einheit.VertragsEnde" />
+                        <DatumFeld Label="@L["Vertragsende"]" @bind-Value="Einheit.VertragsEnde" />
                     </MudItem>
                 </MudGrid>
                 <AnschaffungFelder Objekt="Einheit" />
             }
-            <MudTextField @bind-Value="Einheit.Notizen" Label="Notizen" Variant="Variant.Outlined" Lines="2" />
+            <MudTextField @bind-Value="Einheit.Notizen" Label="@L["Notizen"]" Variant="Variant.Outlined" Lines="2" />
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
-        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="() => Dialog.Close(DialogResult.Ok(Einheit))">Speichern</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="() => Dialog.Close(DialogResult.Ok(Einheit))">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

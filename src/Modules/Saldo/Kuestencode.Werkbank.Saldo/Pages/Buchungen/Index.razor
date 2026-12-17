@@ -1,13 +1,13 @@
 @page "/buchungen"
 
-<PageTitle>Saldo - Buchungen</PageTitle>
+<PageTitle>@L["Saldo - Buchungen"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
-        <MudText Typo="Typo.h4">Buchungen</MudText>
+        <MudText Typo="Typo.h4">@L["Buchungen"]</MudText>
         <MudText Typo="Typo.caption" Color="Color.Secondary">
-            Zahlungsdatum maßgeblich (Zufluss-/Abflussprinzip)
+            @L["Zahlungsdatum maßgeblich (Zufluss-/Abflussprinzip)"]
         </MudText>
     </MudStack>
 
@@ -15,11 +15,11 @@
     <MudPaper Class="pa-4 mb-4" Elevation="1">
         <MudGrid>
             <MudItem xs="12" sm="4">
-                <MudDatePicker Label="Von" @bind-Date="_vonDate" DateFormat="dd.MM.yyyy"
+                <MudDatePicker Label="@L["Von"]" @bind-Date="_vonDate" DateFormat="dd.MM.yyyy"
                                Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" sm="4">
-                <MudDatePicker Label="Bis" @bind-Date="_bisDate" DateFormat="dd.MM.yyyy"
+                <MudDatePicker Label="@L["Bis"]" @bind-Date="_bisDate" DateFormat="dd.MM.yyyy"
                                Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" sm="4" Style="display:flex; align-items:center;">
@@ -27,29 +27,29 @@
                            StartIcon="@Icons.Material.Filled.Refresh"
                            Style="height:56px;"
                            OnClick="LoadAsync" Disabled="@_loading">
-                    Laden
+                    @L["Laden"]
                 </MudButton>
             </MudItem>
         </MudGrid>
 
         <MudStack Row="true" Class="mt-3" Spacing="2" Wrap="Wrap.Wrap">
             <MudTextField Value="_suchtext" ValueChanged="OnSuchtextChanged"
-                          Label="Suche (Belegnummer, Beschreibung)"
+                          Label="@L["Suche (Belegnummer, Beschreibung)"]"
                           Variant="Variant.Outlined" Margin="Margin.Dense"
                           Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                           Clearable="true" Style="min-width: 260px;" T="string" />
 
             <MudSelect Value="_typFilter" ValueChanged="OnTypFilterChanged"
-                       T="string" Label="Typ" Variant="Variant.Outlined"
+                       T="string" Label="@L["Typ"]" Variant="Variant.Outlined" ToStringFunc="@(typ => L[typ ?? string.Empty].Value)"
                        Dense="true" Style="max-width: 160px;" Clearable="true">
-                <MudSelectItem T="string" Value="@("Einnahme")">Einnahmen</MudSelectItem>
-                <MudSelectItem T="string" Value="@("Ausgabe")">Ausgaben</MudSelectItem>
+                <MudSelectItem T="string" Value="@("Einnahme")">@L["Einnahmen"]</MudSelectItem>
+                <MudSelectItem T="string" Value="@("Ausgabe")">@L["Ausgaben"]</MudSelectItem>
             </MudSelect>
 
             @if (_kategorien.Count > 0)
             {
                 <MudSelect Value="_kategorieFilter" ValueChanged="OnKategorieFilterChanged"
-                           T="string" Label="Kategorie"
+                           T="string" Label="@L["Kategorie"]"
                            Variant="Variant.Outlined" Dense="true" Style="max-width: 200px;"
                            Clearable="true">
                     @foreach (var kat in _kategorien)
@@ -64,7 +64,7 @@
             <MudButton Variant="Variant.Outlined" Color="Color.Default"
                        StartIcon="@Icons.Material.Filled.Download"
                        OnClick="ExportCsvAsync" Disabled="@(_gefiltert.Count == 0)">
-                Als CSV exportieren
+                @L["Als CSV exportieren"]
             </MudButton>
         </MudStack>
     </MudPaper>
@@ -77,7 +77,7 @@
     @* Tabelle *@
     <MudTable @ref="_table" Items="@_gefiltert" Dense="true" Hover="true" Elevation="1"
               Loading="@_loading" LoadingProgressColor="Color.Primary"
-              RowsPerPage="25" SortLabel="Sortieren" AllowUnsorted="false"
+              RowsPerPage="25" SortLabel="@L["Sortieren"]" AllowUnsorted="false"
               OnRowClick="OnRowClick" RowClass="cursor-pointer"
               T="BuchungDto">
         <HeaderContent>
@@ -85,42 +85,42 @@
                 <MudTableSortLabel InitialDirection="@_sort.InitialDirectionFor("date", SortDirection.Descending)"
                                    SortDirectionChanged="@(d => _sort.Update("date", d))"
                                    SortBy="new Func<BuchungDto, object>(b => b.ZahlungsDatum)">
-                    Datum
+                    @L["Datum"]
                 </MudTableSortLabel>
             </MudTh>
             <MudTh>
                 <MudTableSortLabel InitialDirection="@_sort.InitialDirectionFor("beleg")"
                                    SortDirectionChanged="@(d => _sort.Update("beleg", d))"
                                    SortBy="new Func<BuchungDto, object>(b => b.QuelleId)">
-                    Beleg
+                    @L["Beleg"]
                 </MudTableSortLabel>
             </MudTh>
             <MudTh>
                 <MudTableSortLabel InitialDirection="@_sort.InitialDirectionFor("beschreibung")"
                                    SortDirectionChanged="@(d => _sort.Update("beschreibung", d))"
                                    SortBy="new Func<BuchungDto, object>(b => b.Beschreibung)">
-                    Beschreibung
+                    @L["Beschreibung"]
                 </MudTableSortLabel>
             </MudTh>
-            <MudTh>Kategorie</MudTh>
-            <MudTh>Konto</MudTh>
+            <MudTh>@L["Kategorie"]</MudTh>
+            <MudTh>@L["Konto"]</MudTh>
             <MudTh Style="text-align:right; color: #4caf50;">
                 <MudTableSortLabel InitialDirection="@_sort.InitialDirectionFor("einnahme")"
                                    SortDirectionChanged="@(d => _sort.Update("einnahme", d))"
                                    SortBy="new Func<BuchungDto, object>(b => b.Typ == BuchungsTyp.Einnahme ? b.Brutto : 0m)">
-                    Einnahme
+                    @L["Einnahme"]
                 </MudTableSortLabel>
             </MudTh>
             <MudTh Style="text-align:right; color: #f44336;">
                 <MudTableSortLabel InitialDirection="@_sort.InitialDirectionFor("ausgabe")"
                                    SortDirectionChanged="@(d => _sort.Update("ausgabe", d))"
                                    SortBy="new Func<BuchungDto, object>(b => b.Typ == BuchungsTyp.Ausgabe ? b.Brutto : 0m)">
-                    Ausgabe
+                    @L["Ausgabe"]
                 </MudTableSortLabel>
             </MudTh>
         </HeaderContent>
         <RowTemplate>
-            <MudTd DataLabel="Datum">
+            <MudTd DataLabel="@L["Datum"]">
                 <MudText Typo="Typo.body2">@context.ZahlungsDatum.ToString("dd.MM.yyyy")</MudText>
                 @if (context.BelegDatum != context.ZahlungsDatum)
                 {
@@ -129,7 +129,7 @@
                     </MudText>
                 }
             </MudTd>
-            <MudTd DataLabel="Beleg">
+            <MudTd DataLabel="@L["Beleg"]">
                 <MudStack Spacing="0">
                     <MudText Typo="Typo.body2">@context.QuelleId</MudText>
                     <MudChip T="string" Size="Size.Small" Variant="Variant.Text"
@@ -139,14 +139,14 @@
                     </MudChip>
                 </MudStack>
             </MudTd>
-            <MudTd DataLabel="Beschreibung">
+            <MudTd DataLabel="@L["Beschreibung"]">
                 <MudText Typo="Typo.body2"
                          Style="max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
                          title="@context.Beschreibung">
                     @context.Beschreibung
                 </MudText>
             </MudTd>
-            <MudTd DataLabel="Kategorie">
+            <MudTd DataLabel="@L["Kategorie"]">
                 @if (!string.IsNullOrEmpty(context.Kategorie))
                 {
                     <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Default">
@@ -158,7 +158,7 @@
                     <MudText Typo="Typo.caption" Color="Color.Secondary">&#8211;</MudText>
                 }
             </MudTd>
-            <MudTd DataLabel="Konto">
+            <MudTd DataLabel="@L["Konto"]">
                 <MudText Typo="Typo.body2">@context.KontoNummer</MudText>
                 <MudText Typo="Typo.caption" Color="Color.Secondary"
                          Style="max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
@@ -166,14 +166,14 @@
                     @context.KontoBezeichnung
                 </MudText>
             </MudTd>
-            <MudTd DataLabel="Einnahme" Style="text-align:right;">
+            <MudTd DataLabel="@L["Einnahme"]" Style="text-align:right;">
                 @if (context.Typ == BuchungsTyp.Einnahme)
                 {
                     <MudText Typo="Typo.body2" Color="Color.Success">
                         @context.Brutto.ToString("N2") &#8364;
                     </MudText>
                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                        @context.Netto.ToString("N2") Netto
+                        @L["{0} Netto", context.Netto.ToString("N2")]
                     </MudText>
                 }
                 else
@@ -181,14 +181,14 @@
                     <MudText Typo="Typo.caption" Color="Color.Secondary">&#8211;</MudText>
                 }
             </MudTd>
-            <MudTd DataLabel="Ausgabe" Style="text-align:right;">
+            <MudTd DataLabel="@L["Ausgabe"]" Style="text-align:right;">
                 @if (context.Typ == BuchungsTyp.Ausgabe)
                 {
                     <MudText Typo="Typo.body2" Color="Color.Error">
                         @context.Brutto.ToString("N2") &#8364;
                     </MudText>
                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                        @context.Netto.ToString("N2") Netto
+                        @L["{0} Netto", context.Netto.ToString("N2")]
                     </MudText>
                 }
                 else
@@ -200,7 +200,7 @@
         <NoRecordsContent>
             @if (!_loading)
             {
-                <MudText>Keine Buchungen für den gewählten Zeitraum und Filter.</MudText>
+                <MudText>@L["Keine Buchungen für den gewählten Zeitraum und Filter."]</MudText>
             }
         </NoRecordsContent>
         <PagerContent>
@@ -217,7 +217,7 @@
         <MudPaper Elevation="1" Class="mt-2" Style="padding: 12px 52px;">
             <MudStack Row="true" Justify="Justify.FlexEnd" AlignItems="AlignItems.Center" Spacing="6">
                 <MudText Typo="Typo.body2" Style="font-weight:600;">
-                    Summe (@_gefiltert.Count Buchungen):
+                    @L["Summe ({0} Buchungen):", _gefiltert.Count]
                 </MudText>
                 <MudText Typo="Typo.body2" Style="font-weight:600; color:#4caf50; min-width:110px; text-align:right;">
                     @sumEinnahmen.ToString("N2") &#8364;
@@ -228,7 +228,7 @@
             </MudStack>
             <MudDivider Class="my-2" />
             <MudStack Row="true" Justify="Justify.FlexEnd" AlignItems="AlignItems.Center" Spacing="6">
-                <MudText Typo="Typo.body2" Style="font-weight:600;">Saldo (Netto):</MudText>
+                <MudText Typo="Typo.body2" Style="font-weight:600;">@L["Saldo (Netto):"]</MudText>
                 <MudText Typo="Typo.body2" Style="@(GetSaldoStyle(saldo) + " min-width:230px; text-align:right;")">
                     @saldo.ToString("N2") &#8364;
                 </MudText>

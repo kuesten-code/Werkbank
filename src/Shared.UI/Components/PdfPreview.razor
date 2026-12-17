@@ -65,12 +65,12 @@
             }
             else
             {
-                _error = "Keine PDF-Generierungsfunktion angegeben.";
+                _error = L["Keine PDF-Generierungsfunktion angegeben."];
             }
         }
         catch (Exception ex)
         {
-            _error = $"Fehler beim Generieren der Vorschau: {ex.Message}";
+            _error = L["Fehler beim Generieren der Vorschau: {0}", ex.Message];
         }
         finally
         {

@@ -46,6 +46,7 @@ public static class HostModule
         services.AddScoped<IWerkbankSettingsService, WerkbankSettingsService>();
         services.AddScoped<INumberFormatSettingsService, NumberFormatSettingsService>();
         services.AddScoped<ISetupService, SetupService>();
+        services.AddScoped<Services.Localization.IUiLanguageService, Services.Localization.UiLanguageService>();
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
         services.AddSingleton<ISessionValidator, SessionValidator>();
         services.AddScoped<IMobileTokenService, MobileTokenService>();

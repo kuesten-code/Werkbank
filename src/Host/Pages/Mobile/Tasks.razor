@@ -6,7 +6,7 @@
 @inject Kuestencode.Werkbank.Host.Services.IMobileTokenService MobileTokenService
 @inject Kuestencode.Werkbank.Host.Services.IMobileRapportService MobileRapportService
 
-<PageTitle>Aufgaben - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Aufgaben - Küstencode Werkbank"]</PageTitle>
 
 <link rel="stylesheet" href="/css/mobile.css" />
 
@@ -14,10 +14,10 @@
 {
     <div class="mobile-error">
         <MudIcon Icon="@Icons.Material.Filled.Lock" Style="font-size: 4rem;" Color="Color.Warning" />
-        <h2>Nicht angemeldet</h2>
-        <p>Bitte melde dich zuerst an.</p>
+        <h2>@L["Nicht angemeldet"]</h2>
+        <p>@L["Bitte melde dich zuerst an."]</p>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="@($"/m/{Token}")" Class="mt-3">
-            Zur Anmeldung
+            @L["Zur Anmeldung"]
         </MudButton>
     </div>
 }
@@ -26,7 +26,7 @@ else
     <div class="mobile-rapport">
         <MudPaper Class="pa-3 mb-4">
             <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
-                <MudText Typo="Typo.h6">Meine Aufgaben</MudText>
+                <MudText Typo="Typo.h6">@L["Meine Aufgaben"]</MudText>
                 <MudIconButton Icon="@Icons.Material.Filled.Refresh"
                                Color="Color.Primary"
                                Disabled="_isLoading"
@@ -34,8 +34,8 @@ else
             </MudStack>
 
             <MudStack Row="true" Spacing="1" Class="mt-2">
-                <MudButton Variant="Variant.Outlined" Color="Color.Default" Href="@($"/m/{Token}/rapport")">Zeiten</MudButton>
-                <MudButton Variant="Variant.Filled" Color="Color.Primary">Aufgaben</MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Default" Href="@($"/m/{Token}/rapport")">@L["Zeiten"]</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary">@L["Aufgaben"]</MudButton>
             </MudStack>
         </MudPaper>
 
@@ -50,13 +50,13 @@ else
             <MudSwitch @bind-Value="_includeCompleted"
                        @bind-Value:after="OnIncludeCompletedChanged"
                        Color="Color.Primary"
-                       Label="Erledigte anzeigen" />
+                       Label="@L["Erledigte anzeigen"]" />
             @if (!_isLoading)
             {
                 var openCount = _tasks.Count(t => !IsCompleted(t));
                 var completedCount = _tasks.Count(t => IsCompleted(t));
                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                    Offen: @openCount | Erledigt: @completedCount
+                    @L["Offen: {0} | Erledigt: {1}", openCount, completedCount]
                 </MudText>
             }
         </MudPaper>
@@ -72,7 +72,7 @@ else
             {
                 <div style="text-align: center; padding: 2rem; color: var(--mud-palette-text-secondary);">
                     <MudIcon Icon="@Icons.Material.Filled.AssignmentTurnedIn" Style="font-size: 2.5rem; opacity: 0.5; margin-bottom: 0.5rem;" />
-                    <MudText>Keine zugewiesenen Aufgaben</MudText>
+                    <MudText>@L["Keine zugewiesenen Aufgaben"]</MudText>
                 </div>
             }
             else
@@ -86,7 +86,7 @@ else
                                 <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
                                     <MudText Typo="Typo.body1" Style="font-weight: 600;">@task.Title</MudText>
                                     <MudChip T="string" Size="Size.Small" Color="@(completed ? Color.Success : Color.Warning)">
-                                        @(completed ? "Erledigt" : "Offen")
+                                        @(completed ? L["Erledigt"] : L["Offen"])
                                     </MudChip>
                                 </MudStack>
 
@@ -97,21 +97,21 @@ else
                                 @if (!string.IsNullOrWhiteSpace(task.CustomerName))
                                 {
                                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                        Kunde: @task.CustomerName
+                                        @L["Kunde: {0}", task.CustomerName]
                                     </MudText>
                                 }
 
                                 @if (!string.IsNullOrWhiteSpace(FormatProjectAddress(task)))
                                 {
                                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                        Adresse: @FormatProjectAddress(task)
+                                        @L["Adresse: {0}", FormatProjectAddress(task)]
                                     </MudText>
                                 }
 
                                 @if (task.TargetDate.HasValue)
                                 {
                                     <MudText Typo="Typo.caption" Color="@(IsOverdue(task) ? Color.Error : Color.Secondary)">
-                                        Zieltermin: @task.TargetDate.Value.ToString("dd.MM.yyyy")
+                                        @L["Zieltermin: {0}", task.TargetDate.Value.ToString("dd.MM.yyyy")]
                                     </MudText>
                                 }
 
@@ -128,7 +128,7 @@ else
                                                    Color="Color.Success"
                                                    Disabled="_isUpdatingTaskId == task.Id"
                                                    OnClick="@(() => ToggleTaskStatusAsync(task, true))">
-                                            Erledigen
+                                            @L["Erledigen"]
                                         </MudButton>
                                     }
                                     else
@@ -138,7 +138,7 @@ else
                                                    Color="Color.Primary"
                                                    Disabled="_isUpdatingTaskId == task.Id"
                                                    OnClick="@(() => ToggleTaskStatusAsync(task, false))">
-                                            Wieder öffnen
+                                            @L["Wieder öffnen"]
                                         </MudButton>
                                     }
                                 </MudStack>
@@ -177,7 +177,7 @@ else
         }
         catch (Exception ex)
         {
-            ShowMessage($"Fehler: {ex.Message}", "error");
+            ShowMessage(L["Fehler: {0}", ex.Message], "error");
         }
         finally
         {
@@ -200,7 +200,7 @@ else
         catch (Exception ex)
         {
             _tasks = new List<MobileTaskDto>();
-            ShowMessage($"Fehler beim Laden: {ex.Message}", "error");
+            ShowMessage(L["Fehler beim Laden: {0}", ex.Message], "error");
         }
         finally
         {
@@ -225,11 +225,11 @@ else
                 _tasks.RemoveAll(t => t.Id == updated.Id);
             }
 
-            ShowMessage(completed ? "Aufgabe als erledigt markiert" : "Aufgabe wieder geöffnet", "success");
+            ShowMessage(completed ? L["Aufgabe als erledigt markiert"] : L["Aufgabe wieder geöffnet"], "success");
         }
         catch (Exception ex)
         {
-            ShowMessage($"Fehler: {ex.Message}", "error");
+            ShowMessage(L["Fehler: {0}", ex.Message], "error");
         }
         finally
         {

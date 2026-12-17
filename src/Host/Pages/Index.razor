@@ -2,9 +2,9 @@
 @attribute [Authorize]
 @using Kuestencode.Werkbank.Host.Services.Docker
 
-<PageTitle>Übersicht - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Übersicht - Küstencode Werkbank"]</PageTitle>
 
-<MudText Typo="Typo.h4" GutterBottom="true">Küstencode Werkbank</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@L["Küstencode Werkbank"]</MudText>
 
 @if (_isAdmin && _backupStatus is { IsOverdue: true } status)
 {
@@ -12,8 +12,8 @@
         <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Wrap="Wrap.Wrap" Spacing="2">
             <MudText>
                 @(_latestSuccessfulBackup != null
-                    ? $"Letztes erfolgreiches Backup vor {status.DaysSinceLastBackup} Tagen."
-                    : "Noch kein erfolgreiches Backup vorhanden.")
+                    ? L["Letztes erfolgreiches Backup vor {0} Tagen.", status.DaysSinceLastBackup]
+                    : L["Noch kein erfolgreiches Backup vorhanden."])
             </MudText>
             <MudStack Row="true" Spacing="2">
                 @if (_latestSuccessfulBackup != null)
@@ -22,11 +22,11 @@
                                StartIcon="@Icons.Material.Filled.Download"
                                Disabled="@_downloadingBackup"
                                OnClick="DownloadLatestBackupAsync">
-                        Backup herunterladen
+                        @L["Backup herunterladen"]
                     </MudButton>
                 }
                 <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Inherit" Href="/settings/backup">
-                    Backup-Einstellungen
+                    @L["Backup-Einstellungen"]
                 </MudButton>
             </MudStack>
         </MudStack>
@@ -39,12 +39,12 @@
             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
                 <MudIcon Icon="@Icons.Material.Filled.People" Size="Size.Large" Color="Color.Primary" />
                 <MudStack Spacing="0">
-                    <MudText Typo="Typo.h6">Kunden</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">Kundenstammdaten verwalten</MudText>
+                    <MudText Typo="Typo.h6">@L["Kunden"]</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Kundenstammdaten verwalten"]</MudText>
                 </MudStack>
             </MudStack>
             <MudButton Href="/customers" Variant="Variant.Text" Color="Color.Primary" Class="mt-3">
-                Zur Kundenverwaltung
+                @L["Zur Kundenverwaltung"]
             </MudButton>
         </MudPaper>
     </MudItem>
@@ -54,18 +54,18 @@
             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
                 <MudIcon Icon="@Icons.Material.Filled.Business" Size="Size.Large" Color="Color.Primary" />
                 <MudStack Spacing="0">
-                    <MudText Typo="Typo.h6">Firmendaten</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">Ihre Unternehmensdaten pflegen</MudText>
+                    <MudText Typo="Typo.h6">@L["Firmendaten"]</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Ihre Unternehmensdaten pflegen"]</MudText>
                 </MudStack>
             </MudStack>
             <MudButton Href="/settings/company" Variant="Variant.Text" Color="Color.Primary" Class="mt-3">
-                Zu den Firmendaten
+                @L["Zu den Firmendaten"]
             </MudButton>
         </MudPaper>
     </MudItem>
 </MudGrid>
 
-<MudText Typo="Typo.h5" Class="mt-6 mb-3">Systemstatus</MudText>
+<MudText Typo="Typo.h5" Class="mt-6 mb-3">@L["Systemstatus"]</MudText>
 
 <MudPaper Class="pa-4 mb-4" Elevation="1">
     @if (_loadingStatus)
@@ -77,7 +77,7 @@
         <MudGrid Spacing="4">
             @* Config checks *@
             <MudItem xs="12" md="6">
-                <MudText Typo="Typo.subtitle2" Color="Color.Secondary" Class="mb-2">Konfiguration</MudText>
+                <MudText Typo="Typo.subtitle2" Color="Color.Secondary" Class="mb-2">@L["Konfiguration"]</MudText>
                 <MudStack Spacing="2">
                     @foreach (var item in _configItems)
                     {
@@ -103,7 +103,7 @@
             @if (_moduleStatus.Count > 0)
             {
                 <MudItem xs="12" md="6">
-                    <MudText Typo="Typo.subtitle2" Color="Color.Secondary" Class="mb-2">Module</MudText>
+                    <MudText Typo="Typo.subtitle2" Color="Color.Secondary" Class="mb-2">@L["Module"]</MudText>
                     <MudStack Spacing="2">
                         @foreach (var (name, state) in _moduleStatus)
                         {
@@ -119,11 +119,11 @@
                                 <MudText Typo="Typo.body2">@name</MudText>
                                 @if (state == ModuleDisplayState.ManuallyStopped)
                                 {
-                                    <MudText Typo="Typo.caption" Color="Color.Warning">Manuell gestoppt</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Warning">@L["Manuell gestoppt"]</MudText>
                                 }
                                 else if (state == ModuleDisplayState.Offline)
                                 {
-                                    <MudText Typo="Typo.caption" Color="Color.Error">Nicht erreichbar</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Error">@L["Nicht erreichbar"]</MudText>
                                 }
                             </MudStack>
                         }
@@ -134,12 +134,12 @@
     }
 </MudPaper>
 
-<MudText Typo="Typo.h5" Class="mt-2 mb-3">Module</MudText>
+<MudText Typo="Typo.h5" Class="mt-2 mb-3">@L["Module"]</MudText>
 
 @if (!_modules.Any())
 {
     <MudAlert Severity="Severity.Info" Class="mb-4">
-        Module werden hier angezeigt, sobald sie registriert sind.
+        @L["Module werden hier angezeigt, sobald sie registriert sind."]
     </MudAlert>
 }
 else

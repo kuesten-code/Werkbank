@@ -47,7 +47,7 @@ public class HostNavigationService : IHostNavigationService
             },
             new NavItemDto
             {
-                Label = "Mitarbeiter",
+                Label = "Mitarbeiter (Mehrzahl)",
                 Href = "/team-members",
                 Icon = "",
                 Type = NavItemType.Link,

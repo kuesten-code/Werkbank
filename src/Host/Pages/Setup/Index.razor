@@ -5,7 +5,7 @@
 @inject ISetupService SetupService
 @inject NavigationManager NavigationManager
 
-<PageTitle>Setup - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Setup - Küstencode Werkbank"]</PageTitle>
 
 <link rel="stylesheet" href="/css/setup.css" />
 
@@ -15,9 +15,9 @@
         {
             <MudStack Spacing="3" AlignItems="AlignItems.Center">
                 <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Size="Size.Large" Style="font-size: 4rem;" />
-                <MudText Typo="Typo.h4">Setup bereits abgeschlossen</MudText>
-                <MudText Typo="Typo.body1">Die Werkbank ist bereits eingerichtet.</MudText>
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/">Zur Startseite</MudButton>
+                <MudText Typo="Typo.h4">@L["Setup bereits abgeschlossen"]</MudText>
+                <MudText Typo="Typo.body1">@L["Die Werkbank ist bereits eingerichtet."]</MudText>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/">@L["Zur Startseite"]</MudButton>
             </MudStack>
         }
         else
@@ -25,13 +25,13 @@
             <MudStack Spacing="4">
                 <!-- Logo -->
                 <div class="text-center">
-                    <MudText Typo="Typo.h4" Color="Color.Primary">Küstencode Werkbank</MudText>
+                    <MudText Typo="Typo.h4" Color="Color.Primary">@L["Küstencode Werkbank"]</MudText>
                 </div>
 
                 <!-- Progress Indicator -->
                 <MudPaper Elevation="0" Class="pa-3 mb-4">
                     <MudText Typo="Typo.body2" Align="Align.Center" Class="mb-2">
-                        Schritt @(_currentStep + 1) von @_stepTitles.Length: @_stepTitles[_currentStep]
+                        @L["Schritt {0} von {1}: {2}", _currentStep + 1, _stepTitles.Length, _stepTitles[_currentStep]]
                     </MudText>
                     <MudProgressLinear Color="Color.Primary" Size="Size.Large"
                                        Value="@((_currentStep + 1) * 100.0 / _stepTitles.Length)" />
@@ -40,21 +40,25 @@
                 <!-- Step Content -->
                 @if (_currentStep == 0)
                 {
-                    <Welcome OnNext="NextStep" />
+                    <LanguageSetup OnNext="NextStep" />
                 }
                 else if (_currentStep == 1)
                 {
-                    <AdminSetup Data="SetupData" OnNext="NextStep" OnBack="PrevStep" />
+                    <Welcome OnNext="NextStep" />
                 }
                 else if (_currentStep == 2)
                 {
-                    <UrlSetup Data="SetupData" OnNext="NextStep" OnBack="PrevStep" />
+                    <AdminSetup Data="SetupData" OnNext="NextStep" OnBack="PrevStep" />
                 }
                 else if (_currentStep == 3)
                 {
-                    <AuthSetup Data="SetupData" OnNext="NextStep" OnBack="PrevStep" />
+                    <UrlSetup Data="SetupData" OnNext="NextStep" OnBack="PrevStep" />
                 }
                 else if (_currentStep == 4)
+                {
+                    <AuthSetup Data="SetupData" OnNext="NextStep" OnBack="PrevStep" />
+                }
+                else if (_currentStep == 5)
                 {
                     <Complete Data="SetupData" OnFinish="FinishSetup" OnBack="PrevStep" />
                 }
@@ -67,11 +71,16 @@
     private SetupData SetupData { get; set; } = new();
     private bool _setupAlreadyCompleted;
     private int _currentStep = 0;
-    private readonly string[] _stepTitles = { "Willkommen", "Administrator", "URL", "Authentifizierung", "Fertig" };
+    private string[] _stepTitles => [L["Sprache"], L["Willkommen"], L["Administrator"], "URL", L["Authentifizierung"], L["Fertig"]];
+
+    // Nach dem Sprachwechsel lädt die Seite neu und setzt beim Willkommensschritt fort
+    [SupplyParameterFromQuery]
+    public bool LanguageChosen { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
         _setupAlreadyCompleted = !await SetupService.IsSetupRequiredAsync();
+        _currentStep = LanguageChosen ? 1 : 0;
     }
 
     private void NextStep()
@@ -89,6 +98,8 @@
 
     private async Task FinishSetup()
     {
+        // Die im ersten Schritt gewählte Sprache ist die aktuelle; sie wird zur Sprache der Installation
+        SetupData.UiLanguage = System.Globalization.CultureInfo.CurrentUICulture.Name;
         await SetupService.CompleteSetupAsync(SetupData);
 
         if (SetupData.AuthEnabled)

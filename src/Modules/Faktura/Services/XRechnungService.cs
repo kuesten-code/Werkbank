@@ -1,4 +1,5 @@
 using Kuestencode.Core.Interfaces;
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using System.Globalization;
@@ -192,6 +193,7 @@ public class XRechnungService : IXRechnungService
 
     private XDocument BuildXRechnungXml(Invoice invoice, Company company)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         var culture = CultureInfo.InvariantCulture;
 
         var doc = new XDocument(
@@ -225,12 +227,12 @@ public class XRechnungService : IXRechnungService
 
                     company.IsKleinunternehmer
                         ? new XElement(Ram + "IncludedNote",
-                            new XElement(Ram + "Content", "Kleinunternehmerregelung nach § 19 UStG")
+                            new XElement(Ram + "Content", t["Kleinunternehmerregelung nach § 19 UStG"])
                         )
                         : invoice.IsReverseCharge
                             ? new XElement(Ram + "IncludedNote",
                                 new XElement(Ram + "Content",
-                                    "Steuerschuldnerschaft des Leistungsempfängers gemäß § 13b UStG")
+                                    t["Steuerschuldnerschaft des Leistungsempfängers gemäß § 13b UStG"])
                             )
                             : null
                 ),
@@ -361,8 +363,8 @@ public class XRechnungService : IXRechnungService
         {
             return invoice.GrantedSkonto == 0
                 ? null
-                : $"Abzüglich bereits gewährtem Skonto von {Math.Abs(invoice.GrantedSkonto).ToString("F2", culture)} EUR, " +
-                  $"zu erstatten: {Math.Abs(invoice.DocumentAmount).ToString("F2", culture)} EUR\n";
+                : DocumentLocalizer.For(invoice.DocumentLanguage)["Abzüglich bereits gewährtem Skonto von {0} EUR, zu erstatten: {1} EUR",
+                      Math.Abs(invoice.GrantedSkonto).ToString("F2", culture), Math.Abs(invoice.DocumentAmount).ToString("F2", culture)] + "\n";
         }
 
         if (invoice.SkontoAmount == 0 || !invoice.SkontoDays.HasValue)

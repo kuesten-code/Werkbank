@@ -8,7 +8,7 @@
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 
-<PageTitle>Einstellungen | E-Mail-Design - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | E-Mail-Design - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
@@ -25,15 +25,17 @@
                                      Loading="@_loading"
                                      Saving="@_saving"
                                      SettingsChanged="@OnSettingsChanged"
+                                     Language="@_language"
+                                     LanguageChanged="@OnLanguageChanged"
                                      OnSave="@HandleSubmit"
                                      OnReset="@ResetToDefaults" />
             </MudItem>
             <MudItem xs="12" md="6">
                 <MudPaper Elevation="2" Class="pa-4">
-                    <MudText Typo="Typo.h5" GutterBottom="true">Vorschau</MudText>
+                    <MudText Typo="Typo.h5" GutterBottom="true">@L["Vorschau"]</MudText>
                     @if (_previewTabs.Count == 0)
                     {
-                        <MudAlert Severity="Severity.Info">Keine Module mit E-Mail-Vorschau aktiv.</MudAlert>
+                        <MudAlert Severity="Severity.Info">@L["Keine Module mit E-Mail-Vorschau aktiv."]</MudAlert>
                     }
                     else
                     {

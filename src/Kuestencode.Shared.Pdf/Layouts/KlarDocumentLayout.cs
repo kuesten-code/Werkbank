@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Shared.Pdf.Core;
 using Kuestencode.Shared.Pdf.Styling;
@@ -12,6 +13,8 @@ namespace Kuestencode.Shared.Pdf.Layouts;
 public abstract class KlarDocumentLayout : BaseDocumentLayout
 {
     protected abstract PdfDocumentContext Context { get; }
+
+    protected override DocumentLocalizer DocumentText => DocumentLocalizer.For(Context.Customer.DocumentLanguage);
     protected abstract PdfDocumentInfo Metadata { get; }
     protected abstract DocumentTexts Texts { get; }
     protected abstract IEnumerable<DocumentLineItem> LineItems { get; }
@@ -88,31 +91,31 @@ public abstract class KlarDocumentLayout : BaseDocumentLayout
                         .Bold()
                         .FontColor(primaryColor);
 
-                    rightColumn.Item().PaddingTop(5).Text($"Datum: {Metadata.DocumentDate:dd.MM.yyyy}")
+                    rightColumn.Item().PaddingTop(5).Text(DocumentText["Datum: {0}", DocumentText.Date(Metadata.DocumentDate)])
                         .FontSize(PdfFonts.Body);
 
-                    rightColumn.Item().Text($"Kundennr.: {Metadata.CustomerNumber}")
+                    rightColumn.Item().Text(DocumentText["Kundennr.: {0}", Metadata.CustomerNumber])
                         .FontSize(PdfFonts.Body);
 
                     if (Metadata.DueDate.HasValue)
                     {
-                        rightColumn.Item().Text($"{Metadata.DueDateLabel} {Metadata.DueDate.Value:dd.MM.yyyy}")
+                        rightColumn.Item().Text($"{Metadata.DueDateLabel} {DocumentText.Date(Metadata.DueDate.Value)}")
                             .FontSize(PdfFonts.Body)
                             .Bold();
                     }
 
                     if (Metadata.ServicePeriodStart.HasValue && Metadata.ServicePeriodEnd.HasValue)
                     {
-                        rightColumn.Item().PaddingTop(3).Text("Leistungszeitraum:")
+                        rightColumn.Item().PaddingTop(3).Text(DocumentText["Leistungszeitraum:"])
                             .FontSize(PdfFonts.Small)
                             .FontColor(PdfColors.TextSecondary);
-                        rightColumn.Item().Text($"{Metadata.ServicePeriodStart.Value:dd.MM.yyyy} - {Metadata.ServicePeriodEnd.Value:dd.MM.yyyy}")
+                        rightColumn.Item().Text($"{DocumentText.Date(Metadata.ServicePeriodStart.Value)} - {DocumentText.Date(Metadata.ServicePeriodEnd.Value)}")
                             .FontSize(PdfFonts.Small);
                     }
 
                     if (!string.IsNullOrEmpty(Metadata.Reference))
                     {
-                        rightColumn.Item().PaddingTop(3).Text("Referenz:")
+                        rightColumn.Item().PaddingTop(3).Text(DocumentText["Referenz:"])
                             .FontSize(PdfFonts.Small)
                             .FontColor(PdfColors.TextSecondary);
                         rightColumn.Item().Text(Metadata.Reference)

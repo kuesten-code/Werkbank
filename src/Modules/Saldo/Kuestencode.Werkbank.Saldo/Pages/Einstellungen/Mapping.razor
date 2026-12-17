@@ -7,14 +7,14 @@
 @inject IDialogService DialogService
 @inject NavigationManager NavigationManager
 
-<PageTitle>Saldo - Kategorie-Mapping</PageTitle>
+<PageTitle>@L["Saldo - Kategorie-Mapping"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
         <MudStack Spacing="0">
             <MudBreadcrumbs Items="_breadcrumbs" />
-            <MudText Typo="Typo.h4">Kategorie-Mapping</MudText>
+            <MudText Typo="Typo.h4">@L["Kategorie-Mapping"]</MudText>
         </MudStack>
         <MudButton Variant="Variant.Outlined" Color="Color.Warning"
                    StartIcon="@Icons.Material.Filled.RestartAlt"
@@ -23,15 +23,14 @@
             {
                 <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
             }
-            Alle auf Standard zurücksetzen
+            @L["Alle auf Standard zurücksetzen"]
         </MudButton>
     </MudStack>
 
     <MudAlert Severity="Severity.Info" Dense="true" Class="mb-4">
         <MudText Typo="Typo.body2">
-            Ordnen Sie jeder Ausgaben-Kategorie das passende Buchungskonto zu.
-            <strong>Override</strong> (gelb) überschreibt das Standard-Mapping.
-            Aktiver Kontenrahmen: <strong>@_kontenrahmen</strong>
+            @L["Ordnen Sie jeder Ausgaben-Kategorie das passende Buchungskonto zu."]
+            <strong>@L["Override"]</strong> @L["(gelb) überschreibt das Standard-Mapping. Aktiver Kontenrahmen:"] <strong>@_kontenrahmen</strong>
         </MudText>
     </MudAlert>
 
@@ -44,10 +43,10 @@
         <MudSimpleTable Dense="true" Hover="true" Style="overflow-x:auto;">
             <thead>
                 <tr>
-                    <th style="padding: 10px 16px; text-align:left;">Kategorie</th>
-                    <th style="padding: 10px 16px; text-align:left;">Aktuelles Konto</th>
-                    <th style="padding: 10px 16px; text-align:left;">Konto ändern</th>
-                    <th style="padding: 10px 16px; text-align:center; width:120px;">Aktionen</th>
+                    <th style="padding: 10px 16px; text-align:left;">@L["Kategorie"]</th>
+                    <th style="padding: 10px 16px; text-align:left;">@L["Aktuelles Konto"]</th>
+                    <th style="padding: 10px 16px; text-align:left;">@L["Konto ändern"]</th>
+                    <th style="padding: 10px 16px; text-align:center; width:120px;">@L["Aktionen"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -71,12 +70,12 @@
                                 {
                                     <MudChip T="string" Size="Size.Small" Color="Color.Warning"
                                              Variant="Variant.Outlined" Style="height:18px; font-size:0.7rem;">
-                                        Override
+                                        @L["Override"]
                                     </MudChip>
                                 }
                                 else
                                 {
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Standard</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Standard"]</MudText>
                                 }
                             </MudStack>
                         </td>
@@ -102,12 +101,12 @@
                         <td style="padding: 4px 16px; text-align:center;">
                             @if (isEditing)
                             {
-                                <MudTooltip Text="Speichern">
+                                <MudTooltip Text="@L["Speichern"]">
                                     <MudIconButton Icon="@Icons.Material.Filled.Check"
                                                    Color="Color.Success" Size="Size.Small"
                                                    OnClick="@(() => SaveOverrideAsync(row.Kategorie))" />
                                 </MudTooltip>
-                                <MudTooltip Text="Abbrechen">
+                                <MudTooltip Text="@L["Abbrechen"]">
                                     <MudIconButton Icon="@Icons.Material.Filled.Close"
                                                    Color="Color.Default" Size="Size.Small"
                                                    OnClick="CancelEdit" />
@@ -115,14 +114,14 @@
                             }
                             else
                             {
-                                <MudTooltip Text="Konto ändern">
+                                <MudTooltip Text="@L["Konto ändern"]">
                                     <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                                    Color="Color.Primary" Size="Size.Small"
                                                    OnClick="@(() => StartEdit(row))" />
                                 </MudTooltip>
                                 @if (row.IsOverride)
                                 {
-                                    <MudTooltip Text="Override zurücksetzen">
+                                    <MudTooltip Text="@L["Override zurücksetzen"]">
                                         <MudIconButton Icon="@Icons.Material.Filled.RestartAlt"
                                                        Color="Color.Warning" Size="Size.Small"
                                                        OnClick="@(() => ResetOverrideAsync(row.Kategorie))" />
@@ -139,7 +138,7 @@
     @if (_resolved.Count > 0)
     {
         <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2">
-            @_overrides.Count von @_resolved.Count Kategorien haben einen benutzerdefinierten Override.
+            @L["{0} von {1} Kategorien haben einen benutzerdefinierten Override.", _overrides.Count, _resolved.Count]
         </MudText>
     }
 
@@ -157,11 +156,11 @@
     private string? _editingKategorie;
     private string _editKontoNummer = string.Empty;
 
-    private readonly List<BreadcrumbItem> _breadcrumbs = new()
-    {
-        new("Einstellungen", "/saldo/einstellungen"),
-        new("Kategorie-Mapping", null, disabled: true)
-    };
+    private List<BreadcrumbItem> _breadcrumbs =>
+    [
+        new(L["Einstellungen"], "/saldo/einstellungen"),
+        new(L["Kategorie-Mapping"], null, disabled: true)
+    ];
 
     protected override async Task OnInitializedAsync()
     {
@@ -195,7 +194,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -221,13 +220,13 @@
         try
         {
             await MappingService.UpdateMappingAsync(kategorie, _editKontoNummer);
-            Snackbar.Add($"Mapping für \"{kategorie}\" gespeichert.", Severity.Success);
+            Snackbar.Add(L["Mapping für \"{0}\" gespeichert.", kategorie], Severity.Success);
             CancelEdit();
             await LoadAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -236,22 +235,22 @@
         try
         {
             await MappingService.ResetMappingAsync(kategorie);
-            Snackbar.Add($"Override für \"{kategorie}\" zurückgesetzt.", Severity.Success);
+            Snackbar.Add(L["Override für \"{0}\" zurückgesetzt.", kategorie], Severity.Success);
             await LoadAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
     private async Task ResetAlleAsync()
     {
         var result = await DialogService.ShowMessageBox(
-            "Alle Overrides zurücksetzen",
-            $"Alle {_overrides.Count} benutzerdefinierten Zuordnungen werden auf den Standard des Kontenrahmens {_kontenrahmen} zurückgesetzt. Fortfahren?",
-            yesText: "Zurücksetzen",
-            cancelText: "Abbrechen");
+            L["Alle Overrides zurücksetzen"],
+            L["Alle {0} benutzerdefinierten Zuordnungen werden auf den Standard des Kontenrahmens {1} zurückgesetzt. Fortfahren?", _overrides.Count, _kontenrahmen],
+            yesText: L["Zurücksetzen"],
+            cancelText: L["Abbrechen"]);
 
         if (result != true) return;
 
@@ -261,12 +260,12 @@
             foreach (var o in _overrides)
                 await MappingService.ResetMappingAsync(o.Kategorie);
 
-            Snackbar.Add($"{_overrides.Count} Overrides zurückgesetzt.", Severity.Success);
+            Snackbar.Add(L["{0} Overrides zurückgesetzt.", _overrides.Count], Severity.Success);
             await LoadAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
         finally
         {

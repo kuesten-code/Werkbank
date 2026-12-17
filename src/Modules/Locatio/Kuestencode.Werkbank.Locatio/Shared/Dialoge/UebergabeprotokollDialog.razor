@@ -3,29 +3,29 @@
         <MudStack Spacing="2">
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="4">
-                    <MudSelect T="UebergabeArt" @bind-Value="Protokoll.Art" Label="Art" Variant="Variant.Outlined">
-                        <MudSelectItem T="UebergabeArt" Value="UebergabeArt.Einzug">Einzug</MudSelectItem>
-                        <MudSelectItem T="UebergabeArt" Value="UebergabeArt.Auszug">Auszug</MudSelectItem>
+                    <MudSelect T="UebergabeArt" @bind-Value="Protokoll.Art" Label="@L["Art"]" Variant="Variant.Outlined">
+                        <MudSelectItem T="UebergabeArt" Value="UebergabeArt.Einzug">@L["Einzug"]</MudSelectItem>
+                        <MudSelectItem T="UebergabeArt" Value="UebergabeArt.Auszug">@L["Auszug"]</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <DatumFeld Label="Übergabedatum" @bind-Value="_datum" Required="true" />
+                    <DatumFeld Label="@L["Übergabedatum"]" @bind-Value="_datum" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudTextField @bind-Value="Protokoll.Mieter" Label="Mieter" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="Protokoll.Mieter" Label="@L["Mieter"]" Variant="Variant.Outlined" />
                 </MudItem>
             </MudGrid>
-            <MudTextField @bind-Value="Protokoll.Notiz" Label="Notiz" Variant="Variant.Outlined" Lines="2"
-                          HelperText="z. B. Zählerstände, übergebene Schlüssel, Mängel" />
+            <MudTextField @bind-Value="Protokoll.Notiz" Label="@L["Notiz"]" Variant="Variant.Outlined" Lines="2"
+                          HelperText="@L["z. B. Zählerstände, übergebene Schlüssel, Mängel"]" />
             <MudStack Row="true">
-                <DateiAuswahl Label="@(IstNeu ? "Protokoll hochladen" : "Protokoll ersetzen")" @bind-Value="_datei" />
+                <DateiAuswahl Label="@(IstNeu ? L["Protokoll hochladen"] : L["Protokoll ersetzen"])" @bind-Value="_datei" />
             </MudStack>
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Speichern"
-                   Disabled="@(_datum == null || (IstNeu && _datei == null))">Speichern</MudButton>
+                   Disabled="@(_datum == null || (IstNeu && _datei == null))">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

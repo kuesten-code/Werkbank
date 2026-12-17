@@ -5,7 +5,10 @@ using Kuestencode.Faktura.Data;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Services;
 using Microsoft.EntityFrameworkCore;
+using Kuestencode.Shared.UI.Localization;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Moq;
 using Xunit;
 
@@ -24,8 +27,11 @@ public class DashboardServiceTests
         return new FakturaDbContext(options);
     }
 
+    private static readonly IStringLocalizer<Strings> Localizer = new StringLocalizer<Strings>(
+        new ResourceManagerStringLocalizerFactory(Options.Create(new LocalizationOptions()), NullLoggerFactory.Instance));
+
     private DashboardService CreateService(FakturaDbContext context) =>
-        new(context, _companyService.Object, _customerService.Object, NullLogger<DashboardService>.Instance);
+        new(context, _companyService.Object, _customerService.Object, NullLogger<DashboardService>.Instance, Localizer);
 
     // ─── GetHealthAsync ───────────────────────────────────────────────────────
 
@@ -212,4 +218,29 @@ public class DashboardServiceTests
 
     private static InvoiceItem MakeItem(decimal qty, decimal price, decimal vat = 19m) =>
         new() { Quantity = qty, UnitPrice = price, VatRate = vat };
+
+    [Fact]
+    public async Task GetRecentActivitiesAsync_EnglischeOberflaeche_EnglischeTexte()
+    {
+        using var context = CreateContext();
+        context.Invoices.Add(MakeInvoice(1, InvoiceStatus.Overdue, updatedAt: DateTime.UtcNow));
+        await context.SaveChangesAsync();
+        _customerService.Setup(c => c.GetAllAsync()).ReturnsAsync(new List<Customer>
+        {
+            new() { Id = 1, Name = "Acme Ltd", CreatedAt = DateTime.UtcNow.AddDays(-1) }
+        });
+        var previous = System.Globalization.CultureInfo.CurrentUICulture;
+        System.Globalization.CultureInfo.CurrentUICulture = WerkbankCultures.English;
+        try
+        {
+            var activities = await CreateService(context).GetRecentActivitiesAsync(take: 2);
+
+            activities.Select(a => a.Text).Should().Contain("Customer 'Acme Ltd' created");
+            activities.Should().Contain(a => a.Text.StartsWith("Invoice ") && a.Text.EndsWith(" updated"));
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = previous;
+        }
+    }
 }

@@ -6,13 +6,13 @@
 @inject IDialogService DialogService
 @inject NavigationManager NavigationManager
 
-<PageTitle>Saldo - Konten & Mappings</PageTitle>
+<PageTitle>@L["Saldo - Konten & Mappings"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Konten & Kategorie-Mappings</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Konten & Kategorie-Mappings"]</MudText>
 
     <MudTabs Elevation="1" Rounded="true" ApplyEffectsToContainer="true" Class="mt-4">
-        <MudTabPanel Text="Kategorie-Mappings">
+        <MudTabPanel Text="@L["Kategorie-Mappings"]">
             @if (_loadingMappings)
             {
                 <MudProgressCircular Color="Color.Primary" Indeterminate="true" Class="mt-4" />
@@ -20,15 +20,15 @@
             else
             {
                 <MudText Typo="Typo.body2" Class="mb-3 mt-3">
-                    Ordnen Sie jeder Recepta-Kategorie das passende Buchungskonto zu.
+                    @L["Ordnen Sie jeder Recepta-Kategorie das passende Buchungskonto zu."]
                 </MudText>
-                <MudTable Items="_mappings" Dense="true" Hover="true" Elevation="0" SortLabel="Sortieren nach" T="KategorieKontoMappingDto">
+                <MudTable Items="_mappings" Dense="true" Hover="true" Elevation="0" SortLabel="@L["Sortieren nach"]" T="KategorieKontoMappingDto">
                     <HeaderContent>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.ReceiptaKategorie)" InitialDirection="@_mappingSort.InitialDirectionFor("kategorie")" SortDirectionChanged="@(d => _mappingSort.Update("kategorie", d))">Kategorie</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.KontoNummer)" InitialDirection="@_mappingSort.InitialDirectionFor("konto")" SortDirectionChanged="@(d => _mappingSort.Update("konto", d))">Konto</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.KontoBezeichnung)" InitialDirection="@_mappingSort.InitialDirectionFor("bezeichnung")" SortDirectionChanged="@(d => _mappingSort.Update("bezeichnung", d))">Kontobezeichnung</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.IsCustom)" InitialDirection="@_mappingSort.InitialDirectionFor("typ")" SortDirectionChanged="@(d => _mappingSort.Update("typ", d))">Typ</MudTableSortLabel></MudTh>
-                        <MudTh>Aktionen</MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.ReceiptaKategorie)" InitialDirection="@_mappingSort.InitialDirectionFor("kategorie")" SortDirectionChanged="@(d => _mappingSort.Update("kategorie", d))">@L["Kategorie"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.KontoNummer)" InitialDirection="@_mappingSort.InitialDirectionFor("konto")" SortDirectionChanged="@(d => _mappingSort.Update("konto", d))">@L["Konto"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.KontoBezeichnung)" InitialDirection="@_mappingSort.InitialDirectionFor("bezeichnung")" SortDirectionChanged="@(d => _mappingSort.Update("bezeichnung", d))">@L["Kontobezeichnung"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KategorieKontoMappingDto, object>(x => x.IsCustom)" InitialDirection="@_mappingSort.InitialDirectionFor("typ")" SortDirectionChanged="@(d => _mappingSort.Update("typ", d))">@L["Typ"]</MudTableSortLabel></MudTh>
+                        <MudTh>@L["Aktionen"]</MudTh>
                     </HeaderContent>
                     <RowTemplate>
                         <MudTd>@context.ReceiptaKategorie</MudTd>
@@ -50,7 +50,7 @@
                         <MudTd>@context.KontoBezeichnung</MudTd>
                         <MudTd>
                             <MudChip T="string" Size="Size.Small" Color="@(context.IsCustom ? Color.Warning : Color.Default)">
-                                @(context.IsCustom ? "Benutzerdefiniert" : "Standard")
+                                @(context.IsCustom ? L["Benutzerdefiniert"] : L["Standard"])
                             </MudChip>
                         </MudTd>
                         <MudTd>
@@ -72,7 +72,7 @@
             }
         </MudTabPanel>
 
-        <MudTabPanel Text="Kontenstamm">
+        <MudTabPanel Text="@L["Kontenstamm"]">
             @if (_loadingKonten)
             {
                 <MudProgressCircular Color="Color.Primary" Indeterminate="true" Class="mt-4" />
@@ -83,18 +83,18 @@
                     <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                StartIcon="@Icons.Material.Filled.Add"
                                OnClick="OpenCreateKontoDialog">
-                        Neues Konto
+                        @L["Neues Konto"]
                     </MudButton>
                 </MudStack>
-                <MudTable Items="_konten" Dense="true" Hover="true" Elevation="0" Class="mt-3" SortLabel="Sortieren nach" T="KontoDto">
+                <MudTable Items="_konten" Dense="true" Hover="true" Elevation="0" Class="mt-3" SortLabel="@L["Sortieren nach"]" T="KontoDto">
                     <HeaderContent>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.Kontenrahmen)" InitialDirection="@_kontoSort.InitialDirectionFor("kontenrahmen")" SortDirectionChanged="@(d => _kontoSort.Update("kontenrahmen", d))">Kontenrahmen</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.KontoNummer)" InitialDirection="@_kontoSort.InitialDirectionFor("nummer")" SortDirectionChanged="@(d => _kontoSort.Update("nummer", d))">Nummer</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.KontoBezeichnung)" InitialDirection="@_kontoSort.InitialDirectionFor("bezeichnung")" SortDirectionChanged="@(d => _kontoSort.Update("bezeichnung", d))">Bezeichnung</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.KontoTyp)" InitialDirection="@_kontoSort.InitialDirectionFor("typ")" SortDirectionChanged="@(d => _kontoSort.Update("typ", d))">Typ</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.UstSatz ?? -1)" InitialDirection="@_kontoSort.InitialDirectionFor("ust")" SortDirectionChanged="@(d => _kontoSort.Update("ust", d))">USt-Satz</MudTableSortLabel></MudTh>
-                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.IsActive)" InitialDirection="@_kontoSort.InitialDirectionFor("aktiv")" SortDirectionChanged="@(d => _kontoSort.Update("aktiv", d))">Aktiv</MudTableSortLabel></MudTh>
-                        <MudTh>Aktionen</MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.Kontenrahmen)" InitialDirection="@_kontoSort.InitialDirectionFor("kontenrahmen")" SortDirectionChanged="@(d => _kontoSort.Update("kontenrahmen", d))">@L["Kontenrahmen"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.KontoNummer)" InitialDirection="@_kontoSort.InitialDirectionFor("nummer")" SortDirectionChanged="@(d => _kontoSort.Update("nummer", d))">@L["Nummer"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.KontoBezeichnung)" InitialDirection="@_kontoSort.InitialDirectionFor("bezeichnung")" SortDirectionChanged="@(d => _kontoSort.Update("bezeichnung", d))">@L["Bezeichnung"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.KontoTyp)" InitialDirection="@_kontoSort.InitialDirectionFor("typ")" SortDirectionChanged="@(d => _kontoSort.Update("typ", d))">@L["Typ"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.UstSatz ?? -1)" InitialDirection="@_kontoSort.InitialDirectionFor("ust")" SortDirectionChanged="@(d => _kontoSort.Update("ust", d))">@L["USt-Satz"]</MudTableSortLabel></MudTh>
+                        <MudTh><MudTableSortLabel SortBy="new Func<KontoDto, object>(x => x.IsActive)" InitialDirection="@_kontoSort.InitialDirectionFor("aktiv")" SortDirectionChanged="@(d => _kontoSort.Update("aktiv", d))">@L["Aktiv"]</MudTableSortLabel></MudTh>
+                        <MudTh>@L["Aktionen"]</MudTh>
                     </HeaderContent>
                     <RowTemplate>
                         <MudTd>@context.Kontenrahmen</MudTd>
@@ -144,19 +144,19 @@
     private async Task OpenCreateKontoDialog()
     {
         var parameters = new DialogParameters();
-        var dialog = await DialogService.ShowAsync<KontoDialog>("Neues Konto", parameters);
+        var dialog = await DialogService.ShowAsync<KontoDialog>(L["Neues Konto"], parameters);
         var result = await dialog.Result;
         if (result is null || result.Canceled) return;
 
         try
         {
             await KontoService.CreateKontoAsync((CreateKontoDto)result.Data!);
-            Snackbar.Add("Konto angelegt.", Severity.Success);
+            Snackbar.Add(L["Konto angelegt."], Severity.Success);
             await LoadKontenAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -166,19 +166,19 @@
         {
             { nameof(KontoDialog.ExistingKonto), konto }
         };
-        var dialog = await DialogService.ShowAsync<KontoDialog>("Konto bearbeiten", parameters);
+        var dialog = await DialogService.ShowAsync<KontoDialog>(L["Konto bearbeiten"], parameters);
         var result = await dialog.Result;
         if (result is null || result.Canceled) return;
 
         try
         {
             await KontoService.UpdateKontoAsync(konto.Id, (UpdateKontoDto)result.Data!);
-            Snackbar.Add("Konto aktualisiert.", Severity.Success);
+            Snackbar.Add(L["Konto aktualisiert."], Severity.Success);
             await LoadKontenAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -212,12 +212,12 @@
             {
                 var idx = _mappings.FindIndex(m => m.Id == id);
                 if (idx >= 0) _mappings[idx] = result;
-                Snackbar.Add("Mapping gespeichert.", Severity.Success);
+                Snackbar.Add(L["Mapping gespeichert."], Severity.Success);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
         finally
         {

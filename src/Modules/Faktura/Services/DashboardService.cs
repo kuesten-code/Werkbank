@@ -3,6 +3,8 @@ using Kuestencode.Faktura.Data;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Models.Dashboard;
 using Microsoft.EntityFrameworkCore;
+using Kuestencode.Shared.UI.Localization;
+using Microsoft.Extensions.Localization;
 
 namespace Kuestencode.Faktura.Services;
 
@@ -12,17 +14,20 @@ public class DashboardService : IDashboardService
     private readonly ICompanyService _companyService;
     private readonly ICustomerService _customerService;
     private readonly ILogger<DashboardService> _logger;
+    private readonly IStringLocalizer<Strings> L;
 
     public DashboardService(
         FakturaDbContext context,
         ICompanyService companyService,
         ICustomerService customerService,
-        ILogger<DashboardService> logger)
+        ILogger<DashboardService> logger,
+        IStringLocalizer<Strings> localizer)
     {
         _context = context;
         _companyService = companyService;
         _customerService = customerService;
         _logger = logger;
+        L = localizer;
     }
 
     public async Task<IReadOnlyList<ServiceHealthItem>> GetHealthAsync()
@@ -162,11 +167,11 @@ public class DashboardService : IDashboardService
             {
                 string activityText = invoice.Status switch
                 {
-                    InvoiceStatus.Sent => $"Faktura {invoice.InvoiceNumber} versendet",
-                    InvoiceStatus.Paid => $"Faktura {invoice.InvoiceNumber} beglichen",
-                    InvoiceStatus.Draft => $"Faktura {invoice.InvoiceNumber} als Entwurf erstellt",
-                    InvoiceStatus.Cancelled => $"Faktura {invoice.InvoiceNumber} storniert",
-                    _ => $"Faktura {invoice.InvoiceNumber} aktualisiert"
+                    InvoiceStatus.Sent => L["Faktura {0} versendet", invoice.InvoiceNumber],
+                    InvoiceStatus.Paid => L["Faktura {0} beglichen", invoice.InvoiceNumber],
+                    InvoiceStatus.Draft => L["Faktura {0} als Entwurf erstellt", invoice.InvoiceNumber],
+                    InvoiceStatus.Cancelled => L["Faktura {0} storniert", invoice.InvoiceNumber],
+                    _ => L["Faktura {0} aktualisiert", invoice.InvoiceNumber]
                 };
 
                 activities.Add(new ActivityItem
@@ -191,7 +196,7 @@ public class DashboardService : IDashboardService
                 {
                     activities.Add(new ActivityItem
                     {
-                        Text = $"Kunde '{customer.Name}' angelegt",
+                        Text = L["Kunde '{0}' angelegt", customer.Name],
                         Date = customer.CreatedAt,
                         Url = $"/customers/edit/{customer.Id}" // TODO: Create customer details page
                     });

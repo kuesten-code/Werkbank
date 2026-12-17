@@ -11,39 +11,39 @@
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
-<PageTitle>Kunden - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Kunden - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Buero, UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Kundenverwaltung</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Kundenverwaltung"]</MudText>
 
     <MudPaper Class="pa-4 mt-4">
         <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
-            <MudTextField @bind-Value="_searchString" Placeholder="Suche nach Name oder Kundennummer"
+            <MudTextField @bind-Value="_searchString" Placeholder="@L["Suche nach Name oder Kundennummer"]"
                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                          IconSize="Size.Medium" Class="mt-0" Immediate="true" />
             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                       StartIcon="@Icons.Material.Filled.Add" OnClick="CreateCustomer">
-                Neuer Kunde
+                @L["Neuer Kunde"]
             </MudButton>
         </MudStack>
 
         <MudTable Items="@_filteredCustomers" Hover="true" Breakpoint="Breakpoint.Sm"
                  Loading="@_loading" LoadingProgressColor="Color.Info"
-                 RowsPerPage="25" SortLabel="Sortieren nach" T="Customer">
+                 RowsPerPage="25" SortLabel="@L["Sortieren nach"]" T="Customer">
             <HeaderContent>
-                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.CustomerNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">Kundennummer</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.Name)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">Name</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.City)" InitialDirection="@_sort.InitialDirectionFor("city")" SortDirectionChanged="@(d => _sort.Update("city", d))">Stadt</MudTableSortLabel></MudTh>
-                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.Email ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("email")" SortDirectionChanged="@(d => _sort.Update("email", d))">Email</MudTableSortLabel></MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.CustomerNumber)" InitialDirection="@_sort.InitialDirectionFor("number")" SortDirectionChanged="@(d => _sort.Update("number", d))">@L["Kundennummer"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.Name)" InitialDirection="@_sort.InitialDirectionFor("name")" SortDirectionChanged="@(d => _sort.Update("name", d))">@L["Name"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.City)" InitialDirection="@_sort.InitialDirectionFor("city")" SortDirectionChanged="@(d => _sort.Update("city", d))">@L["Stadt"]</MudTableSortLabel></MudTh>
+                <MudTh><MudTableSortLabel SortBy="new Func<Customer, object>(x => x.Email ?? string.Empty)" InitialDirection="@_sort.InitialDirectionFor("email")" SortDirectionChanged="@(d => _sort.Update("email", d))">@L["Email"]</MudTableSortLabel></MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
-                <MudTd DataLabel="Kundennummer">@context.CustomerNumber</MudTd>
-                <MudTd DataLabel="Name">@context.Name</MudTd>
-                <MudTd DataLabel="Stadt">@context.City</MudTd>
-                <MudTd DataLabel="Email">@context.Email</MudTd>
-                <MudTd DataLabel="Aktionen" Style="text-align: right">
+                <MudTd DataLabel="@L["Kundennummer"]">@context.CustomerNumber</MudTd>
+                <MudTd DataLabel="@L["Name"]">@context.Name</MudTd>
+                <MudTd DataLabel="@L["Stadt"]">@context.City</MudTd>
+                <MudTd DataLabel="@L["Email"]">@context.Email</MudTd>
+                <MudTd DataLabel="@L["Aktionen"]" Style="text-align: right">
                     <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                   Color="Color.Primary" Size="Size.Small"
                                   OnClick="@(() => EditCustomer(context.Id))" />

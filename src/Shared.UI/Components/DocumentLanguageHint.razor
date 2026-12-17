@@ -1,0 +1,14 @@
+@using Kuestencode.Core.Enums
+
+@if (Language == DocumentLanguage.English)
+{
+    <MudAlert Severity="Severity.Info" Dense="true">
+        @L["Dieser Kunde erhält Belege auf Englisch: E-Mail und PDF werden auf Englisch erstellt."]
+    </MudAlert>
+}
+
+@code {
+    /// <summary>Belegsprache des Empfängers – nur Englisch wird hervorgehoben, Deutsch ist der Normalfall.</summary>
+    [Parameter]
+    public DocumentLanguage Language { get; set; }
+}

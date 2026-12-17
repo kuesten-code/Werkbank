@@ -3,17 +3,17 @@
     <DialogContent>
         <MudStack Spacing="3">
             <MudText>@Hinweis</MudText>
-            <DatumFeld Label="Verkaufsdatum" Value="_datum" ValueChanged="DatumGeaendert" Required="true"
-                       HelperText="Ab diesem Tag sind keine Einnahmen, Kosten oder AfA mehr möglich." />
-            <MudNumericField T="decimal?" @bind-Value="_preis" Label="Veräußerungspreis (€)" Variant="Variant.Outlined" Min="0" />
-            <MudNumericField T="decimal?" @bind-Value="_kosten" Label="Veräußerungskosten (€)" Variant="Variant.Outlined" Min="0"
-                             HelperText="Notar, Makler usw." />
+            <DatumFeld Label="@L["Verkaufsdatum"]" Value="_datum" ValueChanged="DatumGeaendert" Required="true"
+                       HelperText="@L["Ab diesem Tag sind keine Einnahmen, Kosten oder AfA mehr möglich."]" />
+            <MudNumericField T="decimal?" @bind-Value="_preis" Label="@L["Veräußerungspreis (€)"]" Variant="Variant.Outlined" Min="0" />
+            <MudNumericField T="decimal?" @bind-Value="_kosten" Label="@L["Veräußerungskosten (€)"]" Variant="Variant.Outlined" Min="0"
+                             HelperText="@L["Notar, Makler usw."]" />
 
             @if (_warnungen != null)
             {
                 @if (_warnungen.Count == 0)
                 {
-                    <MudAlert Severity="Severity.Info" Dense="true">Keine Auswirkungen auf laufende Mietverhältnisse oder Buchungen.</MudAlert>
+                    <MudAlert Severity="Severity.Info" Dense="true">@L["Keine Auswirkungen auf laufende Mietverhältnisse oder Buchungen."]</MudAlert>
                 }
                 @foreach (var warnung in _warnungen)
                 {
@@ -23,14 +23,14 @@
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
         @if (_warnungen == null)
         {
-            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="PruefeAsync" Disabled="@(_datum == null)">Prüfen</MudButton>
+            <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="PruefeAsync" Disabled="@(_datum == null)">@L["Prüfen"]</MudButton>
         }
         else
         {
-            <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="Bestaetigen">Veräußerung bestätigen</MudButton>
+            <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="Bestaetigen">@L["Veräußerung bestätigen"]</MudButton>
         }
     </DialogActions>
 </MudDialog>

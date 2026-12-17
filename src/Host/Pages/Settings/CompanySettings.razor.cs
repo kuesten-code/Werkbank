@@ -29,7 +29,7 @@ public partial class CompanySettings
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden: {0}", ex.Message];
         }
         finally
         {
@@ -46,14 +46,14 @@ public partial class CompanySettings
         {
             await CompanyService.UpdateCompanyAsync(_company);
             _company = await CompanyService.GetCompanyAsync();
-            Snackbar.Add("Firmendaten gespeichert", Severity.Success);
+            Snackbar.Add(L["Firmendaten gespeichert"], Severity.Success);
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Fehler beim Speichern der Firmendaten (CompanyId={CompanyId}, Bankverbindungen={Count})",
                 _company.Id, _company.AdditionalBankAccounts.Count);
-            _errorMessage = $"Fehler beim Speichern: {ExceptionHelper.Describe(ex)}";
-            Snackbar.Add("Fehler beim Speichern der Firmendaten", Severity.Error);
+            _errorMessage = L["Fehler beim Speichern: {0}", ExceptionHelper.Describe(ex)];
+            Snackbar.Add(L["Fehler beim Speichern der Firmendaten"], Severity.Error);
         }
         finally
         {
@@ -67,11 +67,11 @@ public partial class CompanySettings
         try
         {
             _company = await CompanyService.GetCompanyAsync();
-            Snackbar.Add("Formular zurückgesetzt", Severity.Info);
+            Snackbar.Add(L["Formular zurückgesetzt"], Severity.Info);
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Zurücksetzen: {ex.Message}";
+            _errorMessage = L["Fehler beim Zurücksetzen: {0}", ex.Message];
         }
         finally
         {
@@ -84,7 +84,7 @@ public partial class CompanySettings
         // Validierung: Dateigröße
         if (file.Size > 2 * 1024 * 1024) // 2 MB
         {
-            Snackbar.Add("Logo darf maximal 2 MB groß sein", Severity.Error);
+            Snackbar.Add(L["Logo darf maximal 2 MB groß sein"], Severity.Error);
             return;
         }
 
@@ -92,7 +92,7 @@ public partial class CompanySettings
         var allowedTypes = new[] { "image/png", "image/jpeg", "image/jpg" };
         if (!allowedTypes.Contains(file.ContentType))
         {
-            Snackbar.Add("Nur PNG und JPG Dateien erlaubt", Severity.Error);
+            Snackbar.Add(L["Nur PNG und JPG Dateien erlaubt"], Severity.Error);
             return;
         }
 
@@ -109,12 +109,12 @@ public partial class CompanySettings
             // Save to database
             await CompanyService.UpdateCompanyAsync(_company);
 
-            Snackbar.Add("Logo erfolgreich hochgeladen", Severity.Success);
+            Snackbar.Add(L["Logo erfolgreich hochgeladen"], Severity.Success);
             StateHasChanged();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Upload: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Upload: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -127,12 +127,12 @@ public partial class CompanySettings
 
             await CompanyService.UpdateCompanyAsync(_company);
 
-            Snackbar.Add("Logo entfernt", Severity.Success);
+            Snackbar.Add(L["Logo entfernt"], Severity.Success);
             StateHasChanged();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Entfernen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Entfernen: {0}", ex.Message], Severity.Error);
         }
     }
 

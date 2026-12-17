@@ -13,6 +13,7 @@ public record CustomerDto
     public string? Phone { get; init; }
     public string? Notes { get; init; }
     public string? Salutation { get; init; }
+    public string DocumentLanguage { get; init; } = "German";
 }
 
 public record CreateCustomerRequest
@@ -27,6 +28,7 @@ public record CreateCustomerRequest
     public string? Phone { get; init; }
     public string? Notes { get; init; }
     public string? Salutation { get; init; }
+    public string DocumentLanguage { get; init; } = "German";
 }
 
 public record UpdateCustomerRequest
@@ -41,4 +43,5 @@ public record UpdateCustomerRequest
     public string? Phone { get; init; }
     public string? Notes { get; init; }
     public string? Salutation { get; init; }
+    public string DocumentLanguage { get; init; } = "German";
 }

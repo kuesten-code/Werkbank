@@ -1,3 +1,4 @@
+@using Kuestencode.Core.Enums
 @using Kuestencode.Core.Interfaces
 
 <MudDialog>
@@ -8,8 +9,10 @@
                 <MudText Typo="Typo.h6">@Title</MudText>
             }
 
+            <DocumentLanguageHint Language="DocumentLanguage" />
+
             <MudTextField @bind-Value="_recipientEmail"
-                          Label="Empfänger E-Mail"
+                          Label="@L["Empfänger E-Mail"]"
                           Variant="Variant.Outlined"
                           Required="true"
                           Validation="@(new Func<string, string?>(ValidateEmail))"
@@ -18,21 +21,21 @@
             @if (ShowSubject)
             {
                 <MudTextField @bind-Value="_subject"
-                              Label="Betreff"
+                              Label="@L["Betreff"]"
                               Variant="Variant.Outlined"
                               Required="true" />
             }
 
             <MudTextField @bind-Value="_message"
-                          Label="@MessageLabel"
+                          Label="@(MessageLabel ?? L["Nachricht (optional)"])"
                           Variant="Variant.Outlined"
                           Lines="4"
-                          Placeholder="@MessagePlaceholder" />
+                          Placeholder="@(MessagePlaceholder ?? L["Fügen Sie hier eine Nachricht ein"])" />
 
             @if (ShowIncludeClosing)
             {
                 <MudCheckBox @bind-Value="_includeClosing"
-                             Label="Mit Abschiedsformel"
+                             Label="@L["Mit Abschiedsformel"]"
                              Color="Color.Primary"
                              Dense="true" />
             }
@@ -40,20 +43,20 @@
             @if (ShowCcBcc)
             {
                 <MudExpansionPanels>
-                    <MudExpansionPanel Text="Weitere Empfänger (optional)">
+                    <MudExpansionPanel Text="@L["Weitere Empfänger (optional)"]">
                         <MudStack Spacing="2">
                             <MudTextField @bind-Value="_ccEmails"
-                                          Label="CC (Kopie)"
+                                          Label="@L["CC (Kopie)"]"
                                           Variant="Variant.Outlined"
-                                          Placeholder="email1@beispiel.de, email2@beispiel.de"
-                                          HelperText="Mehrere Adressen mit Komma trennen"
+                                          Placeholder="@L["email1@beispiel.de, email2@beispiel.de"]"
+                                          HelperText="@L["Mehrere Adressen mit Komma trennen"]"
                                           Validation="@(new Func<string, string?>(ValidateEmailList))" />
 
                             <MudTextField @bind-Value="_bccEmails"
-                                          Label="BCC (Blindkopie)"
+                                          Label="@L["BCC (Blindkopie)"]"
                                           Variant="Variant.Outlined"
-                                          Placeholder="email@beispiel.de"
-                                          HelperText="Empfänger sehen diese Adressen nicht"
+                                          Placeholder="@L["email@beispiel.de"]"
+                                          HelperText="@L["Empfänger sehen diese Adressen nicht"]"
                                           Validation="@(new Func<string, string?>(ValidateEmailList))" />
                         </MudStack>
                     </MudExpansionPanel>
@@ -64,7 +67,7 @@
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel" Variant="Variant.Text">@L["Abbrechen"]</MudButton>
         <MudButton OnClick="Send"
                    Variant="Variant.Filled"
                    Color="Color.Primary"
@@ -73,11 +76,11 @@
             @if (_sending)
             {
                 <MudProgressCircular Size="Size.Small" Indeterminate="true" />
-                <span class="ml-2">Wird versendet...</span>
+                <span class="ml-2">@L["Wird versendet..."]</span>
             }
             else
             {
-                <span>@SendButtonText</span>
+                <span>@(SendButtonText ?? L["Versenden"])</span>
             }
         </MudButton>
     </DialogActions>
@@ -93,6 +96,10 @@
     [Parameter]
     public string? InitialRecipient { get; set; }
 
+    /// <summary>Belegsprache des Empfängers; bei Englisch weist der Dialog darauf hin.</summary>
+    [Parameter]
+    public DocumentLanguage DocumentLanguage { get; set; }
+
     [Parameter]
     public string? InitialSubject { get; set; }
 
@@ -106,13 +113,13 @@
     public bool ShowCcBcc { get; set; } = true;
 
     [Parameter]
-    public string MessageLabel { get; set; } = "Nachricht (optional)";
+    public string? MessageLabel { get; set; }
 
     [Parameter]
-    public string MessagePlaceholder { get; set; } = "Fügen Sie hier eine Nachricht ein";
+    public string? MessagePlaceholder { get; set; }
 
     [Parameter]
-    public string SendButtonText { get; set; } = "Versenden";
+    public string? SendButtonText { get; set; }
 
     [Parameter]
     public RenderFragment? ChildContent { get; set; }
@@ -187,10 +194,10 @@
     private string? ValidateEmail(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
-            return "E-Mail-Adresse ist erforderlich";
+            return L["E-Mail-Adresse ist erforderlich"];
 
         if (!IsValidEmail(email))
-            return "Ungültige E-Mail-Adresse";
+            return L["Ungültige E-Mail-Adresse"];
 
         return null;
     }
@@ -209,7 +216,7 @@
         foreach (var email in emails)
         {
             if (!IsValidEmail(email))
-                return $"Ungültige E-Mail-Adresse: {email}";
+                return L["Ungültige E-Mail-Adresse: {0}", email];
         }
 
         return null;

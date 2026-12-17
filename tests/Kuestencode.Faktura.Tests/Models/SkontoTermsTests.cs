@@ -47,4 +47,24 @@ public class SkontoTermsTests
     {
         SkontoTerms.Describe(MakeInvoice(DiscountType.Percentage, 2m, 10, InvoiceType.CreditNote)).Should().BeNull();
     }
+
+    [Fact]
+    public void Englisch_ProzentMitEnglischenFormaten()
+    {
+        var invoice = MakeInvoice(DiscountType.Percentage, 2m, 10);
+        invoice.Customer = new Kuestencode.Core.Models.Customer { DocumentLanguage = Kuestencode.Core.Enums.DocumentLanguage.English };
+
+        SkontoTerms.Describe(invoice).Should().Be(
+            "For payment by 06/11/2026, we grant a 2% early payment discount (€23.80). Amount then payable: €1,166.20");
+    }
+
+    [Fact]
+    public void Englisch_Absolut()
+    {
+        var invoice = MakeInvoice(DiscountType.Absolute, 25m, 14);
+        invoice.Customer = new Kuestencode.Core.Models.Customer { DocumentLanguage = Kuestencode.Core.Enums.DocumentLanguage.English };
+
+        SkontoTerms.Describe(invoice).Should().Be(
+            "For payment by 10/11/2026, we grant an early payment discount of €25.00. Amount then payable: €1,165.00");
+    }
 }

@@ -1,4 +1,6 @@
-﻿namespace Kuestencode.Rapport.Models.Timesheets;
+﻿using Kuestencode.Core.Enums;
+
+namespace Kuestencode.Rapport.Models.Timesheets;
 
 /// <summary>
 /// Customer data used in a timesheet.
@@ -11,4 +13,5 @@ public class TimesheetCustomerInfoDto
     public string? PostalCode { get; set; }
     public string? City { get; set; }
     public string? Country { get; set; }
+    public DocumentLanguage DocumentLanguage { get; set; }
 }

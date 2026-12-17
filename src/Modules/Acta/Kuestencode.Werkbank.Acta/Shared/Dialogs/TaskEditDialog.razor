@@ -7,25 +7,25 @@
     <TitleContent>
         <MudText Typo="Typo.h6">
             <MudIcon Icon="@(IsNew ? Icons.Material.Filled.Add : Icons.Material.Filled.Edit)" Class="mr-2" />
-            @(IsNew ? "Neue Aufgabe" : "Aufgabe bearbeiten")
+            @(IsNew ? L["Neue Aufgabe"] : L["Aufgabe bearbeiten"])
         </MudText>
     </TitleContent>
     <DialogContent>
         <MudStack Spacing="3">
             <MudTextField @bind-Value="_title"
-                         Label="Titel"
+                         Label="@L["Titel"]"
                          Required="true"
-                         RequiredError="Titel ist erforderlich"
+                         RequiredError="@L["Titel ist erforderlich"]"
                          Variant="Variant.Outlined"
                          Immediate="true" />
 
             <MudTextField @bind-Value="_notes"
-                         Label="Notizen (optional)"
+                         Label="@L["Notizen (optional)"]"
                          Lines="3"
                          Variant="Variant.Outlined" />
 
             <MudDatePicker @bind-Date="_targetDate"
-                          Label="Zieldatum (optional)"
+                          Label="@L["Zieldatum (optional)"]"
                           DateFormat="dd.MM.yyyy"
                           Variant="Variant.Outlined"
                           Clearable="true" />
@@ -33,10 +33,10 @@
             @if (!IsNew)
             {
                 <MudSelect T="ProjectTaskStatus" @bind-Value="_status"
-                          Label="Status"
+                          Label="@L["Status"]"
                           Variant="Variant.Outlined">
-                    <MudSelectItem Value="ProjectTaskStatus.Open">Offen</MudSelectItem>
-                    <MudSelectItem Value="ProjectTaskStatus.Completed">Erledigt</MudSelectItem>
+                    <MudSelectItem Value="ProjectTaskStatus.Open">@L["Offen"]</MudSelectItem>
+                    <MudSelectItem Value="ProjectTaskStatus.Completed">@L["Erledigt"]</MudSelectItem>
                 </MudSelect>
             }
         </MudStack>
@@ -47,17 +47,17 @@
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel">@L["Abbrechen"]</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled"
                   OnClick="Submit" Disabled="@_saving">
             @if (_saving)
             {
                 <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                <MudText Class="ms-2">Speichert...</MudText>
+                <MudText Class="ms-2">@L["Speichert..."]</MudText>
             }
             else
             {
-                <MudText>Speichern</MudText>
+                <MudText>@L["Speichern"]</MudText>
             }
         </MudButton>
     </DialogActions>
@@ -105,7 +105,7 @@
 
         if (string.IsNullOrWhiteSpace(_title))
         {
-            _errorMessage = "Bitte geben Sie einen Titel ein.";
+            _errorMessage = L["Bitte geben Sie einen Titel ein."];
             return;
         }
 
@@ -124,7 +124,7 @@
                 };
 
                 await TaskService.CreateAsync(ProjectId, createDto);
-                Snackbar.Add("Aufgabe wurde erstellt.", Severity.Success);
+                Snackbar.Add(L["Aufgabe wurde erstellt."], Severity.Success);
             }
             else if (Task != null)
             {
@@ -138,14 +138,14 @@
                 };
 
                 await TaskService.UpdateAsync(Task.Id, updateDto);
-                Snackbar.Add("Aufgabe wurde aktualisiert.", Severity.Success);
+                Snackbar.Add(L["Aufgabe wurde aktualisiert."], Severity.Success);
             }
 
             MudDialog.Close(DialogResult.Ok(true));
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {

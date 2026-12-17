@@ -102,3 +102,21 @@ html, body {
 .module-card-link:hover .module-card {
     border-color: var(--mud-palette-secondary);
 }
+
+.language-corner {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1300;
+}
+
+/* Versionsanzeige am Ende des Menüs: im Fluss statt fixiert, damit sie nie über Menütext liegt */
+.host-version {
+    margin: 16px;
+    padding: 4px 8px;
+    display: inline-block;
+    border: 1px solid var(--mud-palette-lines-default);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--mud-palette-text-secondary);
+}

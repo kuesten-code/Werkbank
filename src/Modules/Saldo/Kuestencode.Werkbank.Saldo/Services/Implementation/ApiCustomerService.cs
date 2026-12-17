@@ -23,7 +23,7 @@ public class ApiCustomerService : ICustomerService
         try
         {
             var dtos = await _hostApiClient.GetAllCustomersAsync();
-            return dtos.Select(MapToCustomer).ToList();
+            return dtos.Select(HostDtoMappings.ToCustomer).ToList();
         }
         catch (Exception ex)
         {
@@ -37,7 +37,7 @@ public class ApiCustomerService : ICustomerService
         try
         {
             var dto = await _hostApiClient.GetCustomerAsync(id);
-            return dto != null ? MapToCustomer(dto) : null;
+            return dto?.ToCustomer();
         }
         catch (Exception ex)
         {
@@ -60,22 +60,4 @@ public class ApiCustomerService : ICustomerService
 
     public Task<bool> CustomerNumberExistsAsync(string number)
         => throw new NotSupportedException("Not supported in microservice mode.");
-
-    private static Customer MapToCustomer(Kuestencode.Shared.Contracts.Host.CustomerDto dto)
-    {
-        return new Customer
-        {
-            Id = dto.Id,
-            CustomerNumber = dto.CustomerNumber,
-            Name = dto.Name,
-            Address = dto.Address,
-            PostalCode = dto.PostalCode,
-            City = dto.City,
-            Country = dto.Country,
-            Email = dto.Email,
-            Phone = dto.Phone,
-            Notes = dto.Notes,
-            Salutation = dto.Salutation
-        };
-    }
 }

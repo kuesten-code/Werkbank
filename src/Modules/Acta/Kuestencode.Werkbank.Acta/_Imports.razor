@@ -24,4 +24,6 @@
 @using Kuestencode.Werkbank.Acta.Domain.Dtos
 @using Kuestencode.Werkbank.Acta.Models
 @using Kuestencode.Shared.UI.Auth
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<Kuestencode.Shared.UI.Localization.Strings> L
 @attribute [Authorize(Roles = "Admin,Buero")]

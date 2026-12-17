@@ -54,6 +54,9 @@ public class OfferteSettingsService : IOfferteSettingsService
             existing.PdfHeaderText = settings.PdfHeaderText;
             existing.PdfFooterText = settings.PdfFooterText;
             existing.PdfValidityNotice = settings.PdfValidityNotice;
+            existing.PdfHeaderTextEn = settings.PdfHeaderTextEn;
+            existing.PdfFooterTextEn = settings.PdfFooterTextEn;
+            existing.PdfValidityNoticeEn = settings.PdfValidityNoticeEn;
         }
 
         await _dbContext.SaveChangesAsync();

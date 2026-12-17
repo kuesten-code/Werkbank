@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.AspNetCore.DataProtection;
 using MudBlazor.Services;
 using Kuestencode.Werkbank.Host;
@@ -13,11 +12,6 @@ using QuestPDF.Infrastructure;
 // QuestPDF Lizenz konfigurieren
 QuestPDF.Settings.License = LicenseType.Community;
 
-// Deutsche Lokalisierung für MudBlazor DatePicker etc.
-var culture = new CultureInfo("de-DE");
-CultureInfo.DefaultThreadCurrentCulture = culture;
-CultureInfo.DefaultThreadCurrentUICulture = culture;
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container
@@ -29,7 +23,7 @@ builder.Services.AddRateLimiter(Kuestencode.Werkbank.Host.Auth.AuthRateLimit.Con
 
 // Add MudBlazor services
 builder.Services.AddMudServices();
-builder.Services.AddSingleton<MudBlazor.MudLocalizer, Kuestencode.Shared.UI.GermanMudLocalizer>();
+builder.Services.AddWerkbankLocalization();
 
 // Add Data Protection for password encryption
 var keysDirectory = Path.Combine(builder.Environment.ContentRootPath, "data", "keys");
@@ -334,6 +328,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseWerkbankSecurityHeaders();
 app.UseStaticFiles();
+app.UseWerkbankLocalization();
 
 app.UseRouting();
 app.UseRateLimiter();
@@ -343,9 +338,11 @@ app.UseSetupRedirect();
 
 // Auth Middleware
 app.UseMiddleware<Kuestencode.Werkbank.Host.Middleware.AuthMiddleware>();
+app.UseUiLanguageRestore();
 
 app.MapReverseProxy(proxyPipeline => proxyPipeline.UseModuleProxyAuth());
 
+app.MapUiLanguageSwitch();
 app.MapControllers();
 app.MapBlazorHub();
 app.MapFallbackToPage("/_Host");

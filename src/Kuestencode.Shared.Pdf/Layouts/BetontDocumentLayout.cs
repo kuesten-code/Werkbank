@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Shared.Pdf.Core;
 using Kuestencode.Shared.Pdf.Styling;
@@ -12,6 +13,8 @@ namespace Kuestencode.Shared.Pdf.Layouts;
 public abstract class BetontDocumentLayout : BaseDocumentLayout
 {
     protected abstract PdfDocumentContext Context { get; }
+
+    protected override DocumentLocalizer DocumentText => DocumentLocalizer.For(Context.Customer.DocumentLanguage);
     protected abstract PdfDocumentInfo Metadata { get; }
     protected abstract DocumentTexts Texts { get; }
     protected abstract IEnumerable<DocumentLineItem> LineItems { get; }
@@ -71,7 +74,7 @@ public abstract class BetontDocumentLayout : BaseDocumentLayout
                     // Leere linke Spalte oder Kontaktdaten
                     if (!string.IsNullOrEmpty(company.Phone))
                     {
-                        leftColumn.Item().Text($"Tel: {company.Phone}")
+                        leftColumn.Item().Text(DocumentText["Tel: {0}", company.Phone])
                             .FontSize(PdfFonts.Small)
                             .FontColor(PdfColors.TextSecondary);
                     }
@@ -92,15 +95,15 @@ public abstract class BetontDocumentLayout : BaseDocumentLayout
                         .Bold()
                         .FontColor(PdfColors.White);
 
-                    rightColumn.Item().PaddingTop(5).Text($"Datum: {Metadata.DocumentDate:dd.MM.yyyy}")
+                    rightColumn.Item().PaddingTop(5).Text(DocumentText["Datum: {0}", DocumentText.Date(Metadata.DocumentDate)])
                         .FontSize(PdfFonts.Body);
-                    rightColumn.Item().Text($"Kundennr.: {Metadata.CustomerNumber}")
+                    rightColumn.Item().Text(DocumentText["Kundennr.: {0}", Metadata.CustomerNumber])
                         .FontSize(PdfFonts.Body);
 
                     if (Metadata.DueDate.HasValue)
                     {
                         rightColumn.Item().Background(accentColor).Padding(3).PaddingHorizontal(5)
-                            .Text($"{Metadata.DueDateLabel} {Metadata.DueDate.Value:dd.MM.yyyy}")
+                            .Text($"{Metadata.DueDateLabel} {DocumentText.Date(Metadata.DueDate.Value)}")
                             .FontSize(PdfFonts.Body)
                             .Bold()
                             .FontColor(PdfColors.White);
@@ -108,7 +111,7 @@ public abstract class BetontDocumentLayout : BaseDocumentLayout
 
                     if (!string.IsNullOrEmpty(Metadata.Reference))
                     {
-                        rightColumn.Item().PaddingTop(3).Text($"Ref: {Metadata.Reference}")
+                        rightColumn.Item().PaddingTop(3).Text(DocumentText["Ref: {0}", Metadata.Reference])
                             .FontSize(PdfFonts.Small)
                             .FontColor(PdfColors.TextSecondary);
                     }

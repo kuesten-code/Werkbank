@@ -3,7 +3,9 @@ using System.Text.Json;
 using Kuestencode.Werkbank.Host.Data;
 using Kuestencode.Werkbank.Host.Models;
 using Kuestencode.Werkbank.Host.Services;
+using Kuestencode.Werkbank.Host.Services.Localization;
 using Kuestencode.Werkbank.Host.Auth;
+using Kuestencode.Shared.UI.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +23,7 @@ public class AuthController : ControllerBase
     private readonly HostDbContext _context;
     private readonly IConfiguration _configuration;
     private readonly IJwtTokenService _jwtTokenService;
+    private readonly IUiLanguageService _uiLanguages;
 
     public AuthController(
         IPasswordResetService passwordResetService,
@@ -29,7 +32,8 @@ public class AuthController : ControllerBase
         IPasswordService passwordService,
         HostDbContext context,
         IConfiguration configuration,
-        IJwtTokenService jwtTokenService)
+        IJwtTokenService jwtTokenService,
+        IUiLanguageService uiLanguages)
     {
         _passwordResetService = passwordResetService;
         _authService = authService;
@@ -38,6 +42,7 @@ public class AuthController : ControllerBase
         _context = context;
         _configuration = configuration;
         _jwtTokenService = jwtTokenService;
+        _uiLanguages = uiLanguages;
     }
 
     [HttpPost("login")]
@@ -59,7 +64,7 @@ public class AuthController : ControllerBase
         if (result.RequiresMfa)
             return Ok(new { requiresMfa = true, mfaToken = result.MfaToken });
 
-        SetAuthCookie(result.Token!, request.RememberMe);
+        await SignInAsync(result.User!, result.Token!, request.RememberMe);
 
         return Ok(new
         {
@@ -118,7 +123,7 @@ public class AuthController : ControllerBase
         await _context.SaveChangesAsync();
 
         var token = _jwtTokenService.GenerateToken(member);
-        SetAuthCookie(token, false);
+        await SignInAsync(member, token, false);
 
         return Ok(new
         {
@@ -264,8 +269,17 @@ public class AuthController : ControllerBase
         return Ok(new { valid = true, displayName = member.DisplayName });
     }
 
-    private void SetAuthCookie(string token, bool rememberMe) =>
+    private async Task SignInAsync(TeamMember member, string token, bool rememberMe)
+    {
         AuthCookie.Append(Response, token, TimeSpan.FromDays(rememberMe ? 30 : 7));
+
+        // Jeder Login setzt das Sprach-Cookie neu und verlängert es: Ein veraltetes oder fremdes Cookie im Browser
+        // darf einen englischsprachigen Benutzer nicht in der deutschen Oberfläche landen lassen
+        if (await _uiLanguages.ResolveAsync(member) is { } culture)
+        {
+            CultureSwitch.AppendCookie(HttpContext, culture);
+        }
+    }
 }
 
 public class LoginRequest

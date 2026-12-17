@@ -1,0 +1,16 @@
+[
+ {"name":"werkbank-dashboard-overview","url":"/"},
+ {"name":"werkbank-customers-list","url":"/customers"},
+ {"name":"werkbank-customer-document-language","url":"/customers/edit/4"},
+ {"name":"werkbank-employees-list","url":"/team-members"},
+ {"name":"werkbank-invoicing-dashboard","url":"/faktura"},
+ {"name":"werkbank-invoices-overview","url":"/faktura/invoices"},
+ {"name":"werkbank-invoice-details","url":"/faktura/invoices/details/9"},
+ {"name":"werkbank-quotes-overview","url":"/offerte/angebote"},
+ {"name":"werkbank-time-tracking","url":"/rapport/time-entries"},
+ {"name":"werkbank-projects-overview","url":"/acta/projekte"},
+ {"name":"werkbank-project-details","url":"/acta/projekte/3501ee99-f49b-44ad-b82a-9e501ea0ee04"},
+ {"name":"werkbank-receipts-overview","url":"/recepta/belege"},
+ {"name":"werkbank-finance-overview","url":"/saldo"},
+ {"name":"werkbank-email-design-settings","url":"/settings/email-design","english":true,"wait":5000}
+]

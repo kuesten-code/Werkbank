@@ -8,7 +8,7 @@
 @inject IVeraeusserungService VeraeusserungService
 @inject IAfaService AfaService
 
-<PageTitle>Locatio – @_gebaeude?.Name</PageTitle>
+<PageTitle>@L["Locatio – {0}", _gebaeude?.Name ?? string.Empty]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
     @if (_gebaeude == null)
@@ -17,7 +17,7 @@
     }
     else
     {
-        <MudBreadcrumbs Items="@(new List<BreadcrumbItem> { new("Übersicht", href: "./"), new(_gebaeude.Name, href: null, disabled: true) })" />
+        <MudBreadcrumbs Items="@(new List<BreadcrumbItem> { new(L["Übersicht"], href: "./"), new(_gebaeude.Name, href: null, disabled: true) })" />
 
         <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4" Wrap="Wrap.Wrap">
             <MudStack Spacing="0">
@@ -25,7 +25,7 @@
                     <MudText Typo="Typo.h4">@_gebaeude.Name</MudText>
                     @if (_gebaeude.VerkaufsDatum.HasValue)
                     {
-                        <MudChip T="string" Size="Size.Small">veräußert @Datum(_gebaeude.VerkaufsDatum)</MudChip>
+                        <MudChip T="string" Size="Size.Small">@L["veräußert {0}", Datum(_gebaeude.VerkaufsDatum)]</MudChip>
                     }
                 </MudStack>
                 <MudText Color="Color.Secondary">@_gebaeude.Adresse</MudText>
@@ -33,17 +33,17 @@
             <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
                 @if (!string.IsNullOrWhiteSpace(_gebaeude.AbrechnerUrl))
                 {
-                    <MudButton Variant="Variant.Outlined" Href="@_gebaeude.AbrechnerUrl" Target="_blank" EndIcon="@Icons.Material.Filled.OpenInNew">Nebenkostenabrechner</MudButton>
+                    <MudButton Variant="Variant.Outlined" Href="@_gebaeude.AbrechnerUrl" Target="_blank" EndIcon="@Icons.Material.Filled.OpenInNew">@L["Nebenkostenabrechner"]</MudButton>
                 }
-                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Edit" OnClick="BearbeitenAsync">Bearbeiten</MudButton>
+                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Edit" OnClick="BearbeitenAsync">@L["Bearbeiten"]</MudButton>
                 @if (_gebaeude.VerkaufsDatum.HasValue)
                 {
                     <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Calculate"
-                               Href="@($"veraeusserungsgewinn/gebaeude/{Id}")">Veräußerungsgewinn</MudButton>
+                               Href="@($"veraeusserungsgewinn/gebaeude/{Id}")">@L["Veräußerungsgewinn"]</MudButton>
                 }
                 else
                 {
-                    <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Filled.Sell" OnClick="VeraeussernAsync">Gebäude veräußern</MudButton>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Filled.Sell" OnClick="VeraeussernAsync">@L["Gebäude veräußern"]</MudButton>
                 }
             </MudStack>
         </MudStack>
@@ -51,30 +51,27 @@
         <MudGrid Class="mb-2">
             <MudItem xs="12" md="6">
                 <MudPaper Class="pa-4" Elevation="1">
-                    <MudText Typo="Typo.subtitle2">Anschaffung</MudText>
+                    <MudText Typo="Typo.subtitle2">@L["Anschaffung"]</MudText>
                     <MudText Typo="Typo.body2">
-                        @Datum(_gebaeude.AnschaffungsDatum) · Gebäude @Euro(_gebaeude.AnschaffungskostenGebaeude ?? 0)
-                        · Grund und Boden @Euro(_gebaeude.AnschaffungskostenGrundUndBoden ?? 0)
-                        · Nebenkosten @Euro(_gebaeude.Anschaffungsnebenkosten ?? 0)
+                        @L["{0} · Gebäude {1} · Grund und Boden {2} · Nebenkosten {3}", Datum(_gebaeude.AnschaffungsDatum), Euro(_gebaeude.AnschaffungskostenGebaeude ?? 0), Euro(_gebaeude.AnschaffungskostenGrundUndBoden ?? 0), Euro(_gebaeude.Anschaffungsnebenkosten ?? 0)]
                     </MudText>
                     @if (_gebaeude.AnschaffungskostenGesamt > 0)
                     {
                         <MudText Typo="Typo.body2">
-                            AfA @_gebaeude.AfaSatz.ToString("0.##") % p. a. auf @Euro(_gebaeude.AfaBasis),
-                            verteilt nach Fläche auf @_beteiligte.Count Einheit(en) mit zusammen @Flaeche(_beteiligte.Sum(e => e.Flaeche ?? 0))
+                            @L["AfA {0} % p. a. auf {1}, verteilt nach Fläche auf {2} Einheit(en) mit zusammen {3}", _gebaeude.AfaSatz.ToString("0.##"), Euro(_gebaeude.AfaBasis), _beteiligte.Count, Flaeche(_beteiligte.Sum(e => e.Flaeche ?? 0))]
                         </MudText>
                         @if (_beteiligte.Any(e => e.Flaeche is not > 0))
                         {
                             <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2">
-                                Ohne Fläche ist keine AfA-Verteilung möglich: @string.Join(", ", _beteiligte.Where(e => e.Flaeche is not > 0).Select(e => e.Bezeichnung))
+                                @L["Ohne Fläche ist keine AfA-Verteilung möglich: {0}", string.Join(", ", _beteiligte.Where(e => e.Flaeche is not > 0).Select(e => e.Bezeichnung))]
                             </MudAlert>
                         }
                     }
                     @if (_gebaeude.VerkaufsDatum.HasValue)
                     {
-                        <MudText Typo="Typo.subtitle2" Class="mt-2">Veräußerung</MudText>
+                        <MudText Typo="Typo.subtitle2" Class="mt-2">@L["Veräußerung"]</MudText>
                         <MudText Typo="Typo.body2">
-                            @Datum(_gebaeude.VerkaufsDatum) · Preis @Euro(_gebaeude.Veraeusserungspreis ?? 0) · Kosten @Euro(_gebaeude.Veraeusserungskosten ?? 0)
+                            @L["{0} · Preis {1} · Kosten {2}", Datum(_gebaeude.VerkaufsDatum), Euro(_gebaeude.Veraeusserungspreis ?? 0), Euro(_gebaeude.Veraeusserungskosten ?? 0)]
                         </MudText>
                     }
                 </MudPaper>
@@ -83,7 +80,7 @@
             {
                 <MudItem xs="12" md="6">
                     <MudPaper Class="pa-4" Elevation="1">
-                        <MudText Typo="Typo.subtitle2">Notizen</MudText>
+                        <MudText Typo="Typo.subtitle2">@L["Notizen"]</MudText>
                         <MudText Typo="Typo.body2" Style="white-space:pre-line">@_gebaeude.Notizen</MudText>
                     </MudPaper>
                 </MudItem>
@@ -91,69 +88,67 @@
         </MudGrid>
 
         <MudTabs Elevation="1" Rounded="true" PanelClass="pa-4">
-            <MudTabPanel Text="@($"Einheiten ({_gebaeude.Einheiten.Count})")">
+            <MudTabPanel Text="@(L["Einheiten ({0})", _gebaeude.Einheiten.Count])">
                 <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
-                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="NeueEinheitAsync">Einheit anlegen</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="NeueEinheitAsync">@L["Einheit anlegen"]</MudButton>
                 </MudStack>
                 <MudTable T="Mieteinheit" Items="_gebaeude.Einheiten" Dense="true" Hover="true" Elevation="0"
                           OnRowClick="@(args => Navigation.NavigateTo($"einheiten/{args.Item!.Id}"))" Style="cursor:pointer">
                     <HeaderContent>
-                        <MudTh>Bezeichnung</MudTh>
-                        <MudTh>Art</MudTh>
-                        <MudTh>Status</MudTh>
-                        <MudTh Style="text-align:right">Fläche</MudTh>
-                        <MudTh>Mieter</MudTh>
-                        <MudTh Style="text-align:right">Miete/Monat</MudTh>
+                        <MudTh>@L["Bezeichnung"]</MudTh>
+                        <MudTh>@L["Art"]</MudTh>
+                        <MudTh>@L["Status"]</MudTh>
+                        <MudTh Style="text-align:right">@L["Fläche"]</MudTh>
+                        <MudTh>@L["Mieter"]</MudTh>
+                        <MudTh Style="text-align:right">@L["Miete/Monat"]</MudTh>
                         <MudTh>MEA</MudTh>
                     </HeaderContent>
                     <RowTemplate>
                         <MudTd>@context.Bezeichnung</MudTd>
                         <MudTd>@context.Art</MudTd>
-                        <MudTd><MudChip T="string" Size="Size.Small" Color="@StatusFarbe(context.Status)">@context.Status.Anzeigename()</MudChip></MudTd>
+                        <MudTd><MudChip T="string" Size="Size.Small" Color="@StatusFarbe(context.Status)">@L[context.Status.Anzeigename()]</MudChip></MudTd>
                         <MudTd Style="text-align:right">@Flaeche(context.Flaeche)</MudTd>
                         <MudTd>@context.Mieter</MudTd>
                         <MudTd Style="text-align:right">@(context.IstEigentum ? Euro(context.MonatsmieteBrutto) : "–")</MudTd>
                         <MudTd>@context.Miteigentumsanteil</MudTd>
                     </RowTemplate>
                     <FooterContent>
-                        <MudTd colspan="3">Gesamt</MudTd>
+                        <MudTd colspan="3">@L["Gesamt"]</MudTd>
                         <MudTd Style="text-align:right">@Flaeche(_gebaeude.Einheiten.Sum(e => e.Flaeche ?? 0))</MudTd>
                         <MudTd colspan="3"></MudTd>
                     </FooterContent>
                 </MudTable>
             </MudTabPanel>
 
-            <MudTabPanel Text="Kosten">
+            <MudTabPanel Text="@L["Kosten"]">
                 <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-2">
-                    <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="Jahr" Dense="true" Variant="Variant.Outlined" Style="max-width:140px">
+                    <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="@L["Jahr"]" Dense="true" Variant="Variant.Outlined" Style="max-width:140px">
                         @foreach (var jahr in Enumerable.Range(DateTime.Today.Year - 5, 6).Reverse())
                         {
                             <MudSelectItem T="int" Value="jahr">@jahr</MudSelectItem>
                         }
                     </MudSelect>
                     <MudStack Row="true" Spacing="2">
-                        <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.TrendingDown" OnClick="AfaBuchenAsync">AfA @_jahr buchen</MudButton>
+                        <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.TrendingDown" OnClick="AfaBuchenAsync">@L["AfA {0} buchen", _jahr]</MudButton>
                         <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => KostenErfassenAsync(null)"
-                                   Disabled="@_gebaeude.VerkaufsDatum.HasValue">Kosten erfassen</MudButton>
+                                   Disabled="@_gebaeude.VerkaufsDatum.HasValue">@L["Kosten erfassen"]</MudButton>
                     </MudStack>
                 </MudStack>
                 <KostenTabelle Kosten="_kosten" Bearbeiten="KostenErfassenAsync" Loeschen="KostenLoeschenAsync" />
             </MudTabPanel>
 
-            <MudTabPanel Text="Darlehen">
+            <MudTabPanel Text="@L["Darlehen"]">
                 @if (_darlehen.Count == 0)
                 {
-                    <MudText Color="Color.Secondary">Keine Darlehen für dieses Gebäude.</MudText>
+                    <MudText Color="Color.Secondary">@L["Keine Darlehen für dieses Gebäude."]</MudText>
                 }
                 @foreach (var d in _darlehen)
                 {
                     <MudText>
-                        <strong>@d.Bezeichnung</strong> @d.Kreditgeber –
-                        Zinsen @_jahr: @Euro(d.Zahlungen.Where(z => z.Zahlungsdatum.Year == _jahr).Sum(z => z.Zinsanteil)),
-                        Tilgung @_jahr: @Euro(d.Zahlungen.Where(z => z.Zahlungsdatum.Year == _jahr).Sum(z => z.Tilgungsanteil))
+                        <strong>@d.Bezeichnung</strong> @L["{0} – Zinsen {1}: {2}, Tilgung {3}: {4}", d.Kreditgeber ?? string.Empty, _jahr, Euro(d.Zahlungen.Where(z => z.Zahlungsdatum.Year == _jahr).Sum(z => z.Zinsanteil)), _jahr, Euro(d.Zahlungen.Where(z => z.Zahlungsdatum.Year == _jahr).Sum(z => z.Tilgungsanteil))]
                     </MudText>
                 }
-                <MudButton Variant="Variant.Text" Color="Color.Primary" Href="darlehen" Class="mt-2">Zu den Darlehen</MudButton>
+                <MudButton Variant="Variant.Text" Color="Color.Primary" Href="darlehen" Class="mt-2">@L["Zu den Darlehen"]</MudButton>
             </MudTabPanel>
         </MudTabs>
     }
@@ -194,24 +189,24 @@
 
     private async Task BearbeitenAsync()
     {
-        var gebaeude = await ZeigeDialogAsync<GebaeudeDialog, Gebaeude>("Gebäude bearbeiten",
+        var gebaeude = await ZeigeDialogAsync<GebaeudeDialog, Gebaeude>(L["Gebäude bearbeiten"],
             new() { { x => x.Gebaeude, _gebaeude! } });
         if (gebaeude != null)
-            await VersucheAsync(() => GebaeudeService.SaveAsync(gebaeude), "Gebäude gespeichert.");
+            await VersucheAsync(() => GebaeudeService.SaveAsync(gebaeude), L["Gebäude gespeichert."]);
         await LadeAsync();
     }
 
     private async Task NeueEinheitAsync()
     {
-        var einheit = await ZeigeDialogAsync<EinheitDialog, Mieteinheit>("Einheit anlegen",
+        var einheit = await ZeigeDialogAsync<EinheitDialog, Mieteinheit>(L["Einheit anlegen"],
             new() { { x => x.Einheit, new Mieteinheit { GebaeudeId = Id } } });
-        if (einheit != null && await VersucheAsync(() => EinheitService.SaveAsync(einheit), "Einheit angelegt."))
+        if (einheit != null && await VersucheAsync(() => EinheitService.SaveAsync(einheit), L["Einheit angelegt."]))
             await LadeAsync();
     }
 
     private async Task KostenErfassenAsync(Kostenposten? posten)
     {
-        var erfassung = await ZeigeDialogAsync<KostenDialog, ErfassungMitDatei<Kostenposten>>(posten == null ? "Kosten erfassen" : "Kosten bearbeiten",
+        var erfassung = await ZeigeDialogAsync<KostenDialog, ErfassungMitDatei<Kostenposten>>(posten == null ? L["Kosten erfassen"] : L["Kosten bearbeiten"],
             new()
             {
                 { x => x.Posten, posten ?? new Kostenposten { GebaeudeId = Id } },
@@ -219,15 +214,15 @@
                 { x => x.Kategorien, await KategorieService.GetAusgabekategorienAsync() }
             });
         if (erfassung != null)
-            await VersucheAsync(() => KostenService.SaveAsync(erfassung.Eintrag, erfassung.Datei), "Kosten gespeichert.");
+            await VersucheAsync(() => KostenService.SaveAsync(erfassung.Eintrag, erfassung.Datei), L["Kosten gespeichert."]);
         _kosten = await KostenService.GetAsync(_jahr, Id);
     }
 
     private async Task KostenLoeschenAsync(Kostenposten posten)
     {
-        if (await BestaetigeAsync($"Kostenposten \"{posten.Beschreibung}\" löschen?"))
+        if (await BestaetigeAsync(L["Kostenposten \"{0}\" löschen?", posten.Beschreibung]))
         {
-            await VersucheAsync(() => KostenService.DeleteAsync(posten.Id), "Kostenposten gelöscht.");
+            await VersucheAsync(() => KostenService.DeleteAsync(posten.Id), L["Kostenposten gelöscht."]);
             _kosten = await KostenService.GetAsync(_jahr, Id);
         }
     }
@@ -236,22 +231,22 @@
     {
         var anzahl = 0;
         if (await VersucheAsync(async () => anzahl = await AfaService.BucheGebaeudeAsync(Id, _jahr)))
-            Snackbar.Add($"AfA {_jahr} für {anzahl} Einheit(en) gebucht.", Severity.Success);
+            Snackbar.Add(L["AfA {0} für {1} Einheit(en) gebucht.", _jahr, anzahl], Severity.Success);
         _kosten = await KostenService.GetAsync(_jahr, Id);
     }
 
     private async Task VeraeussernAsync()
     {
-        var daten = await ZeigeDialogAsync<VeraeusserungDialog, VeraeusserungDaten>("Gebäude veräußern", new()
+        var daten = await ZeigeDialogAsync<VeraeusserungDialog, VeraeusserungDaten>(L["Gebäude veräußern"], new()
         {
-            { x => x.Hinweis, "Alle eigenen Einheiten werden auf \"veräußert\" gesetzt. Das Gebäude bleibt archiviert erhalten." },
+            { x => x.Hinweis, L["Alle eigenen Einheiten werden auf \"veräußert\" gesetzt. Das Gebäude bleibt archiviert erhalten."] },
             { x => x.Pruefe, datum => VeraeusserungService.PruefeGebaeudeAsync(Id, datum) }
         });
         if (daten == null)
             return;
 
         List<string> warnungen = new();
-        if (await VersucheAsync(async () => warnungen = await VeraeusserungService.VeraeussereGebaeudeAsync(Id, daten), "Gebäude veräußert."))
+        if (await VersucheAsync(async () => warnungen = await VeraeusserungService.VeraeussereGebaeudeAsync(Id, daten), L["Gebäude veräußert."]))
         {
             foreach (var warnung in warnungen)
                 Snackbar.Add(warnung, Severity.Warning);

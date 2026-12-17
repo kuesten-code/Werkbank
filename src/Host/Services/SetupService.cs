@@ -90,7 +90,8 @@ public class SetupService : ISetupService
                 {
                     Id = Guid.NewGuid(),
                     BaseUrl = string.IsNullOrWhiteSpace(setupData.BaseUrl) ? null : setupData.BaseUrl,
-                    AuthEnabled = setupData.AuthEnabled
+                    AuthEnabled = setupData.AuthEnabled,
+                    UiLanguage = setupData.UiLanguage
                 };
 
                 _context.WerkbankSettings.Add(settings);

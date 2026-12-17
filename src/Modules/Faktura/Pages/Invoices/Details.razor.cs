@@ -75,7 +75,7 @@ public partial class Details
             }
             else if (!_isEmailConfigured)
             {
-                Snackbar.Add("E-Mail-Versand ist nicht konfiguriert.", Severity.Warning);
+                Snackbar.Add(L["E-Mail-Versand ist nicht konfiguriert."], Severity.Warning);
             }
         }
     }
@@ -115,7 +115,7 @@ public partial class Details
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden der Rechnung: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden der Rechnung: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -165,12 +165,12 @@ public partial class Details
         try
         {
             await InvoiceService.MarkAsPaidAsync(_invoice.Id, paidDate);
-            Snackbar.Add($"Faktura {_invoice.InvoiceNumber} wurde als beglichen markiert.", Severity.Success);
+            Snackbar.Add(L["Faktura {0} wurde als beglichen markiert.", _invoice.InvoiceNumber], Severity.Success);
             await LoadInvoice();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -184,7 +184,7 @@ public partial class Details
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Erstellen der Gutschrift: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Erstellen der Gutschrift: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -194,12 +194,12 @@ public partial class Details
 
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Rechnung {_invoice.InvoiceNumber} wirklich stornieren? Die Rechnung bleibt als storniert erhalten und kann danach nicht mehr geändert werden." },
-            { x => x.ButtonText, "Stornieren" },
+            { x => x.ContentText, L["Rechnung {0} wirklich stornieren? Die Rechnung bleibt als storniert erhalten und kann danach nicht mehr geändert werden.", _invoice.InvoiceNumber] },
+            { x => x.ButtonText, L["Stornieren"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Rechnung stornieren", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Rechnung stornieren"], parameters);
         var result = await dialog.Result;
 
         if (result is null || result.Canceled) return;
@@ -207,12 +207,12 @@ public partial class Details
         try
         {
             await InvoiceService.CancelAsync(_invoice.Id, null);
-            Snackbar.Add($"Rechnung {_invoice.InvoiceNumber} wurde storniert", Severity.Success);
+            Snackbar.Add(L["Rechnung {0} wurde storniert", _invoice.InvoiceNumber], Severity.Success);
             await LoadInvoice();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Stornieren: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Stornieren: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -222,12 +222,12 @@ public partial class Details
 
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Altrechnung {_invoice.InvoiceNumber} wirklich löschen? Sie kann danach mit derselben Nummer neu übernommen werden." },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.ContentText, L["Altrechnung {0} wirklich löschen? Sie kann danach mit derselben Nummer neu übernommen werden.", _invoice.InvoiceNumber] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Altrechnung löschen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Altrechnung löschen"], parameters);
         var result = await dialog.Result;
 
         if (result is null || result.Canceled) return;
@@ -235,12 +235,12 @@ public partial class Details
         try
         {
             await InvoiceService.DeleteAsync(_invoice.Id);
-            Snackbar.Add($"Altrechnung {_invoice.InvoiceNumber} wurde gelöscht.", Severity.Success);
+            Snackbar.Add(L["Altrechnung {0} wurde gelöscht.", _invoice.InvoiceNumber], Severity.Success);
             NavigationManager.NavigateTo("/faktura/invoices");
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -262,12 +262,12 @@ public partial class Details
     {
         return status switch
         {
-            InvoiceStatus.Draft => "Entwurf",
-            InvoiceStatus.Sent => "Versendet",
-            InvoiceStatus.Paid => "Beglichen",
-            InvoiceStatus.Overdue => "Überfällig",
-            InvoiceStatus.Cancelled => "Storniert",
-            InvoiceStatus.PartiallyPaid => "Teilgezahlt",
+            InvoiceStatus.Draft => L["Entwurf"],
+            InvoiceStatus.Sent => L["Versendet"],
+            InvoiceStatus.Paid => L["Beglichen"],
+            InvoiceStatus.Overdue => L["Überfällig"],
+            InvoiceStatus.Cancelled => L["Storniert"],
+            InvoiceStatus.PartiallyPaid => L["Teilgezahlt"],
             _ => status.ToString()
         };
     }
@@ -275,7 +275,7 @@ public partial class Details
     private bool CanGrantSkonto => _invoice is { SkontoApplied: false } && _invoice.SkontoAmount != 0;
 
     private string SkontoCheckboxLabel =>
-        $"Skonto gewähren ({_invoice!.SkontoAmount.ToString("C2", _culture)}, Frist bis {_invoice.SkontoDeadline:dd.MM.yyyy})";
+        L["Skonto gewähren ({0}, Frist bis {1})", _invoice!.SkontoAmount.ToString("C2", _culture), _invoice.SkontoDeadline?.ToString("dd.MM.yyyy") ?? string.Empty];
 
     private void OpenZahlungModal()
     {
@@ -321,7 +321,7 @@ public partial class Details
                 _zahlungNotiz);
 
             _zahlungModalOpen = false;
-            Snackbar.Add($"Zahlung über {_zahlungBetrag.ToString("C2", _culture)} wurde erfasst.", Severity.Success);
+            Snackbar.Add(L["Zahlung über {0} wurde erfasst.", _zahlungBetrag.ToString("C2", _culture)], Severity.Success);
             await LoadInvoice();
 
             if (_invoice is { TotalPaid: > 0, RemainingAmount: > 0 })
@@ -332,7 +332,7 @@ public partial class Details
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Erfassen der Zahlung: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Erfassen der Zahlung: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -353,12 +353,12 @@ public partial class Details
         try
         {
             await PaymentService.ZahlungszielSetzenAsync(_invoice.Id, _zahlungszielInput.Value);
-            Snackbar.Add($"Neues Zahlungsziel {_zahlungszielInput.Value:dd.MM.yyyy} wurde gesetzt.", Severity.Success);
+            Snackbar.Add(L["Neues Zahlungsziel {0:dd.MM.yyyy} wurde gesetzt.", _zahlungszielInput.Value], Severity.Success);
             await LoadInvoice();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Setzen des Zahlungsziels: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Setzen des Zahlungsziels: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -368,12 +368,12 @@ public partial class Details
         try
         {
             await PaymentService.ZahlungLoeschenAsync(zahlungId);
-            Snackbar.Add("Zahlung wurde gelöscht.", Severity.Success);
+            Snackbar.Add(L["Zahlung wurde gelöscht."], Severity.Success);
             await LoadInvoice();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Löschen der Zahlung: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Löschen der Zahlung: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -388,11 +388,11 @@ public partial class Details
             var fileName = $"{_invoice.InvoiceNumber}.pdf";
 
             await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(pdfBytes));
-            Snackbar.Add($"PDF für Rechnung {_invoice.InvoiceNumber} wurde heruntergeladen.", Severity.Success);
+            Snackbar.Add(L["PDF für Rechnung {0} wurde heruntergeladen.", _invoice.InvoiceNumber], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Generieren des PDFs: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Generieren des PDFs: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -411,7 +411,7 @@ public partial class Details
             var (isValid, missingFields) = await XRechnungService.ValidateForXRechnungAsync(_invoice.Id);
             if (!isValid)
             {
-                Snackbar.Add($"XRechnung erfordert vollständige Firmen- und Kundendaten. Fehlend: {string.Join(", ", missingFields)}", Severity.Warning);
+                Snackbar.Add(L["XRechnung erfordert vollständige Firmen- und Kundendaten. Fehlend: {0}", string.Join(", ", missingFields)], Severity.Warning);
                 return;
             }
 
@@ -419,11 +419,11 @@ public partial class Details
             var fileName = $"{_invoice.InvoiceNumber}_zugferd.pdf";
 
             await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(pdfBytes));
-            Snackbar.Add($"ZUGFeRD-PDF für Rechnung {_invoice.InvoiceNumber} wurde heruntergeladen.", Severity.Success);
+            Snackbar.Add(L["ZUGFeRD-PDF für Rechnung {0} wurde heruntergeladen.", _invoice.InvoiceNumber], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Generieren des ZUGFeRD-PDFs: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Generieren des ZUGFeRD-PDFs: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -442,7 +442,7 @@ public partial class Details
             var (isValid, missingFields) = await XRechnungService.ValidateForXRechnungAsync(_invoice.Id);
             if (!isValid)
             {
-                Snackbar.Add($"XRechnung erfordert vollständige Firmen- und Kundendaten. Fehlend: {string.Join(", ", missingFields)}", Severity.Warning);
+                Snackbar.Add(L["XRechnung erfordert vollständige Firmen- und Kundendaten. Fehlend: {0}", string.Join(", ", missingFields)], Severity.Warning);
                 return;
             }
 
@@ -453,11 +453,11 @@ public partial class Details
             var xmlBytes = System.Text.Encoding.UTF8.GetBytes(xmlContent);
             await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(xmlBytes));
 
-            Snackbar.Add($"XRechnung (XML) für Rechnung {_invoice.InvoiceNumber} wurde heruntergeladen.", Severity.Success);
+            Snackbar.Add(L["XRechnung (XML) für Rechnung {0} wurde heruntergeladen.", _invoice.InvoiceNumber], Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Generieren der XRechnung: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Generieren der XRechnung: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -477,7 +477,7 @@ public partial class Details
         };
 
         var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.Small, FullWidth = true };
-        var dialog = await DialogService.ShowAsync<SendEmailDialog>("E-Mail versenden", parameters, options);
+        var dialog = await DialogService.ShowAsync<SendEmailDialog>(L["E-Mail versenden"], parameters, options);
     }
 
     private async Task SendInvoiceEmail((string Email, string? Message, EmailAttachmentFormat Format, string? CcEmails, string? BccEmails, bool IncludeClosing) data)
@@ -499,21 +499,21 @@ public partial class Details
             {
                 var formatText = data.Format switch
                 {
-                    EmailAttachmentFormat.ZugferdPdf => " als ZUGFeRD-PDF",
-                    EmailAttachmentFormat.XRechnungXmlOnly => " als XRechnung-XML",
-                    EmailAttachmentFormat.XRechnungXmlAndPdf => " als XRechnung (XML + PDF)",
+                    EmailAttachmentFormat.ZugferdPdf => L[" als ZUGFeRD-PDF"],
+                    EmailAttachmentFormat.XRechnungXmlOnly => L[" als XRechnung-XML"],
+                    EmailAttachmentFormat.XRechnungXmlAndPdf => L[" als XRechnung (XML + PDF)"],
                     _ => ""
                 };
 
                 Snackbar.Add(
-                    $"Rechnung {_invoice.InvoiceNumber}{formatText} wurde erfolgreich an {data.Email} versendet.",
+                    L["Rechnung {0}{1} wurde erfolgreich an {2} versendet.", _invoice.InvoiceNumber, formatText, data.Email],
                     Severity.Success);
                 await LoadInvoice(); // Reload to update email tracking info
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Versenden der E-Mail: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Versenden der E-Mail: {0}", ex.Message], Severity.Error);
             throw; // Re-throw to prevent dialog from closing
         }
     }
@@ -528,19 +528,19 @@ public partial class Details
 
             var parameters = new DialogParameters();
             var options = new DialogOptions { CloseOnEscapeKey = true, MaxWidth = MaxWidth.Small };
-            var dialog = await DialogService.ShowAsync<PrintConfirmationDialog>("Rechnung gedruckt?", parameters, options);
+            var dialog = await DialogService.ShowAsync<PrintConfirmationDialog>(L["Rechnung gedruckt?"], parameters, options);
             var result = await dialog.Result;
 
             if (result is not null && !result.Canceled)
             {
                 await InvoiceService.MarkAsPrintedAsync(_invoice.Id);
-                Snackbar.Add("Rechnung als gedruckt markiert", Severity.Success);
+                Snackbar.Add(L["Rechnung als gedruckt markiert"], Severity.Success);
                 await LoadInvoice();
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
         }
     }
 

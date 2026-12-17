@@ -81,6 +81,18 @@ public class RapportSettings
     [MaxLength(1000)]
     public string? PdfFooterText { get; set; }
 
+    /// <summary>
+    /// Header text for customers with English document language (empty = no header text).
+    /// </summary>
+    [MaxLength(500)]
+    public string? PdfHeaderTextEn { get; set; }
+
+    /// <summary>
+    /// Footer text for customers with English document language (empty = no footer text).
+    /// </summary>
+    [MaxLength(1000)]
+    public string? PdfFooterTextEn { get; set; }
+
     public static RapportSettings CreateDefault()
     {
         return new RapportSettings
@@ -98,7 +110,9 @@ public class RapportSettings
             PdfPrimaryColor = "#1f3a5f",
             PdfAccentColor = "#3FA796",
             PdfHeaderText = null,
-            PdfFooterText = null
+            PdfFooterText = null,
+            PdfHeaderTextEn = null,
+            PdfFooterTextEn = null
         };
     }
 }

@@ -45,4 +45,15 @@ public class OfferteSettings
 
     [MaxLength(500)]
     public string? PdfValidityNotice { get; set; }
+
+    // === Englische Fassungen für Kunden mit Belegsprache Englisch (leer = eingebauter englischer Standardtext) ===
+
+    [MaxLength(500)]
+    public string? PdfHeaderTextEn { get; set; }
+
+    [MaxLength(1000)]
+    public string? PdfFooterTextEn { get; set; }
+
+    [MaxLength(500)]
+    public string? PdfValidityNoticeEn { get; set; }
 }

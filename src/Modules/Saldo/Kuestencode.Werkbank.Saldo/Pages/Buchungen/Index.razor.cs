@@ -61,7 +61,7 @@ public partial class Index
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -135,7 +135,7 @@ public partial class Index
 
         var base64 = Convert.ToBase64String(csvBytes);
         await JS.InvokeVoidAsync("downloadFileFromBase64", fileName, "text/csv;charset=utf-8", base64);
-        Snackbar.Add($"{_gefiltert.Count} Buchungen als CSV exportiert.", Severity.Success);
+        Snackbar.Add(L["{0} Buchungen als CSV exportiert.", _gefiltert.Count], Severity.Success);
     }
 
     private static string GetSaldoStyle(decimal saldo)

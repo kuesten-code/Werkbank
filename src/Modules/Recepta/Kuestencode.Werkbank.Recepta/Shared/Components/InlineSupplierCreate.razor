@@ -7,16 +7,16 @@
     <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
               StartIcon="@Icons.Material.Filled.Add"
               OnClick="ShowForm" Class="mt-1">
-        Neuen Lieferanten anlegen
+        @L["Neuen Lieferanten anlegen"]
     </MudButton>
 }
 else
 {
     <MudPaper Class="pa-3 mt-2" Elevation="1" Style="border-left: 3px solid var(--mud-palette-primary);">
-        <MudText Typo="Typo.subtitle2" Class="mb-2">Neuer Lieferant</MudText>
+        <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Neuer Lieferant"]</MudText>
 
         <MudTextField @bind-Value="_name"
-                     Label="Name"
+                     Label="@L["Name"]"
                      Required="true"
                      Variant="Variant.Outlined"
                      Margin="Margin.Dense"
@@ -26,7 +26,7 @@ else
         <MudGrid Class="mt-1" Spacing="1">
             <MudItem xs="12">
                 <MudTextField @bind-Value="_address"
-                             Label="Straße"
+                             Label="@L["Straße"]"
                              Variant="Variant.Outlined"
                              Margin="Margin.Dense"
                              MaxLength="200" />
@@ -40,14 +40,14 @@ else
             </MudItem>
             <MudItem xs="8">
                 <MudTextField @bind-Value="_city"
-                             Label="Ort"
+                             Label="@L["Ort"]"
                              Variant="Variant.Outlined"
                              Margin="Margin.Dense"
                              MaxLength="100" />
             </MudItem>
             <MudItem xs="12">
                 <MudTextField @bind-Value="_taxId"
-                             Label="USt-ID"
+                             Label="@L["USt-ID"]"
                              Variant="Variant.Outlined"
                              Margin="Margin.Dense"
                              MaxLength="20" />
@@ -76,7 +76,7 @@ else
         <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-2 gap-1">
             <MudButton Variant="Variant.Text" Color="Color.Default" Size="Size.Small"
                       OnClick="Cancel" Disabled="@_saving">
-                Abbrechen
+                @L["Abbrechen"]
             </MudButton>
             <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
                       OnClick="CreateSupplier" Disabled="@_saving">
@@ -84,7 +84,7 @@ else
                 {
                     <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="me-1" Style="width: 16px; height: 16px;" />
                 }
-                Anlegen
+                @L["Anlegen"]
             </MudButton>
         </MudStack>
     </MudPaper>
@@ -143,7 +143,7 @@ else
 
         if (string.IsNullOrWhiteSpace(_name))
         {
-            _error = "Name ist erforderlich.";
+            _error = L["Name ist erforderlich."];
             return;
         }
 
@@ -168,14 +168,14 @@ else
 
             var supplier = await SupplierService.CreateAsync(dto);
 
-            Snackbar.Add($"Lieferant '{supplier.Name}' wurde angelegt.", Severity.Success);
+            Snackbar.Add(L["Lieferant '{0}' wurde angelegt.", supplier.Name], Severity.Success);
             _showForm = false;
 
             await OnCreated.InvokeAsync(supplier);
         }
         catch (Exception ex)
         {
-            _error = $"Fehler: {ex.Message}";
+            _error = L["Fehler: {0}", ex.Message];
         }
         finally
         {

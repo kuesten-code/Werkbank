@@ -3,15 +3,15 @@
 @inject DashboardService DashboardService
 @inject SettingsService SettingsService
 
-<PageTitle>Zeiterfassung - Küstencode Rapport</PageTitle>
+<PageTitle>@L["Zeiterfassung - Küstencode Rapport"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4" @key="@_refreshKey">
-    <MudText Typo="Typo.h4" GutterBottom="true">Zeiterfassung</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Zeiterfassung"]</MudText>
 
     <TimerWidget />
 
     <MudPaper Class="pa-4 mt-4" Elevation="1">
-        <MudText Typo="Typo.h6" GutterBottom="true">Übersicht</MudText>
+        <MudText Typo="Typo.h6" GutterBottom="true">@L["Übersicht"]</MudText>
 
         @if (_loadingSummary)
         {
@@ -20,7 +20,7 @@
         else if (_summaryError)
         {
             <MudAlert Severity="Severity.Info" Dense="true">
-                Übersicht konnte nicht geladen werden.
+                @L["Übersicht konnte nicht geladen werden."]
             </MudAlert>
         }
         else
@@ -29,7 +29,7 @@
                 <MudItem xs="6" sm="3">
                     <MudPaper Elevation="0" Class="metric-card" Style="padding: 8px;">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Heute gesamt</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Heute gesamt"]</MudText>
                             <MudText Typo="Typo.h4">@FormatHours(_hoursToday)</MudText>
                         </MudStack>
                     </MudPaper>
@@ -37,7 +37,7 @@
                 <MudItem xs="6" sm="3">
                     <MudPaper Elevation="0" Class="metric-card" Style="padding: 8px;">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Diese Woche gesamt</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Diese Woche gesamt"]</MudText>
                             <MudText Typo="Typo.h4">@FormatHours(_hoursWeek)</MudText>
                         </MudStack>
                     </MudPaper>
@@ -45,7 +45,7 @@
                 <MudItem xs="6" sm="3">
                     <MudPaper Elevation="0" Class="metric-card" Style="padding: 8px;">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Kunden heute</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Kunden heute"]</MudText>
                             <MudText Typo="Typo.h4">@_customersToday</MudText>
                         </MudStack>
                     </MudPaper>
@@ -55,7 +55,7 @@
                     <MudItem xs="6" sm="3">
                         <MudPaper Elevation="0" Class="metric-card" Style="padding: 8px;">
                             <MudStack Spacing="1">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Heute für</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Heute für"]</MudText>
                                 <MudText Typo="Typo.body1">@_singleCustomerTodayName</MudText>
                                 <MudText Typo="Typo.h6">@FormatHours(_singleCustomerTodayHours)</MudText>
                             </MudStack>
@@ -67,7 +67,7 @@
     </MudPaper>
 
     <MudPaper Class="pa-4 mt-4 mb-4" Elevation="1">
-        <MudText Typo="Typo.h6" GutterBottom="true">Top Kunden diese Woche</MudText>
+        <MudText Typo="Typo.h6" GutterBottom="true">@L["Top Kunden diese Woche"]</MudText>
 
         @if (_loadingTop)
         {
@@ -76,12 +76,12 @@
         else if (_topError)
         {
             <MudAlert Severity="Severity.Info" Dense="true">
-                Auswertung konnte nicht geladen werden.
+                @L["Auswertung konnte nicht geladen werden."]
             </MudAlert>
         }
         else if (_topCustomers.Count == 0)
         {
-            <MudText Typo="Typo.body2" Color="Color.Secondary">Keine Einträge in dieser Woche.</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary">@L["Keine Einträge in dieser Woche."]</MudText>
         }
         else
         {

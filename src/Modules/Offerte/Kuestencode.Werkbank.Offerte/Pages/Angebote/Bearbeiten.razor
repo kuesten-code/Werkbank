@@ -8,7 +8,7 @@
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
-<PageTitle>Angebot bearbeiten - Küstencode Offerte</PageTitle>
+<PageTitle>@L["Angebot bearbeiten - Küstencode Offerte"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     @if (_loading)
@@ -17,22 +17,22 @@
     }
     else if (_angebot == null)
     {
-        <MudAlert Severity="Severity.Error">Angebot nicht gefunden.</MudAlert>
+        <MudAlert Severity="Severity.Error">@L["Angebot nicht gefunden."]</MudAlert>
     }
     else if (_angebot.Status != AngebotStatus.Entwurf)
     {
         <MudAlert Severity="Severity.Warning">
-            Nur Angebote im Status "Entwurf" können bearbeitet werden.
+            @L["Nur Angebote im Status \"Entwurf\" können bearbeitet werden."]
             <MudButton Variant="Variant.Text" Color="Color.Primary"
                       OnClick="@(() => NavigationManager.NavigateTo($"/angebote/{Id}"))">
-                Zur Ansicht
+                @L["Zur Ansicht"]
             </MudButton>
         </MudAlert>
     }
     else
     {
         <MudPaper Class="pa-4">
-            <MudText Typo="Typo.h4" GutterBottom="true">Angebot bearbeiten</MudText>
+            <MudText Typo="Typo.h4" GutterBottom="true">@L["Angebot bearbeiten"]</MudText>
 
             @if (!string.IsNullOrEmpty(_errorMessage))
             {
@@ -43,18 +43,18 @@
                 <DataAnnotationsValidator />
 
                 <!-- Kopfdaten -->
-                <MudText Typo="Typo.h6" Class="mt-4 mb-2">Kopfdaten</MudText>
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">@L["Kopfdaten"]</MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="4">
-                        <MudTextField Label="Angebotsnummer" Value="@_angebot.Angebotsnummer"
+                        <MudTextField Label="@L["Angebotsnummer"]" Value="@_angebot.Angebotsnummer"
                                      ReadOnly="true" Variant="Variant.Outlined" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
-                        <MudDatePicker Label="Erstelldatum" @bind-Date="_erstelldatum"
+                        <MudDatePicker Label="@L["Erstelldatum"]" @bind-Date="_erstelldatum"
                                       DateFormat="dd.MM.yyyy" ReadOnly="true" Variant="Variant.Outlined" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
-                        <MudDatePicker Label="Gültig bis" @bind-Date="_gueltigBis"
+                        <MudDatePicker Label="@L["Gültig bis"]" @bind-Date="_gueltigBis"
                                       DateFormat="dd.MM.yyyy" Required="true" Variant="Variant.Outlined"
                                       MinDate="DateTime.Today" />
                     </MudItem>
@@ -62,22 +62,22 @@
                         <KundenAuswahl @bind-SelectedCustomer="_selectedCustomer" Required="true" />
                     </MudItem>
                     <MudItem xs="12">
-                        <MudTextField Label="Referenz (optional)" @bind-Value="_angebot.Referenz"
+                        <MudTextField Label="@L["Referenz (optional)"]" @bind-Value="_angebot.Referenz"
                                      Variant="Variant.Outlined" />
                     </MudItem>
                 </MudGrid>
 
                 <!-- Einleitung -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Einleitung (optional)</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Einleitung (optional)"]</MudText>
                 <MudTextField @bind-Value="_angebot.Einleitung" Lines="3" Variant="Variant.Outlined"
-                             Placeholder="z.B. Vielen Dank für Ihre Anfrage. Wir unterbreiten Ihnen folgendes Angebot:" />
+                             Placeholder="@L["z.B. Vielen Dank für Ihre Anfrage. Wir unterbreiten Ihnen folgendes Angebot:"]" />
 
                 <!-- Positionen -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Positionen</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Positionen"]</MudText>
                 @if (_isKleinunternehmer)
                 {
                     <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3">
-                        Kleinunternehmer gem. §19 UStG - keine Mehrwertsteuer ausweisen
+                        @L["Kleinunternehmer gem. §19 UStG - keine Mehrwertsteuer ausweisen"]
                     </MudAlert>
                 }
                 <Positionseditor @bind-Positionen="_positionen" OnPositionChanged="RecalculateTotals" IsKleinunternehmer="@_isKleinunternehmer" />
@@ -85,14 +85,14 @@
                 <!-- Rabatt -->
                 <MudStack Row="true" AlignItems="AlignItems.Center" Class="mt-4 gap-4" Wrap="Wrap.Wrap">
                     <MudSwitch T="bool" @bind-Value="_enableRabatt" @bind-Value:after="OnRabattToggle"
-                               Color="Color.Primary" Label="Rabatt gewähren" />
+                               Color="Color.Primary" Label="@L["Rabatt gewähren"]" />
                     @if (_enableRabatt)
                     {
                         <MudSelect T="AngebotRabattTyp" @bind-Value="_rabattTyp" Variant="Variant.Outlined"
                                    Margin="Margin.Dense" Style="width: 180px"
                                    @bind-Value:after="RecalculateTotals">
-                            <MudSelectItem Value="AngebotRabattTyp.Prozentual">Prozentual (%)</MudSelectItem>
-                            <MudSelectItem Value="AngebotRabattTyp.Absolut">Absolut (€)</MudSelectItem>
+                            <MudSelectItem Value="AngebotRabattTyp.Prozentual">@L["Prozentual (%)"]</MudSelectItem>
+                            <MudSelectItem Value="AngebotRabattTyp.Absolut">@L["Absolut (€)"]</MudSelectItem>
                         </MudSelect>
                         <MudNumericField T="decimal?" @bind-Value="_rabattWert" Variant="Variant.Outlined"
                                         Margin="Margin.Dense" HideSpinButtons="true"
@@ -104,14 +104,14 @@
                 </MudStack>
 
                 <!-- Schlusstext -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Schlusstext (optional)</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Schlusstext (optional)"]</MudText>
                 <MudTextField @bind-Value="_angebot.Schlusstext" Lines="3" Variant="Variant.Outlined"
-                             Placeholder="z.B. Bei Fragen stehen wir Ihnen gerne zur Verfügung." />
+                             Placeholder="@L["z.B. Bei Fragen stehen wir Ihnen gerne zur Verfügung."]" />
 
                 <!-- Bemerkungen -->
-                <MudText Typo="Typo.h6" Class="mt-6 mb-2">Interne Bemerkungen (optional)</MudText>
+                <MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Interne Bemerkungen (optional)"]</MudText>
                 <MudTextField @bind-Value="_angebot.Bemerkungen" Lines="3" Variant="Variant.Outlined"
-                             HelperText="Wird nicht auf dem Angebot angezeigt." />
+                             HelperText="@L["Wird nicht auf dem Angebot angezeigt."]" />
 
                 <!-- Summen -->
                 <div class="mt-6">
@@ -126,7 +126,7 @@
                 <!-- Actions -->
                 <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-6 gap-2">
                     <MudButton Variant="Variant.Filled" Color="Color.Default" OnClick="Cancel">
-                        Abbrechen
+                        @L["Abbrechen"]
                     </MudButton>
 
                     <MudButton Variant="Variant.Filled" Color="Color.Primary"
@@ -135,11 +135,11 @@
                         @if (_saving)
                         {
                             <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                            <MudText Class="ms-2">Speichert...</MudText>
+                            <MudText Class="ms-2">@L["Speichert..."]</MudText>
                         }
                         else
                         {
-                            <MudText>Änderungen speichern</MudText>
+                            <MudText>@L["Änderungen speichern"]</MudText>
                         }
                     </MudButton>
                 </MudStack>
@@ -208,7 +208,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -262,25 +262,25 @@
 
         if (_selectedCustomer == null)
         {
-            _errorMessage = "Bitte wählen Sie einen Kunden aus.";
+            _errorMessage = L["Bitte wählen Sie einen Kunden aus."];
             return false;
         }
 
         if (!_gueltigBis.HasValue)
         {
-            _errorMessage = "Bitte geben Sie ein Gültigkeitsdatum an.";
+            _errorMessage = L["Bitte geben Sie ein Gültigkeitsdatum an."];
             return false;
         }
 
         if (!_positionen.Any())
         {
-            _errorMessage = "Bitte fügen Sie mindestens eine Position hinzu.";
+            _errorMessage = L["Bitte fügen Sie mindestens eine Position hinzu."];
             return false;
         }
 
         if (_positionen.Any(p => !p.IsHeader && string.IsNullOrWhiteSpace(p.Text)))
         {
-            _errorMessage = "Bitte geben Sie für alle Positionen eine Beschreibung ein.";
+            _errorMessage = L["Bitte geben Sie für alle Positionen eine Beschreibung ein."];
             return false;
         }
 
@@ -319,12 +319,12 @@
 
             await AngebotRepository.UpdateAsync(_angebot);
             await Positionskatalog.MerkenAsync(_angebot);
-            Snackbar.Add($"Angebot {_angebot.Angebotsnummer} wurde aktualisiert.", Severity.Success);
+            Snackbar.Add(L["Angebot {0} wurde aktualisiert.", _angebot.Angebotsnummer], Severity.Success);
             NavigationManager.NavigateTo($"/offerte/angebote/{_angebot.Id}");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {

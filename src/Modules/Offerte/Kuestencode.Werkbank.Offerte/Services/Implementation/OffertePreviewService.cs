@@ -31,8 +31,6 @@ public class OffertePreviewService : IOffertePreviewService
             Erstelldatum = DateTime.UtcNow,
             GueltigBis = DateTime.UtcNow.AddDays(30),
             Referenz = "Projekt Webentwicklung",
-            Einleitung = "Gerne unterbreiten wir Ihnen folgendes Angebot:",
-            Schlusstext = "Wir freuen uns auf Ihre Rückmeldung und stehen für Rückfragen gerne zur Verfügung.",
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow,
             Positionen = new List<Angebotsposition>

@@ -11,10 +11,10 @@
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
-<PageTitle>Beleg erfassen - Küstencode Recepta</PageTitle>
+<PageTitle>@L["Beleg erfassen - Küstencode Recepta"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Beleg erfassen</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Beleg erfassen"]</MudText>
 
     @* Phase 1: Upload *@
     @if (_phase == ScanPhase.Upload)
@@ -22,9 +22,9 @@
         <MudPaper Class="pa-8 mt-4" Elevation="2">
             <MudStack AlignItems="AlignItems.Center" Spacing="4">
                 <MudIcon Icon="@Icons.Material.Filled.DocumentScanner" Size="Size.Large" Color="Color.Primary" />
-                <MudText Typo="Typo.h5">Dokument hochladen</MudText>
+                <MudText Typo="Typo.h5">@L["Dokument hochladen"]</MudText>
                 <MudText Typo="Typo.body2" Color="Color.Secondary">
-                    PDF, JPG, PNG oder XML (XRechnung/ZUGFeRD) – max. 20 MB
+                    @L["PDF, JPG, PNG oder XML (XRechnung/ZUGFeRD) – max. 20 MB"]
                 </MudText>
 
                 <MudFileUpload T="IBrowserFile" Accept=".pdf,.jpg,.jpeg,.png,.xml"
@@ -32,7 +32,7 @@
                     <ActivatorContent>
                         <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                   StartIcon="@Icons.Material.Filled.CloudUpload" Size="Size.Large">
-                            Datei auswählen
+                            @L["Datei auswählen"]
                         </MudButton>
                     </ActivatorContent>
                 </MudFileUpload>
@@ -51,9 +51,9 @@
         <MudPaper Class="pa-8 mt-4" Elevation="2">
             <MudStack AlignItems="AlignItems.Center" Spacing="4">
                 <MudProgressCircular Color="Color.Primary" Size="Size.Large" Indeterminate="true" />
-                <MudText Typo="Typo.h5">Dokument wird analysiert...</MudText>
+                <MudText Typo="Typo.h5">@L["Dokument wird analysiert..."]</MudText>
                 <MudText Typo="Typo.body2" Color="Color.Secondary">
-                    Dokumenterkennung läuft (XRechnung/ZUGFeRD oder OCR).
+                    @L["Dokumenterkennung läuft (XRechnung/ZUGFeRD oder OCR)."]
                 </MudText>
             </MudStack>
         </MudPaper>
@@ -72,7 +72,7 @@
             <MudItem xs="12" md="5">
                 <MudPaper Class="pa-4" Elevation="2" Style="position: sticky; top: 80px;">
                     <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-3">
-                        <MudText Typo="Typo.h6">Dokumentvorschau</MudText>
+                        <MudText Typo="Typo.h6">@L["Dokumentvorschau"]</MudText>
                         <MudStack Row="true" Spacing="1" AlignItems="AlignItems.Center">
                             <MudIconButton Icon="@Icons.Material.Filled.ZoomOut" Size="Size.Small"
                                           OnClick="ZoomOut" Disabled="@(_zoom <= 0.5)" />
@@ -85,54 +85,54 @@
                     @if (_scanResult?.IsXRechnung == true)
                     {
                         <MudAlert Severity="Severity.Success" Class="mb-3" Icon="@Icons.Material.Filled.Code">
-                            <strong>XRechnung/ZUGFeRD erkannt</strong> — Alle Rechnungsdaten wurden strukturiert ausgelesen.
+                            <strong>@L["XRechnung/ZUGFeRD erkannt"]</strong> @L["— Alle Rechnungsdaten wurden strukturiert ausgelesen."]
                         </MudAlert>
 
                         var xData = _scanResult.XRechnungData;
                         @if (xData != null)
                         {
-                            <MudText Typo="Typo.subtitle2" Class="mb-2">Pflichtangaben</MudText>
+                            <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Pflichtangaben"]</MudText>
                             <MudSimpleTable Dense="true" Bordered="true" Style="font-size: 0.85rem;" Class="mb-4">
                                 <tbody>
                                     <tr>
-                                        <td style="font-weight: 500; width: 40%;">Rechnungssteller</td>
+                                        <td style="font-weight: 500; width: 40%;">@L["Rechnungssteller"]</td>
                                         <td>@FormatParty(xData.SupplierName, xData.SupplierAddress, xData.SupplierPostalCode, xData.SupplierCity, xData.SupplierCountry)</td>
                                     </tr>
                                     @if (!string.IsNullOrWhiteSpace(xData.SupplierTaxId))
                                     {
                                         <tr>
-                                            <td style="font-weight: 500;">USt-IdNr. / Steuernummer</td>
+                                            <td style="font-weight: 500;">@L["USt-IdNr. / Steuernummer"]</td>
                                             <td>@xData.SupplierTaxId</td>
                                         </tr>
                                     }
                                     <tr>
-                                        <td style="font-weight: 500;">Rechnungsempfänger</td>
+                                        <td style="font-weight: 500;">@L["Rechnungsempfänger"]</td>
                                         <td>@FormatParty(xData.BuyerName, xData.BuyerAddress, xData.BuyerPostalCode, xData.BuyerCity, xData.BuyerCountry)</td>
                                     </tr>
                                     <tr>
-                                        <td style="font-weight: 500;">Rechnungsnummer</td>
+                                        <td style="font-weight: 500;">@L["Rechnungsnummer"]</td>
                                         <td>@(xData.InvoiceNumber ?? "—")</td>
                                     </tr>
                                     <tr>
-                                        <td style="font-weight: 500;">Rechnungsdatum</td>
+                                        <td style="font-weight: 500;">@L["Rechnungsdatum"]</td>
                                         <td>@(xData.InvoiceDate?.ToString("dd.MM.yyyy") ?? "—")</td>
                                     </tr>
                                     @if (xData.DeliveryDate.HasValue)
                                     {
                                         <tr>
-                                            <td style="font-weight: 500;">Liefer-/Leistungsdatum</td>
+                                            <td style="font-weight: 500;">@L["Liefer-/Leistungsdatum"]</td>
                                             <td>@xData.DeliveryDate.Value.ToString("dd.MM.yyyy")</td>
                                         </tr>
                                     }
                                     @if (xData.DueDate.HasValue)
                                     {
                                         <tr>
-                                            <td style="font-weight: 500;">Fälligkeitsdatum</td>
+                                            <td style="font-weight: 500;">@L["Fälligkeitsdatum"]</td>
                                             <td>@xData.DueDate.Value.ToString("dd.MM.yyyy")</td>
                                         </tr>
                                     }
                                     <tr>
-                                        <td style="font-weight: 500;">Steuersatz / Steuerbetrag</td>
+                                        <td style="font-weight: 500;">@L["Steuersatz / Steuerbetrag"]</td>
                                         <td>
                                             @if (xData.TaxRate is 0 or null && !string.IsNullOrWhiteSpace(xData.TaxExemptionReason))
                                             {
@@ -145,7 +145,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td style="font-weight: 500;">Gesamtbetrag</td>
+                                        <td style="font-weight: 500;">@L["Gesamtbetrag"]</td>
                                         <td>@(xData.AmountGross?.ToString("N2", _culture) ?? "—") @(xData.Currency ?? "EUR")</td>
                                     </tr>
                                 </tbody>
@@ -154,15 +154,15 @@
 
                         @if (_scanResult.XRechnungData?.LineItems.Count > 0)
                         {
-                            <MudText Typo="Typo.subtitle2" Class="mb-2">Rechnungspositionen</MudText>
+                            <MudText Typo="Typo.subtitle2" Class="mb-2">@L["Rechnungspositionen"]</MudText>
                             <MudSimpleTable Dense="true" Bordered="true" Style="font-size: 0.85rem;">
                                 <thead>
                                     <tr>
-                                        <th>Beschreibung</th>
-                                        <th style="text-align: right;">Menge</th>
-                                        <th style="text-align: right;">Einzelpreis</th>
-                                        <th style="text-align: right;">Netto</th>
-                                        <th style="text-align: right;">MwSt</th>
+                                        <th>@L["Beschreibung"]</th>
+                                        <th style="text-align: right;">@L["Menge"]</th>
+                                        <th style="text-align: right;">@L["Einzelpreis"]</th>
+                                        <th style="text-align: right;">@L["Netto"]</th>
+                                        <th style="text-align: right;">@L["MwSt"]</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -185,7 +185,7 @@
                         <div style="max-height: calc(100vh - 200px); overflow: auto; text-align: center; background: #f5f5f5; border-radius: 4px;">
                             <img src="data:@_fileContentType;base64,@_fileBase64"
                                  style="max-width: 100%; transform: scale(@_zoom); transform-origin: top center;"
-                                 alt="Scan-Vorschau" />
+                                 alt="@L["Scan-Vorschau"]" />
                         </div>
                     }
                     else if (_fileContentType == "application/pdf")
@@ -200,10 +200,10 @@
                     @if (_scanResult?.IsXRechnung != true)
                     {
                         <MudExpansionPanels Class="mt-4">
-                            <MudExpansionPanel Text="OCR-Rohtext anzeigen">
+                            <MudExpansionPanel Text="@L["OCR-Rohtext anzeigen"]">
                                 <div style="max-height: 300px; overflow-y: auto;">
                                     <MudText Typo="Typo.body2" Style="white-space: pre-wrap; font-family: monospace; font-size: 0.8rem;">
-                                        @(_scanResult?.OcrRawText ?? "Kein OCR-Text vorhanden.")
+                                        @(_scanResult?.OcrRawText ?? L["Kein OCR-Text vorhanden."])
                                     </MudText>
                                 </div>
                             </MudExpansionPanel>
@@ -223,14 +223,14 @@
                         {
                             <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled"
                                     Icon="@Icons.Material.Filled.Code">
-                                XRechnung erkannt
+                                @L["XRechnung erkannt"]
                             </MudChip>
                         }
                         else if (_ocrDetected.Count > 0)
                         {
                             <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Outlined"
                                     Icon="@Icons.Material.Filled.AutoAwesome">
-                                @_ocrDetected.Count erkannt
+                                @L["{0} erkannt", _ocrDetected.Count]
                             </MudChip>
                         }
                     </MudStack>
@@ -241,14 +241,14 @@
                         <DataAnnotationsValidator />
 
                         @* Lieferant *@
-                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mb-2">Lieferant</MudText>
-                        <MudSelect T="Guid?" Label="Lieferant" Value="_model.SupplierId"
+                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mb-2">@L["Lieferant"]</MudText>
+                        <MudSelect T="Guid?" Label="@L["Lieferant"]" Value="_model.SupplierId"
                                   ValueChanged="OnSupplierChanged"
                                   Variant="Variant.Outlined" Required="true"
-                                  RequiredError="Lieferant ist erforderlich"
+                                  RequiredError="@L["Lieferant ist erforderlich"]"
                                   AnchorOrigin="Origin.BottomCenter">
                             <MudSelectItem T="Guid?" Value="@((Guid?)null)">
-                                <em>— Lieferant wählen —</em>
+                                <em>@L["— Lieferant wählen —"]</em>
                             </MudSelectItem>
                             @foreach (var supplier in _suppliers)
                             {
@@ -261,14 +261,14 @@
                         {
                             <MudText Typo="Typo.caption" Color="Color.Info" Class="mt-1 mb-2">
                                 <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Size="Size.Small" Class="mr-1" Style="vertical-align: text-bottom;" />
-                                Vorschlag: @_scanResult.SuggestedSupplierName
+                                @L["Vorschlag: {0}", _scanResult.SuggestedSupplierName ?? string.Empty]
                             </MudText>
                         }
                         @if (!_model.SupplierId.HasValue && !string.IsNullOrWhiteSpace(_scanResult?.SuggestedSupplierName) && _scanResult?.SuggestedSupplierId == null)
                         {
                             <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2 mb-1">
                                 <MudText Typo="Typo.body2">
-                                    „@_scanResult!.SuggestedSupplierName" wurde erkannt, ist aber nicht als Lieferant hinterlegt.
+                                    @L["„{0}\" wurde erkannt, ist aber nicht als Lieferant hinterlegt.", _scanResult!.SuggestedSupplierName]
                                 </MudText>
                             </MudAlert>
                         }
@@ -280,50 +280,50 @@
                             PrefilledBic="@(_model.SupplierId.HasValue ? null : _scanResult?.XRechnungData?.SupplierBic)" />
 
                         @* Rechnungsdetails *@
-                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">Rechnungsdetails</MudText>
+                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">@L["Rechnungsdetails"]</MudText>
                         <MudTextField @bind-Value="_model.InvoiceNumber"
-                                     Label="Rechnungsnummer"
+                                     Label="@L["Rechnungsnummer"]"
                                      Required="true"
-                                     RequiredError="Rechnungsnummer ist erforderlich"
+                                     RequiredError="@L["Rechnungsnummer ist erforderlich"]"
                                      Variant="Variant.Outlined"
                                      MaxLength="100"
                                      Class="@OcrClass("InvoiceNumber")" />
 
                         <MudDatePicker Date="_invoiceDate"
                                       DateChanged="OnInvoiceDateChanged"
-                                      Label="Rechnungsdatum"
+                                      Label="@L["Rechnungsdatum"]"
                                       DateFormat="dd.MM.yyyy"
                                       Variant="Variant.Outlined"
                                       Required="true"
-                                      RequiredError="Datum ist erforderlich"
+                                      RequiredError="@L["Datum ist erforderlich"]"
                                       Class="@($"mt-3 {OcrClass("InvoiceDate")}")" />
 
                         <MudDatePicker Date="_dueDate"
                                       DateChanged="OnDueDateChanged"
-                                      Label="Fälligkeitsdatum"
+                                      Label="@L["Fälligkeitsdatum"]"
                                       DateFormat="dd.MM.yyyy"
                                       Variant="Variant.Outlined"
                                       Clearable="true"
                                       Class="@($"mt-3 {OcrClass("DueDate")}")" />
 
                         @* Skonto *@
-                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">Skonto</MudText>
+                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">@L["Skonto"]</MudText>
                         <MudStack Row="true" Spacing="2">
                             <MudNumericField @bind-Value="_model.SkontoPercent" T="decimal?"
-                                            Label="Skonto %"
+                                            Label="@L["Skonto %"]"
                                             Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="%"
                                             Format="N2" Culture="@_culture" Min="0m" Max="100m"
                                             Clearable="true"
                                             Style="flex: 1;" />
                             <MudNumericField @bind-Value="_model.SkontoDays" T="int?"
-                                            Label="Zahlungsziel (Tage)"
+                                            Label="@L["Zahlungsziel (Tage)"]"
                                             Variant="Variant.Outlined"
                                             Min="1"
                                             Clearable="true"
                                             Style="flex: 1;" />
                             <MudNumericField @bind-Value="_model.SkontoAmountOverride" T="decimal?"
-                                            Label="Skontobetrag (fix)"
+                                            Label="@L["Skontobetrag (fix)"]"
                                             Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture" Min="0m"
@@ -332,17 +332,17 @@
                         </MudStack>
 
                         @* Beträge *@
-                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">Beträge</MudText>
+                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">@L["Beträge"]</MudText>
                         <MudStack Row="true" Spacing="2">
                             <MudNumericField Value="_model.AmountNet19"
-                                            Label="Netto 19 %" Variant="Variant.Outlined"
+                                            Label="@L["Netto 19 %"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture" Min="-999999999m"
                                             ValueChanged="OnAmountNet19Changed" T="decimal"
                                             Style="flex: 1;"
                                             Class="@OcrClass("AmountNet19")" />
                             <MudNumericField Value="_model.AmountTax19"
-                                            Label="MwSt 19 %" Variant="Variant.Outlined"
+                                            Label="@L["MwSt 19 %"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture"
                                             ReadOnly="true"
@@ -350,14 +350,14 @@
                         </MudStack>
                         <MudStack Row="true" Spacing="2" Class="mt-3">
                             <MudNumericField Value="_model.AmountNet7"
-                                            Label="Netto 7 %" Variant="Variant.Outlined"
+                                            Label="@L["Netto 7 %"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture" Min="-999999999m"
                                             ValueChanged="OnAmountNet7Changed" T="decimal"
                                             Style="flex: 1;"
                                             Class="@OcrClass("AmountNet7")" />
                             <MudNumericField Value="_model.AmountTax7"
-                                            Label="MwSt 7 %" Variant="Variant.Outlined"
+                                            Label="@L["MwSt 7 %"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture"
                                             ReadOnly="true"
@@ -365,7 +365,7 @@
                         </MudStack>
                         <MudStack Row="true" Spacing="2" Class="mt-3">
                             <MudNumericField Value="_model.AmountNet0"
-                                            Label="Netto 0 %" Variant="Variant.Outlined"
+                                            Label="@L["Netto 0 %"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture" Min="-999999999m"
                                             ValueChanged="OnAmountNet0Changed" T="decimal"
@@ -375,19 +375,19 @@
                         </MudStack>
                         <MudStack Row="true" Spacing="2" Class="mt-3">
                             <MudNumericField Value="_model.AmountNet"
-                                            Label="Netto gesamt" Variant="Variant.Outlined"
+                                            Label="@L["Netto gesamt"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture"
                                             ReadOnly="true"
                                             Style="flex: 1;" T="decimal" />
                             <MudNumericField Value="_model.AmountTax"
-                                            Label="MwSt gesamt" Variant="Variant.Outlined"
+                                            Label="@L["MwSt gesamt"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture"
                                             ReadOnly="true"
                                             Style="flex: 1;" T="decimal" />
                             <MudNumericField Value="_model.AmountGross"
-                                            Label="Brutto gesamt" Variant="Variant.Outlined"
+                                            Label="@L["Brutto gesamt"]" Variant="Variant.Outlined"
                                             Adornment="Adornment.End" AdornmentText="€"
                                             Format="N2" Culture="@_culture"
                                             ReadOnly="true"
@@ -395,51 +395,51 @@
                         </MudStack>
 
                         @* Zuordnung *@
-                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">@(_actaAvailable ? "Zuordnung" : "Kategorie")</MudText>
+                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">@(_actaAvailable ? L["Zuordnung"] : L["Kategorie"])</MudText>
                         <MudSelect T="DocumentCategory" @bind-Value="_model.Category"
-                                  Label="Kategorie" Variant="Variant.Outlined">
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-1)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Wareneinsatz</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Material">Material / Waren</MudSelectItem>
+                                  Label="@L["Kategorie"]" Variant="Variant.Outlined">
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-1)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Wareneinsatz"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Material">@L["Material / Waren"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-2)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Fremdleistungen</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Subcontractor">Subunternehmer / Fremdleistungen</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-2)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Fremdleistungen"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Subcontractor">@L["Subunternehmer / Fremdleistungen"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-3)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Personal</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Wages">Löhne & Gehälter</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.SocialSecurity">Sozialversicherung</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-3)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Personal"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Wages">@L["Löhne & Gehälter"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.SocialSecurity">@L["Sozialversicherung"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-4)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Raum & Betrieb</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Rent">Miete</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Utilities">Nebenkosten (Strom, Wasser, Heizung)</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-4)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Raum & Betrieb"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Rent">@L["Miete"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Utilities">@L["Nebenkosten (Strom, Wasser, Heizung)"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-5)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Fahrzeuge</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Vehicle">Kfz-Kosten</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-5)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Fahrzeuge"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Vehicle">@L["Kfz-Kosten"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-6)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Reisen</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Travel">Reisekosten</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-6)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Reisen"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Travel">@L["Reisekosten"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-7)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Marketing</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Marketing">Marketing & Werbung</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-7)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Marketing"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Marketing">@L["Marketing & Werbung"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-8)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Büro & IT</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Office">Büromaterial</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Software">Software & Lizenzen</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Phone">Telefon & Internet</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-8)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Büro & IT"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Office">@L["Büromaterial"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Software">@L["Software & Lizenzen"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Phone">@L["Telefon & Internet"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-9)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Versicherungen & Beiträge</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Insurance">Versicherungen</MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Fees">Beiträge & Gebühren</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-9)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Versicherungen & Beiträge"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Insurance">@L["Versicherungen"]</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Fees">@L["Beiträge & Gebühren"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-10)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Maschinen & Werkzeuge</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Machinery">Maschinen, Werkzeuge & Ersatzteile</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-10)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Maschinen & Werkzeuge"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Machinery">@L["Maschinen, Werkzeuge & Ersatzteile"]</MudSelectItem>
 
-                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-11)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">Sonstiges</MudText></MudSelectItem>
-                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Other">Sonstige Kosten</MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="(DocumentCategory)(-11)" Disabled="true"><MudText Typo="Typo.overline" Color="Color.Secondary">@L["Sonstiges"]</MudText></MudSelectItem>
+                            <MudSelectItem T="DocumentCategory" Value="DocumentCategory.Other">@L["Sonstige Kosten"]</MudSelectItem>
                         </MudSelect>
                         @if (_actaAvailable)
                         {
                             <MudDivider Class="my-4" />
-                            <MudText Typo="Typo.subtitle1" GutterBottom="true">Projekt-Zuteilungen</MudText>
+                            <MudText Typo="Typo.subtitle1" GutterBottom="true">@L["Projekt-Zuteilungen"]</MudText>
 
                             @if (_allocationRows.Count > 0)
                             {
@@ -447,7 +447,7 @@
                                 {
                                     <div class="mb-2">
                                         <MudStack Row="false" Spacing="1">
-                                            <MudSelect T="Guid?" @bind-Value="row.ProjectId" Label="Projekt"
+                                            <MudSelect T="Guid?" @bind-Value="row.ProjectId" Label="@L["Projekt"]"
                                                       Variant="Variant.Outlined" Dense="true" Margin="Margin.Dense">
                                                 @foreach (var p in _projects)
                                                 {
@@ -460,14 +460,14 @@
                                             <MudNumericField T="decimal"
                                                             Value="row.AllocatedNet"
                                                             ValueChanged="@((decimal v) => OnAllocationNetChanged(row, v))"
-                                                            Label="Netto (€)"
+                                                            Label="@L["Netto (€)"]"
                                                             Variant="Variant.Outlined" Margin="Margin.Dense"
                                                             Format="N2" Culture="@_culture" />
                                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
                                                 <MudNumericField T="decimal"
                                                                 Value="row.AllocatedGross"
                                                                 ValueChanged="@((decimal v) => OnAllocationGrossChanged(row, v))"
-                                                                Label="Brutto (€)"
+                                                                Label="@L["Brutto (€)"]"
                                                                 Variant="Variant.Outlined" Margin="Margin.Dense"
                                                                 Max="@(Math.Abs(_model.AmountGross))"
                                                                 Format="N2" Culture="@_culture" />
@@ -482,18 +482,18 @@
 
                             <MudButton StartIcon="@Icons.Material.Filled.Add" Size="Size.Small"
                                       Class="mt-2" OnClick="AddAllocationRow">
-                                Projekt hinzufügen
+                                @L["Projekt hinzufügen"]
                             </MudButton>
 
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mt-2">
                                 <MudText Typo="Typo.body2" Color="@(_isOverAllocated ? Color.Error : Color.Secondary)">
-                                    Zugeteilt: <strong>@_allocatedTotal.ToString("N2", _culture) €</strong>
-                                    / Gesamt: <strong>@_model.AmountGross.ToString("N2", _culture) €</strong>
+                                    @L["Zugeteilt:"] <strong>@_allocatedTotal.ToString("N2", _culture) €</strong>
+                                    @L["/ Gesamt:"] <strong>@_model.AmountGross.ToString("N2", _culture) €</strong>
                                 </MudText>
                                 @if (!_isOverAllocated && Math.Abs(_model.AmountGross - _allocatedTotal) > 0.005m && _allocationRows.Count > 0)
                                 {
                                     <MudChip T="string" Size="Size.Small" Color="Color.Default">
-                                        @((_model.AmountGross - _allocatedTotal).ToString("N2", _culture)) € nicht zugeteilt
+                                        @L["{0} € nicht zugeteilt", (_model.AmountGross - _allocatedTotal).ToString("N2", _culture)]
                                     </MudChip>
                                 }
                             </MudStack>
@@ -501,15 +501,15 @@
                             @if (_isOverAllocated)
                             {
                                 <MudAlert Severity="Severity.Error" Dense="true" Class="mt-2">
-                                    Die Summe der Zuteilungen übersteigt den Bruttobetrag des Belegs.
+                                    @L["Die Summe der Zuteilungen übersteigt den Bruttobetrag des Belegs."]
                                 </MudAlert>
                             }
                         }
 
                         @* Notizen *@
-                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">Notizen</MudText>
+                        <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-6 mb-2">@L["Notizen"]</MudText>
                         <MudTextField @bind-Value="_model.Notes"
-                                     Label="Notizen (optional)"
+                                     Label="@L["Notizen (optional)"]"
                                      Lines="3"
                                      Variant="Variant.Outlined"
                                      MaxLength="2000" />
@@ -518,7 +518,7 @@
                         <MudDivider Class="my-4" />
                         <MudStack Row="true" Justify="Justify.FlexEnd" Class="gap-2">
                             <MudButton Variant="Variant.Filled" Color="Color.Default" OnClick="Cancel">
-                                Abbrechen
+                                @L["Abbrechen"]
                             </MudButton>
                             <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                       ButtonType="ButtonType.Submit"
@@ -526,11 +526,11 @@
                                 @if (_saving)
                                 {
                                     <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                                    <MudText Class="ms-2">Speichert...</MudText>
+                                    <MudText Class="ms-2">@L["Speichert..."]</MudText>
                                 }
                                 else
                                 {
-                                    <MudText>Beleg speichern</MudText>
+                                    <MudText>@L["Beleg speichern"]</MudText>
                                 }
                             </MudButton>
                         </MudStack>
@@ -629,13 +629,13 @@
         }
         if (!allowedTypes.Contains(contentType))
         {
-            _uploadError = "Nur PDF, JPG, PNG oder XML Dateien sind erlaubt.";
+            _uploadError = L["Nur PDF, JPG, PNG oder XML Dateien sind erlaubt."];
             return;
         }
 
         if (file.Size > 20 * 1024 * 1024)
         {
-            _uploadError = "Die Datei darf maximal 20 MB groß sein.";
+            _uploadError = L["Die Datei darf maximal 20 MB groß sein."];
             return;
         }
 
@@ -665,7 +665,7 @@
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler bei der Analyse: {ex.Message}";
+            _errorMessage = L["Fehler bei der Analyse: {0}", ex.Message];
             _phase = ScanPhase.Result;
         }
     }
@@ -913,13 +913,13 @@
 
             if (fields.Count > 0)
             {
-                var supplierName = _suppliers.FirstOrDefault(s => s.Id == supplierId)?.Name ?? "Lieferant";
-                Snackbar.Add($"{fields.Count} Feld(er) mit Mustern von '{supplierName}' erkannt.", Severity.Info);
+                var supplierName = _suppliers.FirstOrDefault(s => s.Id == supplierId)?.Name ?? L["Lieferant"];
+                Snackbar.Add(L["{0} Feld(er) mit Mustern von '{1}' erkannt.", fields.Count, supplierName], Severity.Info);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Felderkennung fehlgeschlagen: {ex.Message}", Severity.Warning);
+            Snackbar.Add(L["Felderkennung fehlgeschlagen: {0}", ex.Message], Severity.Warning);
         }
     }
 
@@ -958,19 +958,19 @@
 
         if (!_model.SupplierId.HasValue || _model.SupplierId == Guid.Empty)
         {
-            _errorMessage = "Bitte wählen Sie einen Lieferanten aus.";
+            _errorMessage = L["Bitte wählen Sie einen Lieferanten aus."];
             return;
         }
 
         if (string.IsNullOrWhiteSpace(_model.InvoiceNumber))
         {
-            _errorMessage = "Bitte geben Sie eine Rechnungsnummer ein.";
+            _errorMessage = L["Bitte geben Sie eine Rechnungsnummer ein."];
             return;
         }
 
         if (string.IsNullOrWhiteSpace(_model.DocumentNumber))
         {
-            _errorMessage = "Bitte geben Sie eine Belegnummer ein.";
+            _errorMessage = L["Bitte geben Sie eine Belegnummer ein."];
             return;
         }
 
@@ -1015,7 +1015,7 @@
                 }
                 catch (Exception ex)
                 {
-                    Snackbar.Add($"Beleg erstellt, aber Datei-Upload fehlgeschlagen: {ex.Message}", Severity.Warning);
+                    Snackbar.Add(L["Beleg erstellt, aber Datei-Upload fehlgeschlagen: {0}", ex.Message], Severity.Warning);
                 }
             }
 
@@ -1028,19 +1028,19 @@
                     var supplierName = _suppliers.FirstOrDefault(s => s.Id == _model.SupplierId)?.Name;
                     if (!string.IsNullOrEmpty(supplierName))
                     {
-                        Snackbar.Add($"Muster für '{supplierName}' gelernt.", Severity.Info);
+                        Snackbar.Add(L["Muster für '{0}' gelernt.", supplierName], Severity.Info);
                     }
                 }
                 catch { /* Lerneffekt ist optional */ }
             }
 
-            Snackbar.Add($"Beleg '{document.DocumentNumber}' wurde erstellt.", Severity.Success);
+            Snackbar.Add(L["Beleg '{0}' wurde erstellt.", document.DocumentNumber], Severity.Success);
 
             NavigationManager.NavigateTo($"/recepta/belege/{document.Id}");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {

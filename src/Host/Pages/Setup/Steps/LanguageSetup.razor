@@ -1,0 +1,51 @@
+@namespace Kuestencode.Werkbank.Host.Pages.Setup.Steps
+@using System.Globalization
+@using Kuestencode.Shared.UI.Localization
+@inject NavigationManager NavigationManager
+
+<MudStack Spacing="4" AlignItems="AlignItems.Center" Class="py-4">
+    @* Bewusst zweisprachig: Wer die aktuelle Sprache nicht versteht, muss die Auswahl trotzdem finden *@
+    <MudText Typo="Typo.h4" Align="Align.Center">Sprache / Language</MudText>
+
+    <MudText Typo="Typo.body1" Align="Align.Center" Style="max-width: 500px;">
+        @L["In welcher Sprache möchtest du die Werkbank verwenden? Du kannst sie später jederzeit über das Sprachsymbol oben rechts ändern."]
+    </MudText>
+
+    <MudStack Row="true" Spacing="3" Justify="Justify.Center" Wrap="Wrap.Wrap">
+        @foreach (var culture in WerkbankCultures.Supported)
+        {
+            <MudButton Variant="@(IsCurrent(culture) ? Variant.Filled : Variant.Outlined)"
+                       Color="Color.Primary"
+                       Size="Size.Large"
+                       StartIcon="@Icons.Material.Filled.Translate"
+                       Style="min-width: 180px;"
+                       OnClick="@(() => Select(culture))">
+                @culture.Parent.NativeName
+            </MudButton>
+        }
+    </MudStack>
+
+    <MudText Typo="Typo.caption" Align="Align.Center" Color="Color.Secondary" Style="max-width: 500px;">
+        @L["Rechnungen, Angebote und E-Mails gehen in der Belegsprache des jeweiligen Kunden raus – unabhängig von dieser Einstellung."]
+    </MudText>
+</MudStack>
+
+@code {
+    /// <summary>Ziel nach dem Sprachwechsel; das Neuladen ist nötig, weil die Sprache am Request hängt.</summary>
+    public const string ContinueUrl = "/setup?languageChosen=true";
+
+    [Parameter] public EventCallback OnNext { get; set; }
+
+    private static bool IsCurrent(CultureInfo culture) => CultureInfo.CurrentUICulture.Name == culture.Name;
+
+    private async Task Select(CultureInfo culture)
+    {
+        if (IsCurrent(culture))
+        {
+            await OnNext.InvokeAsync();
+            return;
+        }
+
+        NavigationManager.NavigateTo(CultureSwitch.BuildUrl(culture.Name, ContinueUrl), forceLoad: true);
+    }
+}

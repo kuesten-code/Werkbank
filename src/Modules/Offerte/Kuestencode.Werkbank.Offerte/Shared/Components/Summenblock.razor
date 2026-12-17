@@ -1,21 +1,21 @@
 @* Summenblock component displaying Netto/MwSt/Brutto breakdown *@
 
 <MudPaper Elevation="2" Class="pa-4" Style="max-width: 400px; margin-left: auto;">
-    <MudText Typo="Typo.h6" GutterBottom="true">Summen</MudText>
+    <MudText Typo="Typo.h6" GutterBottom="true">@L["Summen"]</MudText>
     <MudStack Spacing="2">
         <MudStack Row="true" Justify="Justify.SpaceBetween">
-            <MudText>Nettosumme:</MudText>
+            <MudText>@L["Nettosumme:"]</MudText>
             <MudText>@Nettosumme.ToString("C2", _culture)</MudText>
         </MudStack>
 
         @if (RabattBetrag > 0)
         {
             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                <MudText Style="color: var(--mud-palette-text-secondary)">Rabatt:</MudText>
+                <MudText Style="color: var(--mud-palette-text-secondary)">@L["Rabatt:"]</MudText>
                 <MudText Style="color: var(--mud-palette-text-secondary)">-@RabattBetrag.ToString("C2", _culture)</MudText>
             </MudStack>
             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                <MudText>Netto nach Rabatt:</MudText>
+                <MudText>@L["Netto nach Rabatt:"]</MudText>
                 <MudText>@((Nettosumme - RabattBetrag).ToString("C2", _culture))</MudText>
             </MudStack>
         }
@@ -23,7 +23,7 @@
         @if (IsKleinunternehmer)
         {
             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                <MudText>MwSt (0%, §19 UStG):</MudText>
+                <MudText>@L["MwSt (0%, §19 UStG):"]</MudText>
                 <MudText>@(0m.ToString("C2", _culture))</MudText>
             </MudStack>
         }
@@ -32,7 +32,7 @@
             foreach (var mwst in MwstSaetze)
             {
                 <MudStack Row="true" Justify="Justify.SpaceBetween">
-                    <MudText>MwSt (@mwst.Satz.ToString("0.##")%):</MudText>
+                    <MudText>@L["MwSt ({0}%):", mwst.Satz.ToString("0.##")]</MudText>
                     <MudText>@mwst.Betrag.ToString("C2", _culture)</MudText>
                 </MudStack>
             }
@@ -40,7 +40,7 @@
         else
         {
             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                <MudText>MwSt (19%):</MudText>
+                <MudText>@L["MwSt (19%):"]</MudText>
                 <MudText>@MwstGesamt.ToString("C2", _culture)</MudText>
             </MudStack>
         }
@@ -48,14 +48,14 @@
         <MudDivider />
 
         <MudStack Row="true" Justify="Justify.SpaceBetween">
-            <MudText Typo="Typo.subtitle1"><strong>Bruttosumme:</strong></MudText>
+            <MudText Typo="Typo.subtitle1"><strong>@L["Bruttosumme:"]</strong></MudText>
             <MudText Typo="Typo.subtitle1"><strong>@Bruttosumme.ToString("C2", _culture)</strong></MudText>
         </MudStack>
 
         @if (IsKleinunternehmer)
         {
             <MudAlert Severity="Severity.Info" Dense="true" Class="mt-2">
-                §19 UStG - Kleinunternehmer (keine MwSt)
+                @L["§19 UStG - Kleinunternehmer (keine MwSt)"]
             </MudAlert>
         }
     </MudStack>

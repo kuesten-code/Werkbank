@@ -7,14 +7,14 @@
 @implements IDisposable
 @attribute [StreamRendering(true)]
 
-<PageTitle>Dashboard - Faktura</PageTitle>
+<PageTitle>@L["Dashboard - Faktura"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4" @key="@_refreshKey">
-    <MudText Typo="Typo.h4" GutterBottom="true">Übersicht</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Übersicht"]</MudText>
 
     <!-- Übersicht Block -->
     <MudPaper Class="pa-4 mt-4" Elevation="1">
-        <MudText Typo="Typo.h6" GutterBottom="true">Übersicht</MudText>
+        <MudText Typo="Typo.h6" GutterBottom="true">@L["Übersicht"]</MudText>
 
         @if (_loadingSummary)
         {
@@ -23,7 +23,7 @@
         else if (_summaryError)
         {
             <MudAlert Severity="Severity.Info" Dense="true">
-                Übersicht konnte nicht geladen werden.
+                @L["Übersicht konnte nicht geladen werden."]
             </MudAlert>
         }
         else
@@ -34,7 +34,7 @@
                              Class="metric-card"
                             @onclick="@(() => NavigationManager.NavigateTo("/faktura/invoices?status=sent"))">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Versendete Fakturen</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Versendete Fakturen"]</MudText>
                             <MudText Typo="Typo.h4">@_summary.OpenInvoices</MudText>
                         </MudStack>
                     </MudPaper>
@@ -44,7 +44,7 @@
                              Class="metric-card"
                             @onclick="@(() => NavigationManager.NavigateTo("/faktura/invoices?status=overdue"))">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Überfällige Fakturen</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Überfällige Fakturen"]</MudText>
                             <MudText Typo="Typo.h4" Color="@(_summary.OverdueInvoices > 0 ? Color.Error : Color.Default)">
                                 @_summary.OverdueInvoices
                             </MudText>
@@ -56,7 +56,7 @@
                              Class="metric-card"
                             @onclick="@(() => NavigationManager.NavigateTo("/faktura/invoices?status=draft"))">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Entwürfe</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Entwürfe"]</MudText>
                             <MudText Typo="Typo.h4">@_summary.DraftInvoices</MudText>
                         </MudStack>
                     </MudPaper>
@@ -66,7 +66,7 @@
                              Class="metric-card"
                             @onclick="@(() => NavigationManager.NavigateTo("/faktura/invoices?range=thisMonth"))">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Umsatz (aktueller Monat)</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Umsatz (aktueller Monat)"]</MudText>
                             <MudText Typo="Typo.h4">@_summary.RevenueThisMonth.ToString("C0", _culture)</MudText>
                         </MudStack>
                     </MudPaper>
@@ -77,7 +77,7 @@
 
     <!-- Letzte Aktivitäten Block -->
     <MudPaper Class="pa-4 mt-4 mb-4" Elevation="1">
-        <MudText Typo="Typo.h6" GutterBottom="true">Letzte Aktivitäten</MudText>
+        <MudText Typo="Typo.h6" GutterBottom="true">@L["Letzte Aktivitäten"]</MudText>
 
         @if (_loadingActivities)
         {
@@ -86,13 +86,13 @@
         else if (_activitiesError)
         {
             <MudAlert Severity="Severity.Info" Dense="true">
-                Aktivitäten konnten nicht geladen werden.
+                @L["Aktivitäten konnten nicht geladen werden."]
             </MudAlert>
         }
         else if (!_activities.Any())
         {
             <MudText Typo="Typo.body2" Color="Color.Secondary">
-                Keine aktuellen Aktivitäten vorhanden.
+                @L["Keine aktuellen Aktivitäten vorhanden."]
             </MudText>
         }
         else

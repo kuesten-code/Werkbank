@@ -6,7 +6,7 @@
 @inject Kuestencode.Werkbank.Host.Services.IMobileTokenService MobileTokenService
 @inject Kuestencode.Werkbank.Host.Services.IMobileRapportService MobileRapportService
 
-<PageTitle>Zeiterfassung - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Zeiterfassung - Küstencode Werkbank"]</PageTitle>
 
 <link rel="stylesheet" href="/css/mobile.css" />
 
@@ -14,10 +14,10 @@
 {
     <div class="mobile-error">
         <MudIcon Icon="@Icons.Material.Filled.Lock" Style="font-size: 4rem;" Color="Color.Warning" />
-        <h2>Nicht angemeldet</h2>
-        <p>Bitte melde dich zuerst an.</p>
+        <h2>@L["Nicht angemeldet"]</h2>
+        <p>@L["Bitte melde dich zuerst an."]</p>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="@($"/m/{Token}")" Class="mt-3">
-            Zur Anmeldung
+            @L["Zur Anmeldung"]
         </MudButton>
     </div>
 }
@@ -45,8 +45,8 @@ else
 
         <MudPaper Class="pa-3 mb-4">
             <MudStack Row="true" Spacing="1">
-                <MudButton Variant="Variant.Filled" Color="Color.Primary">Zeiten</MudButton>
-                <MudButton Variant="Variant.Outlined" Color="Color.Default" Href="@($"/m/{Token}/tasks")">Aufgaben</MudButton>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary">@L["Zeiten"]</MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Default" Href="@($"/m/{Token}/tasks")">@L["Aufgaben"]</MudButton>
             </MudStack>
         </MudPaper>
 
@@ -63,12 +63,12 @@ else
                 {
                     <MudSelect T="int?"
                                Class="mobile-project-select"
-                               Label="Projekt"
+                               Label="@L["Projekt"]"
                                Value="_selectedProjectId"
                                ValueChanged="OnProjectChanged"
                                Variant="Variant.Outlined"
                                Clearable="true">
-                        <MudSelectItem T="int?" Value="@(null)">Kein Projekt</MudSelectItem>
+                        <MudSelectItem T="int?" Value="@(null)">@L["Kein Projekt"]</MudSelectItem>
                         @foreach (var project in _projects)
                         {
                             <MudSelectItem T="int?" Value="@project.Id">@FormatProject(project)</MudSelectItem>
@@ -77,7 +77,7 @@ else
                 }
 
                 <MudSelect T="int?"
-                           Label="Kunde"
+                           Label="@L["Kunde"]"
                            @bind-Value="_selectedCustomerId"
                            Variant="Variant.Outlined"
                            Disabled="@(_selectedProjectId.HasValue)">
@@ -87,12 +87,12 @@ else
                     }
                 </MudSelect>
 
-                <MudTimePicker Label="Startzeit"
+                <MudTimePicker Label="@L["Startzeit"]"
                                @bind-Time="_startTime"
                                AmPm="false"
                                Variant="Variant.Outlined" />
 
-                <MudTimePicker Label="Endzeit"
+                <MudTimePicker Label="@L["Endzeit"]"
                                @bind-Time="_endTime"
                                AmPm="false"
                                Variant="Variant.Outlined" />
@@ -100,11 +100,11 @@ else
                 @if (DurationInHours > 0)
                 {
                     <MudAlert Severity="Severity.Info" Dense="true">
-                        Dauer: @DurationInHours.ToString("0.00") Std.
+                        @L["Dauer: {0} Std.", DurationInHours.ToString("0.00")]
                     </MudAlert>
                 }
 
-                <MudTextField T="string" Label="Beschreibung (optional)" @bind-Value="_description"
+                <MudTextField T="string" Label="@L["Beschreibung (optional)"]" @bind-Value="_description"
                               Variant="Variant.Outlined" Lines="2" />
 
                 <MudButton Variant="Variant.Filled"
@@ -115,24 +115,24 @@ else
                     @if (_isSaving)
                     {
                         <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
-                        <span>Speichern...</span>
+                        <span>@L["Speichern..."]</span>
                     }
                     else if (_isEditing)
                     {
                         <MudIcon Icon="@Icons.Material.Filled.Check" Class="mr-2" />
-                        <span>Änderungen speichern</span>
+                        <span>@L["Änderungen speichern"]</span>
                     }
                     else
                     {
                         <MudIcon Icon="@Icons.Material.Filled.Add" Class="mr-2" />
-                        <span>Eintrag speichern</span>
+                        <span>@L["Eintrag speichern"]</span>
                     }
                 </MudButton>
 
                 @if (_isEditing)
                 {
                     <MudButton Variant="Variant.Text" FullWidth="true" OnClick="CancelEdit">
-                        Abbrechen
+                        @L["Abbrechen"]
                     </MudButton>
                 }
             </MudStack>
@@ -140,11 +140,11 @@ else
 
         <MudPaper Class="pa-4">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--mud-palette-divider);">
-                <MudText Typo="Typo.h6">Einträge</MudText>
+                <MudText Typo="Typo.h6">@L["Einträge"]</MudText>
                 @if (_dayEntries.Any())
                 {
                     <MudText Typo="Typo.body1" Style="font-weight: 600; color: var(--mud-palette-primary);">
-                        @_dayEntries.Sum(e => e.Hours).ToString("0.0") Std.
+                        @L["{0} Std.", _dayEntries.Sum(e => e.Hours).ToString("0.0")]
                     </MudText>
                 }
             </div>
@@ -159,7 +159,7 @@ else
             {
                 <div style="text-align: center; padding: 2rem; color: var(--mud-palette-text-secondary);">
                     <MudIcon Icon="@Icons.Material.Filled.AccessTime" Style="font-size: 2.5rem; opacity: 0.5; margin-bottom: 0.5rem;" />
-                    <MudText>Keine Einträge für diesen Tag</MudText>
+                    <MudText>@L["Keine Einträge für diesen Tag"]</MudText>
                 </div>
             }
             else
@@ -173,7 +173,7 @@ else
                                     <MudText Typo="Typo.body1" Style="font-weight: 500;">@GetEntryHeadline(entry)</MudText>
                                     @if (!string.IsNullOrWhiteSpace(entry.ProjectName) && !string.IsNullOrWhiteSpace(entry.CustomerName))
                                     {
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Kunde: @entry.CustomerName</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Kunde: {0}", entry.CustomerName]</MudText>
                                     }
                                     @if (!string.IsNullOrEmpty(entry.Description))
                                     {
@@ -181,7 +181,7 @@ else
                                     }
                                 </div>
                                 <MudText Typo="Typo.body1" Style="font-weight: 700; color: var(--mud-palette-primary); white-space: nowrap;">
-                                    @entry.Hours.ToString("0.0") h
+                                    @L["{0} h", entry.Hours.ToString("0.0")]
                                 </MudText>
                             </div>
                             @if (entry.CanEdit || entry.CanDelete)
@@ -195,7 +195,7 @@ else
                                                    StartIcon="@Icons.Material.Filled.Edit"
                                                    OnClick="@(() => EditEntry(entry))"
                                                    Style="flex: 1;">
-                                            Bearbeiten
+                                            @L["Bearbeiten"]
                                         </MudButton>
                                     }
                                     @if (entry.CanDelete)
@@ -206,7 +206,7 @@ else
                                                    StartIcon="@Icons.Material.Filled.Delete"
                                                    OnClick="@(() => _deletingEntry = entry)"
                                                    Style="flex: 1;">
-                                            Löschen
+                                            @L["Löschen"]
                                         </MudButton>
                                     }
                                 </div>
@@ -223,11 +223,11 @@ else
 {
     <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 1rem;" @onclick="@(() => _deletingEntry = null)">
         <MudPaper Class="pa-4" Style="width: 100%; max-width: 320px; text-align: center; background-color: #ffffff; color: #212529;" @onclick:stopPropagation>
-            <MudText Typo="Typo.h6" Class="mb-2">Eintrag löschen?</MudText>
-            <MudText Color="Color.Secondary" Class="mb-4">@GetEntryHeadline(_deletingEntry) - @_deletingEntry.Hours.ToString("0.0") Std.</MudText>
+            <MudText Typo="Typo.h6" Class="mb-2">@L["Eintrag löschen?"]</MudText>
+            <MudText Color="Color.Secondary" Class="mb-4">@L["{0} - {1} Std.", GetEntryHeadline(_deletingEntry), _deletingEntry.Hours.ToString("0.0")]</MudText>
             <MudStack Row="true" Spacing="2">
-                <MudButton Variant="Variant.Text" OnClick="@(() => _deletingEntry = null)" FullWidth="true">Abbrechen</MudButton>
-                <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="DeleteEntry" FullWidth="true">Löschen</MudButton>
+                <MudButton Variant="Variant.Text" OnClick="@(() => _deletingEntry = null)" FullWidth="true">@L["Abbrechen"]</MudButton>
+                <MudButton Color="Color.Error" Variant="Variant.Filled" OnClick="DeleteEntry" FullWidth="true">@L["Löschen"]</MudButton>
             </MudStack>
         </MudPaper>
     </div>
@@ -289,7 +289,7 @@ else
         }
         catch (Exception ex)
         {
-            _message = $"Fehler: {ex.Message}";
+            _message = L["Fehler: {0}", ex.Message];
             _messageType = "error";
         }
     }
@@ -338,7 +338,7 @@ else
         catch (Exception ex)
         {
             _dayEntries = new List<TimeEntryDto>();
-            ShowMessage($"Fehler beim Laden: {ex.Message}", "error");
+            ShowMessage(L["Fehler beim Laden: {0}", ex.Message], "error");
         }
         finally
         {
@@ -369,7 +369,7 @@ else
                 };
 
                 await MobileRapportService.UpdateEntryAsync(_teamMemberId, _editingEntryId!.Value, dto);
-                ShowMessage("Eintrag aktualisiert", "success");
+                ShowMessage(L["Eintrag aktualisiert"], "success");
             }
             else
             {
@@ -384,7 +384,7 @@ else
                 };
 
                 await MobileRapportService.CreateEntryAsync(_teamMemberId, dto);
-                ShowMessage("Eintrag gespeichert", "success");
+                ShowMessage(L["Eintrag gespeichert"], "success");
             }
 
             ResetForm();
@@ -392,7 +392,7 @@ else
         }
         catch (Exception ex)
         {
-            ShowMessage($"Fehler: {ex.Message}", "error");
+            ShowMessage(L["Fehler: {0}", ex.Message], "error");
         }
         finally
         {
@@ -441,7 +441,7 @@ else
         try
         {
             await MobileRapportService.DeleteEntryAsync(_teamMemberId, _deletingEntry.Id);
-            ShowMessage("Eintrag gelöscht", "success");
+            ShowMessage(L["Eintrag gelöscht"], "success");
 
             if (_editingEntryId == _deletingEntry.Id)
             {
@@ -452,7 +452,7 @@ else
         }
         catch (Exception ex)
         {
-            ShowMessage($"Fehler: {ex.Message}", "error");
+            ShowMessage(L["Fehler: {0}", ex.Message], "error");
         }
         finally
         {
@@ -514,7 +514,7 @@ else
         return $"{customer.Name} ({customer.CustomerNumber})";
     }
 
-    private static string GetEntryHeadline(TimeEntryDto entry)
+    private string GetEntryHeadline(TimeEntryDto entry)
     {
         if (!string.IsNullOrWhiteSpace(entry.ProjectName))
             return entry.ProjectName;
@@ -522,6 +522,6 @@ else
         if (!string.IsNullOrWhiteSpace(entry.CustomerName))
             return entry.CustomerName;
 
-        return "Unbekannt";
+        return L["Unbekannt"];
     }
 }

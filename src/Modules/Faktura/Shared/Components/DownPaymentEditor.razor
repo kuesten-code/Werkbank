@@ -1,26 +1,26 @@
 @* Abschläge auf Belegebene. Bei Gutschriften werden die Beträge positiv erfasst, siehe Invoice.DocumentSign *@
 
-<MudText Typo="Typo.h6" Class="mt-6 mb-2">Abschläge (optional)</MudText>
+<MudText Typo="Typo.h6" Class="mt-6 mb-2">@L["Abschläge (optional)"]</MudText>
 @if (Invoice.DownPayments.Count > 0)
 {
     <MudTable Items="@Invoice.DownPayments" Dense="true" Hover="true" Breakpoint="Breakpoint.Sm">
         <HeaderContent>
-            <MudTh>Beschreibung</MudTh>
-            <MudTh Style="width: 220px">Abschlagsrechnung (optional)</MudTh>
-            <MudTh Style="width: 140px; text-align: right">Netto</MudTh>
-            <MudTh Style="width: 100px; text-align: right">MwSt %</MudTh>
-            <MudTh Style="width: 140px; text-align: right">Brutto</MudTh>
-            <MudTh Style="width: 150px">Datum</MudTh>
+            <MudTh>@L["Beschreibung"]</MudTh>
+            <MudTh Style="width: 220px">@L["Abschlagsrechnung (optional)"]</MudTh>
+            <MudTh Style="width: 140px; text-align: right">@L["Netto"]</MudTh>
+            <MudTh Style="width: 100px; text-align: right">@L["MwSt %"]</MudTh>
+            <MudTh Style="width: 140px; text-align: right">@L["Brutto"]</MudTh>
+            <MudTh Style="width: 150px">@L["Datum"]</MudTh>
             <MudTh Style="width: 60px"></MudTh>
         </HeaderContent>
         <RowTemplate Context="downPayment">
-            <MudTd DataLabel="Beschreibung">
+            <MudTd DataLabel="@L["Beschreibung"]">
                 <MudTextField @bind-Value="downPayment.Description" Margin="Margin.Dense"
                               Variant="Variant.Outlined" Required="true"
-                              Placeholder="z.B. Anzahlung vom 15.12.2024"
+                              Placeholder="@L["z.B. Anzahlung vom 15.12.2024"]"
                               OnBlur="NotifyChanged" />
             </MudTd>
-            <MudTd DataLabel="Abschlagsrechnung">
+            <MudTd DataLabel="@L["Abschlagsrechnung"]">
                 <MudAutocomplete T="Invoice"
                                  @bind-Value="downPayment.SourceInvoice"
                                  @bind-Value:after="@(() => OnSourceInvoiceChanged(downPayment))"
@@ -33,28 +33,28 @@
                     </ItemTemplate>
                 </MudAutocomplete>
             </MudTd>
-            <MudTd DataLabel="Netto" Style="text-align: right">
+            <MudTd DataLabel="@L["Netto"]" Style="text-align: right">
                 <MudNumericField T="decimal" Value="downPayment.NetAmount"
                                  ValueChanged="@(v => Apply(() => downPayment.ApplyNetAmount(v)))"
                                  Margin="Margin.Dense" Variant="Variant.Outlined" Min="0m" Step="1m"
                                  Format="C2" HideSpinButtons="true" Culture="@Culture" />
             </MudTd>
-            <MudTd DataLabel="MwSt %" Style="text-align: right">
+            <MudTd DataLabel="@L["MwSt %"]" Style="text-align: right">
                 <MudNumericField T="decimal" Value="downPayment.VatRate"
                                  ValueChanged="@(v => Apply(() => downPayment.ApplyVatRate(v)))"
                                  Margin="Margin.Dense" Variant="Variant.Outlined" Min="0m" Max="100m" Step="1m"
                                  Format="0.##" HideSpinButtons="true" Culture="@Culture" />
             </MudTd>
-            <MudTd DataLabel="Brutto" Style="text-align: right">
+            <MudTd DataLabel="@L["Brutto"]" Style="text-align: right">
                 <MudNumericField T="decimal" Value="downPayment.Amount"
                                  ValueChanged="@(v => Apply(() => downPayment.ApplyGrossAmount(v)))"
                                  Margin="Margin.Dense" Variant="Variant.Outlined" Min="0m" Step="1m"
                                  Format="C2" HideSpinButtons="true" Culture="@Culture" />
             </MudTd>
-            <MudTd DataLabel="Datum">
+            <MudTd DataLabel="@L["Datum"]">
                 <MudDatePicker @bind-Date="downPayment.PaymentDate" Margin="Margin.Dense"
                                Variant="Variant.Outlined" DateFormat="dd.MM.yyyy"
-                               Placeholder="Optional" />
+                               Placeholder="@L["Optional"]" />
             </MudTd>
             <MudTd DataLabel="">
                 <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small"
@@ -67,7 +67,7 @@
 <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
            StartIcon="@Icons.Material.Filled.Add" OnClick="AddDownPayment" Class="mt-2"
            Style="width: 230px">
-    Abschlag hinzufügen
+    @L["Abschlag hinzufügen"]
 </MudButton>
 
 @code {

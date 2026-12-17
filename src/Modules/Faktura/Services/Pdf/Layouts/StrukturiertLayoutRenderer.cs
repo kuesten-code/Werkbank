@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Services.Pdf.Components;
@@ -22,6 +23,7 @@ public class StrukturiertLayoutRenderer : BasePdfLayout
 
     public override void RenderHeader(IContainer container, Invoice invoice, Company company)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         container.Column(column =>
         {
             // Header with colored background
@@ -66,14 +68,14 @@ public class StrukturiertLayoutRenderer : BasePdfLayout
                         .FontSize(14)
                         .Bold()
                         .FontColor(company.PdfPrimaryColor);
-                    leftCol.Item().Text($"Datum: {invoice.InvoiceDate:dd.MM.yyyy}").FontSize(10);
+                    leftCol.Item().Text(t["Datum: {0}", t.Date(invoice.InvoiceDate)]).FontSize(10);
                     if (invoice.Customer != null)
                     {
-                        leftCol.Item().Text($"Kundennr.: {invoice.Customer.CustomerNumber}").FontSize(10);
+                        leftCol.Item().Text(t["Kundennr.: {0}", invoice.Customer.CustomerNumber]).FontSize(10);
                     }
                     if (!string.IsNullOrWhiteSpace(invoice.ProjectName))
                     {
-                        leftCol.Item().Text($"Projekt: {invoice.ProjectName}").FontSize(10);
+                        leftCol.Item().Text(t["Projekt: {0}", invoice.ProjectName]).FontSize(10);
                     }
                 });
 
@@ -81,7 +83,7 @@ public class StrukturiertLayoutRenderer : BasePdfLayout
                 {
                     if (invoice.DueDate.HasValue)
                     {
-                        rightCol.Item().Text($"Fällig: {invoice.DueDate.Value:dd.MM.yyyy}")
+                        rightCol.Item().Text(t["Fällig: {0}", t.Date(invoice.DueDate.Value)])
                             .FontSize(10)
                             .Bold()
                             .FontColor(company.PdfAccentColor);
@@ -119,7 +121,7 @@ public class StrukturiertLayoutRenderer : BasePdfLayout
                 DownPaymentDetailBuilder.Render(c, invoice, company));
 
             // Tax notices
-            RenderKleinunternehmerNotice(column, company);
+            RenderKleinunternehmerNotice(column, invoice, company);
             RenderReverseChargeNotice(column, invoice, company);
 
             // Payment information with QR code

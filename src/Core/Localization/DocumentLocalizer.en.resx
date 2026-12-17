@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Abgezogen:" xml:space="preserve">
+    <value>Deducted:</value>
+  </data>
+  <data name="Abschlagsrechnungstabelle" xml:space="preserve">
+    <value>Progress invoices</value>
+  </data>
+  <data name="Abzüglich bereits gewährtem Skonto von {0} EUR, zu erstatten: {1} EUR" xml:space="preserve">
+    <value>Less early payment discount already granted of {0} EUR, amount to be refunded: {1} EUR</value>
+  </data>
+  <data name="anbei erhalten Sie den {0} für {1} im Zeitraum {2}." xml:space="preserve">
+    <value>Please find attached the {0} for {1} covering the period {2}.</value>
+  </data>
+  <data name="anbei erhalten Sie die Rechnung {0}." xml:space="preserve">
+    <value>Please find attached invoice {0}.</value>
+  </data>
+  <data name="anbei erhalten Sie unser Angebot {0}." xml:space="preserve">
+    <value>Please find attached our quote {0}.</value>
+  </data>
+  <data name="Angebot" xml:space="preserve">
+    <value>Quote</value>
+  </data>
+  <data name="Angebot {0} von {1}" xml:space="preserve">
+    <value>Quote {0} from {1}</value>
+  </data>
+  <data name="Angebot_{0}" xml:space="preserve">
+    <value>Quote_{0}</value>
+  </data>
+  <data name="Angebotsbetrag:" xml:space="preserve">
+    <value>Quote amount:</value>
+  </data>
+  <data name="Angebotsdatum:" xml:space="preserve">
+    <value>Quote date:</value>
+  </data>
+  <data name="ANGEBOTSDETAILS:" xml:space="preserve">
+    <value>QUOTE DETAILS:</value>
+  </data>
+  <data name="Angebotsnummer:" xml:space="preserve">
+    <value>Quote number:</value>
+  </data>
+  <data name="Bank:" xml:space="preserve">
+    <value>Bank:</value>
+  </data>
+  <data name="Bankname: {0}" xml:space="preserve">
+    <value>Bank: {0}</value>
+  </data>
+  <data name="Bankverbindung" xml:space="preserve">
+    <value>Bank details</value>
+  </data>
+  <data name="BANKVERBINDUNG:" xml:space="preserve">
+    <value>BANK DETAILS:</value>
+  </data>
+  <data name="Bei Fragen stehen wir Ihnen gerne zur Verfügung." xml:space="preserve">
+    <value>If you have any questions, please do not hesitate to contact us.</value>
+  </data>
+  <data name="Bei Zahlung bis zum {0} gewähren wir {1} % Skonto ({2}). Zahlbetrag dann: {3}" xml:space="preserve">
+    <value>For payment by {0}, we grant a {1}% early payment discount ({2}). Amount then payable: {3}</value>
+  </data>
+  <data name="Bei Zahlung bis zum {0} gewähren wir {1} Skonto. Zahlbetrag dann: {2}" xml:space="preserve">
+    <value>For payment by {0}, we grant an early payment discount of {1}. Amount then payable: {2}</value>
+  </data>
+  <data name="Bereits gewährtes Skonto:" xml:space="preserve">
+    <value>Early payment discount granted:</value>
+  </data>
+  <data name="Beschreibung" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Betrag" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Bitte überweisen Sie den Betrag auf folgendes Konto:" xml:space="preserve">
+    <value>Please transfer the amount to the following account:</value>
+  </data>
+  <data name="Bitte überweisen Sie den Betrag bis zum {0} auf folgendes Konto:" xml:space="preserve">
+    <value>Please transfer the amount by {0} to the following account:</value>
+  </data>
+  <data name="Bitte überweisen Sie den Betrag bis zum {{Faelligkeitsdatum}} auf unser Konto." xml:space="preserve">
+    <value>Please transfer the amount to our account by {{Faelligkeitsdatum}}.</value>
+  </data>
+  <data name="Bruttosumme:" xml:space="preserve">
+    <value>Gross total:</value>
+  </data>
+  <data name="Das Angebot finden Sie im Anhang dieser E-Mail als PDF-Datei." xml:space="preserve">
+    <value>You will find the quote attached to this email as a PDF file.</value>
+  </data>
+  <data name="Datum" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Datum: {0}" xml:space="preserve">
+    <value>Date: {0}</value>
+  </data>
+  <data name="Dauer" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Den Tätigkeitsnachweis finden Sie im Anhang dieser E-Mail als PDF-Datei." xml:space="preserve">
+    <value>You will find the timesheet attached to this email as a PDF file.</value>
+  </data>
+  <data name="Die Rechnung finden Sie im Anhang dieser E-Mail als PDF-Datei." xml:space="preserve">
+    <value>You will find the invoice attached to this email as a PDF file.</value>
+  </data>
+  <data name="Dieses Angebot ist gültig bis zum {{Gueltigkeitsdatum}}." xml:space="preserve">
+    <value>This quote is valid until {{Gueltigkeitsdatum}}.</value>
+  </data>
+  <data name="E-Mail: {0}" xml:space="preserve">
+    <value>Email: {0}</value>
+  </data>
+  <data name="Einzelpreis" xml:space="preserve">
+    <value>Unit price</value>
+  </data>
+  <data name="Empfänger" xml:space="preserve">
+    <value>Recipient</value>
+  </data>
+  <data name="Ende" xml:space="preserve">
+    <value>End</value>
+  </data>
+  <data name="Entgelt" xml:space="preserve">
+    <value>Net</value>
+  </data>
+  <data name="Erstellt am {0}" xml:space="preserve">
+    <value>Created on {0}</value>
+  </data>
+  <data name="Fällig am:" xml:space="preserve">
+    <value>Due date:</value>
+  </data>
+  <data name="Fällig: {0}" xml:space="preserve">
+    <value>Due: {0}</value>
+  </data>
+  <data name="Für: {0}" xml:space="preserve">
+    <value>For: {0}</value>
+  </data>
+  <data name="Gemäß § 19 UStG wird keine Umsatzsteuer berechnet." xml:space="preserve">
+    <value>No VAT is charged pursuant to Section 19 UStG (small business regulation).</value>
+  </data>
+  <data name="gerne unterbreiten wir Ihnen folgendes Angebot:" xml:space="preserve">
+    <value>We are pleased to submit the following quote:</value>
+  </data>
+  <data name="Gesamt" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="GESAMT: {0} h" xml:space="preserve">
+    <value>TOTAL: {0} h</value>
+  </data>
+  <data name="Gesamtbetrag: {0}" xml:space="preserve">
+    <value>Total amount: {0}</value>
+  </data>
+  <data name="Gesamtpreis" xml:space="preserve">
+    <value>Total price</value>
+  </data>
+  <data name="Gesamtrechnungsbetrag" xml:space="preserve">
+    <value>Total invoice amount</value>
+  </data>
+  <data name="Gesamtstunden:" xml:space="preserve">
+    <value>Total hours:</value>
+  </data>
+  <data name="Gutschrift" xml:space="preserve">
+    <value>Credit note</value>
+  </data>
+  <data name="Gutschriftbetrag" xml:space="preserve">
+    <value>Credit note amount</value>
+  </data>
+  <data name="Gutschriftbetrag:" xml:space="preserve">
+    <value>Credit note amount:</value>
+  </data>
+  <data name="Gültig bis:" xml:space="preserve">
+    <value>Valid until:</value>
+  </data>
+  <data name="hiermit schreiben wir Ihnen folgende Positionen gut:" xml:space="preserve">
+    <value>We hereby credit you with the following items:</value>
+  </data>
+  <data name="hiermit stellen wir Ihnen folgende Leistungen in Rechnung:" xml:space="preserve">
+    <value>We hereby invoice you for the following services:</value>
+  </data>
+  <data name="IBAN: {0}" xml:space="preserve">
+    <value>IBAN: {0}</value>
+  </data>
+  <data name="Ihre Rechnung {0} - {1}" xml:space="preserve">
+    <value>Your invoice {0} - {1}</value>
+  </data>
+  <data name="inkl. Rabatt: {0}" xml:space="preserve">
+    <value>incl. discount: {0}</value>
+  </data>
+  <data name="Kleinunternehmerregelung nach § 19 UStG" xml:space="preserve">
+    <value>Small business regulation pursuant to Section 19 UStG</value>
+  </data>
+  <data name="Kontoinhaber:" xml:space="preserve">
+    <value>Account holder:</value>
+  </data>
+  <data name="Kontoinhaber: {0}" xml:space="preserve">
+    <value>Account holder: {0}</value>
+  </data>
+  <data name="Kunde:" xml:space="preserve">
+    <value>Customer:</value>
+  </data>
+  <data name="Kundennr.: {0}" xml:space="preserve">
+    <value>Customer no.: {0}</value>
+  </data>
+  <data name="Kundennummer: {0}" xml:space="preserve">
+    <value>Customer number: {0}</value>
+  </data>
+  <data name="Leistungszeitraum:" xml:space="preserve">
+    <value>Service period:</value>
+  </data>
+  <data name="Menge" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Mit freundlichen Grüßen" xml:space="preserve">
+    <value>Kind regards</value>
+  </data>
+  <data name="Mitarbeiter" xml:space="preserve">
+    <value>Employee</value>
+  </data>
+  <data name="MwSt" xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="MwSt (0% §19 UStG):" xml:space="preserve">
+    <value>VAT (0%, Section 19 UStG):</value>
+  </data>
+  <data name="MwSt (0%):" xml:space="preserve">
+    <value>VAT (0%):</value>
+  </data>
+  <data name="MwSt (0%, §13b UStG):" xml:space="preserve">
+    <value>VAT (0%, Section 13b UStG):</value>
+  </data>
+  <data name="MwSt ({0}%):" xml:space="preserve">
+    <value>VAT ({0}%):</value>
+  </data>
+  <data name="MwSt." xml:space="preserve">
+    <value>VAT</value>
+  </data>
+  <data name="Nettosumme:" xml:space="preserve">
+    <value>Net total:</value>
+  </data>
+  <data name="Ohne Projekt" xml:space="preserve">
+    <value>Without project</value>
+  </data>
+  <data name="Optionaler Hinweistext für den Tätigkeitsnachweis." xml:space="preserve">
+    <value>Optional note for the timesheet.</value>
+  </data>
+  <data name="Optionaler Hinweistext." xml:space="preserve">
+    <value>Optional note.</value>
+  </data>
+  <data name="Pos." xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Projekt: {0}" xml:space="preserve">
+    <value>Project: {0}</value>
+  </data>
+  <data name="QR-Code für Überweisung" xml:space="preserve">
+    <value>QR code for bank transfer</value>
+  </data>
+  <data name="Rabatt ({0}%):" xml:space="preserve">
+    <value>Discount ({0}%):</value>
+  </data>
+  <data name="Rabatt:" xml:space="preserve">
+    <value>Discount:</value>
+  </data>
+  <data name="Rechnung" xml:space="preserve">
+    <value>Invoice</value>
+  </data>
+  <data name="Rechnung {0}" xml:space="preserve">
+    <value>Invoice {0}</value>
+  </data>
+  <data name="Rechnung_{0}" xml:space="preserve">
+    <value>Invoice_{0}</value>
+  </data>
+  <data name="Rechnungsbetrag" xml:space="preserve">
+    <value>Invoice amount</value>
+  </data>
+  <data name="Rechnungsbetrag:" xml:space="preserve">
+    <value>Invoice amount:</value>
+  </data>
+  <data name="Rechnungsdatum:" xml:space="preserve">
+    <value>Invoice date:</value>
+  </data>
+  <data name="RECHNUNGSDETAILS:" xml:space="preserve">
+    <value>INVOICE DETAILS:</value>
+  </data>
+  <data name="Rechnungsnummer" xml:space="preserve">
+    <value>Invoice number</value>
+  </data>
+  <data name="Rechnungsnummer:" xml:space="preserve">
+    <value>Invoice number:</value>
+  </data>
+  <data name="Ref: {0}" xml:space="preserve">
+    <value>Ref: {0}</value>
+  </data>
+  <data name="Referenz:" xml:space="preserve">
+    <value>Reference:</value>
+  </data>
+  <data name="Sehr geehrte Damen und Herren," xml:space="preserve">
+    <value>Dear Sir or Madam,</value>
+  </data>
+  <data name="Skonto:" xml:space="preserve">
+    <value>Early payment discount:</value>
+  </data>
+  <data name="Sofort fällig" xml:space="preserve">
+    <value>Due immediately</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Steuernr.: {0}" xml:space="preserve">
+    <value>Tax no.: {0}</value>
+  </data>
+  <data name="Steuernummer: {0}" xml:space="preserve">
+    <value>Tax number: {0}</value>
+  </data>
+  <data name="Steuerschuldnerschaft des Leistungsempfängers gemäß § 13b UStG" xml:space="preserve">
+    <value>Reverse charge: the recipient of the service is liable for VAT pursuant to Section 13b UStG</value>
+  </data>
+  <data name="Stundensatz: {0}/h" xml:space="preserve">
+    <value>Hourly rate: {0}/h</value>
+  </data>
+  <data name="Summe" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Tel: {0}" xml:space="preserve">
+    <value>Phone: {0}</value>
+  </data>
+  <data name="Tätigkeitsnachweis" xml:space="preserve">
+    <value>Timesheet</value>
+  </data>
+  <data name="Unbekanntes Projekt" xml:space="preserve">
+    <value>Unknown project</value>
+  </data>
+  <data name="USt-IdNr.: {0}" xml:space="preserve">
+    <value>VAT ID: {0}</value>
+  </data>
+  <data name="USt-IdNr: {0}" xml:space="preserve">
+    <value>VAT ID: {0}</value>
+  </data>
+  <data name="Verbleibender Betrag" xml:space="preserve">
+    <value>Remaining amount</value>
+  </data>
+  <data name="Verwendungszweck:" xml:space="preserve">
+    <value>Payment reference:</value>
+  </data>
+  <data name="Verwendungszweck: {0}" xml:space="preserve">
+    <value>Payment reference: {0}</value>
+  </data>
+  <data name="Vielen Dank für Ihr Vertrauen!" xml:space="preserve">
+    <value>Thank you for your business!</value>
+  </data>
+  <data name="Web: {0}" xml:space="preserve">
+    <value>Web: {0}</value>
+  </data>
+  <data name="Wir freuen uns auf Ihre Rückmeldung und stehen für Rückfragen gerne zur Verfügung." xml:space="preserve">
+    <value>We look forward to hearing from you and will be happy to answer any questions.</value>
+  </data>
+  <data name="Zahlungsübersicht" xml:space="preserve">
+    <value>Payment overview</value>
+  </data>
+  <data name="Zeitraum:" xml:space="preserve">
+    <value>Period:</value>
+  </data>
+  <data name="Zeitraum: {0} - {1}" xml:space="preserve">
+    <value>Period: {0} - {1}</value>
+  </data>
+  <data name="Zu erstatten:" xml:space="preserve">
+    <value>To be refunded:</value>
+  </data>
+  <data name="Zu zahlen:" xml:space="preserve">
+    <value>Amount due:</value>
+  </data>
+  <data name="Zwischensumme:" xml:space="preserve">
+    <value>Subtotal:</value>
+  </data>
+  <data name="Zwischensumme: {0} h" xml:space="preserve">
+    <value>Subtotal: {0} h</value>
+  </data>
+  <data name="{0} Std." xml:space="preserve">
+    <value>{0} hrs</value>
+  </data>
+  <data name="{0}. Abschlagsrechnung ({1} % MwSt.)" xml:space="preserve">
+    <value>Progress invoice {0} ({1}% VAT)</value>
+  </data>
+  <data name="{0}. Zahlung zu {1}" xml:space="preserve">
+    <value>Payment {0} on {1}</value>
+  </data>
+</root>

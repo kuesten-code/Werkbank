@@ -5,6 +5,7 @@ using Kuestencode.Werkbank.Host.Controllers;
 using Kuestencode.Werkbank.Host.Data;
 using Kuestencode.Werkbank.Host.Models;
 using Kuestencode.Werkbank.Host.Services;
+using Kuestencode.Werkbank.Host.Services.Localization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -88,7 +89,7 @@ public sealed class AccountAccessControllerTests : IDisposable
             .Build();
         var jwt = new JwtTokenService(configuration, NullLogger<JwtTokenService>.Instance);
         return new AuthController(Mock.Of<IPasswordResetService>(), authService, totp.Object, new PasswordService(),
-            _db, configuration, jwt)
+            _db, configuration, jwt, new UiLanguageService(_db))
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
         };
@@ -158,5 +159,62 @@ public sealed class AccountAccessControllerTests : IDisposable
             .LoginMfa(new MfaLoginRequest { MfaToken = sessionToken, Code = "123456" });
 
         result.Should().BeOfType<UnauthorizedObjectResult>();
+    }
+
+    [Fact]
+    public async Task LoginMfa_MitPersoenlicherSprache_SetztCultureCookie()
+    {
+        var (member, mfaToken, authService) = MfaMember();
+        member.UiLanguage = "en-DE";
+        _db.SaveChanges();
+        var totp = new Mock<ITotpService>();
+        totp.Setup(t => t.VerifyCode("secret", "123456")).Returns(true);
+        var controller = Auth(totp, authService);
+
+        await controller.LoginMfa(new MfaLoginRequest { MfaToken = mfaToken, Code = "123456" });
+
+        controller.Response.Headers.SetCookie.ToString().Should().Contain(".AspNetCore.Culture=c%3Den-DE%7Cuic%3Den-DE");
+    }
+
+    [Theory]
+    [InlineData("en-DE", "de-DE", "en-DE")]
+    [InlineData(null, "en-DE", "en-DE")]
+    [InlineData(null, "de-DE", "de-DE")]
+    public async Task Login_SetztCultureCookieImmerAusPersoenlicherSonstInstallationssprache(string? personal, string installation, string expected)
+    {
+        _db.WerkbankSettings.Add(new WerkbankSettings { Id = Guid.NewGuid(), UiLanguage = installation });
+        var passwords = new PasswordService();
+        _db.TeamMembers.Add(new TeamMember
+        {
+            Id = Guid.NewGuid(), DisplayName = "Eva", Email = "eva@x.de", Role = UserRole.Admin, IsActive = true,
+            PasswordHash = passwords.HashPassword("geheim123"), InviteAcceptedAt = DateTime.UtcNow, UiLanguage = personal
+        });
+        _db.SaveChanges();
+        var (_, _, authService) = MfaMember();
+        var controller = Auth(new Mock<ITotpService>(), authService);
+
+        var result = await controller.Login(new LoginRequest { Email = "eva@x.de", Password = "geheim123" });
+
+        result.Should().BeOfType<OkObjectResult>();
+        controller.Response.Headers.SetCookie.ToString().Should().Contain($".AspNetCore.Culture=c%3D{expected}%7Cuic%3D{expected}");
+    }
+
+    [Fact]
+    public async Task Login_VorhandenesFremdesCookie_WirdUeberschrieben()
+    {
+        _db.WerkbankSettings.Add(new WerkbankSettings { Id = Guid.NewGuid(), UiLanguage = "de-DE" });
+        _db.TeamMembers.Add(new TeamMember
+        {
+            Id = Guid.NewGuid(), DisplayName = "Sam", Email = "sam@x.de", Role = UserRole.Admin, IsActive = true,
+            PasswordHash = new PasswordService().HashPassword("geheim123"), InviteAcceptedAt = DateTime.UtcNow, UiLanguage = "en-DE"
+        });
+        _db.SaveChanges();
+        var (_, _, authService) = MfaMember();
+        var controller = Auth(new Mock<ITotpService>(), authService);
+        controller.Request.Headers.Cookie = ".AspNetCore.Culture=c%3Dde-DE%7Cuic%3Dde-DE";
+
+        await controller.Login(new LoginRequest { Email = "sam@x.de", Password = "geheim123" });
+
+        controller.Response.Headers.SetCookie.ToString().Should().Contain(".AspNetCore.Culture=c%3Den-DE%7Cuic%3Den-DE");
     }
 }

@@ -37,7 +37,7 @@ public partial class Edit
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden des Kunden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden des Kunden: {0}", ex.Message];
         }
         finally
         {
@@ -55,12 +55,12 @@ public partial class Edit
         try
         {
             await CustomerService.UpdateAsync(_customer);
-            Snackbar.Add($"Kunde '{_customer.Name}' wurde erfolgreich aktualisiert.", Severity.Success);
+            Snackbar.Add(L["Kunde '{0}' wurde erfolgreich aktualisiert.", _customer.Name], Severity.Success);
             NavigationManager.NavigateTo("/customers");
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
         }
         finally
         {
@@ -73,22 +73,22 @@ public partial class Edit
         if (_customer == null) return;
 
         bool? result = await DialogService.ShowMessageBox(
-            "Kunde löschen",
-            $"Möchten Sie den Kunden '{_customer.Name}' wirklich löschen?",
-            yesText: "Löschen",
-            cancelText: "Abbrechen");
+            L["Kunde löschen"],
+            L["Möchten Sie den Kunden '{0}' wirklich löschen?", _customer.Name],
+            yesText: L["Löschen"],
+            cancelText: L["Abbrechen"]);
 
         if (result == true)
         {
             try
             {
                 await CustomerService.DeleteAsync(_customer.Id);
-                Snackbar.Add($"Kunde '{_customer.Name}' wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Kunde '{0}' wurde gelöscht.", _customer.Name], Severity.Success);
                 NavigationManager.NavigateTo("/customers");
             }
             catch (Exception ex)
             {
-                _errorMessage = $"Fehler beim Löschen: {ex.Message}";
+                _errorMessage = L["Fehler beim Löschen: {0}", ex.Message];
             }
         }
     }

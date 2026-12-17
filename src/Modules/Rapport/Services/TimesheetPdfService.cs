@@ -1,5 +1,6 @@
 ﻿using System.Globalization;
 using System.Linq;
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Rapport.Models.Timesheets;
@@ -104,6 +105,7 @@ public class TimesheetPdfService
         private readonly TimesheetDto _timesheet;
         private readonly Company _company;
         private readonly RapportSettings _settings;
+        private readonly DocumentLocalizer _t;
         private readonly bool _includeDescription;
 
         public TimesheetDocument(TimesheetDto timesheet, Company company, RapportSettings settings)
@@ -111,6 +113,7 @@ public class TimesheetPdfService
             _timesheet = timesheet;
             _company = company;
             _settings = settings;
+            _t = DocumentLocalizer.For(timesheet.Customer.DocumentLanguage);
             _includeDescription = timesheet.Groups
                 .SelectMany(g => g.Entries)
                 .Any(e => !string.IsNullOrWhiteSpace(e.Description));
@@ -131,10 +134,11 @@ public class TimesheetPdfService
                 page.Footer().AlignCenter().Column(col =>
                 {
                     var nowInBerlin = RapportTimeZone.UtcToBerlin(DateTime.UtcNow);
-                    col.Item().Text($"Erstellt am {nowInBerlin:dd.MM.yyyy}").FontSize(8).FontColor(Colors.Grey.Medium);
-                    if (!string.IsNullOrWhiteSpace(_settings.PdfFooterText))
+                    col.Item().Text(_t["Erstellt am {0}", _t.Date(nowInBerlin)]).FontSize(8).FontColor(Colors.Grey.Medium);
+                    var footerText = _t.Choose(_settings.PdfFooterText, _settings.PdfFooterTextEn);
+                    if (!string.IsNullOrWhiteSpace(footerText))
                     {
-                        col.Item().Text(_settings.PdfFooterText).FontSize(8).FontColor(Colors.Grey.Medium);
+                        col.Item().Text(footerText).FontSize(8).FontColor(Colors.Grey.Medium);
                     }
                 });
             });
@@ -168,7 +172,7 @@ public class TimesheetPdfService
                             row.RelativeItem(2).AlignRight().AlignMiddle().Text(text =>
                             {
                                 text.Line(_timesheet.Title).FontSize(18).Bold().FontColor(Colors.White);
-                                text.Line($"Zeitraum: {_timesheet.From:dd.MM.yyyy} - {_timesheet.To:dd.MM.yyyy}")
+                                text.Line(_t["Zeitraum: {0} - {1}", _t.Date(_timesheet.From), _t.Date(_timesheet.To)])
                                     .FontSize(10).FontColor(Colors.White);
                             });
                         });
@@ -192,16 +196,17 @@ public class TimesheetPdfService
                             row.RelativeItem(2).AlignRight().AlignMiddle().Text(text =>
                             {
                                 text.Line(_timesheet.Title).FontSize(18).Bold().FontColor(primary);
-                                text.Line($"Zeitraum: {_timesheet.From:dd.MM.yyyy} - {_timesheet.To:dd.MM.yyyy}")
+                                text.Line(_t["Zeitraum: {0} - {1}", _t.Date(_timesheet.From), _t.Date(_timesheet.To)])
                                     .FontSize(10).FontColor(Colors.Grey.Darken2);
                             });
                         });
                     }
                 });
 
-                if (!string.IsNullOrWhiteSpace(_settings.PdfHeaderText))
+                var headerText = _t.Choose(_settings.PdfHeaderText, _settings.PdfHeaderTextEn);
+                if (!string.IsNullOrWhiteSpace(headerText))
                 {
-                    col.Item().PaddingTop(6).Text(_settings.PdfHeaderText).FontSize(9).FontColor(accent);
+                    col.Item().PaddingTop(6).Text(headerText).FontSize(9).FontColor(accent);
                 }
             });
         }
@@ -229,10 +234,10 @@ public class TimesheetPdfService
             var background = _settings.PdfLayout == Kuestencode.Core.Enums.PdfLayout.Strukturiert ? "#FFFFFF" : "#F5F5F5";
             container.Background(background).Border(1).BorderColor(borderColor).Padding(12).Column(col =>
             {
-                col.Item().Text($"Für: {_timesheet.Customer.Name}").Bold().FontSize(12);
+                col.Item().Text(_t["Für: {0}", _timesheet.Customer.Name]).Bold().FontSize(12);
                 if (!string.IsNullOrWhiteSpace(_timesheet.Customer.CustomerNumber))
                 {
-                    col.Item().Text($"Kundennummer: {_timesheet.Customer.CustomerNumber}");
+                    col.Item().Text(_t["Kundennummer: {0}", _timesheet.Customer.CustomerNumber]);
                 }
                 if (!string.IsNullOrWhiteSpace(_timesheet.Customer.Address))
                 {
@@ -263,7 +268,7 @@ public class TimesheetPdfService
                     col.Item().LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
                 }
                 col.Item().Element(c => ComposeEntriesTable(c, group));
-                col.Item().AlignRight().Text($"Zwischensumme: {FormatHours(group.SubtotalHours)} h").Bold();
+                col.Item().AlignRight().Text(_t["Zwischensumme: {0} h", FormatHours(group.SubtotalHours)]).Bold();
             });
         }
 
@@ -290,16 +295,16 @@ public class TimesheetPdfService
 
                 table.Header(header =>
                 {
-                    header.Cell().Element(CellHeader).Text("Datum");
+                    header.Cell().Element(CellHeader).Text(_t["Datum"]);
                     if (_includeDescription)
-                        header.Cell().Element(CellHeader).Text("Beschreibung");
+                        header.Cell().Element(CellHeader).Text(_t["Beschreibung"]);
                     if (includeEmployee)
-                        header.Cell().Element(CellHeader).Text("Mitarbeiter");
-                    header.Cell().Element(CellHeader).AlignRight().Text("Start");
-                    header.Cell().Element(CellHeader).AlignRight().Text("Ende");
-                    header.Cell().Element(CellHeader).AlignRight().Text("Dauer");
+                        header.Cell().Element(CellHeader).Text(_t["Mitarbeiter"]);
+                    header.Cell().Element(CellHeader).AlignRight().Text(_t["Start"]);
+                    header.Cell().Element(CellHeader).AlignRight().Text(_t["Ende"]);
+                    header.Cell().Element(CellHeader).AlignRight().Text(_t["Dauer"]);
                     if (includeAmount)
-                        header.Cell().Element(CellHeader).AlignRight().Text("Betrag");
+                        header.Cell().Element(CellHeader).AlignRight().Text(_t["Betrag"]);
                 });
 
                 foreach (var entry in group.Entries)
@@ -307,7 +312,7 @@ public class TimesheetPdfService
                     var durationHours = (decimal)entry.Duration.TotalHours;
                     var amount = includeAmount ? durationHours * _timesheet.HourlyRate!.Value : 0m;
 
-                    table.Cell().Element(CellBody).Text(entry.Date.ToString("dd.MM.yyyy"));
+                    table.Cell().Element(CellBody).Text(_t.Date(entry.Date));
                     if (_includeDescription)
                         table.Cell().Element(CellBody).Text(string.IsNullOrWhiteSpace(entry.Description) ? "–" : entry.Description);
                     if (includeEmployee)
@@ -318,7 +323,7 @@ public class TimesheetPdfService
                     table.Cell().Element(CellBody).AlignRight().Text(endInBerlin?.ToString("HH:mm") ?? "–");
                     table.Cell().Element(CellBody).AlignRight().Text(FormatDuration(entry.Duration));
                     if (includeAmount)
-                        table.Cell().Element(CellBody).AlignRight().Text(amount.ToString("C", CultureInfo.GetCultureInfo("de-DE")));
+                        table.Cell().Element(CellBody).AlignRight().Text(_t.Money(amount));
                 }
             });
         }
@@ -328,14 +333,14 @@ public class TimesheetPdfService
             container.PaddingTop(10).Column(col =>
             {
                 col.Item().LineHorizontal(1).LineColor(Colors.Grey.Lighten2);
-                col.Item().AlignRight().Text($"GESAMT: {FormatHours(_timesheet.TotalHours)} h").FontSize(12).Bold();
+                col.Item().AlignRight().Text(_t["GESAMT: {0} h", FormatHours(_timesheet.TotalHours)]).FontSize(12).Bold();
 
                 if (_timesheet.HourlyRate.HasValue)
                 {
-                    col.Item().AlignRight().Text($"Stundensatz: {_timesheet.HourlyRate.Value.ToString("C", CultureInfo.GetCultureInfo("de-DE"))}/h");
+                    col.Item().AlignRight().Text(_t["Stundensatz: {0}/h", _t.Money(_timesheet.HourlyRate.Value)]);
                     if (_timesheet.TotalAmount.HasValue)
                     {
-                        col.Item().AlignRight().Text($"Gesamtbetrag: {_timesheet.TotalAmount.Value.ToString("C", CultureInfo.GetCultureInfo("de-DE"))}").Bold();
+                        col.Item().AlignRight().Text(_t["Gesamtbetrag: {0}", _t.Money(_timesheet.TotalAmount.Value)]).Bold();
                     }
                 }
             });

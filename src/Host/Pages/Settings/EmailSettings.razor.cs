@@ -10,6 +10,7 @@ using MudBlazor;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Core.Models;
 using Kuestencode.Werkbank.Host.Services;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Host.Pages.Settings;
 
@@ -34,7 +35,7 @@ public partial class EmailSettings
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Laden: {ex.Message}";
+            _errorMessage = L["Fehler beim Laden: {0}", ex.Message];
         }
         finally
         {
@@ -51,7 +52,7 @@ public partial class EmailSettings
         {
             if (!_hasStoredPassword && string.IsNullOrWhiteSpace(_model.SmtpPassword))
             {
-                _errorMessage = "Passwort ist erforderlich";
+                _errorMessage = L["Passwort ist erforderlich"];
                 return;
             }
 
@@ -62,12 +63,12 @@ public partial class EmailSettings
                 _hasStoredPassword = true;
                 _model.SmtpPassword = string.Empty;
             }
-            Snackbar.Add("E-Mail-Einstellungen gespeichert", Severity.Success);
+            Snackbar.Add(L["E-Mail-Einstellungen gespeichert"], Severity.Success);
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Speichern: {ex.Message}";
-            Snackbar.Add("Fehler beim Speichern der E-Mail-Einstellungen", Severity.Error);
+            _errorMessage = L["Fehler beim Speichern: {0}", ex.Message];
+            Snackbar.Add(L["Fehler beim Speichern der E-Mail-Einstellungen"], Severity.Error);
         }
         finally
         {
@@ -83,11 +84,11 @@ public partial class EmailSettings
             _company = await CompanyService.GetCompanyAsync();
             _hasStoredPassword = !string.IsNullOrWhiteSpace(_company.SmtpPassword);
             _model = EmailSettingsModel.FromCompany(_company);
-            Snackbar.Add("Formular zurückgesetzt", Severity.Info);
+            Snackbar.Add(L["Formular zurückgesetzt"], Severity.Info);
         }
         catch (Exception ex)
         {
-            _errorMessage = $"Fehler beim Zurücksetzen: {ex.Message}";
+            _errorMessage = L["Fehler beim Zurücksetzen: {0}", ex.Message];
         }
         finally
         {
@@ -105,16 +106,16 @@ public partial class EmailSettings
             var (success, errorMessage) = await EmailEngine.TestConnectionAsync();
             if (success)
             {
-                Snackbar.Add("SMTP Verbindung erfolgreich getestet.", Severity.Success);
+                Snackbar.Add(L["SMTP Verbindung erfolgreich getestet."], Severity.Success);
             }
             else
             {
-                Snackbar.Add(errorMessage ?? "SMTP Verbindung fehlgeschlagen.", Severity.Error);
+                Snackbar.Add(errorMessage ?? L["SMTP Verbindung fehlgeschlagen."], Severity.Error);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Verbindungstest: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Verbindungstest: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -148,25 +149,25 @@ public partial class EmailSettings
 
     private class EmailSettingsModel
     {
-        [Required(ErrorMessage = "SMTP Host ist erforderlich")]
+        [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.SMTPHostIstErforderlich))]
         [MaxLength(200)]
         public string SmtpHost { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "SMTP Port ist erforderlich")]
-        [Range(1, 65535, ErrorMessage = "Port muss zwischen 1 und 65535 liegen")]
+        [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.SMTPPortIstErforderlich))]
+        [Range(1, 65535, ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PortMussZwischen1Und65535Liegen))]
         public int? SmtpPort { get; set; } = 587;
 
         public bool SmtpUseSsl { get; set; } = true;
 
-        [Required(ErrorMessage = "Benutzername ist erforderlich")]
+        [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.BenutzernameIstErforderlich))]
         [MaxLength(200)]
         public string SmtpUsername { get; set; } = string.Empty;
 
         [MaxLength(500)]
         public string SmtpPassword { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Absender-E-Mail ist erforderlich")]
-        [EmailAddress(ErrorMessage = "Ungültige E-Mail-Adresse")]
+        [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.AbsenderEMailIstErforderlich))]
+        [EmailAddress(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.UngueltigeEMailAdresse))]
         [MaxLength(200)]
         public string SenderEmail { get; set; } = string.Empty;
 

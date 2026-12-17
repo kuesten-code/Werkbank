@@ -17,7 +17,7 @@
 @inject IDialogService DialogService
 @inject IJSRuntime JSRuntime
 
-<PageTitle>Angebot Details - Küstencode Offerte</PageTitle>
+<PageTitle>@L["Angebot Details - Küstencode Offerte"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     @if (_loading)
@@ -26,36 +26,36 @@
     }
     else if (_angebot == null)
     {
-        <MudAlert Severity="Severity.Error">Angebot nicht gefunden.</MudAlert>
+        <MudAlert Severity="Severity.Error">@L["Angebot nicht gefunden."]</MudAlert>
     }
     else
     {
         <MudPaper Class="pa-4">
             <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
-                <MudText Typo="Typo.h4">Angebot @_angebot.Angebotsnummer</MudText>
+                <MudText Typo="Typo.h4">@L["Angebot {0}", _angebot.Angebotsnummer]</MudText>
                 <AngebotStatusBadge Status="@_angebot.Status" Size="Size.Large" />
             </MudStack>
 
             <MudGrid>
                 <!-- Kopfdaten -->
                 <MudItem xs="12" md="6">
-                    <MudText Typo="Typo.h6" GutterBottom="true">Angebotsdaten</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@L["Angebotsdaten"]</MudText>
                     <MudSimpleTable Dense="true">
                         <tbody>
                             <tr>
-                                <td><strong>Angebotsnummer:</strong></td>
+                                <td><strong>@L["Angebotsnummer:"]</strong></td>
                                 <td><strong>@_angebot.Angebotsnummer</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Erstelldatum:</strong></td>
+                                <td><strong>@L["Erstelldatum:"]</strong></td>
                                 <td>@_angebot.Erstelldatum.ToLocalTime().ToString("dd.MM.yyyy")</td>
                             </tr>
                             <tr>
-                                <td><strong>Gültig bis:</strong></td>
+                                <td><strong>@L["Gültig bis:"]</strong></td>
                                 <td>
                                     @if (_angebot.GueltigBis < DateTime.UtcNow.Date && _angebot.Status == AngebotStatus.Versendet)
                                     {
-                                        <MudText Color="Color.Error">@_angebot.GueltigBis.ToLocalTime().ToString("dd.MM.yyyy") (abgelaufen)</MudText>
+                                        <MudText Color="Color.Error">@L["{0} (abgelaufen)", _angebot.GueltigBis.ToLocalTime().ToString("dd.MM.yyyy")]</MudText>
                                     }
                                     else
                                     {
@@ -66,28 +66,28 @@
                             @if (!string.IsNullOrWhiteSpace(_angebot.Referenz))
                             {
                                 <tr>
-                                    <td><strong>Referenz:</strong></td>
+                                    <td><strong>@L["Referenz:"]</strong></td>
                                     <td>@_angebot.Referenz</td>
                                 </tr>
                             }
                             @if (_angebot.VersendetAm.HasValue)
                             {
                                 <tr>
-                                    <td><strong>Versendet am:</strong></td>
+                                    <td><strong>@L["Versendet am:"]</strong></td>
                                     <td>@_angebot.VersendetAm.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                                 </tr>
                             }
                             @if (_angebot.AngenommenAm.HasValue)
                             {
                                 <tr>
-                                    <td><strong>Angenommen am:</strong></td>
+                                    <td><strong>@L["Angenommen am:"]</strong></td>
                                     <td>@_angebot.AngenommenAm.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                                 </tr>
                             }
                             @if (_angebot.AbgelehntAm.HasValue)
                             {
                                 <tr>
-                                    <td><strong>Abgelehnt am:</strong></td>
+                                    <td><strong>@L["Abgelehnt am:"]</strong></td>
                                     <td>@_angebot.AbgelehntAm.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                                 </tr>
                             }
@@ -97,7 +97,7 @@
 
                 <!-- Kundendaten -->
                 <MudItem xs="12" md="6">
-                    <MudText Typo="Typo.h6" GutterBottom="true">Kunde</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@L["Kunde"]</MudText>
                     @if (_customer != null)
                     {
                         <MudText Typo="Typo.body1"><strong>@_customer.Name</strong></MudText>
@@ -115,25 +115,25 @@
                             @if (_angebot.EmailAnzahl > 0 && _angebot.EmailGesendetAm.HasValue)
                             {
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    @(_angebot.EmailAnzahl == 1 ? "Per E-Mail versendet" : $"{_angebot.EmailAnzahl}× per E-Mail versendet")
+                                    @(_angebot.EmailAnzahl == 1 ? L["Per E-Mail versendet"] : L["{0}× per E-Mail versendet", _angebot.EmailAnzahl])
                                 </MudText>
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    Zuletzt: @_angebot.EmailGesendetAm.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm") Uhr
+                                    @L["Zuletzt: {0} Uhr", _angebot.EmailGesendetAm.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")]
                                 </MudText>
                                 @if (!string.IsNullOrWhiteSpace(_angebot.EmailGesendetAn))
                                 {
                                     <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                        An: @_angebot.EmailGesendetAn
+                                        @L["An: {0}", _angebot.EmailGesendetAn]
                                     </MudText>
                                 }
                             }
                             @if (_angebot.DruckAnzahl > 0 && _angebot.GedrucktAm.HasValue)
                             {
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    @(_angebot.DruckAnzahl == 1 ? "Gedruckt" : $"{_angebot.DruckAnzahl}× gedruckt")
+                                    @(_angebot.DruckAnzahl == 1 ? L["Gedruckt"] : L["{0}× gedruckt", _angebot.DruckAnzahl])
                                 </MudText>
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    Zuletzt: @_angebot.GedrucktAm.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm") Uhr
+                                    @L["Zuletzt: {0} Uhr", _angebot.GedrucktAm.Value.ToLocalTime().ToString("dd.MM.yyyy HH:mm")]
                                 </MudText>
                             }
                         }
@@ -144,7 +144,7 @@
                 @if (!string.IsNullOrWhiteSpace(_angebot.Einleitung))
                 {
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" GutterBottom="true">Einleitung</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@L["Einleitung"]</MudText>
                         <MudPaper Class="pa-3" Elevation="0">
                             <MudText Typo="Typo.body2" Style="white-space: pre-line;">@_angebot.Einleitung</MudText>
                         </MudPaper>
@@ -153,7 +153,7 @@
 
                 <!-- Positionen -->
                 <MudItem xs="12" Class="mt-4">
-                    <MudText Typo="Typo.h6" GutterBottom="true">Positionen</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@L["Positionen"]</MudText>
                     @{
                         var hatRabatt = _angebot.Positionen.Any(p => p.Rabatt.HasValue && p.Rabatt > 0 && !p.IsHeader);
                         var hatUeberschriften = _angebot.Positionen.Any(p => p.IsHeader);
@@ -163,16 +163,16 @@
                     <MudSimpleTable Dense="true" Hover="true" Bordered="true" Elevation="0">
                         <thead>
                             <tr>
-                                <th style="width: 60px">Pos.</th>
-                                <th>Beschreibung</th>
-                                <th style="width: 100px; text-align: right">Menge</th>
-                                <th style="width: 120px; text-align: right">Einzelpreis</th>
-                                <th style="width: 80px; text-align: right">MwSt</th>
+                                <th style="width: 60px">@L["Pos."]</th>
+                                <th>@L["Beschreibung"]</th>
+                                <th style="width: 100px; text-align: right">@L["Menge"]</th>
+                                <th style="width: 120px; text-align: right">@L["Einzelpreis"]</th>
+                                <th style="width: 80px; text-align: right">@L["MwSt"]</th>
                                 @if (hatRabatt)
                                 {
-                                    <th style="width: 80px; text-align: right">Rabatt</th>
+                                    <th style="width: 80px; text-align: right">@L["Rabatt"]</th>
                                 }
-                                <th style="width: 120px; text-align: right">Gesamt</th>
+                                <th style="width: 120px; text-align: right">@L["Gesamt"]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -208,7 +208,7 @@
                                 {
                                     <tr style="background-color: var(--mud-palette-background-grey);">
                                         <td colspan="@(colCount - 1)" style="text-align: right; font-style: italic; padding: 4px 8px; color: var(--mud-palette-text-secondary);">
-                                            Zwischensumme:
+                                            @L["Zwischensumme:"]
                                         </td>
                                         <td style="text-align: right; font-weight: 600; padding: 4px 8px; border-top: 1px solid var(--mud-palette-divider);">
                                             @abschnitt.Positionen.Sum(p => p.Nettosumme).ToString("C2", _culture)
@@ -224,7 +224,7 @@
                 @if (!string.IsNullOrWhiteSpace(_angebot.Schlusstext))
                 {
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" GutterBottom="true">Schlusstext</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@L["Schlusstext"]</MudText>
                         <MudPaper Class="pa-3" Elevation="0">
                             <MudText Typo="Typo.body2" Style="white-space: pre-line;">@_angebot.Schlusstext</MudText>
                         </MudPaper>
@@ -243,7 +243,7 @@
                 @if (!string.IsNullOrWhiteSpace(_angebot.Bemerkungen))
                 {
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" GutterBottom="true">Interne Bemerkungen</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@L["Interne Bemerkungen"]</MudText>
                         <MudPaper Class="pa-3" Elevation="0">
                             <MudText Typo="Typo.body2" Style="white-space: pre-line;">@_angebot.Bemerkungen</MudText>
                         </MudPaper>
@@ -256,7 +256,7 @@
                         <MudButton Variant="Variant.Filled" Color="Color.Default"
                                   StartIcon="@Icons.Material.Filled.ArrowBack"
                                   OnClick="@(() => NavigationManager.NavigateTo(Kuestencode.Shared.UI.Pages.TabbedListPageBase.BackUrl("/offerte/angebote", _fromFilter, _fromSearch)))">
-                            Zurück zur Übersicht
+                            @L["Zurück zur Übersicht"]
                         </MudButton>
 
                         <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
@@ -267,12 +267,12 @@
                                     <MudButton Variant="Variant.Filled" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.Edit"
                                               OnClick="EditAngebot">
-                                        Bearbeiten
+                                        @L["Bearbeiten"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Outlined" Color="Color.Error"
                                               StartIcon="@Icons.Material.Filled.Delete"
                                               OnClick="DeleteAngebot">
-                                        Löschen
+                                        @L["Löschen"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.PictureAsPdf"
@@ -282,13 +282,13 @@
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.Print"
                                               OnClick="PrintAngebot">
-                                        Drucken
+                                        @L["Drucken"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Filled" Color="Color.Info"
                                               StartIcon="@Icons.Material.Filled.Send"
                                               OnClick="SendAngebot"
                                               Disabled="@(string.IsNullOrWhiteSpace(_customer?.Email))">
-                                        Versenden
+                                        @L["Versenden"]
                                     </MudButton>
                                     break;
 
@@ -301,22 +301,22 @@
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.Print"
                                               OnClick="PrintAngebot">
-                                        Drucken
+                                        @L["Drucken"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.ContentCopy"
                                               OnClick="CopyAngebot">
-                                        Kopieren
+                                        @L["Kopieren"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Filled" Color="Color.Success"
                                               StartIcon="@Icons.Material.Filled.CheckCircle"
                                               OnClick="AcceptAngebot">
-                                        Angenommen
+                                        @L["Angenommen"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Filled" Color="Color.Error"
                                               StartIcon="@Icons.Material.Filled.Cancel"
                                               OnClick="RejectAngebot">
-                                        Abgelehnt
+                                        @L["Abgelehnt"]
                                     </MudButton>
                                     break;
 
@@ -329,19 +329,19 @@
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.Print"
                                               OnClick="PrintAngebot">
-                                        Drucken
+                                        @L["Drucken"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.ContentCopy"
                                               OnClick="CopyAngebot">
-                                        Kopieren
+                                        @L["Kopieren"]
                                     </MudButton>
                                     @if (_fakturaAvailable)
                                     {
                                         <MudButton Variant="Variant.Filled" Color="Color.Success"
                                                   StartIcon="@Icons.Material.Filled.Receipt"
                                                   OnClick="TransferToInvoice">
-                                            In Rechnung überführen
+                                            @L["In Rechnung überführen"]
                                         </MudButton>
                                     }
                                     break;
@@ -356,12 +356,12 @@
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.Print"
                                               OnClick="PrintAngebot">
-                                        Drucken
+                                        @L["Drucken"]
                                     </MudButton>
                                     <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                                               StartIcon="@Icons.Material.Filled.ContentCopy"
                                               OnClick="CopyAngebot">
-                                        Kopieren
+                                        @L["Kopieren"]
                                     </MudButton>
                                     break;
                             }
@@ -431,7 +431,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -468,13 +468,13 @@
 
         var parameters = new DialogParameters<Shared.Dialogs.ConfirmDialog>
         {
-            { x => x.Title, "Angebot löschen" },
-            { x => x.ContentText, $"Möchten Sie das Angebot {_angebot.Angebotsnummer} wirklich löschen?" },
-            { x => x.ButtonText, "Löschen" },
+            { x => x.Title, L["Angebot löschen"] },
+            { x => x.ContentText, L["Möchten Sie das Angebot {0} wirklich löschen?", _angebot.Angebotsnummer] },
+            { x => x.ButtonText, L["Löschen"] },
             { x => x.Color, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<Shared.Dialogs.ConfirmDialog>("Löschen", parameters);
+        var dialog = await DialogService.ShowAsync<Shared.Dialogs.ConfirmDialog>(L["Löschen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -482,12 +482,12 @@
             try
             {
                 await AngebotRepository.DeleteAsync(_angebot.Id);
-                Snackbar.Add($"Angebot {_angebot.Angebotsnummer} wurde gelöscht.", Severity.Success);
+                Snackbar.Add(L["Angebot {0} wurde gelöscht.", _angebot.Angebotsnummer], Severity.Success);
                 NavigationManager.NavigateTo(Kuestencode.Shared.UI.Pages.TabbedListPageBase.BackUrl("/offerte/angebote", _fromFilter, _fromSearch));
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Löschen: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Löschen: {0}", ex.Message], Severity.Error);
             }
         }
     }
@@ -505,7 +505,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim PDF-Erstellen: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim PDF-Erstellen: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -518,21 +518,21 @@
             await JSRuntime.InvokeVoidAsync("openInNewTab", $"api/angebot/{_angebot.Id}/pdf-print");
 
             var confirmResult = await DialogService.ShowMessageBox(
-                "Druck bestätigen",
-                "Wurde das Angebot erfolgreich gedruckt?",
-                yesText: "Ja, Druck erfolgreich",
-                cancelText: "Nein, abbrechen");
+                L["Druck bestätigen"],
+                L["Wurde das Angebot erfolgreich gedruckt?"],
+                yesText: L["Ja, Druck erfolgreich"],
+                cancelText: L["Nein, abbrechen"]);
 
             if (confirmResult == true)
             {
                 await DruckService.MarkiereAlsGedrucktAsync(_angebot.Id);
                 await LoadDataAsync();
-                Snackbar.Add("Angebot als gedruckt markiert.", Severity.Success);
+                Snackbar.Add(L["Angebot als gedruckt markiert."], Severity.Success);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Drucken: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Drucken: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -542,17 +542,18 @@
 
         var parameters = new DialogParameters<EmailComposer>
         {
-            { x => x.Title, $"Angebot {_angebot.Angebotsnummer} versenden" },
+            { x => x.Title, L["Angebot {0} versenden", _angebot.Angebotsnummer] },
             { x => x.InitialRecipient, _customer.Email ?? "" },
+            { x => x.DocumentLanguage, _customer.DocumentLanguage },
             { x => x.ShowSubject, false },
             { x => x.ShowCcBcc, true },
             { x => x.ShowIncludeClosing, true },
-            { x => x.MessageLabel, "Persönliche Nachricht (optional)" },
-            { x => x.MessagePlaceholder, "Fügen Sie hier eine persönliche Nachricht ein (optional)" }
+            { x => x.MessageLabel, L["Persönliche Nachricht (optional)"] },
+            { x => x.MessagePlaceholder, L["Fügen Sie hier eine persönliche Nachricht ein (optional)"] }
         };
 
         var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true };
-        var dialog = await DialogService.ShowAsync<EmailComposer>("E-Mail versenden", parameters, options);
+        var dialog = await DialogService.ShowAsync<EmailComposer>(L["E-Mail versenden"], parameters, options);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled && result.Data is EmailComposerResult emailResult)
@@ -568,11 +569,11 @@
                     emailResult.BccEmails,
                     emailResult.IncludeClosing);
                 await LoadDataAsync();
-                Snackbar.Add($"Angebot wurde an {emailResult.RecipientEmail} versendet.", Severity.Success);
+                Snackbar.Add(L["Angebot wurde an {0} versendet.", emailResult.RecipientEmail], Severity.Success);
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler beim Versenden: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler beim Versenden: {0}", ex.Message], Severity.Error);
             }
         }
     }
@@ -587,7 +588,7 @@
             { x => x.NeuerStatus, AngebotStatus.Angenommen }
         };
 
-        var dialog = await DialogService.ShowAsync<Shared.Dialogs.StatusDialog>("Annehmen", parameters);
+        var dialog = await DialogService.ShowAsync<Shared.Dialogs.StatusDialog>(L["Annehmen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -597,11 +598,11 @@
                 StatusService.Annehmen(_angebot);
                 await AngebotRepository.UpdateAsync(_angebot);
                 await LoadDataAsync();
-                Snackbar.Add("Angebot wurde angenommen.", Severity.Success);
+                Snackbar.Add(L["Angebot wurde angenommen."], Severity.Success);
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
             }
         }
     }
@@ -616,7 +617,7 @@
             { x => x.NeuerStatus, AngebotStatus.Abgelehnt }
         };
 
-        var dialog = await DialogService.ShowAsync<Shared.Dialogs.StatusDialog>("Ablehnen", parameters);
+        var dialog = await DialogService.ShowAsync<Shared.Dialogs.StatusDialog>(L["Ablehnen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -626,11 +627,11 @@
                 StatusService.Ablehnen(_angebot);
                 await AngebotRepository.UpdateAsync(_angebot);
                 await LoadDataAsync();
-                Snackbar.Add("Angebot wurde abgelehnt.", Severity.Success);
+                Snackbar.Add(L["Angebot wurde abgelehnt."], Severity.Success);
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
             }
         }
     }
@@ -642,12 +643,12 @@
         try
         {
             var kopie = await KopierService.KopiereAsync(_angebot.Id);
-            Snackbar.Add($"Angebot wurde kopiert. Neue Nummer: {kopie.Angebotsnummer}", Severity.Success);
+            Snackbar.Add(L["Angebot wurde kopiert. Neue Nummer: {0}", kopie.Angebotsnummer], Severity.Success);
             NavigationManager.NavigateTo($"/offerte/angebote/{kopie.Id}");
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Kopieren: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Kopieren: {0}", ex.Message], Severity.Error);
         }
     }
 
@@ -660,7 +661,7 @@
             { x => x.Angebotsnummer, _angebot.Angebotsnummer }
         };
 
-        var dialog = await DialogService.ShowAsync<Shared.Dialogs.UeberfuehrungDialog>("In Rechnung überführen", parameters);
+        var dialog = await DialogService.ShowAsync<Shared.Dialogs.UeberfuehrungDialog>(L["In Rechnung überführen"], parameters);
         var result = await dialog.Result;
 
         if (result != null && !result.Canceled)
@@ -673,13 +674,13 @@
                 var json = JsonSerializer.Serialize(rechnungDto);
                 await JSRuntime.InvokeVoidAsync("localStorage.setItem", "offerte_rechnung_dto", json);
 
-                Snackbar.Add("Angebot wird in Rechnung überführt...", Severity.Success);
+                Snackbar.Add(L["Angebot wird in Rechnung überführt..."], Severity.Success);
                 // Navigate to Faktura module
                 NavigationManager.NavigateTo("/faktura/invoices/create?from=offerte");
             }
             catch (Exception ex)
             {
-                Snackbar.Add($"Fehler: {ex.Message}", Severity.Error);
+                Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
             }
         }
     }

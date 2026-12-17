@@ -1,21 +1,21 @@
 <MudDialog>
     <DialogContent>
         <MudStack Spacing="2">
-            <MudTextField @bind-Value="Darlehen.Bezeichnung" Label="Bezeichnung" Variant="Variant.Outlined" Required="true" />
-            <MudTextField @bind-Value="Darlehen.Kreditgeber" Label="Kreditgeber" Variant="Variant.Outlined" />
-            <MudSelect T="Guid" @bind-Value="Darlehen.GebaeudeId" Label="Gebäude" Variant="Variant.Outlined" Required="true">
+            <MudTextField @bind-Value="Darlehen.Bezeichnung" Label="@L["Bezeichnung"]" Variant="Variant.Outlined" Required="true" />
+            <MudTextField @bind-Value="Darlehen.Kreditgeber" Label="@L["Kreditgeber"]" Variant="Variant.Outlined" />
+            <MudSelect T="Guid" @bind-Value="Darlehen.GebaeudeId" Label="@L["Gebäude"]" Variant="Variant.Outlined" Required="true">
                 @foreach (var g in Gebaeude)
                 {
                     <MudSelectItem T="Guid" Value="g.Id">@g.Name</MudSelectItem>
                 }
             </MudSelect>
-            <MudTextField @bind-Value="Darlehen.Notiz" Label="Notiz" Variant="Variant.Outlined" Lines="2" />
+            <MudTextField @bind-Value="Darlehen.Notiz" Label="@L["Notiz"]" Variant="Variant.Outlined" Lines="2" />
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="() => Dialog.Close(DialogResult.Ok(Darlehen))"
-                   Disabled="@(Darlehen.GebaeudeId == Guid.Empty)">Speichern</MudButton>
+                   Disabled="@(Darlehen.GebaeudeId == Guid.Empty)">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

@@ -24,11 +24,11 @@
 
     private string GetStatusText(ProjectStatus status) => status switch
     {
-        ProjectStatus.Draft => "Entwurf",
-        ProjectStatus.Active => "Aktiv",
-        ProjectStatus.Paused => "Pausiert",
-        ProjectStatus.Completed => "Abgeschlossen",
-        ProjectStatus.Archived => "Archiviert",
+        ProjectStatus.Draft => L["Entwurf"],
+        ProjectStatus.Active => L["Aktiv"],
+        ProjectStatus.Paused => L["Pausiert"],
+        ProjectStatus.Completed => L["Abgeschlossen"],
+        ProjectStatus.Archived => L["Archiviert"],
         _ => status.ToString()
     };
 }

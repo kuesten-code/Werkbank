@@ -31,7 +31,7 @@ public class EmailMessageBuilderTests
         _templateRenderer.Setup(r => r.RenderContentHtml(invoice, company)).Returns("<html/>");
         _templateRenderer.Setup(r => r.RenderContentText(invoice, company)).Returns("text");
         _attachmentBuilder
-            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "R-2026-0001", EmailAttachmentFormat.NormalPdf))
+            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "Rechnung_R-2026-0001", EmailAttachmentFormat.NormalPdf))
             .ReturnsAsync([]);
 
         var message = await _builder.BuildInvoiceEmailAsync(
@@ -49,7 +49,7 @@ public class EmailMessageBuilderTests
         _templateRenderer.Setup(r => r.RenderContentHtml(invoice, company)).Returns("<html/>");
         _templateRenderer.Setup(r => r.RenderContentText(invoice, company)).Returns("text");
         _attachmentBuilder
-            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "R-2026-0001", EmailAttachmentFormat.NormalPdf))
+            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "Rechnung_R-2026-0001", EmailAttachmentFormat.NormalPdf))
             .ReturnsAsync([]);
 
         var message = await _builder.BuildInvoiceEmailAsync(
@@ -67,7 +67,7 @@ public class EmailMessageBuilderTests
         _templateRenderer.Setup(r => r.RenderContentHtml(invoice, company)).Returns("<html/>");
         _templateRenderer.Setup(r => r.RenderContentText(invoice, company)).Returns("text");
         _attachmentBuilder
-            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "R-2026-0001", EmailAttachmentFormat.NormalPdf))
+            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "Rechnung_R-2026-0001", EmailAttachmentFormat.NormalPdf))
             .ReturnsAsync([]);
 
         var message = await _builder.BuildInvoiceEmailAsync(
@@ -87,7 +87,7 @@ public class EmailMessageBuilderTests
         _templateRenderer.Setup(r => r.RenderContentText(invoice, company)).Returns("text");
         _templateRenderer.Setup(r => r.ResolveGreeting(invoice, "Custom Message")).Returns("Custom Message");
         _attachmentBuilder
-            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "R-2026-0001", EmailAttachmentFormat.ZugferdPdf))
+            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "Rechnung_R-2026-0001", EmailAttachmentFormat.ZugferdPdf))
             .ReturnsAsync(attachments);
 
         var message = await _builder.BuildInvoiceEmailAsync(
@@ -101,5 +101,26 @@ public class EmailMessageBuilderTests
         message.Attachments.Should().BeSameAs(attachments);
         message.ContentHtml.Should().Be("<html/>");
         message.ContentText.Should().Be("text");
+    }
+
+    [Fact]
+    public async Task BuildInvoiceEmailAsync_EnglischerKunde_EnglischerBetreffAnhangsnameUndSprache()
+    {
+        var invoice = MakeInvoice();
+        invoice.Customer = new Customer { DocumentLanguage = Kuestencode.Core.Enums.DocumentLanguage.English };
+        var company = new Company { BusinessName = "Kuestencode GmbH" };
+
+        _templateRenderer.Setup(r => r.RenderContentHtml(invoice, company)).Returns("<html/>");
+        _templateRenderer.Setup(r => r.RenderContentText(invoice, company)).Returns("text");
+        _attachmentBuilder
+            .Setup(a => a.BuildInvoiceAttachmentsAsync(1, "Invoice_R-2026-0001", EmailAttachmentFormat.ZugferdPdf))
+            .ReturnsAsync([]);
+
+        var message = await _builder.BuildInvoiceEmailAsync(
+            invoice, company, "kunde@example.com", null, EmailAttachmentFormat.ZugferdPdf, null, null);
+
+        message.Subject.Should().Be("Your invoice R-2026-0001 - Kuestencode GmbH");
+        message.Language.Should().Be(Kuestencode.Core.Enums.DocumentLanguage.English);
+        _attachmentBuilder.Verify(a => a.BuildInvoiceAttachmentsAsync(1, "Invoice_R-2026-0001", EmailAttachmentFormat.ZugferdPdf));
     }
 }

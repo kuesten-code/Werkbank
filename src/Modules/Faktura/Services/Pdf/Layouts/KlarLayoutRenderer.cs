@@ -1,3 +1,4 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Services.Pdf.Components;
@@ -22,6 +23,7 @@ public class KlarLayoutRenderer : BasePdfLayout
 
     public override void RenderHeader(IContainer container, Invoice invoice, Company company)
     {
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         container.Column(column =>
         {
             column.Item().Row(row =>
@@ -83,34 +85,34 @@ public class KlarLayoutRenderer : BasePdfLayout
                         .Bold()
                         .FontColor(company.PdfPrimaryColor);
 
-                    rightColumn.Item().PaddingTop(5).Text($"Datum: {invoice.InvoiceDate:dd.MM.yyyy}")
+                    rightColumn.Item().PaddingTop(5).Text(t["Datum: {0}", t.Date(invoice.InvoiceDate)])
                         .FontSize(10);
 
                     if (invoice.Customer != null)
                     {
-                        rightColumn.Item().Text($"Kundennr.: {invoice.Customer.CustomerNumber}")
+                        rightColumn.Item().Text(t["Kundennr.: {0}", invoice.Customer.CustomerNumber])
                             .FontSize(10);
                     }
 
                     if (invoice.DueDate.HasValue)
                     {
-                        rightColumn.Item().Text($"Fällig: {invoice.DueDate.Value:dd.MM.yyyy}")
+                        rightColumn.Item().Text(t["Fällig: {0}", t.Date(invoice.DueDate.Value)])
                             .FontSize(10)
                             .Bold();
                     }
 
                     if (invoice.ServicePeriodStart.HasValue && invoice.ServicePeriodEnd.HasValue)
                     {
-                        rightColumn.Item().PaddingTop(3).Text($"Leistungszeitraum:")
+                        rightColumn.Item().PaddingTop(3).Text(t["Leistungszeitraum:"])
                             .FontSize(9)
                             .FontColor(TextSecondaryColor);
-                        rightColumn.Item().Text($"{invoice.ServicePeriodStart.Value:dd.MM.yyyy} - {invoice.ServicePeriodEnd.Value:dd.MM.yyyy}")
+                        rightColumn.Item().Text($"{t.Date(invoice.ServicePeriodStart.Value)} - {t.Date(invoice.ServicePeriodEnd.Value)}")
                             .FontSize(9);
                     }
 
                     if (!string.IsNullOrWhiteSpace(invoice.ProjectName))
                     {
-                        rightColumn.Item().PaddingTop(3).Text($"Projekt: {invoice.ProjectName}")
+                        rightColumn.Item().PaddingTop(3).Text(t["Projekt: {0}", invoice.ProjectName])
                             .FontSize(9);
                     }
                 });
@@ -151,7 +153,7 @@ public class KlarLayoutRenderer : BasePdfLayout
                 DownPaymentDetailBuilder.Render(c, invoice, company));
 
             // Tax notices
-            RenderKleinunternehmerNotice(column, company);
+            RenderKleinunternehmerNotice(column, invoice, company);
             RenderReverseChargeNotice(column, invoice, company);
 
             // Payment information with QR code

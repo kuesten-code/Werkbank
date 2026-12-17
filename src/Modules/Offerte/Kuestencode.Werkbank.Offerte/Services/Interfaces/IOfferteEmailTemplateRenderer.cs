@@ -1,3 +1,4 @@
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Models;
 using Kuestencode.Werkbank.Offerte.Domain.Entities;
 
@@ -11,14 +12,14 @@ namespace Kuestencode.Werkbank.Offerte.Services.Email;
 public interface IOfferteEmailTemplateRenderer
 {
     /// <summary>
-    /// Renders the HTML content fragment for an Angebot.
+    /// Renders the HTML content fragment for an Angebot in the customer's document language.
     /// </summary>
-    string RenderContentHtml(Angebot angebot);
+    string RenderContentHtml(Angebot angebot, DocumentLanguage language);
 
     /// <summary>
-    /// Renders the plain text content fragment for an Angebot.
+    /// Renders the plain text content fragment for an Angebot in the customer's document language.
     /// </summary>
-    string RenderContentText(Angebot angebot);
+    string RenderContentText(Angebot angebot, DocumentLanguage language);
 
     /// <summary>
     /// Bestimmt die Anrede-Überschreibung: benutzerdefinierte Nachricht > kundenspezifische

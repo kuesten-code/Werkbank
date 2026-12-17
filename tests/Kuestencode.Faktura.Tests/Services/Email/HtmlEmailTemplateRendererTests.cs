@@ -3,6 +3,7 @@ using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using Kuestencode.Faktura.Services.Email;
 using Xunit;
+using Kuestencode.Core.Enums;
 
 namespace Kuestencode.Faktura.Tests.Services.Email;
 
@@ -210,5 +211,51 @@ public class HtmlEmailTemplateRendererTests
         var greeting = _renderer.ResolveGreeting(invoice, null);
 
         greeting.Should().BeNull();
+    }
+
+    // ─── Belegsprache Englisch ────────────────────────────────────────────────
+
+    private static Invoice MakeEnglishInvoice(DateTime? dueDate = null)
+    {
+        var invoice = MakeInvoice(DiscountType.Percentage, 10m, dueDate: dueDate);
+        invoice.Customer = new Customer { Name = "Acme Ltd", DocumentLanguage = DocumentLanguage.English };
+        return invoice;
+    }
+
+    [Fact]
+    public void RenderContentHtml_Englisch_UebersetztBeschriftungenUndFormate()
+    {
+        var html = _renderer.RenderContentHtml(MakeEnglishInvoice(new DateTime(2026, 3, 15)), MakeCompany(bic: "COBADEFFXXX"));
+
+        html.Should().ContainAll(
+            "Please find attached invoice <strong>R-2026-0001</strong>.",
+            "<strong>Invoice amount:</strong>", "€107.10", "incl. discount: 10%",
+            "<strong>Invoice number:</strong>", "<strong>Invoice date:</strong>", "01/03/2026",
+            "<strong>Due date:</strong>", "15/03/2026",
+            "<strong>Bank details</strong>", "<strong>Account holder:</strong>", "<strong>Payment reference:</strong>",
+            "You will find the invoice attached to this email as a PDF file.");
+        html.Should().NotContainAny("Rechnungsbetrag", "anbei", "Bankverbindung");
+    }
+
+    [Fact]
+    public void RenderContentText_Englisch_BuendigeWertespalte()
+    {
+        var text = _renderer.RenderContentText(MakeEnglishInvoice(), MakeCompany());
+
+        text.Should().StartWith("Please find attached invoice R-2026-0001.\n\nINVOICE DETAILS:\n----------------\n");
+        text.Should().Contain("Invoice amount:  €107.10\n  (incl. discount: 10%)\n");
+        text.Should().Contain("Due date:        Due immediately\n");
+        text.Should().Contain("BANK DETAILS:\n-------------\nAccount holder:  Max Mustermann\n");
+        text.Should().Contain("Payment reference: R-2026-0001\n");
+        text.Should().EndWith("You will find the invoice attached to this email as a PDF file.");
+    }
+
+    [Fact]
+    public void RenderContentHtml_AbsoluterRabatt_ZeigtBetragInBelegwaehrung()
+    {
+        var invoice = MakeInvoice(DiscountType.Absolute, 5m);
+        invoice.Customer = new Customer { DocumentLanguage = DocumentLanguage.English };
+
+        _renderer.RenderContentHtml(invoice, MakeCompany()).Should().Contain("incl. discount: €5.00");
     }
 }

@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Core.Validation;
 
@@ -13,7 +14,8 @@ public partial class GermanPostalCodeAttribute : ValidationAttribute
 
     public GermanPostalCodeAttribute()
     {
-        ErrorMessage = "Die Postleitzahl muss aus 5 Ziffern bestehen.";
+        ErrorMessageResourceType = typeof(ValidationMessages);
+        ErrorMessageResourceName = nameof(ValidationMessages.DiePostleitzahlMussAus5ZiffernBestehen);
     }
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
@@ -27,7 +29,7 @@ public partial class GermanPostalCodeAttribute : ValidationAttribute
 
         if (!PostalCodeRegex().IsMatch(postalCode))
         {
-            return new ValidationResult(ErrorMessage);
+            return new ValidationResult(ErrorMessageString);
         }
 
         return ValidationResult.Success;

@@ -1,4 +1,3 @@
-using System.Globalization;
 using Kuestencode.Shared.ApiClients;
 using Kuestencode.Shared.Contracts.Host;
 using Kuestencode.Shared.Contracts.Navigation;
@@ -18,10 +17,6 @@ public class ProgramApi
     {
         QuestPDF.Settings.License = LicenseType.Community;
 
-        var culture = new CultureInfo("de-DE");
-        CultureInfo.DefaultThreadCurrentCulture = culture;
-        CultureInfo.DefaultThreadCurrentUICulture = culture;
-
         var builder = WebApplication.CreateBuilder(args);
         builder.WebHost.UseStaticWebAssets();
         builder.Configuration.AddJsonFile("appsettings.api.json", optional: true, reloadOnChange: true);
@@ -35,7 +30,7 @@ public class ProgramApi
         builder.Services.AddWerkbankModuleAuth();
 
         builder.Services.AddMudServices();
-        builder.Services.AddSingleton<MudBlazor.MudLocalizer, Kuestencode.Shared.UI.GermanMudLocalizer>();
+        builder.Services.AddWerkbankLocalization();
 
         builder.Services.AddControllers();
         builder.Services.AddEndpointsApiExplorer();
@@ -102,6 +97,7 @@ public class ProgramApi
         app.UsePathBase("/locatio");
         app.UseWerkbankSecurityHeaders();
         app.UseStaticFiles();
+        app.UseWerkbankLocalization();
         app.UseModuleHealthMonitor();
         app.UseRouting();
         app.UseMiddleware<Kuestencode.Shared.UI.Auth.JwtUserContextMiddleware>();

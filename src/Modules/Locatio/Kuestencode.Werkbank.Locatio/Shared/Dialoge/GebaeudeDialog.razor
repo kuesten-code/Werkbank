@@ -1,27 +1,27 @@
 <MudDialog>
     <DialogContent>
         <MudStack Spacing="2">
-            <MudTextField @bind-Value="Gebaeude.Name" Label="Name" Variant="Variant.Outlined" Required="true" />
+            <MudTextField @bind-Value="Gebaeude.Name" Label="@L["Name"]" Variant="Variant.Outlined" Required="true" />
             <MudGrid Spacing="2">
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="Gebaeude.Strasse" Label="Straße" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="Gebaeude.Strasse" Label="@L["Straße"]" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="4">
                     <MudTextField @bind-Value="Gebaeude.Plz" Label="PLZ" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="8">
-                    <MudTextField @bind-Value="Gebaeude.Ort" Label="Ort" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="Gebaeude.Ort" Label="@L["Ort"]" Variant="Variant.Outlined" />
                 </MudItem>
             </MudGrid>
-            <MudTextField @bind-Value="Gebaeude.AbrechnerUrl" Label="Link zum Nebenkostenabrechner" Variant="Variant.Outlined"
-                          HelperText="z. B. Kundenportal von Kalo" />
+            <MudTextField @bind-Value="Gebaeude.AbrechnerUrl" Label="@L["Link zum Nebenkostenabrechner"]" Variant="Variant.Outlined"
+                          HelperText="@L["z. B. Kundenportal von Kalo"]" />
             <AnschaffungFelder Objekt="Gebaeude" />
-            <MudTextField @bind-Value="Gebaeude.Notizen" Label="Notizen" Variant="Variant.Outlined" Lines="3" />
+            <MudTextField @bind-Value="Gebaeude.Notizen" Label="@L["Notizen"]" Variant="Variant.Outlined" Lines="3" />
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
-        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="() => Dialog.Close(DialogResult.Ok(Gebaeude))">Speichern</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="() => Dialog.Close(DialogResult.Ok(Gebaeude))">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

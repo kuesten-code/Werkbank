@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Offerte.Domain.Entities;
 
@@ -21,7 +22,7 @@ public class Angebotsposition
     /// <summary>
     /// Beschreibungstext der Position.
     /// </summary>
-    [Required(ErrorMessage = "Text ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.TextIstErforderlich))]
     [MaxLength(1000)]
     public string Text { get; set; } = string.Empty;
 
@@ -34,14 +35,14 @@ public class Angebotsposition
     /// <summary>
     /// Menge (z.B. Stunden, Stück).
     /// </summary>
-    [Required(ErrorMessage = "Menge ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.MengeIstErforderlich))]
     [Column(TypeName = "decimal(18,3)")]
     public decimal Menge { get; set; }
 
     /// <summary>
     /// Preis pro Einheit in Euro.
     /// </summary>
-    [Required(ErrorMessage = "Einzelpreis ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.EinzelpreisIstErforderlich))]
     [Column(TypeName = "decimal(18,2)")]
     public decimal Einzelpreis { get; set; }
 

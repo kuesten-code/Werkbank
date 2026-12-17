@@ -4,22 +4,22 @@
     <TitleContent>
         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
             <MudIcon Icon="@Icons.Material.Filled.Receipt" Color="Color.Primary" />
-            <MudText Typo="Typo.h6">Rechnung erstellen</MudText>
+            <MudText Typo="Typo.h6">@L["Rechnung erstellen"]</MudText>
         </MudStack>
     </TitleContent>
     <DialogContent>
         <MudText Typo="Typo.body2" Class="mb-3">
-            Folgende Positionen werden als Faktura-Entwurf angelegt:
+            @L["Folgende Positionen werden als Faktura-Entwurf angelegt:"]
         </MudText>
         <MudSimpleTable Dense="true">
             <thead>
                 <tr>
-                    <th>Pos.</th>
-                    <th>Bezeichnung</th>
-                    <th style="text-align:right">Menge</th>
-                    <th>Einheit</th>
-                    <th style="text-align:right">Einzelpreis</th>
-                    <th style="text-align:right">Gesamt</th>
+                    <th>@L["Pos."]</th>
+                    <th>@L["Bezeichnung"]</th>
+                    <th style="text-align:right">@L["Menge"]</th>
+                    <th>@L["Einheit"]</th>
+                    <th style="text-align:right">@L["Einzelpreis"]</th>
+                    <th style="text-align:right">@L["Gesamt"]</th>
                 </tr>
             </thead>
             <tbody>
@@ -34,7 +34,7 @@
                         <td>@(pos++)</td>
                         <td>@p.RolleName</td>
                         <td style="text-align:right">@p.Stunden.ToString("N1", _culture)</td>
-                        <td>Stunden</td>
+                        <td>@L["Stunden"]</td>
                         <td style="text-align:right">@p.Stundensatz.ToString("N2", _culture) €</td>
                         <td style="text-align:right">@p.Betrag.ToString("N2", _culture) €</td>
                     </tr>
@@ -43,7 +43,7 @@
                 {
                     <tr>
                         <td>@(pos++)</td>
-                        <td>Materialkosten</td>
+                        <td>@L["Materialkosten"]</td>
                         <td style="text-align:right">1</td>
                         <td></td>
                         <td style="text-align:right">@Abrechnung.MaterialNetto.ToString("N2", _culture) €</td>
@@ -51,7 +51,7 @@
                     </tr>
                 }
                 <tr style="border-top: 1px solid rgba(0,0,0,0.12);">
-                    <td colspan="5"><strong>Netto</strong></td>
+                    <td colspan="5"><strong>@L["Netto"]</strong></td>
                     <td style="text-align:right">
                         <strong>@((arbeitNetto + (Abrechnung.MaterialNetto > 0 ? Abrechnung.MaterialNetto : 0)).ToString("N2", _culture)) €</strong>
                     </td>
@@ -60,9 +60,9 @@
         </MudSimpleTable>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel">@L["Abbrechen"]</MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Confirm">
-            Rechnung erstellen
+            @L["Rechnung erstellen"]
         </MudButton>
     </DialogActions>
 </MudDialog>

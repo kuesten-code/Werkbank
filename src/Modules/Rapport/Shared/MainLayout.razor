@@ -14,16 +14,17 @@
     <MudAppBar Elevation="1">
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())" />
         <MudStack Row="false" Spacing="0" Class="ml-3">
-            <MudText Typo="Typo.h5">Küstencode Rapport</MudText>
+            <MudText Typo="Typo.h5">@L["Küstencode Rapport"]</MudText>
         </MudStack>
         <MudSpacer />
         <ModuleReportProblemButton />
-        <MudTooltip Text="@(_isDarkMode ? "Hell-Modus" : "Dunkel-Modus")">
+        <LanguageSwitcher />
+        <MudTooltip Text="@(_isDarkMode ? L["Hell-Modus"] : L["Dunkel-Modus"])">
             <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
                           Color="Color.Inherit"
                           OnClick="@ToggleDarkMode" />
         </MudTooltip>
-        <MudTooltip Text="Abmelden">
+        <MudTooltip Text="@L["Abmelden"]">
             <MudIconButton Icon="@Icons.Material.Filled.Logout"
                           Color="Color.Inherit"
                           OnClick="@HandleLogout" />

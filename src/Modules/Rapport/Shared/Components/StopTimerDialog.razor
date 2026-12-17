@@ -9,13 +9,13 @@
         <MudStack Spacing="2">
             <MudText Typo="Typo.subtitle1">@GetHeader()</MudText>
             <MudText Typo="Typo.h4">@_durationDisplay</MudText>
-            <MudTextField T="string" Label="Beschreibung" Variant="Variant.Outlined"
+            <MudTextField T="string" Label="@L["Beschreibung"]" Variant="Variant.Outlined"
                           @bind-Value="_finalDescription" />
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton Variant="Variant.Text" OnClick="Cancel">Verwerfen</MudButton>
-        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="StopTimerAsync">Speichern</MudButton>
+        <MudButton Variant="Variant.Text" OnClick="Cancel">@L["Verwerfen"]</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="StopTimerAsync">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -40,13 +40,13 @@
 
     private string GetHeader()
     {
-        var customer = Entry.CustomerName ?? "Unbekannter Kunde";
+        var customer = Entry.CustomerName ?? L["Unbekannter Kunde"];
         if (!string.IsNullOrWhiteSpace(Entry.ProjectName))
         {
-            return $"Timer für {customer} - {Entry.ProjectName}";
+            return L["Timer für {0} - {1}", customer, Entry.ProjectName];
         }
 
-        return $"Timer für {customer}";
+        return L["Timer für {0}", customer];
     }
 
     private async Task StopTimerAsync()

@@ -1,8 +1,8 @@
+using Kuestencode.Core.Localization;
 using Kuestencode.Core.Models;
 using Kuestencode.Faktura.Models;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
-using System.Globalization;
 
 namespace Kuestencode.Faktura.Services.Pdf.Components;
 
@@ -12,7 +12,6 @@ namespace Kuestencode.Faktura.Services.Pdf.Components;
 /// </summary>
 public class PdfDownPaymentDetailBuilder
 {
-    private readonly CultureInfo _germanCulture = new CultureInfo("de-DE");
     private const string TextSecondaryColor = "#6B7280";
     private const string DividerColor = "#E5E7EB";
 
@@ -21,23 +20,24 @@ public class PdfDownPaymentDetailBuilder
         if (!invoice.DownPayments.Any())
             return;
 
+        var t = DocumentLocalizer.For(invoice.DocumentLanguage);
         container.Column(column =>
         {
-            column.Item().Element(c => RenderAbschlagsrechnungstabelle(c, invoice, company));
+            column.Item().Element(c => RenderAbschlagsrechnungstabelle(c, invoice, company, t));
 
             // Zahlungen auf Abschlagsrechnungen betreffen nur die Forderung, nicht deren Gutschrift
             if (invoice.Type == InvoiceType.Invoice && invoice.DownPayments.Any(d => d.SourceInvoice != null))
             {
-                column.Item().PaddingTop(15).Element(c => RenderZahlungsuebersicht(c, invoice, company));
+                column.Item().PaddingTop(15).Element(c => RenderZahlungsuebersicht(c, invoice, company, t));
             }
         });
     }
 
-    private void RenderAbschlagsrechnungstabelle(IContainer container, Invoice invoice, Company company)
+    private static void RenderAbschlagsrechnungstabelle(IContainer container, Invoice invoice, Company company, DocumentLocalizer t)
     {
         container.Column(column =>
         {
-            column.Item().Text("Abschlagsrechnungstabelle").FontSize(11).Bold();
+            column.Item().Text(t["Abschlagsrechnungstabelle"]).FontSize(11).Bold();
 
             column.Item().PaddingTop(5).Table(table =>
             {
@@ -53,10 +53,10 @@ public class PdfDownPaymentDetailBuilder
                 table.Header(header =>
                 {
                     header.Cell().Background(company.PdfPrimaryColor).Padding(5).Text("").FontColor("#FFFFFF").FontSize(9).Bold();
-                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).Text("Rechnungsnummer").FontColor("#FFFFFF").FontSize(9).Bold();
-                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text("Entgelt").FontColor("#FFFFFF").FontSize(9).Bold();
-                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text("MwSt.").FontColor("#FFFFFF").FontSize(9).Bold();
-                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text("Summe").FontColor("#FFFFFF").FontSize(9).Bold();
+                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).Text(t["Rechnungsnummer"]).FontColor("#FFFFFF").FontSize(9).Bold();
+                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text(t["Entgelt"]).FontColor("#FFFFFF").FontSize(9).Bold();
+                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text(t["MwSt."]).FontColor("#FFFFFF").FontSize(9).Bold();
+                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text(t["Summe"]).FontColor("#FFFFFF").FontSize(9).Bold();
                 });
 
                 var sign = invoice.DocumentSign;
@@ -64,7 +64,7 @@ public class PdfDownPaymentDetailBuilder
                 var totalVat = sign * invoice.TotalVat;
                 var totalGross = sign * invoice.TotalGross;
 
-                AddDetailRow(table, "Gesamtrechnungsbetrag", string.Empty, totalNet, totalVat, totalGross);
+                AddDetailRow(table, t, t["Gesamtrechnungsbetrag"], string.Empty, totalNet, totalVat, totalGross);
 
                 var netSum = 0m;
                 var vatSum = 0m;
@@ -79,24 +79,24 @@ public class PdfDownPaymentDetailBuilder
                     grossSum += downPayment.Amount;
 
                     var invoiceNumber = downPayment.SourceInvoice?.InvoiceNumber ?? downPayment.Description;
-                    var label = $"{index}. Abschlagsrechnung ({downPayment.VatRate.ToString("0.##", _germanCulture)} % MwSt.)";
-                    AddDetailRow(table, label, invoiceNumber, -downPayment.NetAmount, -downPayment.VatAmount, -downPayment.Amount);
+                    var label = t["{0}. Abschlagsrechnung ({1} % MwSt.)", index, downPayment.VatRate.ToString("0.##", t.Culture)];
+                    AddDetailRow(table, t, label, invoiceNumber, -downPayment.NetAmount, -downPayment.VatAmount, -downPayment.Amount);
                 }
 
                 table.Cell().ColumnSpan(5).PaddingTop(5).BorderTop(1).BorderColor(DividerColor);
 
-                AddDetailRow(table, invoice.Type == InvoiceType.CreditNote ? "Gutschriftbetrag" : "Rechnungsbetrag", string.Empty,
+                AddDetailRow(table, t, invoice.Type == InvoiceType.CreditNote ? t["Gutschriftbetrag"] : t["Rechnungsbetrag"], string.Empty,
                     totalNet - netSum, totalVat - vatSum, totalGross - grossSum,
                     bold: true);
             });
         });
     }
 
-    private void RenderZahlungsuebersicht(IContainer container, Invoice invoice, Company company)
+    private static void RenderZahlungsuebersicht(IContainer container, Invoice invoice, Company company, DocumentLocalizer t)
     {
         container.Column(column =>
         {
-            column.Item().Text("Zahlungsübersicht").FontSize(11).Bold();
+            column.Item().Text(t["Zahlungsübersicht"]).FontSize(11).Bold();
 
             column.Item().PaddingTop(5).Table(table =>
             {
@@ -111,12 +111,12 @@ public class PdfDownPaymentDetailBuilder
                 table.Header(header =>
                 {
                     header.Cell().Background(company.PdfPrimaryColor).Padding(5).Text("").FontColor("#FFFFFF").FontSize(9).Bold();
-                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text("Entgelt").FontColor("#FFFFFF").FontSize(9).Bold();
-                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text("MwSt.").FontColor("#FFFFFF").FontSize(9).Bold();
-                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text("Summe").FontColor("#FFFFFF").FontSize(9).Bold();
+                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text(t["Entgelt"]).FontColor("#FFFFFF").FontSize(9).Bold();
+                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text(t["MwSt."]).FontColor("#FFFFFF").FontSize(9).Bold();
+                    header.Cell().Background(company.PdfPrimaryColor).Padding(5).AlignRight().Text(t["Summe"]).FontColor("#FFFFFF").FontSize(9).Bold();
                 });
 
-                AddSummaryRow(table, "Gesamtrechnungsbetrag", invoice.TotalNetAfterDiscount, invoice.TotalVat, invoice.TotalGross);
+                AddSummaryRow(table, t, t["Gesamtrechnungsbetrag"], invoice.TotalNetAfterDiscount, invoice.TotalVat, invoice.TotalGross);
 
                 var netSum = 0m;
                 var vatSum = 0m;
@@ -136,38 +136,38 @@ public class PdfDownPaymentDetailBuilder
                         vatSum += vat;
                         grossSum += payment.Amount;
 
-                        AddSummaryRow(table, $"{paymentIndex}. Zahlung zu {sourceInvoice.InvoiceNumber}", -net, -vat, -payment.Amount);
+                        AddSummaryRow(table, t, t["{0}. Zahlung zu {1}", paymentIndex, sourceInvoice.InvoiceNumber], -net, -vat, -payment.Amount);
                     }
                 }
 
                 table.Cell().ColumnSpan(4).PaddingTop(5).BorderTop(1).BorderColor(DividerColor);
 
-                AddSummaryRow(table, "Verbleibender Betrag",
+                AddSummaryRow(table, t, t["Verbleibender Betrag"],
                     invoice.TotalNetAfterDiscount - netSum, invoice.TotalVat - vatSum, invoice.TotalGross - grossSum,
                     bold: true);
             });
         });
     }
 
-    private void AddDetailRow(TableDescriptor table, string label, string invoiceNumber, decimal net, decimal vat, decimal gross, bool bold = false)
+    private static void AddDetailRow(TableDescriptor table, DocumentLocalizer t, string label, string invoiceNumber, decimal net, decimal vat, decimal gross, bool bold = false)
     {
         var textColor = bold ? "#1A1A1A" : TextSecondaryColor;
 
         AddCell(table.Cell().Padding(5), label, textColor, bold);
         AddCell(table.Cell().Padding(5), invoiceNumber, textColor, bold);
-        AddCell(table.Cell().Padding(5).AlignRight(), net.ToString("C2", _germanCulture), textColor, bold);
-        AddCell(table.Cell().Padding(5).AlignRight(), vat.ToString("C2", _germanCulture), textColor, bold);
-        AddCell(table.Cell().Padding(5).AlignRight(), gross.ToString("C2", _germanCulture), textColor, bold);
+        AddCell(table.Cell().Padding(5).AlignRight(), t.Money(net), textColor, bold);
+        AddCell(table.Cell().Padding(5).AlignRight(), t.Money(vat), textColor, bold);
+        AddCell(table.Cell().Padding(5).AlignRight(), t.Money(gross), textColor, bold);
     }
 
-    private void AddSummaryRow(TableDescriptor table, string label, decimal net, decimal vat, decimal gross, bool bold = false)
+    private static void AddSummaryRow(TableDescriptor table, DocumentLocalizer t, string label, decimal net, decimal vat, decimal gross, bool bold = false)
     {
         var textColor = bold ? "#1A1A1A" : TextSecondaryColor;
 
         AddCell(table.Cell().Padding(5), label, textColor, bold);
-        AddCell(table.Cell().Padding(5).AlignRight(), net.ToString("C2", _germanCulture), textColor, bold);
-        AddCell(table.Cell().Padding(5).AlignRight(), vat.ToString("C2", _germanCulture), textColor, bold);
-        AddCell(table.Cell().Padding(5).AlignRight(), gross.ToString("C2", _germanCulture), textColor, bold);
+        AddCell(table.Cell().Padding(5).AlignRight(), t.Money(net), textColor, bold);
+        AddCell(table.Cell().Padding(5).AlignRight(), t.Money(vat), textColor, bold);
+        AddCell(table.Cell().Padding(5).AlignRight(), t.Money(gross), textColor, bold);
     }
 
     private static void AddCell(IContainer cell, string text, string textColor, bool bold)

@@ -3,22 +3,21 @@
 @inject ICompanyService CompanyService
 @inject ISnackbar Snackbar
 
-<PageTitle>Saldo - USt-Übersicht</PageTitle>
+<PageTitle>@L["Saldo - USt-Übersicht"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
-        <MudText Typo="Typo.h4">USt-Übersicht</MudText>
-        <MudText Typo="Typo.caption" Color="Color.Secondary">Für USt-Voranmeldung · Zahlungsdatum maßgeblich</MudText>
+        <MudText Typo="Typo.h4">@L["USt-Übersicht"]</MudText>
+        <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Für USt-Voranmeldung · Zahlungsdatum maßgeblich"]</MudText>
     </MudStack>
 
     @if (_istKleinunternehmer)
     {
         <MudAlert Severity="Severity.Info" Class="mb-4">
-            <MudText Typo="Typo.body1"><strong>Kleinunternehmer nach §19 UStG</strong></MudText>
+            <MudText Typo="Typo.body1"><strong>@L["Kleinunternehmer nach §19 UStG"]</strong></MudText>
             <MudText Typo="Typo.body2" Class="mt-1">
-                Als Kleinunternehmer weisen Sie keine Umsatzsteuer aus und sind nicht zur
-                USt-Voranmeldung verpflichtet. Eine USt-Übersicht ist daher nicht relevant.
+                @L["Als Kleinunternehmer weisen Sie keine Umsatzsteuer aus und sind nicht zur USt-Voranmeldung verpflichtet. Eine USt-Übersicht ist daher nicht relevant."]
             </MudText>
         </MudAlert>
     }
@@ -27,7 +26,7 @@
 
     <MudPaper Class="pa-3 mb-4" Elevation="1">
         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-            <MudSelect @bind-Value="_jahr" T="int" Label="Jahr" Variant="Variant.Outlined"
+            <MudSelect @bind-Value="_jahr" T="int" Label="@L["Jahr"]" Variant="Variant.Outlined"
                        Dense="true" Style="max-width: 120px;" @bind-Value:after="LoadAsync">
                 @foreach (var j in _verfuegbareJahre)
                 {
@@ -54,42 +53,42 @@
         <MudGrid Class="mb-5">
             <MudItem xs="6" sm="3">
                 <MudPaper Class="pa-4" Elevation="2" Style="border-left:4px solid #ff9800;">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">USt 19%</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["USt 19%"]</MudText>
                     <MudText Typo="Typo.h6">@jahresUst19.ToString("C")</MudText>
                 </MudPaper>
             </MudItem>
             <MudItem xs="6" sm="3">
                 <MudPaper Class="pa-4" Elevation="2" Style="border-left:4px solid #ffc107;">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">USt 7%</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["USt 7%"]</MudText>
                     <MudText Typo="Typo.h6">@jahresUst7.ToString("C")</MudText>
                 </MudPaper>
             </MudItem>
             <MudItem xs="6" sm="3">
                 <MudPaper Class="pa-4" Elevation="2" Style="border-left:4px solid #2196f3;">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Vorsteuer</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Vorsteuer"]</MudText>
                     <MudText Typo="Typo.h6">@jahresVst.ToString("C")</MudText>
                 </MudPaper>
             </MudItem>
             <MudItem xs="6" sm="3">
                 <MudPaper Class="pa-4" Elevation="2" Style="@("border-left:4px solid " + zlColor + ";")">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Zahllast gesamt</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@L["Zahllast gesamt"]</MudText>
                     <MudText Typo="Typo.h6" Style="@("color:" + zlColor + ";")">@jahresZl.ToString("C")</MudText>
                 </MudPaper>
             </MudItem>
         </MudGrid>
 
         @* Kombinierte Monats-/Quartals-Tabelle *@
-        <MudText Typo="Typo.h5" Class="mb-2">Monatsübersicht @_jahr</MudText>
+        <MudText Typo="Typo.h5" Class="mb-2">@L["Monatsübersicht {0}", _jahr]</MudText>
         <MudPaper Elevation="1">
             <MudSimpleTable Dense="true" Hover="false" Style="overflow-x:auto;">
                 <thead>
                     <tr>
-                        <th style="text-align:left; padding: 8px 16px;">Monat</th>
-                        <th style="text-align:right; padding: 8px 16px;">USt 19%</th>
-                        <th style="text-align:right; padding: 8px 16px;">USt 7%</th>
-                        <th style="text-align:right; padding: 8px 16px;">Vorsteuer</th>
-                        <th style="text-align:right; padding: 8px 16px;">Zahllast</th>
-                        <th style="text-align:center; padding: 8px 16px;">Status</th>
+                        <th style="text-align:left; padding: 8px 16px;">@L["Monat"]</th>
+                        <th style="text-align:right; padding: 8px 16px;">@L["USt 19%"]</th>
+                        <th style="text-align:right; padding: 8px 16px;">@L["USt 7%"]</th>
+                        <th style="text-align:right; padding: 8px 16px;">@L["Vorsteuer"]</th>
+                        <th style="text-align:right; padding: 8px 16px;">@L["Zahllast"]</th>
+                        <th style="text-align:center; padding: 8px 16px;">@L["Status"]</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -108,15 +107,15 @@
                                 <td style="text-align:center; padding: 6px 16px;">
                                     @if (row.Zahllast > 0)
                                     {
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">Zahllast</MudChip>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">@L["Zahllast"]</MudChip>
                                     }
                                     else if (row.Zahllast < 0)
                                     {
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Erstattung</MudChip>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">@L["Erstattung"]</MudChip>
                                     }
                                     else
                                     {
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">Ausgeglichen</MudChip>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">@L["Ausgeglichen"]</MudChip>
                                     }
                                 </td>
                             </tr>
@@ -140,19 +139,19 @@
                                 <td style="text-align:center; padding: 6px 16px;">
                                     @if (row.IsLeer)
                                     {
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">Keine Buchungen</MudChip>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">@L["Keine Buchungen"]</MudChip>
                                     }
                                     else if (row.Zahllast > 0)
                                     {
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Text">Zahllast</MudChip>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Text">@L["Zahllast"]</MudChip>
                                     }
                                     else if (row.Zahllast < 0)
                                     {
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">Erstattung</MudChip>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@L["Erstattung"]</MudChip>
                                     }
                                     else
                                     {
-                                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">Ausgeglichen</MudChip>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">@L["Ausgeglichen"]</MudChip>
                                     }
                                 </td>
                             </tr>
@@ -161,7 +160,7 @@
 
                     @* Jahreszeile *@
                     <tr style="background-color: rgba(0,0,0,0.10); font-weight:700; border-top: 2px solid rgba(0,0,0,0.2);">
-                        <td style="padding: 8px 16px;">Gesamt @_jahr</td>
+                        <td style="padding: 8px 16px;">@L["Gesamt {0}", _jahr]</td>
                         <td style="text-align:right; padding: 8px 16px;">@jahresUst19.ToString("N2") €</td>
                         <td style="text-align:right; padding: 8px 16px;">@jahresUst7.ToString("N2") €</td>
                         <td style="text-align:right; padding: 8px 16px;">@jahresVst.ToString("N2") €</td>
@@ -177,7 +176,7 @@
     else if (!_loading)
     {
         <MudAlert Severity="Severity.Info">
-            Keine USt-Daten für @_jahr vorhanden.
+            @L["Keine USt-Daten für {0} vorhanden.", _jahr]
         </MudAlert>
     }
 
@@ -222,7 +221,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Fehler beim Laden: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -266,7 +265,7 @@
             var qUst7  = qMonate.Sum(x => x.Umsatzsteuer7);
             var qVst   = qMonate.Sum(x => x.VorsteuerGesamt);
             rows.Add(new UstRow(
-                $"Q{q} {_jahr} – Summe",
+                L["Q{0} {1} – Summe", q, _jahr],
                 qUst19, qUst7, qVst,
                 qUst19 + qUst7 - qVst,
                 IsQuartalSumme: true,

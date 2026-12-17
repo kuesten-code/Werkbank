@@ -16,6 +16,7 @@ Angebote, Rechnungen und E-Rechnungen (XRechnung, ZUGFeRD), Zeiterfassung, Proje
 - **Modular:** Jedes Modul ist ein eigener Docker-Container – installiert wird nur, was gebraucht wird
 - **Volle Datenhoheit:** Eigene PostgreSQL-Datenbank auf Server, VPS, NAS oder Homeserver – keine Cloud-Pflicht
 - **Kostenlos:** Open Source unter MIT-Lizenz, kein Abo, keine Nutzerlizenzen
+- **Deutsch & Englisch:** Oberfläche per Klick umschaltbar; Rechnungen, Angebote, Tätigkeitsnachweise und E-Mails gehen je Kunde auf Deutsch oder Englisch raus – Exporte für Steuerberatung und Finanzamt bleiben deutsch
 
 
 ## Was ist Werkbank?

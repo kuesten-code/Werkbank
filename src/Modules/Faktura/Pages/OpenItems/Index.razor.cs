@@ -26,7 +26,7 @@ public partial class Index
         catch (Exception ex)
         {
             _items = null;
-            Snackbar.Add($"Fehler beim Laden der offenen Posten: {ex.Message}", Severity.Error);
+            Snackbar.Add(L["Fehler beim Laden der offenen Posten: {0}", ex.Message], Severity.Error);
         }
         finally
         {
@@ -42,6 +42,6 @@ public partial class Index
         var bytes = OpenItemsCsvWriter.Write(_items);
         var fileName = OpenItemsCsvWriter.FileName(_from!.Value, _to!.Value);
         await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(bytes));
-        Snackbar.Add($"OP-Liste mit {_items.Count} Posten wurde heruntergeladen.", Severity.Success);
+        Snackbar.Add(L["OP-Liste mit {0} Posten wurde heruntergeladen.", _items.Count], Severity.Success);
     }
 }

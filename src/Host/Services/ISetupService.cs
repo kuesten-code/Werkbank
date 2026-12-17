@@ -26,4 +26,5 @@ public class SetupData
     public string? BaseUrl { get; set; }
     public bool LocalOnly { get; set; }
     public bool AuthEnabled { get; set; } = true;
+    public string UiLanguage { get; set; } = "de-DE";
 }

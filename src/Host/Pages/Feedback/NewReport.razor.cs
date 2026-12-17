@@ -70,7 +70,7 @@ public partial class NewReport
         {
             if (file.Size > maxBytes)
             {
-                _errors.Add($"Datei '{file.Name}' ist größer als {FeedbackUploadPolicy.DefaultMaxFileSizeMb} MB.");
+                _errors.Add(L["Datei '{0}' ist größer als {1} MB.", file.Name, FeedbackUploadPolicy.DefaultMaxFileSizeMb]);
                 continue;
             }
 
@@ -81,7 +81,7 @@ public partial class NewReport
             var detected = FeedbackUploadPolicy.DetectType(content);
             if (detected == null)
             {
-                _errors.Add($"Datei '{file.Name}' hat keinen erlaubten Typ (png, jpg, webp, pdf).");
+                _errors.Add(L["Datei '{0}' hat keinen erlaubten Typ (png, jpg, webp, pdf).", file.Name]);
                 continue;
             }
 
@@ -111,7 +111,7 @@ public partial class NewReport
 
             await ClientService.CreateReportAsync(_request, _files.Select(f => f.Upload).ToList());
 
-            Snackbar.Add("Danke! Ihre Meldung wurde gespeichert und wird an den Support übertragen.", Severity.Success);
+            Snackbar.Add(L["Danke! Ihre Meldung wurde gespeichert und wird an den Support übertragen."], Severity.Success);
             NavigationManager.NavigateTo("/feedback");
         }
         catch (FeedbackValidationException ex)

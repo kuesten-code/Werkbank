@@ -8,10 +8,10 @@
 @inject IDocumentActivityService ActivityService
 @inject NavigationManager NavigationManager
 
-<PageTitle>Recepta - Übersicht</PageTitle>
+<PageTitle>@L["Recepta - Übersicht"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Recepta Übersicht</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Recepta Übersicht"]</MudText>
 
     @if (_loading)
     {
@@ -25,7 +25,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Edit" Size="Size.Large" Color="Color.Default" />
                         <MudText Typo="Typo.h4">@_draftCount</MudText>
-                        <MudText Typo="Typo.body2">Entwürfe</MudText>
+                        <MudText Typo="Typo.body2">@L["Entwürfe"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -35,7 +35,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.BookmarkAdded" Size="Size.Large" Color="Color.Info" />
                         <MudText Typo="Typo.h4">@_bookedCount</MudText>
-                        <MudText Typo="Typo.body2">Verbucht</MudText>
+                        <MudText Typo="Typo.body2">@L["Verbucht"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -45,7 +45,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Paid" Size="Size.Large" Color="Color.Success" />
                         <MudText Typo="Typo.h4">@_paidCount</MudText>
-                        <MudText Typo="Typo.body2">Bezahlt</MudText>
+                        <MudText Typo="Typo.body2">@L["Bezahlt"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -55,7 +55,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Receipt" Size="Size.Large" Color="Color.Primary" />
                         <MudText Typo="Typo.h4">@_totalCount</MudText>
-                        <MudText Typo="Typo.body2">Gesamt</MudText>
+                        <MudText Typo="Typo.body2">@L["Gesamt"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -65,7 +65,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Warning" Size="Size.Large" Color="Color.Warning" />
                         <MudText Typo="Typo.h4">@_overdueCount</MudText>
-                        <MudText Typo="Typo.body2">Überfällig</MudText>
+                        <MudText Typo="Typo.body2">@L["Überfällig"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -75,7 +75,7 @@
                     <MudStack AlignItems="AlignItems.Center">
                         <MudIcon Icon="@Icons.Material.Filled.Business" Size="Size.Large" Color="Color.Secondary" />
                         <MudText Typo="Typo.h4">@_supplierCount</MudText>
-                        <MudText Typo="Typo.body2">Lieferanten</MudText>
+                        <MudText Typo="Typo.body2">@L["Lieferanten"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -84,18 +84,18 @@
         <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-6"
                   StartIcon="@Icons.Material.Filled.Visibility"
                   OnClick="@(() => NavigationManager.NavigateTo("/recepta/belege"))">
-            Alle Belege anzeigen
+            @L["Alle Belege anzeigen"]
         </MudButton>
 
         <MudButton Variant="Variant.Outlined" Color="Color.Primary" Class="mt-6 ml-2"
                   StartIcon="@Icons.Material.Filled.Business"
                   OnClick="@(() => NavigationManager.NavigateTo("/recepta/lieferanten"))">
-            Lieferanten verwalten
+            @L["Lieferanten verwalten"]
         </MudButton>
 
         @if (_recentActivities.Count > 0)
         {
-            <MudText Typo="Typo.h6" Class="mt-8 mb-3">Letzte Aktivitäten</MudText>
+            <MudText Typo="Typo.h6" Class="mt-8 mb-3">@L["Letzte Aktivitäten"]</MudText>
             <MudPaper Elevation="1" Class="pa-0">
                 <MudList T="string" Dense="true">
                     @foreach (var entry in _recentActivities)
@@ -103,7 +103,7 @@
                         <MudListItem T="string" Icon="@Icons.Material.Filled.HistoryEdu" IconColor="Color.Secondary">
                             <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Style="width:100%">
                                 <MudText Typo="Typo.body2">
-                                    <strong>@entry.UserName</strong> hat <strong>@entry.DocumentNumber</strong> @entry.Action
+                                    <strong>@entry.UserName</strong> @L["hat"] <strong>@entry.DocumentNumber</strong> @entry.Action
                                 </MudText>
                                 <MudText Typo="Typo.caption" Color="Color.Secondary" Style="white-space: nowrap; margin-left: 16px;">
                                     @FormatActivityTime(entry.CreatedAt)
@@ -162,15 +162,15 @@
         }
     }
 
-    private static string FormatActivityTime(DateTime utc)
+    private string FormatActivityTime(DateTime utc)
     {
         var local = utc.ToLocalTime();
         var diff = DateTime.Now - local;
 
-        if (diff.TotalMinutes < 1) return "gerade eben";
-        if (diff.TotalMinutes < 60) return $"vor {(int)diff.TotalMinutes} Min.";
-        if (diff.TotalHours < 24) return $"vor {(int)diff.TotalHours} Std.";
-        if (diff.TotalDays < 7) return $"vor {(int)diff.TotalDays} Tag(en)";
+        if (diff.TotalMinutes < 1) return L["gerade eben"];
+        if (diff.TotalMinutes < 60) return L["vor {0} Min.", (int)diff.TotalMinutes];
+        if (diff.TotalHours < 24) return L["vor {0} Std.", (int)diff.TotalHours];
+        if (diff.TotalDays < 7) return L["vor {0} Tag(en)", (int)diff.TotalDays];
         return local.ToString("dd.MM.yyyy HH:mm");
     }
 

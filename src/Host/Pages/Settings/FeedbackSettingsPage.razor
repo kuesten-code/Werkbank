@@ -3,13 +3,13 @@
 @using Kuestencode.Werkbank.Host.Models.Feedback
 @using Kuestencode.Werkbank.Host.Services.Feedback
 
-<PageTitle>Einstellungen | Feedback - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | Feedback - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Einstellungen | Feedback</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Einstellungen | Feedback"]</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-        Bugs und Wünsche direkt aus der Werkbank an einen zentralen Hub melden, oder als Hub Meldungen empfangen und bearbeiten.
+        @L["Bugs und Wünsche direkt aus der Werkbank an einen zentralen Hub melden, oder als Hub Meldungen empfangen und bearbeiten."]
     </MudText>
 
     @if (_loading)
@@ -25,7 +25,7 @@
 
         <MudCard Class="mb-4">
             <MudCardContent>
-                <MudSelect T="FeedbackRole" Label="Rolle dieser Werkbank" @bind-Value="_settings.Role">
+                <MudSelect T="FeedbackRole" Label="@L["Rolle dieser Werkbank"]" @bind-Value="_settings.Role">
                     @foreach (var role in Enum.GetValues<FeedbackRole>())
                     {
                         <MudSelectItem T="FeedbackRole" Value="@role">@FeedbackLabels.Of(role)</MudSelectItem>
@@ -39,22 +39,22 @@
             <MudCard Class="mb-4">
                 <MudCardHeader>
                     <CardHeaderContent>
-                        <MudText Typo="Typo.h6">Verbindung zum Hub</MudText>
+                        <MudText Typo="Typo.h6">@L["Verbindung zum Hub"]</MudText>
                     </CardHeaderContent>
                 </MudCardHeader>
                 <MudCardContent>
                     <MudTextField @bind-Value="_settings.HubUrl"
-                                  Label="Hub-URL"
+                                  Label="@L["Hub-URL"]"
                                   Placeholder="https://hub.example.com"
-                                  HelperText="Öffentliche Adresse der Hub-Werkbank. Die Verbindung wird nur von hier aus aufgebaut." />
+                                  HelperText="@L["Öffentliche Adresse der Hub-Werkbank. Die Verbindung wird nur von hier aus aufgebaut."]" />
                     @if (_settings.HubUrl?.StartsWith("http://", StringComparison.OrdinalIgnoreCase) == true)
                     {
                         <MudAlert Severity="Severity.Warning" Dense="true" Class="mt-2">
-                            Unverschlüsselte Verbindung — nur für lokale Tests verwenden.
+                            @L["Unverschlüsselte Verbindung — nur für lokale Tests verwenden."]
                         </MudAlert>
                     }
                     <MudTextField @bind-Value="_apiKeyInput"
-                                  Label="@(_hasStoredApiKey ? "Neuer API-Key (leer lassen zum Beibehalten)" : "API-Key")"
+                                  Label="@(_hasStoredApiKey ? L["Neuer API-Key (leer lassen zum Beibehalten)"] : L["API-Key"])"
                                   InputType="InputType.Password"
                                   Class="mt-4" />
                     <MudButton Variant="Variant.Outlined"
@@ -66,7 +66,7 @@
                         {
                             <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
                         }
-                        Verbindung testen
+                        @L["Verbindung testen"]
                     </MudButton>
                     @if (_testResult.HasValue)
                     {
@@ -83,32 +83,32 @@
             <MudCard Class="mb-4">
                 <MudCardHeader>
                     <CardHeaderContent>
-                        <MudText Typo="Typo.h6">Hub</MudText>
+                        <MudText Typo="Typo.h6">@L["Hub"]</MudText>
                     </CardHeaderContent>
                 </MudCardHeader>
                 <MudCardContent>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/feedback/hub/instances"
                                StartIcon="@Icons.Material.Filled.Key">
-                        Kunden-Instanzen und API-Keys verwalten
+                        @L["Kunden-Instanzen und API-Keys verwalten"]
                     </MudButton>
 
-                    <MudSwitch @bind-Value="_settings.NotifyOnNewReport" Label="Bei neuer Meldung per E-Mail benachrichtigen"
+                    <MudSwitch @bind-Value="_settings.NotifyOnNewReport" Label="@L["Bei neuer Meldung per E-Mail benachrichtigen"]"
                                Color="Color.Primary" Class="mt-4" />
                     @if (_settings.NotifyOnNewReport)
                     {
-                        <MudTextField @bind-Value="_settings.NotificationEmail" Label="E-Mail-Adresse"
-                                      InputType="InputType.Email" HelperText="Versand über den konfigurierten SMTP-Server." />
+                        <MudTextField @bind-Value="_settings.NotificationEmail" Label="@L["E-Mail-Adresse"]"
+                                      InputType="InputType.Email" HelperText="@L["Versand über den konfigurierten SMTP-Server."]" />
                     }
 
-                    <MudText Typo="Typo.subtitle2" Class="mt-6">Upload-Grenzen für Screenshots (png, jpg, webp, pdf)</MudText>
-                    <MudNumericField @bind-Value="_settings.MaxFileSizeMb" Label="Maximale Größe pro Datei (MB)" Min="1" Max="50" />
-                    <MudNumericField @bind-Value="_settings.MaxReportSizeMb" Label="Maximale Größe pro Meldung (MB)" Min="1" Max="50" />
+                    <MudText Typo="Typo.subtitle2" Class="mt-6">@L["Upload-Grenzen für Screenshots (png, jpg, webp, pdf)"]</MudText>
+                    <MudNumericField @bind-Value="_settings.MaxFileSizeMb" Label="@L["Maximale Größe pro Datei (MB)"]" Min="1" Max="50" />
+                    <MudNumericField @bind-Value="_settings.MaxReportSizeMb" Label="@L["Maximale Größe pro Meldung (MB)"]" Min="1" Max="50" />
                 </MudCardContent>
             </MudCard>
         }
 
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync">
-            Speichern
+            @L["Speichern"]
         </MudButton>
     }
 </MudContainer>

@@ -3,7 +3,7 @@
         <MudStack Spacing="2">
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="6">
-                    <MudSelect T="Guid?" Value="Posten.GebaeudeId" ValueChanged="GebaeudeGeaendert" Label="Gebäude" Variant="Variant.Outlined">
+                    <MudSelect T="Guid?" Value="Posten.GebaeudeId" ValueChanged="GebaeudeGeaendert" Label="@L["Gebäude"]" Variant="Variant.Outlined">
                         @foreach (var g in Gebaeude)
                         {
                             <MudSelectItem T="Guid?" Value="g.Id">@g.Name</MudSelectItem>
@@ -11,8 +11,8 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudSelect T="Guid?" @bind-Value="Posten.MieteinheitId" Label="Einheit (optional)" Variant="Variant.Outlined" Clearable="true"
-                               HelperText="Leer = Kosten des ganzen Gebäudes">
+                    <MudSelect T="Guid?" @bind-Value="Posten.MieteinheitId" Label="@L["Einheit (optional)"]" Variant="Variant.Outlined" Clearable="true"
+                               HelperText="@L["Leer = Kosten des ganzen Gebäudes"]">
                         @foreach (var e in EigeneEinheiten)
                         {
                             <MudSelectItem T="Guid?" Value="e.Id">@e.Bezeichnung</MudSelectItem>
@@ -20,7 +20,7 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudSelect T="Guid" @bind-Value="Posten.KategorieId" Label="Kategorie" Variant="Variant.Outlined" Required="true">
+                    <MudSelect T="Guid" @bind-Value="Posten.KategorieId" Label="@L["Kategorie"]" Variant="Variant.Outlined" Required="true">
                         @foreach (var k in Kategorien)
                         {
                             <MudSelectItem T="Guid" Value="k.Id">@k.Name</MudSelectItem>
@@ -28,38 +28,38 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <DatumFeld Label="Zahlungsdatum" @bind-Value="_zahlungsdatum" Required="true" HelperText="Abflussprinzip: maßgeblich für Saldo" />
+                    <DatumFeld Label="@L["Zahlungsdatum"]" @bind-Value="_zahlungsdatum" Required="true" HelperText="@L["Abflussprinzip: maßgeblich für Saldo"]" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="Posten.Beschreibung" Label="Beschreibung" Variant="Variant.Outlined" Required="true" />
+                    <MudTextField @bind-Value="Posten.Beschreibung" Label="@L["Beschreibung"]" Variant="Variant.Outlined" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudNumericField T="decimal" @bind-Value="Posten.Betrag" Label="Getragener Betrag (€)" Variant="Variant.Outlined"
-                                     HelperText="Nur dieser Betrag geht an Saldo" />
+                    <MudNumericField T="decimal" @bind-Value="Posten.Betrag" Label="@L["Getragener Betrag (€)"]" Variant="Variant.Outlined"
+                                     HelperText="@L["Nur dieser Betrag geht an Saldo"]" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudNumericField T="decimal?" @bind-Value="Posten.Gesamtbetrag" Label="Gesamtbetrag (€, optional)" Variant="Variant.Outlined"
-                                     HelperText="Nur zur Dokumentation" />
+                    <MudNumericField T="decimal?" @bind-Value="Posten.Gesamtbetrag" Label="@L["Gesamtbetrag (€, optional)"]" Variant="Variant.Outlined"
+                                     HelperText="@L["Nur zur Dokumentation"]" />
                 </MudItem>
                 <MudItem xs="12" sm="4">
-                    <MudTextField @bind-Value="Posten.Verteilschluessel" Label="Verteilschlüssel (optional)" Variant="Variant.Outlined"
-                                  HelperText="Freitext, keine automatische Aufteilung" />
+                    <MudTextField @bind-Value="Posten.Verteilschluessel" Label="@L["Verteilschlüssel (optional)"]" Variant="Variant.Outlined"
+                                  HelperText="@L["Freitext, keine automatische Aufteilung"]" />
                 </MudItem>
             </MudGrid>
             @if (TypVon(Posten.KategorieId) == KategorieTyp.Tilgung)
             {
-                <MudAlert Severity="Severity.Info" Dense="true">Tilgung ist nicht abziehbar und wird nicht an Saldo übergeben.</MudAlert>
+                <MudAlert Severity="Severity.Info" Dense="true">@L["Tilgung ist nicht abziehbar und wird nicht an Saldo übergeben."]</MudAlert>
             }
-            <MudTextField @bind-Value="Posten.Notiz" Label="Notiz" Variant="Variant.Outlined" Lines="2" />
+            <MudTextField @bind-Value="Posten.Notiz" Label="@L["Notiz"]" Variant="Variant.Outlined" Lines="2" />
             <MudStack Row="true" AlignItems="AlignItems.Center">
-                <DateiAuswahl Label="@(Posten.BelegId.HasValue ? "Beleg ersetzen" : "Beleg hochladen")" @bind-Value="_beleg" />
+                <DateiAuswahl Label="@(Posten.BelegId.HasValue ? L["Beleg ersetzen"] : L["Beleg hochladen"])" @bind-Value="_beleg" />
             </MudStack>
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="() => Dialog.Cancel()">Abbrechen</MudButton>
+        <MudButton OnClick="() => Dialog.Cancel()">@L["Abbrechen"]</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Speichern"
-                   Disabled="@(_zahlungsdatum == null || Posten.KategorieId == Guid.Empty)">Speichern</MudButton>
+                   Disabled="@(_zahlungsdatum == null || Posten.KategorieId == Guid.Empty)">@L["Speichern"]</MudButton>
     </DialogActions>
 </MudDialog>
 

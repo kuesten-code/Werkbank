@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Core.Validation;
 
@@ -13,7 +14,8 @@ public partial class IbanAttribute : ValidationAttribute
 
     public IbanAttribute()
     {
-        ErrorMessage = "Ungültige IBAN (Format: DE + 20 Ziffern)";
+        ErrorMessageResourceType = typeof(ValidationMessages);
+        ErrorMessageResourceName = nameof(ValidationMessages.UngueltigeIBANFormatDE20Ziffern);
     }
 
     protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
@@ -27,7 +29,7 @@ public partial class IbanAttribute : ValidationAttribute
 
         if (!IbanRegex().IsMatch(iban))
         {
-            return new ValidationResult(ErrorMessage);
+            return new ValidationResult(ErrorMessageString);
         }
 
         return ValidationResult.Success;

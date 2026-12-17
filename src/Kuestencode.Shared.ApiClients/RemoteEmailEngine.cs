@@ -1,3 +1,4 @@
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Interfaces;
 using Kuestencode.Shared.Contracts.Host;
 
@@ -26,7 +27,8 @@ public class RemoteEmailEngine : IEmailEngine
         string? ccEmails = null,
         string? bccEmails = null,
         string? greeting = null,
-        bool includeClosing = true)
+        bool includeClosing = true,
+        DocumentLanguage language = DocumentLanguage.German)
     {
         var request = new SendEmailRequest
         {
@@ -38,6 +40,7 @@ public class RemoteEmailEngine : IEmailEngine
             BccEmails = bccEmails,
             Greeting = greeting,
             IncludeClosing = includeClosing,
+            DocumentLanguage = language.ToString(),
             Attachments = attachments?.Select(a => new EmailAttachmentDto
             {
                 FileName = a.FileName,

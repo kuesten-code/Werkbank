@@ -1,3 +1,4 @@
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Models;
 
 namespace Kuestencode.Core.Interfaces;
@@ -12,6 +13,7 @@ public interface IEmailEngine
     /// Sendet eine Email mit optionalen Anhängen. <paramref name="contentHtml"/>/<paramref name="contentText"/>
     /// sind reine Inhalts-Fragmente (kein vollständiges HTML-Dokument) — Host wickelt sie in das
     /// einheitliche Firmen-Layout (Farben, Header, Anrede, Grußformel, Signatur, Footer) ein.
+    /// <paramref name="language"/> bestimmt die Sprache dieses Rahmens (Belegsprache des Empfängers).
     /// </summary>
     Task<bool> SendEmailAsync(
         string recipientEmail,
@@ -22,7 +24,8 @@ public interface IEmailEngine
         string? ccEmails = null,
         string? bccEmails = null,
         string? greeting = null,
-        bool includeClosing = true);
+        bool includeClosing = true,
+        DocumentLanguage language = DocumentLanguage.German);
 
     /// <summary>
     /// Sendet eine template-basierte Email.

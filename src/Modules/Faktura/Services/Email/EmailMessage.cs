@@ -1,3 +1,4 @@
+using Kuestencode.Core.Enums;
 using Kuestencode.Core.Interfaces;
 
 namespace Kuestencode.Faktura.Services.Email;
@@ -15,5 +16,6 @@ public class EmailMessage
     public string? CcEmails { get; set; }
     public string? BccEmails { get; set; }
     public string? Greeting { get; set; }
+    public DocumentLanguage Language { get; set; }
     public List<EmailAttachment> Attachments { get; set; } = [];
 }

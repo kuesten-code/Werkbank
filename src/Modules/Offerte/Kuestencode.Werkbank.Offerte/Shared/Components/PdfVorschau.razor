@@ -7,7 +7,7 @@
     {
         <MudStack AlignItems="AlignItems.Center" Justify="Justify.Center" Style="min-height: 400px;">
             <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
-            <MudText Typo="Typo.body2" Class="mt-2">PDF wird generiert...</MudText>
+            <MudText Typo="Typo.body2" Class="mt-2">@L["PDF wird generiert..."]</MudText>
         </MudStack>
     }
     else if (!string.IsNullOrEmpty(_error))
@@ -20,12 +20,12 @@
             <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                       StartIcon="@Icons.Material.Filled.Download"
                       OnClick="DownloadPdf">
-                Download
+                @L["Download"]
             </MudButton>
             <MudButton Variant="Variant.Outlined" Color="Color.Primary"
                       StartIcon="@Icons.Material.Filled.Print"
                       OnClick="PrintPdf">
-                Drucken
+                @L["Drucken"]
             </MudButton>
         </MudStack>
 

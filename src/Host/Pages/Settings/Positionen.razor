@@ -7,30 +7,29 @@
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
-<PageTitle>Einstellungen | Positionen - Küstencode Werkbank</PageTitle>
+<PageTitle>@L["Einstellungen | Positionen - Küstencode Werkbank"]</PageTitle>
 
 <RoleGuard AllowedRoles="@(new List<UserRole> { UserRole.Admin })" RedirectTo="/rapport">
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
-    <MudText Typo="Typo.h4" GutterBottom="true">Positionen</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@L["Positionen"]</MudText>
     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-        Positionsvorlagen, die Faktura und Offerte beim Erfassen vorschlagen. Neue Positionen aus Rechnungen
-        und Angeboten werden automatisch gemerkt; Stundenpositionen werden nicht aufgenommen.
+        @L["Positionsvorlagen, die Faktura und Offerte beim Erfassen vorschlagen. Neue Positionen aus Rechnungen und Angeboten werden automatisch gemerkt; Stundenpositionen werden nicht aufgenommen."]
     </MudText>
 
     <MudPaper Class="pa-4 mb-4">
-        <MudText Typo="Typo.h6" Class="mb-2">@(_bearbeiteteId is null ? "Neue Position" : "Position bearbeiten")</MudText>
+        <MudText Typo="Typo.h6" Class="mb-2">@(_bearbeiteteId is null ? L["Neue Position"] : L["Position bearbeiten"])</MudText>
         <MudGrid Spacing="2">
             <MudItem xs="12" md="7">
-                <MudTextField T="string" @bind-Value="_text" Label="Text" Variant="Variant.Outlined"
+                <MudTextField T="string" @bind-Value="_text" Label="@L["Text"]" Variant="Variant.Outlined"
                               Lines="3" AutoGrow="true" MaxLength="@PositionskatalogService.MaxTextLaenge" />
             </MudItem>
             <MudItem xs="6" md="2">
-                <MudAutocomplete T="string" @bind-Value="_einheit" Label="Einheit" Variant="Variant.Outlined"
+                <MudAutocomplete T="string" @bind-Value="_einheit" Label="@L["Einheit"]" Variant="Variant.Outlined"
                                  SearchFunc="EinheitenSuchen" CoerceValue="true" Dense="true"
                                  MaxLength="@PositionskatalogService.MaxEinheitLaenge" />
             </MudItem>
             <MudItem xs="6" md="3">
-                <MudNumericField T="decimal" @bind-Value="_einzelpreis" Label="Einzelpreis" Variant="Variant.Outlined"
+                <MudNumericField T="decimal" @bind-Value="_einzelpreis" Label="@L["Einzelpreis"]" Variant="Variant.Outlined"
                                  Min="0" Format="N2" Culture="@Kultur" HideSpinButtons="true"
                                  Adornment="Adornment.End" AdornmentText="€" />
             </MudItem>
@@ -38,30 +37,30 @@
         <MudStack Row="true" Spacing="2" Justify="Justify.FlexEnd" Class="mt-3">
             @if (_bearbeiteteId is not null)
             {
-                <MudButton Variant="Variant.Text" OnClick="FormularLeeren">Abbrechen</MudButton>
+                <MudButton Variant="Variant.Text" OnClick="FormularLeeren">@L["Abbrechen"]</MudButton>
             }
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SpeichernAsync"
                        Disabled="@string.IsNullOrWhiteSpace(_text)">
-                @(_bearbeiteteId is null ? "Hinzufügen" : "Speichern")
+                @(_bearbeiteteId is null ? L["Hinzufügen"] : L["Speichern"])
             </MudButton>
         </MudStack>
     </MudPaper>
 
     <MudPaper Class="pa-4">
         <MudTextField T="string" Value="@_suche" ValueChanged="SucheGeaendert" Immediate="true" DebounceInterval="200"
-                      Placeholder="Suchen (Tippfehler werden toleriert)" Variant="Variant.Outlined" Margin="Margin.Dense"
+                      Placeholder="@L["Suchen (Tippfehler werden toleriert)"]" Variant="Variant.Outlined" Margin="Margin.Dense"
                       Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" Clearable="true" Class="mb-3" />
 
         <MudTable Items="@_angezeigt" Dense="true" Hover="true" Loading="@_laedt" RowsPerPage="50">
             <ToolBarContent>
-                <MudText Typo="Typo.caption" Color="Color.Secondary">@_angezeigt.Count von @_alle.Count Positionen</MudText>
+                <MudText Typo="Typo.caption" Color="Color.Secondary">@L["{0} von {1} Positionen", _angezeigt.Count, _alle.Count]</MudText>
             </ToolBarContent>
             <HeaderContent>
-                <MudTh>Text</MudTh>
-                <MudTh>Einheit</MudTh>
-                <MudTh Style="text-align: right">Einzelpreis</MudTh>
-                <MudTh>Zuletzt verwendet</MudTh>
-                <MudTh Style="text-align: right">Aktionen</MudTh>
+                <MudTh>@L["Text"]</MudTh>
+                <MudTh>@L["Einheit"]</MudTh>
+                <MudTh Style="text-align: right">@L["Einzelpreis"]</MudTh>
+                <MudTh>@L["Zuletzt verwendet"]</MudTh>
+                <MudTh Style="text-align: right">@L["Aktionen"]</MudTh>
             </HeaderContent>
             <RowTemplate>
                 <MudTd Style="white-space: pre-line;">@context.Text</MudTd>
@@ -75,7 +74,7 @@
                 </MudTd>
             </RowTemplate>
             <NoRecordsContent>
-                <MudText Color="Color.Secondary">Keine Positionen gefunden.</MudText>
+                <MudText Color="Color.Secondary">@L["Keine Positionen gefunden."]</MudText>
             </NoRecordsContent>
             <PagerContent>
                 <MudTablePager PageSizeOptions="@(new[] { 25, 50, 100 })" />
@@ -149,11 +148,11 @@
         var ergebnis = await Positionskatalog.SpeichernAsync(_bearbeiteteId, _text, _einheit, _einzelpreis);
         if (ergebnis != PositionsvorlageSpeichern.Gespeichert)
         {
-            Snackbar.Add(Meldung(ergebnis), Severity.Warning);
+            Snackbar.Add(Meldung(L, ergebnis), Severity.Warning);
             return;
         }
 
-        Snackbar.Add(_bearbeiteteId is null ? "Position hinzugefügt." : "Position gespeichert.", Severity.Success);
+        Snackbar.Add(_bearbeiteteId is null ? L["Position hinzugefügt."] : L["Position gespeichert."], Severity.Success);
         FormularLeeren();
         await LadenAsync();
     }
@@ -162,12 +161,12 @@
     {
         var parameters = new DialogParameters<ConfirmDialog>
         {
-            { x => x.ContentText, $"Position „{vorlage.Text}“ wirklich löschen? Sie wird wieder aufgenommen, sobald sie erneut in einer Rechnung oder einem Angebot gespeichert wird." },
-            { x => x.ConfirmButtonText, "Löschen" },
+            { x => x.ContentText, L["Position „{0}“ wirklich löschen? Sie wird wieder aufgenommen, sobald sie erneut in einer Rechnung oder einem Angebot gespeichert wird.", vorlage.Text] },
+            { x => x.ConfirmButtonText, L["Löschen"] },
             { x => x.ConfirmButtonColor, Color.Error }
         };
 
-        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Position löschen", parameters);
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>(L["Position löschen"], parameters);
         var result = await dialog.Result;
         if (result is null || result.Canceled)
             return;
@@ -176,15 +175,15 @@
         if (_bearbeiteteId == vorlage.Id)
             FormularLeeren();
 
-        Snackbar.Add("Position gelöscht.", Severity.Success);
+        Snackbar.Add(L["Position gelöscht."], Severity.Success);
         await LadenAsync();
     }
 
-    public static string Meldung(PositionsvorlageSpeichern ergebnis) => ergebnis switch
+    public static string Meldung(IStringLocalizer l, PositionsvorlageSpeichern ergebnis) => ergebnis switch
     {
-        PositionsvorlageSpeichern.Stundeneinheit => "Stundenpositionen werden nicht im Katalog gespeichert.",
-        PositionsvorlageSpeichern.Dublette => "Eine Position mit diesem Text und dieser Einheit gibt es bereits.",
-        PositionsvorlageSpeichern.NichtGefunden => "Die Position wurde inzwischen gelöscht.",
-        _ => $"Text ist Pflicht (max. {PositionskatalogService.MaxTextLaenge} Zeichen), Einheit max. {PositionskatalogService.MaxEinheitLaenge} Zeichen, Preis nicht negativ."
+        PositionsvorlageSpeichern.Stundeneinheit => l["Stundenpositionen werden nicht im Katalog gespeichert."],
+        PositionsvorlageSpeichern.Dublette => l["Eine Position mit diesem Text und dieser Einheit gibt es bereits."],
+        PositionsvorlageSpeichern.NichtGefunden => l["Die Position wurde inzwischen gelöscht."],
+        _ => l["Text ist Pflicht (max. {0} Zeichen), Einheit max. {1} Zeichen, Preis nicht negativ.", PositionskatalogService.MaxTextLaenge, PositionskatalogService.MaxEinheitLaenge]
     };
 }

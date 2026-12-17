@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Kuestencode.Werkbank.Offerte.Domain.Enums;
+using Kuestencode.Core.Localization;
 
 namespace Kuestencode.Werkbank.Offerte.Domain.Entities;
 
@@ -14,7 +15,7 @@ public class Angebot
     /// <summary>
     /// Eindeutige Angebotsnummer (eigener Nummernkreis).
     /// </summary>
-    [Required(ErrorMessage = "Angebotsnummer ist erforderlich")]
+    [Required(ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.AngebotsnummerIstErforderlich))]
     [MaxLength(20)]
     public string Angebotsnummer { get; set; } = string.Empty;
 

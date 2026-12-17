@@ -2,7 +2,7 @@
 
 <MudDialog>
     <TitleContent>
-        <MudText Typo="Typo.h6">@Title</MudText>
+        <MudText Typo="Typo.h6">@(Title ?? L["Bestätigung"])</MudText>
     </TitleContent>
 
     <DialogContent>
@@ -10,7 +10,7 @@
     </DialogContent>
 
     <DialogActions>
-        <MudButton OnClick="Cancel">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel">@L["Abbrechen"]</MudButton>
         <MudButton Color="@Color" OnClick="Confirm">@ButtonText</MudButton>
     </DialogActions>
 </MudDialog>
@@ -20,7 +20,7 @@
     public IMudDialogInstance Dialog { get; set; } = default!;
 
     [Parameter]
-    public string Title { get; set; } = "Bestätigung";
+    public string? Title { get; set; }
 
     [Parameter]
     public string ContentText { get; set; } = "";

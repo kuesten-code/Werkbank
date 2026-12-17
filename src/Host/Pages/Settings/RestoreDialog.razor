@@ -4,13 +4,10 @@
 <MudDialog>
     <DialogContent>
         <MudAlert Severity="Severity.Error" Class="mb-4">
-            <strong>Achtung:</strong> Eine Wiederherstellung ersetzt alle aktuellen Daten (Datenbank, Uploads, Keys)!
-            Dafür werden die Module und die Datenbank vorübergehend automatisch angehalten und die Werkbank
-            ist in dieser Zeit nicht nutzbar. Danach startet alles wieder. Startet die Datenbank mit den
-            wiederhergestellten Daten nicht, wird der vorherige Stand automatisch wiederhergestellt.
+            <strong>@L["Achtung:"]</strong> @L["Eine Wiederherstellung ersetzt alle aktuellen Daten (Datenbank, Uploads, Keys)! Dafür werden die Module und die Datenbank vorübergehend automatisch angehalten und die Werkbank ist in dieser Zeit nicht nutzbar. Danach startet alles wieder. Startet die Datenbank mit den wiederhergestellten Daten nicht, wird der vorherige Stand automatisch wiederhergestellt."]
         </MudAlert>
 
-        <MudSelect T="int" Value="_targetId" ValueChanged="OnTargetChangedAsync" Label="Backup-Ziel auswählen" Class="mb-4">
+        <MudSelect T="int" Value="_targetId" ValueChanged="OnTargetChangedAsync" Label="@L["Backup-Ziel auswählen"]" Class="mb-4">
             @foreach (var target in Targets)
             {
                 <MudSelectItem T="int" Value="target.Id">@target.Name (@target.Type)</MudSelectItem>
@@ -23,7 +20,7 @@
         }
         else if (_targetId > 0 && _files != null)
         {
-            <MudSelect @bind-Value="_fileName" Label="Backup auswählen" Class="mb-4">
+            <MudSelect @bind-Value="_fileName" Label="@L["Backup auswählen"]" Class="mb-4">
                 @foreach (var backup in _files.OrderByDescending(f => f.Date))
                 {
                     <MudSelectItem Value="@backup.FileName">
@@ -36,12 +33,12 @@
         @if (!string.IsNullOrEmpty(_fileName))
         {
             <MudTextField @bind-Value="_confirmPassword"
-                          Label="Dein Passwort zur Bestätigung"
+                          Label="@L["Dein Passwort zur Bestätigung"]"
                           InputType="InputType.Password"
                           Class="mb-3" />
 
             <MudTextField @bind-Value="_confirmText"
-                          Label="Tippe RESTORE zur Bestätigung"
+                          Label="@L["Tippe RESTORE zur Bestätigung"]"
                           Class="mb-2" />
         }
 
@@ -51,7 +48,7 @@
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel" Variant="Variant.Text">Abbrechen</MudButton>
+        <MudButton OnClick="Cancel" Variant="Variant.Text">@L["Abbrechen"]</MudButton>
         <MudButton Variant="Variant.Filled"
                    Color="Color.Error"
                    OnClick="ExecuteRestoreAsync"
@@ -60,7 +57,7 @@
             {
                 <MudProgressCircular Class="me-2" Size="Size.Small" Indeterminate="true" />
             }
-            Wiederherstellen
+            @L["Wiederherstellen"]
         </MudButton>
     </DialogActions>
 </MudDialog>
