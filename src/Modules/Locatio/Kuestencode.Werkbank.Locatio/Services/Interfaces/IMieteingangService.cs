@@ -9,7 +9,8 @@ public interface IMieteingangService
     Task DeleteAsync(Guid id);
 
     /// <summary>
-    /// Erfasst für alle vermieteten eigenen Einheiten die vereinbarte Miete eines Monats.
+    /// Erfasst für alle vermieteten eigenen Einheiten die vereinbarte Miete eines Monats und für Fremdeigentum
+    /// die NK-Vorauszahlung des Eigentümers (durchlaufend).
     /// Einheiten, für die der Monat schon erfasst ist oder die gesperrt sind, werden übersprungen.
     /// </summary>
     Task<int> ErfasseMonatAsync(DateOnly monat, DateOnly zahlungsdatum);

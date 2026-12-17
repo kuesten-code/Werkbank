@@ -6,7 +6,10 @@ public enum EinheitStatus
     Leer = 1,
     Gekuendigt = 2,
 
-    /// <summary>Gehört anderen Eigentümern, nie uns. Keine Einnahmen, Kosten oder AfA.</summary>
+    /// <summary>
+    /// Gehört anderen Eigentümern, nie uns. Keine Einnahmen, Kosten oder AfA; die Nebenkosten des Eigentümers
+    /// laufen nur durchlaufend über uns.
+    /// </summary>
     Fremdeigentum = 3,
 
     /// <summary>Gehörte uns und wurde verkauft. Der Datensatz bleibt archiviert erhalten.</summary>

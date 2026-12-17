@@ -18,13 +18,20 @@ public class Mieteinheit : Eigentumsobjekt
     /// <summary>Monatliche Bruttokaltmiete; bei Gewerbe mit USt-Option der Nettobetrag.</summary>
     public decimal Kaltmiete { get; set; }
 
-    /// <summary>Monatliche Nebenkosten-Vorauszahlung; bei Gewerbe mit USt-Option netto.</summary>
+    /// <summary>
+    /// Monatliche Nebenkosten-Vorauszahlung; bei Gewerbe mit USt-Option netto.
+    /// Bei Fremdeigentum zahlt sie der Eigentümer, durchlaufend und ohne Saldo-Buchung.
+    /// </summary>
     public decimal NebenkostenVorauszahlung { get; set; }
 
     /// <summary>Freitext (z. B. "125/1000"); bleibt leer, solange die Teilungserklärung fehlt.</summary>
     public string? Miteigentumsanteil { get; set; }
 
     public string? Mieter { get; set; }
+
+    /// <summary>Nur bei Fremdeigentum: wer die Einheit besitzt und uns die Nebenkosten zahlt.</summary>
+    public string? Eigentuemer { get; set; }
+
     public DateOnly? VertragsBeginn { get; set; }
     public DateOnly? VertragsEnde { get; set; }
 
@@ -41,6 +48,8 @@ public class Mieteinheit : Eigentumsobjekt
     public DateTime UpdatedAt { get; set; }
 
     public bool IstEigentum => Status is not (EinheitStatus.Fremdeigentum or EinheitStatus.Veraeussert);
+
+    public bool IstFremdeigentum => Status == EinheitStatus.Fremdeigentum;
 
     public bool IstVermietet => Status is EinheitStatus.Vermietet or EinheitStatus.Gekuendigt;
 

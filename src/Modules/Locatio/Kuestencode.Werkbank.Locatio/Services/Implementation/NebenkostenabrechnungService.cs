@@ -29,7 +29,7 @@ public class NebenkostenabrechnungService : INebenkostenabrechnungService
         await using var db = await _dbFactory.CreateDbContextAsync();
         var einheit = await db.Mieteinheiten.Include(e => e.Gebaeude).FirstOrDefaultAsync(e => e.Id == abrechnung.MieteinheitId)
             ?? throw new InvalidOperationException("Einheit nicht gefunden.");
-        Buchungssperre.Pruefe(einheit, abrechnung.Zahlungsdatum);
+        Buchungssperre.PruefeEingang(einheit, abrechnung.Zahlungsdatum);
 
         if (await db.Nebenkostenabrechnungen.AnyAsync(n =>
                 n.MieteinheitId == abrechnung.MieteinheitId && n.Jahr == abrechnung.Jahr && n.Id != abrechnung.Id))
@@ -40,7 +40,12 @@ public class NebenkostenabrechnungService : INebenkostenabrechnungService
         {
             if (abrechnung.Id == Guid.Empty)
                 abrechnung.Id = Guid.NewGuid();
-            vorhanden = new Nebenkostenabrechnung { Id = abrechnung.Id, MieteinheitId = abrechnung.MieteinheitId };
+            vorhanden = new Nebenkostenabrechnung
+            {
+                Id = abrechnung.Id,
+                MieteinheitId = abrechnung.MieteinheitId,
+                IstDurchlaufend = einheit.IstFremdeigentum
+            };
             db.Nebenkostenabrechnungen.Add(vorhanden);
         }
 

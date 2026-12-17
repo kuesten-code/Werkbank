@@ -57,9 +57,11 @@
                     <MudSimpleTable Dense="true" Elevation="0">
                         <tbody>
                             <tr><td>@L["Fläche"]</td><td>@Flaeche(_einheit.Flaeche)</td></tr>
-                            @if (_einheit.Status == EinheitStatus.Fremdeigentum)
+                            @if (_einheit.IstFremdeigentum)
                             {
-                                <tr><td colspan="2">@L["Fremdeigentum – gehört anderen Eigentümern. Keine Einnahmen, Kosten oder AfA."]</td></tr>
+                                <tr><td colspan="2">@L["Fremdeigentum – gehört anderen Eigentümern. Keine Einnahmen, Kosten oder AfA; die Nebenkosten des Eigentümers laufen durchlaufend über uns."]</td></tr>
+                                <tr><td>@L["Eigentümer"]</td><td>@(_einheit.Eigentuemer ?? "–")</td></tr>
+                                <tr><td>@L["NK-Vorauszahlung"]</td><td>@L["{0} / Monat", Euro(_einheit.NebenkostenVorauszahlung)]</td></tr>
                             }
                             else
                             {
@@ -113,55 +115,57 @@
             </MudItem>
         </MudGrid>
 
-        @if (_einheit.Status != EinheitStatus.Fremdeigentum)
-        {
-            <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
-                <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="@L["Jahr"]" Dense="true" Variant="Variant.Outlined" Style="max-width:140px">
-                    @foreach (var jahr in Enumerable.Range(DateTime.Today.Year - 5, 6).Reverse())
-                    {
-                        <MudSelectItem T="int" Value="jahr">@jahr</MudSelectItem>
-                    }
-                </MudSelect>
-            </MudStack>
+        <Bildergalerie EinheitId="Id" />
 
-            <MudTabs Elevation="1" Rounded="true" PanelClass="pa-4">
-                <MudTabPanel Text="@L["Mieteingänge"]">
-                    <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => MieteingangAsync(null)">@L["Mieteingang erfassen"]</MudButton>
-                    </MudStack>
-                    <MieteingangTabelle Eingaenge="_mieteingaenge" Bearbeiten="MieteingangAsync" Loeschen="MieteingangLoeschenAsync" />
-                </MudTabPanel>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2">
+            <MudSelect T="int" Value="_jahr" ValueChanged="JahrGeaendertAsync" Label="@L["Jahr"]" Dense="true" Variant="Variant.Outlined" Style="max-width:140px">
+                @foreach (var jahr in Enumerable.Range(DateTime.Today.Year - 5, 6).Reverse())
+                {
+                    <MudSelectItem T="int" Value="jahr">@jahr</MudSelectItem>
+                }
+            </MudSelect>
+        </MudStack>
 
-                <MudTabPanel Text="@L["NK-Abrechnungen"]">
-                    <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => NkAbrechnungAsync(null)">@L["Abrechnung ablegen"]</MudButton>
-                    </MudStack>
-                    <MudTable T="Nebenkostenabrechnung" Items="_abrechnungen" Dense="true" Elevation="0">
-                        <HeaderContent>
-                            <MudTh>@L["Jahr"]</MudTh>
-                            <MudTh>@L["Ergebnis"]</MudTh>
-                            <MudTh>@L["Zahlungsdatum"]</MudTh>
-                            <MudTh>@L["Notiz"]</MudTh>
-                            <MudTh></MudTh>
-                        </HeaderContent>
-                        <RowTemplate>
-                            <MudTd>@context.Jahr</MudTd>
-                            <MudTd>@Euro(Math.Abs(context.Ergebnis)) @(context.Ergebnis >= 0 ? L["Nachzahlung"] : L["Erstattung"])</MudTd>
-                            <MudTd>@Datum(context.Zahlungsdatum)</MudTd>
-                            <MudTd>@context.Notiz</MudTd>
-                            <MudTd Style="text-align:right; white-space:nowrap">
-                                @if (context.DokumentId.HasValue)
-                                {
-                                    <MudIconButton Icon="@Icons.Material.Filled.PictureAsPdf" Size="Size.Small" Href="@($"api/locatio/dokumente/{context.DokumentId}")" Target="_blank" />
-                                }
-                                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" OnClick="() => NkAbrechnungAsync(context)" />
-                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => NkLoeschenAsync(context)" />
-                            </MudTd>
-                        </RowTemplate>
-                        <NoRecordsContent><MudText Color="Color.Secondary">@L["Keine Abrechnungen abgelegt."]</MudText></NoRecordsContent>
-                    </MudTable>
-                </MudTabPanel>
+        <MudTabs Elevation="1" Rounded="true" PanelClass="pa-4">
+            <MudTabPanel Text="@EingangText(L["Mieteingänge"], L["NK-Zahlungen"])">
+                <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => MieteingangAsync(null)">@EingangText(L["Mieteingang erfassen"], L["NK-Zahlung erfassen"])</MudButton>
+                </MudStack>
+                <MieteingangTabelle Eingaenge="_mieteingaenge" Bearbeiten="MieteingangAsync" Loeschen="MieteingangLoeschenAsync" />
+            </MudTabPanel>
 
+            <MudTabPanel Text="@L["NK-Abrechnungen"]">
+                <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => NkAbrechnungAsync(null)">@L["Abrechnung ablegen"]</MudButton>
+                </MudStack>
+                <MudTable T="Nebenkostenabrechnung" Items="_abrechnungen" Dense="true" Elevation="0">
+                    <HeaderContent>
+                        <MudTh>@L["Jahr"]</MudTh>
+                        <MudTh>@L["Ergebnis"]</MudTh>
+                        <MudTh>@L["Zahlungsdatum"]</MudTh>
+                        <MudTh>@L["Notiz"]</MudTh>
+                        <MudTh></MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd>@context.Jahr</MudTd>
+                        <MudTd>@Euro(Math.Abs(context.Ergebnis)) @(context.Ergebnis >= 0 ? L["Nachzahlung"] : L["Erstattung"])</MudTd>
+                        <MudTd>@Datum(context.Zahlungsdatum)</MudTd>
+                        <MudTd>@context.Notiz</MudTd>
+                        <MudTd Style="text-align:right; white-space:nowrap">
+                            @if (context.DokumentId.HasValue)
+                            {
+                                <MudIconButton Icon="@Icons.Material.Filled.PictureAsPdf" Size="Size.Small" Href="@($"api/locatio/dokumente/{context.DokumentId}")" Target="_blank" />
+                            }
+                            <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" OnClick="() => NkAbrechnungAsync(context)" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="() => NkLoeschenAsync(context)" />
+                        </MudTd>
+                    </RowTemplate>
+                    <NoRecordsContent><MudText Color="Color.Secondary">@L["Keine Abrechnungen abgelegt."]</MudText></NoRecordsContent>
+                </MudTable>
+            </MudTabPanel>
+
+            @if (!_einheit.IstFremdeigentum)
+            {
                 <MudTabPanel Text="@L["Übergabeprotokolle"]">
                     <MudStack Row="true" Justify="Justify.FlexEnd" Class="mb-2">
                         <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="() => ProtokollAsync(null)">@L["Protokoll ablegen"]</MudButton>
@@ -219,8 +223,8 @@
                         }
                     }
                 </MudTabPanel>
-            </MudTabs>
-        }
+            }
+        </MudTabs>
     }
 </MudContainer>
 
@@ -277,23 +281,26 @@
             await LadeAsync();
     }
 
+    // Bei Fremdeigentum laufen über die Eingänge nur die Nebenkosten des Eigentümers
+    private string EingangText(string mieteingang, string nkZahlung) => _einheit!.IstFremdeigentum ? nkZahlung : mieteingang;
+
     private async Task MieteingangAsync(Mieteingang? eingang)
     {
-        var ergebnis = await ZeigeDialogAsync<MieteingangDialog, Mieteingang>(L["Mieteingang"], new()
+        var ergebnis = await ZeigeDialogAsync<MieteingangDialog, Mieteingang>(EingangText(L["Mieteingang"], L["NK-Zahlung"]), new()
         {
             { x => x.Eingang, eingang ?? new Mieteingang { MieteinheitId = Id, Kaltmiete = _einheit!.Kaltmiete, Nebenkosten = _einheit.NebenkostenVorauszahlung } },
             { x => x.Einheiten, new List<Mieteinheit> { _einheit! } }
         });
         if (ergebnis != null)
-            await VersucheAsync(() => MieteingangService.SaveAsync(ergebnis), L["Mieteingang gespeichert."]);
+            await VersucheAsync(() => MieteingangService.SaveAsync(ergebnis), EingangText(L["Mieteingang gespeichert."], L["NK-Zahlung gespeichert."]));
         await LadeJahrAsync();
     }
 
     private async Task MieteingangLoeschenAsync(Mieteingang eingang)
     {
-        if (!await BestaetigeAsync(L["Mieteingang vom {0} löschen?", Datum(eingang.Zahlungsdatum)]))
+        if (!await BestaetigeAsync(EingangText(L["Mieteingang vom {0} löschen?", Datum(eingang.Zahlungsdatum)], L["NK-Zahlung vom {0} löschen?", Datum(eingang.Zahlungsdatum)])))
             return;
-        await VersucheAsync(() => MieteingangService.DeleteAsync(eingang.Id), L["Mieteingang gelöscht."]);
+        await VersucheAsync(() => MieteingangService.DeleteAsync(eingang.Id), EingangText(L["Mieteingang gelöscht."], L["NK-Zahlung gelöscht."]));
         await LadeJahrAsync();
     }
 
@@ -301,7 +308,7 @@
     {
         var erfassung = await ZeigeDialogAsync<NkAbrechnungDialog, ErfassungMitDatei<Nebenkostenabrechnung>>(L["Nebenkostenabrechnung"], new()
         {
-            { x => x.Abrechnung, abrechnung ?? new Nebenkostenabrechnung { MieteinheitId = Id, Jahr = DateTime.Today.Year - 1 } }
+            { x => x.Abrechnung, abrechnung ?? new Nebenkostenabrechnung { MieteinheitId = Id, Jahr = DateTime.Today.Year - 1, IstDurchlaufend = _einheit!.IstFremdeigentum } }
         });
         if (erfassung != null)
             await VersucheAsync(() => NkService.SaveAsync(erfassung.Eintrag, erfassung.Datei), L["Abrechnung gespeichert."]);

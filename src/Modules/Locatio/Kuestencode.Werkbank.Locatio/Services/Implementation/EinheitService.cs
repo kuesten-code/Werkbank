@@ -36,16 +36,20 @@ public class EinheitService : IEinheitService
             throw new InvalidOperationException("Das Vertragsende liegt vor dem Vertragsbeginn.");
 
         await using var db = await _dbFactory.CreateDbContextAsync();
+        var vorhanden = await db.Mieteinheiten.FirstOrDefaultAsync(e => e.Id == einheit.Id);
 
-        if (einheit.Status == EinheitStatus.Fremdeigentum)
+        if (einheit.IstFremdeigentum)
         {
-            if (await HatBuchungenAsync(db, einheit.Id))
+            if (vorhanden is { IstFremdeigentum: false } && await HatBuchungenAsync(db, einheit.Id))
                 throw new InvalidOperationException(
                     "Die Einheit hat bereits Buchungen und kann nicht als Fremdeigentum markiert werden.");
             EntferneEigentumsdaten(einheit);
         }
+        else
+        {
+            einheit.Eigentuemer = null;
+        }
 
-        var vorhanden = await db.Mieteinheiten.FirstOrDefaultAsync(e => e.Id == einheit.Id);
         if (vorhanden == null)
         {
             if (einheit.Status == EinheitStatus.Veraeussert || einheit.VerkaufsDatum.HasValue)
@@ -101,8 +105,14 @@ public class EinheitService : IEinheitService
                 "Die Einheit hat Buchungen und kann nicht gelöscht werden. Verkaufte Einheiten bleiben archiviert.");
 
         var protokolle = await db.Uebergabeprotokolle.Where(p => p.MieteinheitId == id).ToListAsync();
+        var bilder = await db.Einheitsbilder.Where(b => b.MieteinheitId == id).ToListAsync();
+        var dokumentIds = protokolle.Select(p => p.DokumentId).Concat(bilder.Select(b => b.DokumentId)).ToList();
+        if (einheit.GrundrissId is { } grundrissId)
+            dokumentIds.Add(grundrissId);
+
         db.Uebergabeprotokolle.RemoveRange(protokolle);
-        db.Dokumente.RemoveRange(protokolle.Select(p => new Dokument { Id = p.DokumentId }));
+        db.Einheitsbilder.RemoveRange(bilder);
+        db.Dokumente.RemoveRange(dokumentIds.Select(dokumentId => new Dokument { Id = dokumentId }));
         db.Mieteinheiten.Remove(einheit);
         await db.SaveChangesAsync();
     }
@@ -121,7 +131,6 @@ public class EinheitService : IEinheitService
         einheit.Veraeusserungspreis = null;
         einheit.Veraeusserungskosten = null;
         einheit.Kaltmiete = 0;
-        einheit.NebenkostenVorauszahlung = 0;
         einheit.Mieter = null;
         einheit.VertragsBeginn = null;
         einheit.VertragsEnde = null;

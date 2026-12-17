@@ -11,18 +11,18 @@
         <DatumFeld Label="@L["Anschaffungsdatum"]" @bind-Value="Objekt.AnschaffungsDatum" />
     </MudItem>
     <MudItem xs="12" sm="6">
-        <MudNumericField T="decimal?" @bind-Value="Objekt.AnschaffungskostenGebaeude" Label="@L["Anschaffungskosten Gebäude (€)"]" Variant="Variant.Outlined" Min="0" />
+        <MudNumericField T="decimal?" @bind-Value="Objekt.AnschaffungskostenGebaeude" Label="@L["Anschaffungskosten Gebäude (€)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
     </MudItem>
     <MudItem xs="12" sm="6">
-        <MudNumericField T="decimal?" @bind-Value="Objekt.AnschaffungskostenGrundUndBoden" Label="@L["Grund und Boden (€)"]" Variant="Variant.Outlined" Min="0"
+        <MudNumericField T="decimal?" @bind-Value="Objekt.AnschaffungskostenGrundUndBoden" Label="@L["Grund und Boden (€)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0"
                          HelperText="@L["Wird nicht abgeschrieben"]" />
     </MudItem>
     <MudItem xs="12" sm="6">
-        <MudNumericField T="decimal?" @bind-Value="Objekt.Anschaffungsnebenkosten" Label="@L["Anschaffungsnebenkosten (€)"]" Variant="Variant.Outlined" Min="0"
+        <MudNumericField T="decimal?" @bind-Value="Objekt.Anschaffungsnebenkosten" Label="@L["Anschaffungsnebenkosten (€)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0"
                          HelperText="@L["Notar, Grunderwerbsteuer, Makler"]" />
     </MudItem>
     <MudItem xs="12" sm="6">
-        <MudNumericField T="decimal" @bind-Value="Objekt.AfaSatz" Label="@L["AfA-Satz (% p. a.)"]" Variant="Variant.Outlined" Min="0" Max="100"
+        <MudNumericField T="decimal" @bind-Value="Objekt.AfaSatz" Label="@L["AfA-Satz (% p. a.)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="0.##" Min="0" Max="100"
                          HelperText="@L["Linear, meist 2 % (ab 2023 fertiggestellt: 3 %)"]" />
     </MudItem>
 </MudGrid>

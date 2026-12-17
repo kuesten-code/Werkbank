@@ -27,6 +27,7 @@ public static class LocatioModule
         services.AddScoped<IDarlehenService, DarlehenService>();
         services.AddScoped<IAfaService, AfaService>();
         services.AddScoped<IUebergabeprotokollService, UebergabeprotokollService>();
+        services.AddScoped<IEinheitsbildService, EinheitsbildService>();
         services.AddScoped<ISaldoBuchungService, SaldoBuchungService>();
 
         return services;

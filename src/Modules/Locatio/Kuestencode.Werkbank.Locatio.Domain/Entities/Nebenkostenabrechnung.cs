@@ -16,6 +16,12 @@ public class Nebenkostenabrechnung
 
     public DateOnly Zahlungsdatum { get; set; }
 
+    /// <summary>
+    /// Abrechnung mit einem Fremdeigentümer: wird nur dokumentiert, nicht an Saldo übergeben.
+    /// Beim Anlegen festgeschrieben, damit ein späterer Kauf der Einheit sie nicht zur Einnahme macht.
+    /// </summary>
+    public bool IstDurchlaufend { get; set; }
+
     public Guid? DokumentId { get; set; }
     public Dokument? Dokument { get; set; }
 

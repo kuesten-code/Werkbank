@@ -19,6 +19,13 @@ public class Mieteingang
     public decimal Kaltmiete { get; set; }
     public decimal Nebenkosten { get; set; }
     public decimal UstSatz { get; set; }
+
+    /// <summary>
+    /// Nebenkosten eines Fremdeigentümers: werden nur dokumentiert, nicht an Saldo übergeben.
+    /// Beim Erfassen festgeschrieben, damit ein späterer Kauf der Einheit sie nicht zur Einnahme macht.
+    /// </summary>
+    public bool IstDurchlaufend { get; set; }
+
     public string? Notiz { get; set; }
 
     public DateTime CreatedAt { get; set; }

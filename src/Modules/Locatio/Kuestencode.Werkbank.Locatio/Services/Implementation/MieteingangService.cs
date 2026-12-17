@@ -32,16 +32,20 @@ public class MieteingangService : IMieteingangService
         await using var db = await _dbFactory.CreateDbContextAsync();
         var einheit = await db.Mieteinheiten.Include(e => e.Gebaeude).FirstOrDefaultAsync(e => e.Id == eingang.MieteinheitId)
             ?? throw new InvalidOperationException("Einheit nicht gefunden.");
-        Buchungssperre.Pruefe(einheit, eingang.Zahlungsdatum);
+        Buchungssperre.PruefeEingang(einheit, eingang.Zahlungsdatum);
 
         eingang.Monat = new DateOnly(eingang.Monat.Year, eingang.Monat.Month, 1);
 
         var vorhanden = await db.Mieteingaenge.FirstOrDefaultAsync(m => m.Id == eingang.Id);
+        if ((vorhanden?.IstDurchlaufend ?? einheit.IstFremdeigentum) && eingang.Kaltmiete != 0)
+            throw new InvalidOperationException("Ein Fremdeigentümer zahlt nur Nebenkosten, bitte keine Kaltmiete erfassen.");
+
         if (vorhanden == null)
         {
             if (eingang.Id == Guid.Empty)
                 eingang.Id = Guid.NewGuid();
             eingang.UstSatz = einheit.WirksamerUstSatz;
+            eingang.IstDurchlaufend = einheit.IstFremdeigentum;
             eingang.Mieteinheit = null;
             db.Mieteingaenge.Add(eingang);
         }
@@ -81,7 +85,7 @@ public class MieteingangService : IMieteingangService
             .ToListAsync();
 
         var einheiten = (await db.Mieteinheiten.Include(e => e.Gebaeude).ToListAsync())
-            .Where(e => e.IstEigentum && e.IstVermietet && e.MonatsmieteNetto > 0)
+            .Where(e => (e.IstEigentum && e.IstVermietet || e.IstFremdeigentum) && e.MonatsmieteNetto > 0)
             .Where(e => e.GesperrtAb is not { } gesperrt || zahlungsdatum < gesperrt)
             .Where(e => !bereitsErfasst.Contains(e.Id));
 
@@ -96,7 +100,8 @@ public class MieteingangService : IMieteingangService
                 Monat = ersterTag,
                 Kaltmiete = einheit.Kaltmiete,
                 Nebenkosten = einheit.NebenkostenVorauszahlung,
-                UstSatz = einheit.WirksamerUstSatz
+                UstSatz = einheit.WirksamerUstSatz,
+                IstDurchlaufend = einheit.IstFremdeigentum
             });
             anzahl++;
         }

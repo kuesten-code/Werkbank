@@ -5,8 +5,8 @@
             <MudText>@Hinweis</MudText>
             <DatumFeld Label="@L["Verkaufsdatum"]" Value="_datum" ValueChanged="DatumGeaendert" Required="true"
                        HelperText="@L["Ab diesem Tag sind keine Einnahmen, Kosten oder AfA mehr möglich."]" />
-            <MudNumericField T="decimal?" @bind-Value="_preis" Label="@L["Veräußerungspreis (€)"]" Variant="Variant.Outlined" Min="0" />
-            <MudNumericField T="decimal?" @bind-Value="_kosten" Label="@L["Veräußerungskosten (€)"]" Variant="Variant.Outlined" Min="0"
+            <MudNumericField T="decimal?" @bind-Value="_preis" Label="@L["Veräußerungspreis (€)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
+            <MudNumericField T="decimal?" @bind-Value="_kosten" Label="@L["Veräußerungskosten (€)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0"
                              HelperText="@L["Notar, Makler usw."]" />
 
             @if (_warnungen != null)

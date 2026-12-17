@@ -6,7 +6,7 @@
                     <MudTextField @bind-Value="Einheit.Bezeichnung" Label="@L["Bezeichnung"]" Variant="Variant.Outlined" Required="true" />
                 </MudItem>
                 <MudItem xs="12" sm="2">
-                    <MudNumericField T="decimal?" @bind-Value="Einheit.Flaeche" Label="@L["Fläche (m²)"]" Variant="Variant.Outlined" Min="0" />
+                    <MudNumericField T="decimal?" @bind-Value="Einheit.Flaeche" Label="@L["Fläche (m²)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="0.##" Min="0" />
                 </MudItem>
                 <MudItem xs="12" sm="3">
                     <MudSelect T="EinheitArt" @bind-Value="Einheit.Art" Label="@L["Art"]" Variant="Variant.Outlined">
@@ -25,21 +25,30 @@
                 </MudItem>
             </MudGrid>
 
-            @if (Einheit.Status == EinheitStatus.Fremdeigentum)
+            @if (Einheit.IstFremdeigentum)
             {
                 <MudAlert Severity="Severity.Info" Dense="true">
-                    @L["Fremdeigentum ist eine reine Markierung: keine Miete, keine Kosten, keine AfA."]
+                    @L["Fremdeigentum: keine Miete, keine Kosten, keine AfA. Die Nebenkosten, die der Eigentümer an uns zahlt, werden nur dokumentiert und gehen nicht an Saldo."]
                 </MudAlert>
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="Einheit.Eigentuemer" Label="@L["Eigentümer"]" Variant="Variant.Outlined" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="@L["NK-Vorauszahlung des Eigentümers (€/Monat)"]"
+                                         Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
+                    </MudItem>
+                </MudGrid>
             }
             else
             {
                 <MudGrid Spacing="2">
                     <MudItem xs="12" sm="6">
-                        <MudNumericField T="decimal" @bind-Value="Einheit.Kaltmiete" Variant="Variant.Outlined" Min="0"
+                        <MudNumericField T="decimal" @bind-Value="Einheit.Kaltmiete" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0"
                                          Label="@(Einheit.IstUstPflichtig ? L["Kaltmiete netto (€/Monat)"] : L["Bruttokaltmiete (€/Monat)"])" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
-                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="@L["NK-Vorauszahlung (€/Monat)"]" Variant="Variant.Outlined" Min="0" />
+                        <MudNumericField T="decimal" @bind-Value="Einheit.NebenkostenVorauszahlung" Label="@L["NK-Vorauszahlung (€/Monat)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="N2" Min="0" />
                     </MudItem>
                     @if (Einheit.Art == EinheitArt.Gewerbe)
                     {
@@ -47,7 +56,7 @@
                             <MudSwitch T="bool" @bind-Value="Einheit.UstOption" Color="Color.Primary" Label="@L["Umsatzsteuer-Option"]" />
                         </MudItem>
                         <MudItem xs="12" sm="4">
-                            <MudNumericField T="decimal" @bind-Value="Einheit.UstSatz" Label="@L["Steuersatz (%)"]" Variant="Variant.Outlined"
+                            <MudNumericField T="decimal" @bind-Value="Einheit.UstSatz" Label="@L["Steuersatz (%)"]" Variant="Variant.Outlined" Culture="Zahlenfeld.Kultur" Format="0.##"
                                              Min="0" Max="100" Disabled="@(!Einheit.UstOption)" />
                         </MudItem>
                         <MudItem xs="12" sm="4">
