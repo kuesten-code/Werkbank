@@ -3,3 +3,7 @@ package-lock.json
 check/
 out/
 docker-compose.screens.yml
+# Cache, den Container mit HOME=tools/Screenshots anlegen (npm, fontconfig, Chromium)
+.npm/
+.cache/
+.pki/
