@@ -3,12 +3,14 @@
 @using Kuestencode.Werkbank.Recepta.Domain.Dtos
 @using Kuestencode.Werkbank.Recepta.Domain.Enums
 @using Kuestencode.Shared.Contracts.Acta
+@using Kuestencode.Werkbank.Recepta.Shared.Dialogs
 @inject IDocumentService DocumentService
 @inject IDocumentFileService FileService
 @inject ISupplierService SupplierService
 @inject ICachedProjectService ProjectCache
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
+@inject IDialogService DialogService
 @inject Kuestencode.Werkbank.Recepta.Services.Interfaces.IDocumentPaymentService PaymentService
 
 <PageTitle>@L["Beleg {0} - Küstencode Recepta", _document?.DocumentNumber ?? ""]</PageTitle>
@@ -275,7 +277,17 @@
                     </MudSimpleTable>
 
                     @* Zuordnung *@
-                    <MudText Typo="Typo.h6" Class="mt-4 mb-2">@(_projectName != null ? L["Zuordnung"] : L["Kategorie"])</MudText>
+                    <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mt-4 mb-2">
+                        <MudText Typo="Typo.h6">@(_actaAvailable || _document.ProjectAllocations.Count > 0 ? L["Zuordnung"] : L["Kategorie"])</MudText>
+                        @if (_actaAvailable)
+                        {
+                            <MudButton Variant="Variant.Outlined" Size="Size.Small"
+                                       StartIcon="@Icons.Material.Filled.AccountTree"
+                                       OnClick="OpenAllocationDialog">
+                                @L["Projekte zuordnen"]
+                            </MudButton>
+                        }
+                    </MudStack>
                     <MudSimpleTable Dense="true" Class="mb-4">
                         <tbody>
                             <tr>
@@ -287,11 +299,33 @@
                                     </MudChip>
                                 </td>
                             </tr>
-                            @if (_projectName != null)
+                            @if (_document.ProjectAllocations.Count > 0)
                             {
                                 <tr>
-                                    <td><strong>@L["Projekt"]</strong></td>
-                                    <td>@_projectName</td>
+                                    <td style="vertical-align: top;"><strong>@L["Projekte"]</strong></td>
+                                    <td>
+                                        <MudStack Spacing="1">
+                                            @foreach (var allocation in _document.ProjectAllocations)
+                                            {
+                                                var project = FindProject(allocation.ProjectId);
+                                                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                                                    @if (project?.InternalProjectId is { } internalId)
+                                                    {
+                                                        <MudLink Href="@($"/acta/projekte/{internalId}")" Typo="Typo.body2">@ProjectLabel(project)</MudLink>
+                                                    }
+                                                    else
+                                                    {
+                                                        <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                                            @(project != null ? ProjectLabel(project) : L["Projekt nicht verfügbar"])
+                                                        </MudText>
+                                                    }
+                                                    <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                                        @allocation.AllocatedGross.ToString("N2", _culture) €
+                                                    </MudText>
+                                                </MudStack>
+                                            }
+                                        </MudStack>
+                                    </td>
                                 </tr>
                             }
                         </tbody>
@@ -337,8 +371,8 @@
                                     <MudTd>@context.ChangedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</MudTd>
                                     <MudTd>@context.Action</MudTd>
                                     <MudTd>@(context.FieldName ?? "—")</MudTd>
-                                    <MudTd>@(context.OldValue ?? "—")</MudTd>
-                                    <MudTd>@(context.NewValue ?? "—")</MudTd>
+                                    <MudTd>@FormatAuditValue(context.FieldName, context.OldValue)</MudTd>
+                                    <MudTd>@FormatAuditValue(context.FieldName, context.NewValue)</MudTd>
                                     <MudTd>@context.ChangedByUserName</MudTd>
                                 </RowTemplate>
                             </MudTable>
@@ -511,7 +545,8 @@
     private string? _previewFileName;
     private double _zoom = 1.0;
 
-    private string? _projectName;
+    private List<ActaProjectDto> _projects = new();
+    private bool _actaAvailable;
     private List<AuditLogEntryDto> _auditLog = new();
 
     protected override async Task OnInitializedAsync()
@@ -551,33 +586,64 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!firstRender || _projectName != null) return;
-        if (_document?.ProjectAllocations.Count > 0)
-        {
-            await LoadProjectNameAsync(_document.ProjectAllocations.First().ProjectId);
-            StateHasChanged();
-        }
-    }
+        if (!firstRender) return;
 
-    private async Task LoadProjectNameAsync(Guid projectId)
-    {
         try
         {
-            var available = await ProjectCache.IsActaAvailableAsync();
-            if (!available) return;
-
-            var projects = await ProjectCache.GetProjectsAsync();
-            // Deterministischen GUID-Vergleich nutzen
-            foreach (var project in projects)
+            _actaAvailable = await ProjectCache.IsActaAvailableAsync();
+            if (_actaAvailable)
             {
-                if (DeterministicGuid(project.Id) == projectId)
-                {
-                    _projectName = $"{project.ProjectNumber} - {project.Name}";
-                    break;
-                }
+                _projects = await ProjectCache.GetProjectsAsync();
             }
         }
-        catch { /* Projekt-Name ist optional */ }
+        catch { _actaAvailable = false; }
+        StateHasChanged();
+    }
+
+    private ActaProjectDto? FindProject(Guid projectId) =>
+        _projects.FirstOrDefault(p => ActaProjectGuid.From(p.Id) == projectId);
+
+    private static string ProjectLabel(ActaProjectDto project) => $"{project.ProjectNumber} - {project.Name}";
+
+    private string FormatAuditValue(string? fieldName, string? value)
+    {
+        if (value == null) return "—";
+        if (fieldName == nameof(DocumentProjectAllocation.ProjectId)
+            && Guid.TryParse(value, out var projectId)
+            && FindProject(projectId) is { } project)
+        {
+            return ProjectLabel(project);
+        }
+        return value;
+    }
+
+    private async Task OpenAllocationDialog()
+    {
+        if (_document == null) return;
+
+        var parameters = new DialogParameters<ProjectAllocationDialog>
+        {
+            { x => x.Rows, ProjectAllocationRows.From(_document.ProjectAllocations) },
+            { x => x.Projects, _projects },
+            { x => x.AmountNet, _document.AmountNet },
+            { x => x.AmountGross, _document.AmountGross }
+        };
+        var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true };
+        var dialog = await DialogService.ShowAsync<ProjectAllocationDialog>(L["Projekte zuordnen"], parameters, options);
+        var result = await dialog.Result;
+        if (result is null || result.Canceled) return;
+
+        try
+        {
+            await DocumentService.SetAllocationsAsync(Id, (List<SetAllocationDto>)result.Data!);
+            Snackbar.Add(L["Projektzuordnung gespeichert."], Severity.Success);
+            _document = await DocumentService.GetByIdAsync(Id);
+            _auditLog = await DocumentService.GetAuditLogAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(L["Fehler: {0}", ex.Message], Severity.Error);
+        }
     }
 
     private void PreviewFile(DocumentFileDto file)
@@ -781,14 +847,5 @@
         if (bytes < 1024 * 1024)
             return $"{bytes / 1024.0:F1} KB";
         return $"{bytes / (1024.0 * 1024.0):F1} MB";
-    }
-
-    private static Guid DeterministicGuid(int id)
-    {
-        var bytes = new byte[16];
-        BitConverter.GetBytes(id).CopyTo(bytes, 0);
-        bytes[4] = 0xAC;
-        bytes[5] = 0x7A;
-        return new Guid(bytes);
     }
 }

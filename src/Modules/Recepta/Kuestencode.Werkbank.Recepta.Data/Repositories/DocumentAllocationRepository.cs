@@ -40,15 +40,22 @@ public class DocumentAllocationRepository : IDocumentAllocationRepository
         var existing = await _context.DocumentProjectAllocations
             .Where(a => a.DocumentId == documentId)
             .ToListAsync();
+        var requested = allocations.ToList();
 
-        _context.DocumentProjectAllocations.RemoveRange(existing);
+        // Unveränderte Zuteilungen bleiben stehen, sonst schriebe jedes Speichern eines Belegs
+        // Löschen+Anlegen ins Audit-Log, ohne dass sich etwas geändert hat.
+        var unchanged = existing.Where(e => requested.Any(r => IsSameAllocation(e, r))).ToList();
 
-        var newAllocations = allocations.ToList();
-        if (newAllocations.Count > 0)
-        {
-            await _context.DocumentProjectAllocations.AddRangeAsync(newAllocations);
-        }
+        _context.DocumentProjectAllocations.RemoveRange(existing.Except(unchanged));
+        await _context.DocumentProjectAllocations.AddRangeAsync(
+            requested.Where(r => !unchanged.Any(e => IsSameAllocation(e, r))));
 
         await _context.SaveChangesAsync();
     }
+
+    private static bool IsSameAllocation(DocumentProjectAllocation a, DocumentProjectAllocation b) =>
+        a.ProjectId == b.ProjectId
+        && a.AllocatedNet == b.AllocatedNet
+        && a.AllocatedTax == b.AllocatedTax
+        && a.AllocatedGross == b.AllocatedGross;
 }

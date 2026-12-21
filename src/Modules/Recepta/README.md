@@ -302,7 +302,7 @@ Datei hochladen
 
 Recepta-Belege können Acta-Projekten zugeordnet werden:
 
-- **Projektzuordnung**: Beim Erfassen oder Bearbeiten eines Belegs kann ein Acta-Projekt ausgewählt werden
+- **Projektzuordnung**: Ein Beleg kann anteilig auf mehrere Acta-Projekte aufgeteilt werden – beim Erfassen, Bearbeiten und auch nach dem Buchen (Detailseite → „Projekte zuordnen“). Die Belegdaten bleiben dabei gesperrt; jede Änderung der Zuordnung landet im Audit-Log des Belegs (GoBD). Die Projektzuordnung ist interne Kostenrechnung und fließt weder in Saldo noch in den DATEV-Export.
 - **Projekt-Cache**: Acta-Projekte werden mit 5-Minuten-Cache lokal zwischengespeichert
 - **Kostenauswertung**: Der Endpoint `/project/{projectId}/expenses` liefert eine Zusammenfassung aller Projektkosten
 

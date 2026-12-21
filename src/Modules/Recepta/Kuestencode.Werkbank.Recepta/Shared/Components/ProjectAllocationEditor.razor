@@ -1,0 +1,99 @@
+@using Kuestencode.Shared.Contracts.Acta
+
+@foreach (var row in Rows.Items)
+{
+    <div class="mb-2">
+        <MudStack Row="false" Spacing="1">
+            <MudSelect T="Guid?" @bind-Value="row.ProjectId" Label="@L["Projekt"]"
+                      Variant="Variant.Outlined" Dense="true" Margin="Margin.Dense">
+                @foreach (var p in Projects)
+                {
+                    <MudSelectItem T="Guid?" Value="@((Guid?)ActaProjectGuid.From(p.Id))">
+                        @p.ProjectNumber - @p.Name
+                    </MudSelectItem>
+                }
+            </MudSelect>
+            <MudNumericField T="decimal"
+                            Value="row.AllocatedNet"
+                            ValueChanged="@((decimal v) => OnNetChanged(row, v))"
+                            Label="@L["Netto (€)"]"
+                            Variant="Variant.Outlined" Margin="Margin.Dense"
+                            Format="N2" Culture="@_culture" />
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                <MudNumericField T="decimal"
+                                Value="row.AllocatedGross"
+                                ValueChanged="@((decimal v) => OnGrossChanged(row, v))"
+                                Label="@L["Brutto (€)"]"
+                                Variant="Variant.Outlined" Margin="Margin.Dense"
+                                Max="@(Math.Abs(AmountGross))"
+                                Format="N2" Culture="@_culture" />
+                <MudIconButton Icon="@Icons.Material.Filled.DeleteOutline"
+                              Color="Color.Error" Size="Size.Small"
+                              OnClick="@(() => RemoveRow(row))" />
+            </MudStack>
+        </MudStack>
+    </div>
+}
+
+<MudButton StartIcon="@Icons.Material.Filled.Add" Size="Size.Small"
+          Class="mt-2" OnClick="AddRow">
+    @L["Projekt hinzufügen"]
+</MudButton>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mt-2">
+    <MudText Typo="Typo.body2" Color="@(Rows.IsOverAllocated(AmountGross) ? Color.Error : Color.Secondary)">
+        @L["Zugeteilt:"] <strong>@Rows.Total.ToString("N2", _culture) €</strong>
+        @L["/ Gesamt:"] <strong>@AmountGross.ToString("N2", _culture) €</strong>
+    </MudText>
+    @if (Rows.HasUnallocatedRemainder(AmountGross))
+    {
+        <MudChip T="string" Size="Size.Small" Color="Color.Default">
+            @L["{0} € nicht zugeteilt", Rows.Unallocated(AmountGross).ToString("N2", _culture)]
+        </MudChip>
+    }
+</MudStack>
+
+@if (Rows.IsOverAllocated(AmountGross))
+{
+    <MudAlert Severity="Severity.Error" Dense="true" Class="mt-2">
+        @L["Die Summe der Zuteilungen übersteigt den Bruttobetrag des Belegs."]
+    </MudAlert>
+}
+
+@code {
+    [Parameter, EditorRequired] public ProjectAllocationRows Rows { get; set; } = null!;
+    [Parameter, EditorRequired] public List<ActaProjectDto> Projects { get; set; } = null!;
+    [Parameter] public decimal AmountNet { get; set; }
+    [Parameter] public decimal AmountGross { get; set; }
+
+    /// <summary>
+    /// Die Elternseite muss neu rendern, weil sie z.B. den Speichern-Button bei Überzuteilung sperrt.
+    /// </summary>
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private readonly CultureInfo _culture = new("de-DE");
+
+    private Task AddRow()
+    {
+        Rows.Add(AmountNet, AmountGross);
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task RemoveRow(ProjectAllocationRow row)
+    {
+        Rows.Remove(row);
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task OnNetChanged(ProjectAllocationRow row, decimal net)
+    {
+        ProjectAllocationRows.SetNet(row, net, AmountNet, AmountGross);
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task OnGrossChanged(ProjectAllocationRow row, decimal gross)
+    {
+        ProjectAllocationRows.SetGross(row, gross, AmountNet, AmountGross);
+        return OnChanged.InvokeAsync();
+    }
+}

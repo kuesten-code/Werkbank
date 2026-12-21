@@ -481,7 +481,7 @@ public class DocumentsController : ControllerBase
     /// <summary>
     /// Setzt die Projekt-Zuteilungen eines Belegs.
     /// Die Summe der Brutto-Zuteilungen darf den Gesamtbetrag nicht überschreiten.
-    /// Nur bei Status Draft erlaubt.
+    /// In jedem Status erlaubt; Änderungen landen im Audit-Log des Belegs.
     /// </summary>
     [HttpPut("{id:guid}/allocations")]
     public async Task<ActionResult<List<DocumentAllocationDto>>> SetAllocations(

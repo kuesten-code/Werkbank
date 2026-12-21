@@ -1653,6 +1653,9 @@
   <data name="Die AfA {0} für {1} ist bereits gebucht." xml:space="preserve">
     <value>Depreciation {0} for {1} has already been booked.</value>
   </data>
+  <data name="Die Belegdaten bleiben unverändert. Jede Änderung der Zuordnung wird in der Änderungshistorie protokolliert." xml:space="preserve">
+    <value>The receipt data stays unchanged. Every change to the assignment is recorded in the change history.</value>
+  </data>
   <data name="Die AfA-Basis von {0} ist bereits vollständig abgeschrieben." xml:space="preserve">
     <value>The depreciation basis of {0} is already fully depreciated.</value>
   </data>
@@ -4944,6 +4947,9 @@
   <data name="Projekt nicht gefunden." xml:space="preserve">
     <value>Project not found.</value>
   </data>
+  <data name="Projekt nicht verfügbar" xml:space="preserve">
+    <value>Project not available</value>
+  </data>
   <data name="Projekt oder Kunde suchen" xml:space="preserve">
     <value>Search project or customer</value>
   </data>
@@ -4992,6 +4998,9 @@
   <data name="Projekte - Küstencode Acta" xml:space="preserve">
     <value>Projects - Küstencode Acta</value>
   </data>
+  <data name="Projekte zuordnen" xml:space="preserve">
+    <value>Assign projects</value>
+  </data>
   <data name="Projektname" xml:space="preserve">
     <value>Project name</value>
   </data>
@@ -5018,6 +5027,9 @@
   </data>
   <data name="Projektstatus wurde erfolgreich geändert." xml:space="preserve">
     <value>Project status changed successfully.</value>
+  </data>
+  <data name="Projektzuordnung gespeichert." xml:space="preserve">
+    <value>Project assignment saved.</value>
   </data>
   <data name="Protokoll ablegen" xml:space="preserve">
     <value>File protocol</value>

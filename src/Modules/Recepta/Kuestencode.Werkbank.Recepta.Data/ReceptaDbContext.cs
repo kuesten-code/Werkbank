@@ -35,6 +35,13 @@ public class ReceptaDbContext : DbContext
             new[] { nameof(DocumentPayment.Amount), nameof(DocumentPayment.PaymentDate), nameof(DocumentPayment.Notes) },
             ParentIdProperty: nameof(DocumentPayment.DocumentId),
             ParentEntityName: nameof(Document),
+            DetailedAddDelete: true),
+        // Zuteilungen werden wie Zahlungen nur angelegt/gelöscht (siehe DocumentAllocationRepository),
+        // damit jede Zeile im Audit-Log das Projekt nennt und nicht nur einen geänderten Betrag.
+        [typeof(DocumentProjectAllocation)] = new AuditedEntityConfig(
+            new[] { nameof(DocumentProjectAllocation.ProjectId), nameof(DocumentProjectAllocation.AllocatedNet), nameof(DocumentProjectAllocation.AllocatedGross) },
+            ParentIdProperty: nameof(DocumentProjectAllocation.DocumentId),
+            ParentEntityName: nameof(Document),
             DetailedAddDelete: true)
     };
 

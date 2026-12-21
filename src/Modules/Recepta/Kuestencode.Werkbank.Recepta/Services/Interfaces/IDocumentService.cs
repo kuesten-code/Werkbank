@@ -73,7 +73,7 @@ public interface IDocumentService
     /// <summary>
     /// Setzt die Projekt-Zuteilungen eines Belegs atomisch.
     /// Die Summe der Brutto-Zuteilungen darf den Gesamtbetrag nicht überschreiten.
-    /// Nur bei Status Draft erlaubt.
+    /// In jedem Status erlaubt; Änderungen landen im Audit-Log des Belegs.
     /// </summary>
     Task SetAllocationsAsync(Guid documentId, IEnumerable<SetAllocationDto> allocations);
 

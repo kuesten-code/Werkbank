@@ -472,84 +472,23 @@
                             <MudDivider Class="my-3" />
                             <MudText Typo="Typo.subtitle1" GutterBottom="true">@L["Projekt-Zuteilungen"]</MudText>
 
-                            @if (_allocationRows.Count > 0)
-                            {
-                                @foreach (var row in _allocationRows)
-                                {
-                                    <div class="mb-2">
-                                        @if (_isDraft)
-                                        {
-                                            <MudStack Row="false" Spacing="1">
-                                                <MudSelect T="Guid?" @bind-Value="row.ProjectId" Label="@L["Projekt"]"
-                                                          Variant="Variant.Outlined" Dense="true" Margin="Margin.Dense">
-                                                    @foreach (var p in _projects)
-                                                    {
-                                                        var guid = _projectGuidMap.GetValueOrDefault(p.Id);
-                                                        <MudSelectItem T="Guid?" Value="@((Guid?)guid)">
-                                                            @p.ProjectNumber - @p.Name
-                                                        </MudSelectItem>
-                                                    }
-                                                </MudSelect>
-                                                <MudNumericField T="decimal"
-                                                                Value="row.AllocatedNet"
-                                                                ValueChanged="@((decimal v) => OnAllocationNetChanged(row, v))"
-                                                                Label="@L["Netto (€)"]"
-                                                                Variant="Variant.Outlined" Margin="Margin.Dense"
-                                                                Format="N2" Culture="@_culture" />
-                                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
-                                                    <MudNumericField T="decimal"
-                                                                    Value="row.AllocatedGross"
-                                                                    ValueChanged="@((decimal v) => OnAllocationGrossChanged(row, v))"
-                                                                    Label="@L["Brutto (€)"]"
-                                                                    Variant="Variant.Outlined" Margin="Margin.Dense"
-                                                                    Max="@(Math.Abs(_model.AmountGross))"
-                                                                    Format="N2" Culture="@_culture" />
-                                                    <MudIconButton Icon="@Icons.Material.Filled.DeleteOutline"
-                                                                  Color="Color.Error" Size="Size.Small"
-                                                                  OnClick="@((_) => RemoveAllocationRow(row))" />
-                                                </MudStack>
-                                            </MudStack>
-                                        }
-                                        else
-                                        {
-                                            <MudStack Row="false" Spacing="0">
-                                                <MudText>@GetProjectName(row.ProjectId)</MudText>
-                                                <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                                    @L["Netto: {0} € / Brutto: {1} €", row.AllocatedNet.ToString("N2", _culture), row.AllocatedGross.ToString("N2", _culture)]
-                                                </MudText>
-                                            </MudStack>
-                                        }
-                                    </div>
-                                }
-                            }
-
                             @if (_isDraft)
                             {
-                                <MudButton StartIcon="@Icons.Material.Filled.Add" Size="Size.Small"
-                                          Class="mt-2" OnClick="AddAllocationRow">
-                                    @L["Projekt hinzufügen"]
-                                </MudButton>
+                                <ProjectAllocationEditor Rows="_allocations" Projects="_projects"
+                                                         AmountNet="_model.AmountNet" AmountGross="_model.AmountGross"
+                                                         OnChanged="StateHasChanged" />
                             }
-
-                            @* Zusammenfassung *@
-                            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mt-2">
-                                <MudText Typo="Typo.body2" Color="@(_isOverAllocated ? Color.Error : Color.Secondary)">
-                                    @L["Zugeteilt:"] <strong>@_allocatedTotal.ToString("N2", _culture) €</strong>
-                                    @L["/ Gesamt:"] <strong>@_model.AmountGross.ToString("N2", _culture) €</strong>
-                                </MudText>
-                                @if (!_isOverAllocated && Math.Abs(_model.AmountGross - _allocatedTotal) > 0)
-                                {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Default">
-                                        @L["{0} € nicht zugeteilt", (_model.AmountGross - _allocatedTotal).ToString("N2", _culture)]
-                                    </MudChip>
-                                }
-                            </MudStack>
-
-                            @if (_isOverAllocated)
+                            else
                             {
-                                <MudAlert Severity="Severity.Error" Dense="true" Class="mt-2">
-                                    @L["Die Summe der Zuteilungen übersteigt den Bruttobetrag des Belegs."]
-                                </MudAlert>
+                                @foreach (var row in _allocations.Items)
+                                {
+                                    <MudStack Row="false" Spacing="0" Class="mb-2">
+                                        <MudText>@GetProjectName(row.ProjectId)</MudText>
+                                        <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                            @L["Netto: {0} € / Brutto: {1} €", row.AllocatedNet.ToString("N2", _culture), row.AllocatedGross.ToString("N2", _culture)]
+                                        </MudText>
+                                    </MudStack>
+                                }
                             }
                         }
 
@@ -655,13 +594,10 @@
     // Referenzdaten
     private List<SupplierDto> _suppliers = new();
     private List<ActaProjectDto> _projects = new();
-    private Dictionary<int, Guid> _projectGuidMap = new();
     private bool _actaAvailable;
 
-    // Projekt-Zuteilungen
-    private List<AllocationRowModel> _allocationRows = new();
-    private decimal _allocatedTotal => _allocationRows.Sum(r => r.AllocatedGross);
-    private bool _isOverAllocated => Math.Round(Math.Abs(_allocatedTotal), 2) > Math.Round(Math.Abs(_model.AmountGross), 2);
+    private ProjectAllocationRows _allocations = new();
+    private bool _isOverAllocated => _allocations.IsOverAllocated(_model.AmountGross);
 
     protected override async Task OnInitializedAsync()
     {
@@ -746,13 +682,7 @@
             await LoadReferenceDataAsync();
             _files = await FileService.GetByDocumentIdAsync(Id!.Value);
 
-            // Bestehende Allokationen laden
-            _allocationRows = _document.ProjectAllocations.Select(a => new AllocationRowModel
-            {
-                ProjectId = a.ProjectId,
-                AllocatedNet = a.AllocatedNet,
-                AllocatedGross = a.AllocatedGross
-            }).ToList();
+            _allocations = ProjectAllocationRows.From(_document.ProjectAllocations);
         }
         catch (Exception ex)
         {
@@ -792,10 +722,6 @@
             if (_actaAvailable)
             {
                 _projects = await ProjectCache.GetProjectsAsync();
-                foreach (var project in _projects)
-                {
-                    _projectGuidMap[project.Id] = DeterministicGuid(project.Id);
-                }
             }
         }
         catch { _actaAvailable = false; }
@@ -1230,77 +1156,14 @@
         return $"{bytes / (1024.0 * 1024.0):F1} MB";
     }
 
-    private static Guid DeterministicGuid(int id)
-    {
-        var bytes = new byte[16];
-        BitConverter.GetBytes(id).CopyTo(bytes, 0);
-        bytes[4] = 0xAC;
-        bytes[5] = 0x7A;
-        return new Guid(bytes);
-    }
-
-    private void AddAllocationRow()
-    {
-        var alreadyAllocated = _allocationRows.Sum(r => r.AllocatedGross);
-        var remaining = Math.Round(_model.AmountGross - alreadyAllocated, 2);
-        if (Math.Sign(remaining) != Math.Sign(_model.AmountGross) && remaining != 0) remaining = 0;
-        _allocationRows.Add(new AllocationRowModel { AllocatedGross = remaining, AllocatedNet = GrossToNet(remaining) });
-    }
-
-    private void OnAllocationGrossChanged(AllocationRowModel row, decimal gross)
-    {
-        row.AllocatedGross = gross;
-        row.AllocatedNet = GrossToNet(gross);
-    }
-
-    private void OnAllocationNetChanged(AllocationRowModel row, decimal net)
-    {
-        row.AllocatedNet = net;
-        row.AllocatedGross = NetToGross(net);
-    }
-
-    private decimal GrossToNet(decimal gross) =>
-        _model.AmountGross != 0
-            ? Math.Round(gross * _model.AmountNet / _model.AmountGross, 2)
-            : gross;
-
-    private decimal NetToGross(decimal net) =>
-        _model.AmountNet != 0
-            ? Math.Round(net * _model.AmountGross / _model.AmountNet, 2)
-            : net;
-
-    private void RemoveAllocationRow(AllocationRowModel row)
-    {
-        _allocationRows.Remove(row);
-    }
-
     private string GetProjectName(Guid? projectId)
     {
-        if (projectId == null) return "—";
-        var match = _projectGuidMap.FirstOrDefault(kv => kv.Value == projectId);
-        if (match.Key == 0 && !_projectGuidMap.ContainsValue(projectId.Value)) return L["Unbekannt"];
-        var project = _projects.FirstOrDefault(p => p.Id == match.Key);
+        var project = _projects.FirstOrDefault(p => ActaProjectGuid.From(p.Id) == projectId);
         return project != null ? $"{project.ProjectNumber} - {project.Name}" : L["Unbekannt"];
     }
 
-    private async Task SaveAllocationsAsync(Guid documentId)
-    {
-        if (!_actaAvailable || _allocationRows.Count == 0)
-        {
-            await DocumentService.SetAllocationsAsync(documentId, []);
-            return;
-        }
-
-        var dtos = _allocationRows
-            .Where(r => r.ProjectId.HasValue)
-            .Select(r => new SetAllocationDto
-            {
-                ProjectId = r.ProjectId!.Value,
-                AllocatedGross = r.AllocatedGross
-            });
-
-        await DocumentService.SetAllocationsAsync(documentId, dtos);
-    }
+    private Task SaveAllocationsAsync(Guid documentId) =>
+        DocumentService.SetAllocationsAsync(documentId, _allocations.ToDtos());
 
     private class DocumentFormModel
     {
@@ -1320,12 +1183,5 @@
         public decimal? SkontoAmountOverride { get; set; }
         public DocumentCategory Category { get; set; } = DocumentCategory.Other;
         public string? Notes { get; set; }
-    }
-
-    private class AllocationRowModel
-    {
-        public Guid? ProjectId { get; set; }
-        public decimal AllocatedNet { get; set; }
-        public decimal AllocatedGross { get; set; }
     }
 }

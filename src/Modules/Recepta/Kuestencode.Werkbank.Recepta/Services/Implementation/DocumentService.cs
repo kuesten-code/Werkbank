@@ -490,12 +490,8 @@ public class DocumentService : IDocumentService
             throw new InvalidOperationException($"Beleg mit ID {documentId} nicht gefunden.");
         }
 
-        if (!document.IsEditable)
-        {
-            throw new InvalidOperationException(
-                "Projekt-Zuteilungen können nur bei Belegen im Status 'Draft' geändert werden.");
-        }
-
+        // Bewusst auch nach dem Buchen erlaubt: Die Projektzuordnung ist interne Kostenrechnung und
+        // fließt weder in Saldo noch in den DATEV-Export. GoBD-Nachvollziehbarkeit sichert das Audit-Log.
         var allocationList = allocations.ToList();
 
         // Vorzeichen aller Zuteilungen muss mit dem Beleg übereinstimmen

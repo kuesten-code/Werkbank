@@ -344,7 +344,7 @@
                 _projects = await ProjectCache.GetProjectsAsync();
                 foreach (var project in _projects)
                 {
-                    var guid = DeterministicGuid(project.Id);
+                    var guid = ActaProjectGuid.From(project.Id);
                     _projectGuidMap[project.Id] = guid;
                     _projectNames[guid] = $"{project.ProjectNumber} - {project.Name}";
                 }
@@ -641,14 +641,4 @@
         "Machinery" => Color.Dark,
         _ => Color.Default
     };
-
-    private static Guid DeterministicGuid(int id)
-    {
-        var bytes = new byte[16];
-        BitConverter.GetBytes(id).CopyTo(bytes, 0);
-        // Namespace-Kennung für Acta-Projekte
-        bytes[4] = 0xAC;
-        bytes[5] = 0x7A;
-        return new Guid(bytes);
-    }
 }

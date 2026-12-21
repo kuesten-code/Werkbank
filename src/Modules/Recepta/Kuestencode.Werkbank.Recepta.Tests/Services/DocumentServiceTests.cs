@@ -1,6 +1,7 @@
 using FluentAssertions;
 using Kuestencode.Werkbank.Recepta.Data;
 using Kuestencode.Werkbank.Recepta.Data.Repositories;
+using Kuestencode.Werkbank.Recepta.Domain.Dtos;
 using Kuestencode.Werkbank.Recepta.Domain.Entities;
 using Kuestencode.Werkbank.Recepta.Domain.Enums;
 using Kuestencode.Werkbank.Recepta.Services;
@@ -150,5 +151,88 @@ public class DocumentServiceTests
         result.Should().HaveCount(2);
         result[0].FieldName.Should().Be("Notes");
         result[1].FieldName.Should().Be("Status");
+    }
+
+    // ─── SetAllocationsAsync ──────────────────────────────────────────────────
+
+    private Document SetupDocumentForAllocation(DocumentStatus status, decimal amountGross = 119m)
+    {
+        var doc = MakeDocument(status);
+        doc.AmountGross = amountGross;
+        doc.TaxRate = 19m;
+        _documentRepository.Setup(r => r.GetByIdAsync(doc.Id)).ReturnsAsync(doc);
+        return doc;
+    }
+
+    [Theory]
+    [InlineData(DocumentStatus.Draft)]
+    [InlineData(DocumentStatus.Booked)]
+    [InlineData(DocumentStatus.PartiallyPaid)]
+    [InlineData(DocumentStatus.Paid)]
+    public async Task SetAllocations_InJedemStatus_SpeichertZuteilungenMitRueckgerechnetemNetto(DocumentStatus status)
+    {
+        var doc = SetupDocumentForAllocation(status);
+        var projectId = Guid.NewGuid();
+        List<DocumentProjectAllocation>? saved = null;
+        _allocationRepository
+            .Setup(r => r.SetAllocationsAsync(doc.Id, It.IsAny<IEnumerable<DocumentProjectAllocation>>()))
+            .Callback<Guid, IEnumerable<DocumentProjectAllocation>>((_, a) => saved = a.ToList())
+            .Returns(Task.CompletedTask);
+
+        await _service.SetAllocationsAsync(doc.Id, new[] { new SetAllocationDto { ProjectId = projectId, AllocatedGross = 59.50m } });
+
+        saved.Should().ContainSingle();
+        saved![0].ProjectId.Should().Be(projectId);
+        saved[0].DocumentId.Should().Be(doc.Id);
+        saved[0].AllocatedNet.Should().Be(50m);
+        saved[0].AllocatedTax.Should().Be(9.50m);
+    }
+
+    [Fact]
+    public async Task SetAllocations_SummeUebersteigtBrutto_WirftException()
+    {
+        var doc = SetupDocumentForAllocation(DocumentStatus.Booked);
+
+        var act = () => _service.SetAllocationsAsync(doc.Id, new[]
+        {
+            new SetAllocationDto { ProjectId = Guid.NewGuid(), AllocatedGross = 100m },
+            new SetAllocationDto { ProjectId = Guid.NewGuid(), AllocatedGross = 20m }
+        });
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*übersteigt*");
+        _allocationRepository.Verify(r => r.SetAllocationsAsync(It.IsAny<Guid>(), It.IsAny<IEnumerable<DocumentProjectAllocation>>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task SetAllocations_ProjektDoppelt_WirftException()
+    {
+        var doc = SetupDocumentForAllocation(DocumentStatus.Booked);
+        var projectId = Guid.NewGuid();
+
+        var act = () => _service.SetAllocationsAsync(doc.Id, new[]
+        {
+            new SetAllocationDto { ProjectId = projectId, AllocatedGross = 50m },
+            new SetAllocationDto { ProjectId = projectId, AllocatedGross = 50m }
+        });
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*nur einmal*");
+    }
+
+    [Fact]
+    public async Task SetAllocations_PositiverBetragBeiGutschrift_WirftException()
+    {
+        var doc = SetupDocumentForAllocation(DocumentStatus.Booked, amountGross: -119m);
+
+        var act = () => _service.SetAllocationsAsync(doc.Id, new[] { new SetAllocationDto { ProjectId = Guid.NewGuid(), AllocatedGross = 50m } });
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Gutschriften*");
+    }
+
+    [Fact]
+    public async Task SetAllocations_UnbekannterBeleg_WirftException()
+    {
+        var act = () => _service.SetAllocationsAsync(Guid.NewGuid(), Array.Empty<SetAllocationDto>());
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*nicht gefunden*");
     }
 }
