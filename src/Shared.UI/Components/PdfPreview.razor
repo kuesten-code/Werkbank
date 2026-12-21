@@ -26,7 +26,7 @@
     private bool _loading = true;
     private string _error = string.Empty;
     private byte[]? _pdfBytes;
-    private System.Threading.Timer? _debounceTimer;
+    private CancellationTokenSource? _debounce;
 
     protected override void OnInitialized()
     {
@@ -35,16 +35,23 @@
 
     protected override void OnParametersSet()
     {
-        // Debounce preview updates
-        _debounceTimer?.Dispose();
-        _debounceTimer = new System.Threading.Timer(async _ =>
+        _debounce?.Cancel();
+        _debounce = new CancellationTokenSource();
+        _ = RegenerateDebouncedAsync(_debounce.Token);
+    }
+
+    // Bewusst eine verworfene Task statt eines Timer-Callbacks (async void): Wird die Komponente abgebaut,
+    // während die Neuberechnung läuft (Prerendering-Scope beendet, Circuit geschlossen), scheitert das
+    // Rendern am entsorgten ServiceProvider. In async void beendet das den ganzen Prozess.
+    private async Task RegenerateDebouncedAsync(CancellationToken token)
+    {
+        await Task.Delay(DebounceMs, token);
+        await InvokeAsync(async () =>
         {
-            await InvokeAsync(async () =>
-            {
-                await GeneratePreviewAsync();
-                StateHasChanged();
-            });
-        }, null, DebounceMs, Timeout.Infinite);
+            if (token.IsCancellationRequested) return;
+            await GeneratePreviewAsync();
+            StateHasChanged();
+        });
     }
 
     private async Task GeneratePreviewAsync()
@@ -80,6 +87,7 @@
 
     public void Dispose()
     {
-        _debounceTimer?.Dispose();
+        _debounce?.Cancel();
+        _debounce?.Dispose();
     }
 }
