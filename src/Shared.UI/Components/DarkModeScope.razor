@@ -1,0 +1,26 @@
+@inject IJSRuntime JS
+
+<CascadingValue Value="this" IsFixed="true">
+    @ChildContent
+</CascadingValue>
+
+@code {
+    [Parameter]
+    public bool InitialValue { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    public bool IsDarkMode { get; private set; }
+
+    protected override void OnInitialized() => IsDarkMode = InitialValue;
+
+    public async Task ToggleAsync()
+    {
+        IsDarkMode = !IsDarkMode;
+
+        await using var module = await JS.InvokeAsync<IJSObjectReference>(
+            "import", $"./_content/Kuestencode.Shared.UI/js/darkMode.js?v={AppVersion.Token}");
+        await module.InvokeVoidAsync("save", IsDarkMode);
+    }
+}

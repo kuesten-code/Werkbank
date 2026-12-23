@@ -1,6 +1,6 @@
 @inherits LayoutComponentBase
 
-<MudThemeProvider Theme="@KuestenCodeTheme.Theme" />
+<MudThemeProvider Theme="@KuestenCodeTheme.Theme" IsDarkMode="@DarkModeScope.IsDarkMode" />
 <MudPopoverProvider />
 <MudDialogProvider />
 <MudSnackbarProvider />
@@ -11,3 +11,8 @@
     </div>
     @Body
 </div>
+
+@code {
+    [CascadingParameter]
+    private DarkModeScope DarkModeScope { get; set; } = default!;
+}

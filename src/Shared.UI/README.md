@@ -89,6 +89,8 @@ private async Task ShowEmailDialog()
 </ModuleLayout>
 ```
 
+Das Layout erwartet einen umgebenden `DarkModeScope` (in `App.razor`), der die Wahl aus dem Cookie `darkMode` bereitstellt.
+
 ### Theme
 
 ```csharp
