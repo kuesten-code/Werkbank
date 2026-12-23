@@ -115,7 +115,8 @@ public class EmailTemplateRendererTests
     [Fact]
     public void WrapText_Englisch_UebersetztAnredeGrussformelUndFussbereich()
     {
-        var text = EmailTemplateRenderer.WrapText(ContactCompany(), "Content", greeting: null, includeClosing: true, DocumentLanguage.English);
+        var text = EmailTemplateRenderer.WrapText(ContactCompany(), "Content", greeting: null, includeClosing: true, DocumentLanguage.English)
+            .ReplaceLineEndings("\n");
 
         text.Should().StartWith("Hello,");
         text.Should().Contain("Content").And.Contain("Best regards");
